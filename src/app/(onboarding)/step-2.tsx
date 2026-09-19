@@ -1,0 +1,113 @@
+import { useRouter } from 'expo-router';
+import { useState } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
+
+import { NumberField } from '@/components/onboarding/number-field';
+import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
+import { ThemedText } from '@/components/themed-text';
+import { Spacing } from '@/constants/theme';
+import { useOnboarding } from '@/features/onboarding/onboarding-context';
+import { kgToLb, lbToKg } from '@/lib/units';
+
+const MIN_WEIGHT_KG = 30;
+const MAX_WEIGHT_KG = 300;
+const MIN_TIMEFRAME_WEEKS = 1;
+const MAX_TIMEFRAME_WEEKS = 104;
+
+export default function OnboardingStep2() {
+  const router = useRouter();
+  const { state, updateOnboarding } = useOnboarding();
+  const isImperial = state.unitsPreference === 'imperial';
+
+  const [goalWeightKg, setGoalWeightKg] = useState<number | null>(state.goalWeightKg);
+  const [goalWeightText, setGoalWeightText] = useState(
+    state.goalWeightKg !== null
+      ? isImperial
+        ? kgToLb(state.goalWeightKg).toFixed(1)
+        : String(state.goalWeightKg)
+      : ''
+  );
+  const [timeframeText, setTimeframeText] = useState(
+    state.timeframeWeeks !== null ? String(state.timeframeWeeks) : ''
+  );
+
+  function handleGoalWeightChange(text: string) {
+    setGoalWeightText(text);
+    const parsed = parseFloat(text.replace(',', '.'));
+    if (!Number.isFinite(parsed)) {
+      setGoalWeightKg(null);
+      return;
+    }
+    setGoalWeightKg(isImperial ? lbToKg(parsed) : parsed);
+  }
+
+  const timeframeWeeks = parseInt(timeframeText, 10);
+  const isGoalWeightValid =
+    goalWeightKg !== null && goalWeightKg >= MIN_WEIGHT_KG && goalWeightKg <= MAX_WEIGHT_KG;
+  const isTimeframeValid =
+    Number.isInteger(timeframeWeeks) &&
+    timeframeWeeks >= MIN_TIMEFRAME_WEEKS &&
+    timeframeWeeks <= MAX_TIMEFRAME_WEEKS;
+  const isValid = isGoalWeightValid && isTimeframeValid;
+
+  function handleNext() {
+    if (!isValid || goalWeightKg === null) {
+      return;
+    }
+    updateOnboarding({ goalWeightKg, timeframeWeeks });
+    router.push('/(onboarding)/step-3');
+  }
+
+  return (
+    <SafeAreaView style={styles.safeArea}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <ThemedText type="subtitle">Ваша ціль</ThemedText>
+        <ThemedText type="small" themeColor="textSecondary">
+          Скільки ви хочете важити і за який термін.
+        </ThemedText>
+
+        <NumberField
+          label="Бажана вага"
+          value={goalWeightText}
+          onChangeText={handleGoalWeightChange}
+          placeholder={isImperial ? '154' : '70'}
+          suffix={isImperial ? 'lb' : 'кг'}
+          error={goalWeightText.length > 0 && !isGoalWeightValid ? 'Вкажіть коректну вагу' : undefined}
+        />
+
+        <NumberField
+          label="Бажаний термін"
+          value={timeframeText}
+          onChangeText={setTimeframeText}
+          placeholder="12"
+          suffix="тижнів"
+          keyboardType="number-pad"
+          error={
+            timeframeText.length > 0 && !isTimeframeValid
+              ? `Вкажіть термін від ${MIN_TIMEFRAME_WEEKS} до ${MAX_TIMEFRAME_WEEKS} тижнів`
+              : undefined
+          }
+        />
+      </ScrollView>
+
+      <View style={styles.footer}>
+        <OnboardingFooter step={2} totalSteps={4} onBack={() => router.back()} onNext={handleNext} nextDisabled={!isValid} />
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const styles = StyleSheet.create({
+  safeArea: {
+    flex: 1,
+  },
+  content: {
+    padding: Spacing.four,
+    gap: Spacing.four,
+  },
+  footer: {
+    paddingHorizontal: Spacing.four,
+    paddingBottom: Spacing.three,
+  },
+});
