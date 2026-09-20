@@ -1,5 +1,5 @@
-import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -18,16 +18,82 @@ const MEAL_TYPE_OPTIONS: { value: MealType; label: string }[] = [
   { value: 'snack', label: 'Перекус' },
 ];
 
+interface Per100g {
+  calories: number | null;
+  protein: number | null;
+  carbs: number | null;
+  fat: number | null;
+}
+
+function asString(value: string | string[] | undefined): string | undefined {
+  return typeof value === 'string' ? value : undefined;
+}
+
+function parseParamNumber(value: string | string[] | undefined): number | null {
+  const raw = asString(value);
+  if (raw === undefined) {
+    return null;
+  }
+  const parsed = Number(raw);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function textFor(value: number | null): string {
+  return value !== null ? String(Math.round(value)) : '';
+}
+
 export default function AddFoodLogScreen() {
   const router = useRouter();
   const { addFoodLog } = useTodayFoodLogs();
+  const params = useLocalSearchParams<{
+    name?: string;
+    caloriesPer100g?: string;
+    proteinPer100g?: string;
+    carbsPer100g?: string;
+    fatPer100g?: string;
+  }>();
 
-  const [name, setName] = useState('');
+  const per100g = useMemo<Per100g | null>(() => {
+    const calories = parseParamNumber(params.caloriesPer100g);
+    const protein = parseParamNumber(params.proteinPer100g);
+    const carbs = parseParamNumber(params.carbsPer100g);
+    const fat = parseParamNumber(params.fatPer100g);
+    if (calories === null && protein === null && carbs === null && fat === null) {
+      return null;
+    }
+    return { calories, protein, carbs, fat };
+  }, [params.caloriesPer100g, params.proteinPer100g, params.carbsPer100g, params.fatPer100g]);
+
+  const [name, setName] = useState(() => asString(params.name) ?? '');
   const [mealType, setMealType] = useState<MealType>('breakfast');
-  const [caloriesText, setCaloriesText] = useState('');
-  const [proteinText, setProteinText] = useState('');
-  const [carbsText, setCarbsText] = useState('');
-  const [fatText, setFatText] = useState('');
+  const [quantityText, setQuantityText] = useState('100');
+  const [caloriesText, setCaloriesText] = useState(() => textFor(per100g?.calories ?? null));
+  const [proteinText, setProteinText] = useState(() => textFor(per100g?.protein ?? null));
+  const [carbsText, setCarbsText] = useState(() => textFor(per100g?.carbs ?? null));
+  const [fatText, setFatText] = useState(() => textFor(per100g?.fat ?? null));
+
+  function handleQuantityChange(text: string) {
+    setQuantityText(text);
+    if (!per100g) {
+      return;
+    }
+    const grams = parseFloat(text.replace(',', '.'));
+    if (!Number.isFinite(grams)) {
+      return;
+    }
+    if (per100g.calories !== null) {
+      setCaloriesText(String(Math.round((per100g.calories * grams) / 100)));
+    }
+    if (per100g.protein !== null) {
+      setProteinText(String(Math.round((per100g.protein * grams) / 100)));
+    }
+    if (per100g.carbs !== null) {
+      setCarbsText(String(Math.round((per100g.carbs * grams) / 100)));
+    }
+    if (per100g.fat !== null) {
+      setFatText(String(Math.round((per100g.fat * grams) / 100)));
+    }
+  }
 
   function parseNonNegativeInt(text: string): number | null {
     if (!/^\d+$/.test(text)) {
@@ -71,7 +137,7 @@ export default function AddFoodLogScreen() {
           onChangeText={setName}
           placeholder="Напр. Вівсянка з бананом"
           autoCapitalize="sentences"
-          error={name.length === 0 ? undefined : !isNameValid ? "Вкажіть назву" : undefined}
+          error={name.length === 0 ? undefined : !isNameValid ? 'Вкажіть назву' : undefined}
         />
 
         <View style={styles.field}>
@@ -80,6 +146,17 @@ export default function AddFoodLogScreen() {
           </ThemedText>
           <SegmentedControl options={MEAL_TYPE_OPTIONS} value={mealType} onChange={setMealType} />
         </View>
+
+        {per100g ? (
+          <NumberField
+            label="Кількість"
+            value={quantityText}
+            onChangeText={handleQuantityChange}
+            placeholder="100"
+            suffix="г"
+            keyboardType="number-pad"
+          />
+        ) : null}
 
         <NumberField
           label="Калорії"

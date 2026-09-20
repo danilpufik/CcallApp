@@ -104,7 +104,7 @@ export default function TodayScreen() {
           </>
         )}
 
-        <Pressable onPress={() => router.push('/add-food-log')} style={({ pressed }) => pressed && styles.pressed}>
+        <Pressable onPress={() => router.push('/food-search')} style={({ pressed }) => pressed && styles.pressed}>
           <ThemedView type="backgroundSelected" style={styles.addButton}>
             <ThemedText type="smallBold">Додати їжу</ThemedText>
           </ThemedView>
