@@ -11,6 +11,7 @@ export default function OnboardingLayout() {
         <Stack.Screen name="step-2" options={{ title: 'Крок 2 з 4' }} />
         <Stack.Screen name="step-3" options={{ title: 'Крок 3 з 4' }} />
         <Stack.Screen name="step-4" options={{ title: 'Крок 4 з 4' }} />
+        <Stack.Screen name="step-5" options={{ title: 'Створити акаунт' }} />
       </Stack>
     </OnboardingProvider>
   );

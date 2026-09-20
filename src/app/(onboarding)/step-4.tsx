@@ -7,12 +7,14 @@ import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
+import { useAuth } from '@/features/auth/auth-context';
 import { useOnboarding, type ProfileInsert } from '@/features/onboarding/onboarding-context';
 import { calculateCalorieTargets } from '@/lib/calorieMath';
 import { supabase } from '@/lib/supabase';
 
 export default function OnboardingStep4() {
   const router = useRouter();
+  const { session } = useAuth();
   const { state } = useOnboarding();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -50,24 +52,15 @@ export default function OnboardingStep4() {
     if (result === null) {
       return;
     }
+    const userId = session?.user.id;
+    if (!userId) {
+      setError('Не вдалося визначити користувача. Спробуйте перезапустити застосунок.');
+      return;
+    }
+
     setSubmitting(true);
     setError(null);
     try {
-      const { data: sessionData } = await supabase.auth.getSession();
-      let userId = sessionData.session?.user.id;
-
-      if (!userId) {
-        const { data: signInData, error: signInError } = await supabase.auth.signInAnonymously();
-        if (signInError) {
-          throw signInError;
-        }
-        userId = signInData.user?.id;
-      }
-
-      if (!userId) {
-        throw new Error('Не вдалося визначити користувача');
-      }
-
       const payload: ProfileInsert = {
         id: userId,
         age: age as number,
@@ -89,7 +82,7 @@ export default function OnboardingStep4() {
         throw upsertError;
       }
 
-      router.replace('/');
+      router.push('/(onboarding)/step-5');
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Сталася помилка. Спробуйте ще раз.');
     } finally {

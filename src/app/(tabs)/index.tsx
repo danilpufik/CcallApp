@@ -1,5 +1,4 @@
 import * as Device from 'expo-device';
-import { Link } from 'expo-router';
 import { Platform, Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -9,6 +8,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { supabase } from '@/lib/supabase';
 
 function getDevMenuHint() {
   if (Platform.OS === 'web') {
@@ -56,13 +56,13 @@ export default function HomeScreen() {
           />
         </ThemedView>
 
-        <Link href="/(onboarding)" asChild>
-          <Pressable style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type="backgroundSelected" style={styles.onboardingButton}>
-              <ThemedText type="linkPrimary">Почати онбординг (тимчасово)</ThemedText>
-            </ThemedView>
-          </Pressable>
-        </Link>
+        <Pressable
+          onPress={() => supabase.auth.signOut()}
+          style={({ pressed }) => pressed && styles.pressed}>
+          <ThemedView type="backgroundSelected" style={styles.devButton}>
+            <ThemedText type="linkPrimary">Вийти (dev)</ThemedText>
+          </ThemedView>
+        </Pressable>
 
         {Platform.OS === 'web' && <WebBadge />}
       </SafeAreaView>
@@ -104,7 +104,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.four,
     borderRadius: Spacing.four,
   },
-  onboardingButton: {
+  devButton: {
     alignSelf: 'stretch',
     paddingVertical: Spacing.three,
     borderRadius: Spacing.three,
