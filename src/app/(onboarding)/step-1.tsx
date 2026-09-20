@@ -3,9 +3,9 @@ import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { NumberField } from '@/components/onboarding/number-field';
+import { NumberField } from '@/components/form/number-field';
+import { SegmentedControl } from '@/components/form/segmented-control';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
-import { SegmentedControl } from '@/components/onboarding/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';

@@ -10,6 +10,7 @@ import { Collapsible } from '@/components/ui/collapsible';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { supabase } from '@/lib/supabase';
 
 export default function TabTwoScreen() {
   const safeAreaInsets = useSafeAreaInsets();
@@ -119,6 +120,15 @@ export default function TabTwoScreen() {
             </ThemedText>
           </Collapsible>
         </ThemedView>
+
+        <Pressable
+          onPress={() => supabase.auth.signOut()}
+          style={({ pressed }) => [styles.devButtonWrapper, pressed && styles.pressed]}>
+          <ThemedView type="backgroundSelected" style={styles.devButton}>
+            <ThemedText type="linkPrimary">Вийти (dev)</ThemedText>
+          </ThemedView>
+        </Pressable>
+
         {Platform.OS === 'web' && <WebBadge />}
       </ThemedView>
     </ScrollView>
@@ -176,5 +186,15 @@ const styles = StyleSheet.create({
     width: 100,
     height: 100,
     alignSelf: 'center',
+  },
+  devButtonWrapper: {
+    paddingHorizontal: Spacing.four,
+    paddingTop: Spacing.five,
+  },
+  devButton: {
+    alignSelf: 'stretch',
+    paddingVertical: Spacing.three,
+    borderRadius: Spacing.three,
+    alignItems: 'center',
   },
 });
