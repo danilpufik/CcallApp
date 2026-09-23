@@ -24,6 +24,8 @@ export default function SettingsScreen() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [linkedSuccessfully, setLinkedSuccessfully] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
 
   const isAnonymous = session?.user.is_anonymous === true;
 
@@ -80,6 +82,34 @@ export default function SettingsScreen() {
     } finally {
       setSubmitting(false);
     }
+  }
+
+  async function performDeleteAccount() {
+    setDeleting(true);
+    setDeleteError(null);
+    try {
+      const { error: invokeError } = await supabase.functions.invoke('delete-account');
+      if (invokeError) {
+        throw invokeError;
+      }
+      await supabase.auth.signOut();
+      // The auth guard in the root layout reacts to the cleared session on its own.
+    } catch (e) {
+      setDeleteError(e instanceof Error ? translateAuthError(e.message) : 'Сталася помилка. Спробуйте ще раз.');
+    } finally {
+      setDeleting(false);
+    }
+  }
+
+  function handleDeleteAccountPress() {
+    Alert.alert(
+      'Видалити акаунт назавжди?',
+      'Цю дію неможливо скасувати. Усі ваші дані — профіль, історія харчування, історія ваги — будуть видалені назавжди.',
+      [
+        { text: 'Скасувати', style: 'cancel' },
+        { text: 'Видалити', style: 'destructive', onPress: performDeleteAccount },
+      ]
+    );
   }
 
   function handleSignOutPress() {
@@ -185,6 +215,34 @@ export default function SettingsScreen() {
             <ThemedText type="smallBold">Вийти</ThemedText>
           </ThemedView>
         </Pressable>
+
+        <View style={styles.dangerZone}>
+          <ThemedText type="smallBold">Видалити акаунт</ThemedText>
+          <ThemedText type="small" themeColor="textSecondary">
+            Назавжди видаляє акаунт і всі дані — профіль, історію харчування, історію ваги. Цю дію неможливо
+            скасувати.
+          </ThemedText>
+
+          {deleteError ? (
+            <ThemedText type="small" style={styles.error}>
+              {deleteError}
+            </ThemedText>
+          ) : null}
+
+          <Pressable
+            onPress={handleDeleteAccountPress}
+            disabled={deleting}
+            style={({ pressed }) => pressed && styles.pressed}>
+            <ThemedView
+              lightColor="#E5484D"
+              darkColor="#E5484D"
+              style={[styles.button, deleting && styles.disabled]}>
+              <ThemedText type="smallBold" style={styles.deleteButtonText}>
+                {deleting ? '...' : 'Видалити акаунт'}
+              </ThemedText>
+            </ThemedView>
+          </Pressable>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -223,5 +281,12 @@ const styles = StyleSheet.create({
   },
   signOutWrapper: {
     paddingTop: Spacing.three,
+  },
+  dangerZone: {
+    gap: Spacing.two,
+    paddingTop: Spacing.five,
+  },
+  deleteButtonText: {
+    color: '#ffffff',
   },
 });
