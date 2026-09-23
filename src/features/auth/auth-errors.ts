@@ -7,6 +7,7 @@ const KNOWN_ERRORS: [substring: string, translation: string][] = [
   ['Email not confirmed', 'Email ще не підтверджено'],
   ['Unable to validate email address', 'Некоректний формат email'],
   ['Network request failed', 'Немає з’єднання з інтернетом'],
+  ['For security purposes, you can only request this after', 'З міркувань безпеки повторний запит можна зробити лише через деякий час. Спробуйте пізніше'],
 ];
 
 export function translateAuthError(message: string): string {

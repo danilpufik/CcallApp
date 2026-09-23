@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,6 +13,7 @@ import { supabase } from '@/lib/supabase';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function LoginScreen() {
+  const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -67,6 +69,12 @@ export default function LoginScreen() {
             <ThemedText type="smallBold">{submitting ? '...' : 'Увійти'}</ThemedText>
           </ThemedView>
         </Pressable>
+
+        <Pressable onPress={() => router.push('/(auth)/forgot-password')} style={({ pressed }) => pressed && styles.pressed}>
+          <ThemedText type="linkPrimary" style={styles.forgotPassword}>
+            Забули пароль?
+          </ThemedText>
+        </Pressable>
       </ScrollView>
     </SafeAreaView>
   );
@@ -93,5 +101,8 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  forgotPassword: {
+    textAlign: 'center',
   },
 });
