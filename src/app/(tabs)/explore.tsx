@@ -1,200 +1,219 @@
-import { Image } from 'expo-image';
-import { SymbolView } from 'expo-symbols';
-import { Platform, Pressable, ScrollView, StyleSheet } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ExternalLink } from '@/components/external-link';
+import { NumberField } from '@/components/form/number-field';
+import { WeightChart } from '@/components/progress/weight-chart';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Collapsible } from '@/components/ui/collapsible';
-import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { useProfile } from '@/features/profile/use-profile';
+import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
+import { getLocalDateString } from '@/lib/date';
 import { supabase } from '@/lib/supabase';
+import { kgToLb, lbToKg } from '@/lib/units';
 
-export default function TabTwoScreen() {
-  const safeAreaInsets = useSafeAreaInsets();
-  const insets = {
-    ...safeAreaInsets,
-    bottom: safeAreaInsets.bottom + BottomTabInset + Spacing.three,
-  };
-  const theme = useTheme();
+function parseWeightKg(text: string): number | null {
+  const normalized = text.replace(',', '.');
+  if (!/^\d+(\.\d)?$/.test(normalized)) {
+    return null;
+  }
+  const value = parseFloat(normalized);
+  return value > 0 ? value : null;
+}
 
-  const contentPlatformStyle = Platform.select({
-    android: {
-      paddingTop: insets.top,
-      paddingLeft: insets.left,
-      paddingRight: insets.right,
-      paddingBottom: insets.bottom,
-    },
-    web: {
-      paddingTop: Spacing.six,
-      paddingBottom: Spacing.four,
-    },
-  });
+function formatWeight(kg: number, isImperial: boolean): string {
+  return (isImperial ? kgToLb(kg) : kg).toFixed(1);
+}
+
+export default function ProgressScreen() {
+  const profileQuery = useProfile();
+  const { data: weightLogs, isLoading: logsLoading, error: logsError, addOrUpdateWeightLog } = useWeightLogs();
+
+  const isImperial = profileQuery.data?.units_preference === 'imperial';
+  const today = getLocalDateString();
+  const todayEntry = weightLogs?.find((log) => log.date === today) ?? null;
+  const isLoading = profileQuery.isLoading || logsLoading;
+
+  const [weightText, setWeightText] = useState('');
+  const [hasSyncedInitialWeight, setHasSyncedInitialWeight] = useState(false);
+
+  // Seed the field from the server once BOTH profile and weight logs have
+  // loaded, without an Effect: adjusting state during render is React's
+  // documented pattern for this ("sync state to a value the first time it
+  // becomes available"), and the `hasSyncedInitialWeight` guard makes it
+  // fire exactly once. Gating on `isLoading` (not just `logsLoading`)
+  // matters because `isImperial` comes from the profile query, which can
+  // resolve after the weight-logs query — seeding earlier would format the
+  // initial value in the wrong unit and never re-sync.
+  if (!isLoading && !hasSyncedInitialWeight) {
+    setHasSyncedInitialWeight(true);
+    if (todayEntry) {
+      setWeightText(formatWeight(todayEntry.weight_kg, isImperial));
+    }
+  }
+
+  const parsedWeight = parseWeightKg(weightText);
+  const isValid = parsedWeight !== null;
+
+  function handleSave() {
+    if (parsedWeight === null) {
+      return;
+    }
+    const weightKg = isImperial ? lbToKg(parsedWeight) : parsedWeight;
+    addOrUpdateWeightLog.mutate(weightKg);
+  }
+
+  const loadError = profileQuery.error ?? logsError;
+
+  const chartEntries = (weightLogs ?? []).map((log) => ({ date: log.date, weightKg: log.weight_kg }));
+  const latestEntry = weightLogs && weightLogs.length > 0 ? weightLogs[weightLogs.length - 1] : null;
+  const currentWeightKg = latestEntry?.weight_kg ?? profileQuery.data?.weight_kg ?? null;
+  const goalWeightKg = profileQuery.data?.goal_weight_kg ?? null;
+  const remainingKg = currentWeightKg !== null && goalWeightKg !== null ? currentWeightKg - goalWeightKg : null;
 
   return (
-    <ScrollView
-      style={[styles.scrollView, { backgroundColor: theme.background }]}
-      contentInset={insets}
-      contentContainerStyle={[styles.contentContainer, contentPlatformStyle]}>
-      <ThemedView style={styles.container}>
-        <ThemedView style={styles.titleContainer}>
-          <ThemedText type="subtitle">Explore</ThemedText>
-          <ThemedText style={styles.centerText} themeColor="textSecondary">
-            This starter app includes example{'\n'}code to help you get started.
+    <ThemedView style={styles.container}>
+      <SafeAreaView style={styles.safeArea}>
+        <ScrollView contentContainerStyle={styles.content}>
+          <ThemedText type="title" style={styles.title}>
+            Прогрес
           </ThemedText>
 
-          <ExternalLink href="https://docs.expo.dev" asChild>
-            <Pressable style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundElement" style={styles.linkButton}>
-                <ThemedText type="link">Expo documentation</ThemedText>
-                <SymbolView
-                  tintColor={theme.text}
-                  name={{ ios: 'arrow.up.right.square', android: 'link', web: 'link' }}
-                  size={12}
-                />
-              </ThemedView>
-            </Pressable>
-          </ExternalLink>
-        </ThemedView>
-
-        <ThemedView style={styles.sectionsWrapper}>
-          <Collapsible title="File-based routing">
-            <ThemedText type="small">
-              This app has two screens: <ThemedText type="code">src/app/(tabs)/index.tsx</ThemedText> and{' '}
-              <ThemedText type="code">src/app/(tabs)/explore.tsx</ThemedText>
+          {isLoading ? (
+            <ThemedText type="small" themeColor="textSecondary">
+              Завантаження...
             </ThemedText>
-            <ThemedText type="small">
-              The layout file in <ThemedText type="code">src/app/(tabs)/_layout.tsx</ThemedText> sets up
-              the tab navigator.
+          ) : loadError ? (
+            <ThemedText type="small" style={styles.error}>
+              {loadError instanceof Error ? loadError.message : 'Не вдалося завантажити дані.'}
             </ThemedText>
-            <ExternalLink href="https://docs.expo.dev/router/introduction">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
-
-          <Collapsible title="Android, iOS, and web support">
-            <ThemedView type="backgroundElement" style={styles.collapsibleContent}>
-              <ThemedText type="small">
-                You can open this project on Android, iOS, and the web. To open the web version,
-                press <ThemedText type="smallBold">w</ThemedText> in the terminal running this
-                project.
-              </ThemedText>
-              <Image
-                source={require('@/assets/images/tutorial-web.png')}
-                style={styles.imageTutorial}
+          ) : (
+            <>
+              <NumberField
+                label="Вага сьогодні"
+                value={weightText}
+                onChangeText={setWeightText}
+                placeholder={isImperial ? '154.0' : '70.0'}
+                suffix={isImperial ? 'lb' : 'кг'}
+                keyboardType="decimal-pad"
               />
+
+              <Pressable
+                onPress={handleSave}
+                disabled={!isValid || addOrUpdateWeightLog.isPending}
+                style={({ pressed }) => pressed && styles.pressed}>
+                <ThemedView
+                  type={isValid ? 'backgroundSelected' : 'backgroundElement'}
+                  style={[styles.button, (!isValid || addOrUpdateWeightLog.isPending) && styles.disabled]}>
+                  <ThemedText type="smallBold">{addOrUpdateWeightLog.isPending ? '...' : 'Зберегти'}</ThemedText>
+                </ThemedView>
+              </Pressable>
+
+              {addOrUpdateWeightLog.error ? (
+                <ThemedText type="small" style={styles.error}>
+                  {addOrUpdateWeightLog.error instanceof Error
+                    ? addOrUpdateWeightLog.error.message
+                    : 'Не вдалося зберегти вагу.'}
+                </ThemedText>
+              ) : null}
+
+              <ThemedView type="backgroundElement" style={styles.chartCard}>
+                <WeightChart entries={chartEntries} />
+              </ThemedView>
+
+              {currentWeightKg !== null && goalWeightKg !== null && remainingKg !== null ? (
+                <ThemedView type="backgroundElement" style={styles.summaryCard}>
+                  <SummaryRow label="Поточна вага" value={`${formatWeight(currentWeightKg, isImperial)} ${isImperial ? 'lb' : 'кг'}`} />
+                  <SummaryRow label="Ціль" value={`${formatWeight(goalWeightKg, isImperial)} ${isImperial ? 'lb' : 'кг'}`} />
+                  <SummaryRow
+                    label="Залишилось"
+                    value={`${formatWeight(Math.abs(remainingKg), isImperial)} ${isImperial ? 'lb' : 'кг'}`}
+                  />
+                </ThemedView>
+              ) : null}
+            </>
+          )}
+
+          <Pressable
+            onPress={() => supabase.auth.signOut()}
+            style={({ pressed }) => [styles.devButtonWrapper, pressed && styles.pressed]}>
+            <ThemedView type="backgroundSelected" style={styles.devButton}>
+              <ThemedText type="linkPrimary">Вийти (dev)</ThemedText>
             </ThemedView>
-          </Collapsible>
+          </Pressable>
+        </ScrollView>
+      </SafeAreaView>
+    </ThemedView>
+  );
+}
 
-          <Collapsible title="Images">
-            <ThemedText type="small">
-              For static images, you can use the <ThemedText type="code">@2x</ThemedText> and{' '}
-              <ThemedText type="code">@3x</ThemedText> suffixes to provide files for different
-              screen densities.
-            </ThemedText>
-            <Image source={require('@/assets/images/react-logo.png')} style={styles.imageReact} />
-            <ExternalLink href="https://reactnative.dev/docs/images">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
-
-          <Collapsible title="Light and dark mode components">
-            <ThemedText type="small">
-              This template has light and dark mode support. The{' '}
-              <ThemedText type="code">useColorScheme()</ThemedText> hook lets you inspect what the
-              user&apos;s current color scheme is, and so you can adjust UI colors accordingly.
-            </ThemedText>
-            <ExternalLink href="https://docs.expo.dev/develop/user-interface/color-themes/">
-              <ThemedText type="linkPrimary">Learn more</ThemedText>
-            </ExternalLink>
-          </Collapsible>
-
-          <Collapsible title="Animations">
-            <ThemedText type="small">
-              This template includes an example of an animated component. The{' '}
-              <ThemedText type="code">src/components/ui/collapsible.tsx</ThemedText> component uses
-              the powerful <ThemedText type="code">react-native-reanimated</ThemedText> library to
-              animate opening this hint.
-            </ThemedText>
-          </Collapsible>
-        </ThemedView>
-
-        <Pressable
-          onPress={() => supabase.auth.signOut()}
-          style={({ pressed }) => [styles.devButtonWrapper, pressed && styles.pressed]}>
-          <ThemedView type="backgroundSelected" style={styles.devButton}>
-            <ThemedText type="linkPrimary">Вийти (dev)</ThemedText>
-          </ThemedView>
-        </Pressable>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </ThemedView>
-    </ScrollView>
+function SummaryRow({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={styles.summaryRow}>
+      <ThemedText type="small" themeColor="textSecondary">
+        {label}
+      </ThemedText>
+      <ThemedText type="smallBold">{value}</ThemedText>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  scrollView: {
-    flex: 1,
-  },
-  contentContainer: {
-    flexDirection: 'row',
-    justifyContent: 'center',
-  },
   container: {
-    maxWidth: MaxContentWidth,
-    flexGrow: 1,
-  },
-  titleContainer: {
-    gap: Spacing.three,
-    alignItems: 'center',
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.six,
-  },
-  centerText: {
-    textAlign: 'center',
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  linkButton: {
-    flexDirection: 'row',
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.two,
-    borderRadius: Spacing.five,
-    justifyContent: 'center',
-    gap: Spacing.one,
+    flex: 1,
     alignItems: 'center',
   },
-  sectionsWrapper: {
-    gap: Spacing.five,
-    paddingHorizontal: Spacing.four,
-    paddingTop: Spacing.three,
+  safeArea: {
+    flex: 1,
+    alignSelf: 'stretch',
   },
-  collapsibleContent: {
-    alignItems: 'center',
-  },
-  imageTutorial: {
-    width: '100%',
-    aspectRatio: 296 / 171,
-    borderRadius: Spacing.three,
-    marginTop: Spacing.two,
-  },
-  imageReact: {
-    width: 100,
-    height: 100,
+  content: {
+    padding: Spacing.four,
+    gap: Spacing.four,
+    paddingBottom: BottomTabInset + Spacing.three,
     alignSelf: 'center',
+    width: '100%',
+    maxWidth: MaxContentWidth,
+  },
+  title: {
+    fontSize: 32,
+    lineHeight: 40,
+  },
+  button: {
+    borderRadius: Spacing.three,
+    paddingVertical: Spacing.three,
+    alignItems: 'center',
+  },
+  disabled: {
+    opacity: 0.5,
+  },
+  chartCard: {
+    borderRadius: Spacing.three,
+    padding: Spacing.four,
+  },
+  summaryCard: {
+    borderRadius: Spacing.three,
+    padding: Spacing.four,
+    gap: Spacing.two,
+  },
+  summaryRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  error: {
+    color: '#E5484D',
   },
   devButtonWrapper: {
-    paddingHorizontal: Spacing.four,
-    paddingTop: Spacing.five,
+    paddingTop: Spacing.three,
   },
   devButton: {
     alignSelf: 'stretch',
     paddingVertical: Spacing.three,
     borderRadius: Spacing.three,
     alignItems: 'center',
+  },
+  pressed: {
+    opacity: 0.7,
   },
 });
