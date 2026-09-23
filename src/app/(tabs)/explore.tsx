@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -10,7 +11,6 @@ import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useProfile } from '@/features/profile/use-profile';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { getLocalDateString } from '@/lib/date';
-import { supabase } from '@/lib/supabase';
 import { kgToLb, lbToKg } from '@/lib/units';
 
 function parseWeightKg(text: string): number | null {
@@ -27,6 +27,7 @@ function formatWeight(kg: number, isImperial: boolean): string {
 }
 
 export default function ProgressScreen() {
+  const router = useRouter();
   const profileQuery = useProfile();
   const { data: weightLogs, isLoading: logsLoading, error: logsError, addOrUpdateWeightLog } = useWeightLogs();
 
@@ -136,10 +137,10 @@ export default function ProgressScreen() {
           )}
 
           <Pressable
-            onPress={() => supabase.auth.signOut()}
-            style={({ pressed }) => [styles.devButtonWrapper, pressed && styles.pressed]}>
-            <ThemedView type="backgroundSelected" style={styles.devButton}>
-              <ThemedText type="linkPrimary">Вийти (dev)</ThemedText>
+            onPress={() => router.push('/settings')}
+            style={({ pressed }) => [styles.settingsButtonWrapper, pressed && styles.pressed]}>
+            <ThemedView type="backgroundSelected" style={styles.settingsButton}>
+              <ThemedText type="linkPrimary">Налаштування</ThemedText>
             </ThemedView>
           </Pressable>
         </ScrollView>
@@ -204,10 +205,10 @@ const styles = StyleSheet.create({
   error: {
     color: '#E5484D',
   },
-  devButtonWrapper: {
+  settingsButtonWrapper: {
     paddingTop: Spacing.three,
   },
-  devButton: {
+  settingsButton: {
     alignSelf: 'stretch',
     paddingVertical: Spacing.three,
     borderRadius: Spacing.three,

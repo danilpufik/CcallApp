@@ -28,6 +28,7 @@ function RootNavigator() {
           <Stack.Screen name="food-search" options={{ presentation: 'modal', headerShown: true, title: 'Знайти продукт' }} />
           <Stack.Screen name="barcode-scanner" options={{ presentation: 'modal', headerShown: true, title: 'Сканування' }} />
           <Stack.Screen name="add-food-log" options={{ presentation: 'modal', headerShown: true, title: 'Додати їжу' }} />
+          <Stack.Screen name="settings" options={{ presentation: 'modal', headerShown: true, title: 'Налаштування' }} />
         </Stack.Protected>
       </Stack>
     </>
