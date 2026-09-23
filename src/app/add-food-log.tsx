@@ -1,4 +1,4 @@
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -38,20 +38,33 @@ function parseParamNumber(value: string | string[] | undefined): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
+function isMealType(value: string | undefined): value is MealType {
+  return MEAL_TYPE_OPTIONS.some((option) => option.value === value);
+}
+
 function textFor(value: number | null): string {
   return value !== null ? String(Math.round(value)) : '';
 }
 
 export default function AddFoodLogScreen() {
   const router = useRouter();
-  const { addFoodLog } = useTodayFoodLogs();
+  const { addFoodLog, updateFoodLog } = useTodayFoodLogs();
   const params = useLocalSearchParams<{
+    id?: string;
     name?: string;
+    mealType?: string;
+    calories?: string;
+    protein?: string;
+    carbs?: string;
+    fat?: string;
     caloriesPer100g?: string;
     proteinPer100g?: string;
     carbsPer100g?: string;
     fatPer100g?: string;
   }>();
+
+  const editingId = asString(params.id) ?? null;
+  const isEditing = editingId !== null;
 
   const per100g = useMemo<Per100g | null>(() => {
     const calories = parseParamNumber(params.caloriesPer100g);
@@ -65,12 +78,15 @@ export default function AddFoodLogScreen() {
   }, [params.caloriesPer100g, params.proteinPer100g, params.carbsPer100g, params.fatPer100g]);
 
   const [name, setName] = useState(() => asString(params.name) ?? '');
-  const [mealType, setMealType] = useState<MealType>('breakfast');
+  const [mealType, setMealType] = useState<MealType>(() => {
+    const paramMealType = asString(params.mealType);
+    return isMealType(paramMealType) ? paramMealType : 'breakfast';
+  });
   const [quantityText, setQuantityText] = useState('100');
-  const [caloriesText, setCaloriesText] = useState(() => textFor(per100g?.calories ?? null));
-  const [proteinText, setProteinText] = useState(() => textFor(per100g?.protein ?? null));
-  const [carbsText, setCarbsText] = useState(() => textFor(per100g?.carbs ?? null));
-  const [fatText, setFatText] = useState(() => textFor(per100g?.fat ?? null));
+  const [caloriesText, setCaloriesText] = useState(() => textFor(per100g?.calories ?? parseParamNumber(params.calories)));
+  const [proteinText, setProteinText] = useState(() => textFor(per100g?.protein ?? parseParamNumber(params.protein)));
+  const [carbsText, setCarbsText] = useState(() => textFor(per100g?.carbs ?? parseParamNumber(params.carbs)));
+  const [fatText, setFatText] = useState(() => textFor(per100g?.fat ?? parseParamNumber(params.fat)));
 
   function handleQuantityChange(text: string) {
     setQuantityText(text);
@@ -109,27 +125,37 @@ export default function AddFoodLogScreen() {
   const fat = parseNonNegativeInt(fatText);
   const isValid = isNameValid && calories !== null && protein !== null && carbs !== null && fat !== null;
 
+  const activeMutation = isEditing ? updateFoodLog : addFoodLog;
+
   function handleSubmit() {
     if (!isValid || calories === null || protein === null || carbs === null || fat === null) {
       return;
     }
-    addFoodLog.mutate(
-      {
-        name: name.trim(),
-        meal_type: mealType,
-        calories,
-        protein_g: protein,
-        carbs_g: carbs,
-        fat_g: fat,
-      },
-      {
+    const entry = {
+      name: name.trim(),
+      meal_type: mealType,
+      calories,
+      protein_g: protein,
+      carbs_g: carbs,
+      fat_g: fat,
+    };
+    if (isEditing && editingId) {
+      updateFoodLog.mutate(
+        { id: editingId, ...entry },
+        {
+          onSuccess: () => router.back(),
+        }
+      );
+    } else {
+      addFoodLog.mutate(entry, {
         onSuccess: () => router.back(),
-      }
-    );
+      });
+    }
   }
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <Stack.Screen options={{ title: isEditing ? 'Редагувати запис' : 'Додати їжу' }} />
       <ScrollView contentContainerStyle={styles.content}>
         <AuthField
           label="Назва"
@@ -191,20 +217,22 @@ export default function AddFoodLogScreen() {
           keyboardType="number-pad"
         />
 
-        {addFoodLog.error ? (
+        {activeMutation.error ? (
           <ThemedText type="small" style={styles.error}>
-            {addFoodLog.error instanceof Error ? addFoodLog.error.message : 'Сталася помилка. Спробуйте ще раз.'}
+            {activeMutation.error instanceof Error ? activeMutation.error.message : 'Сталася помилка. Спробуйте ще раз.'}
           </ThemedText>
         ) : null}
 
         <Pressable
           onPress={handleSubmit}
-          disabled={!isValid || addFoodLog.isPending}
+          disabled={!isValid || activeMutation.isPending}
           style={({ pressed }) => pressed && styles.pressed}>
           <ThemedView
             type={isValid ? 'backgroundSelected' : 'backgroundElement'}
-            style={[styles.button, (!isValid || addFoodLog.isPending) && styles.disabled]}>
-            <ThemedText type="smallBold">{addFoodLog.isPending ? '...' : 'Додати'}</ThemedText>
+            style={[styles.button, (!isValid || activeMutation.isPending) && styles.disabled]}>
+            <ThemedText type="smallBold">
+              {activeMutation.isPending ? '...' : isEditing ? 'Зберегти зміни' : 'Додати'}
+            </ThemedText>
           </ThemedView>
         </Pressable>
       </ScrollView>

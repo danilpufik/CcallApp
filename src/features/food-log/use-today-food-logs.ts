@@ -65,6 +65,16 @@ export function useTodayFoodLogs() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey }),
   });
 
+  const updateFoodLog = useMutation({
+    mutationFn: async ({ id, ...entry }: NewFoodLog & { id: string }) => {
+      const { error } = await supabase.from('food_logs').update(entry).eq('id', id);
+      if (error) {
+        throw error;
+      }
+    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
+  });
+
   const deleteFoodLog = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('food_logs').delete().eq('id', id);
@@ -75,5 +85,5 @@ export function useTodayFoodLogs() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey }),
   });
 
-  return { ...query, addFoodLog, deleteFoodLog };
+  return { ...query, addFoodLog, updateFoodLog, deleteFoodLog };
 }
