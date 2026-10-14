@@ -1,8 +1,19 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 
 import { useAuth } from '@/features/auth/auth-context';
-import { getLocalDateString } from '@/lib/date';
+import { AppError } from '@/lib/app-error';
 import { supabase } from '@/lib/supabase';
+import { generateUuid } from '@/lib/uuid';
+
+import {
+  FOOD_LOG_ADD_KEY,
+  FOOD_LOG_DELETE_KEY,
+  FOOD_LOG_UPDATE_KEY,
+  foodLogScopeId,
+  type AddFoodLogVariables,
+  type DeleteFoodLogVariables,
+  type UpdateFoodLogVariables,
+} from './food-log-mutations';
 
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 
@@ -28,12 +39,11 @@ export interface NewFoodLog {
   fat_g: number;
 }
 
-export function useTodayFoodLogs() {
+export function useFoodLogs(date: string) {
   const { session } = useAuth();
   const userId = session?.user.id;
-  const today = getLocalDateString();
-  const queryClient = useQueryClient();
-  const queryKey = ['food-logs', userId, today];
+  const queryKey = ['food-logs', userId, date];
+  const scope = { id: foodLogScopeId(userId ?? '', date) };
 
   const query = useQuery({
     queryKey,
@@ -42,7 +52,7 @@ export function useTodayFoodLogs() {
         .from('food_logs')
         .select('*')
         .eq('user_id', userId!)
-        .eq('date', today)
+        .eq('date', date)
         .order('created_at', { ascending: true });
       if (error) {
         throw error;
@@ -52,38 +62,52 @@ export function useTodayFoodLogs() {
     enabled: !!userId,
   });
 
-  const addFoodLog = useMutation({
-    mutationFn: async (entry: NewFoodLog) => {
+  // mutationFn/onMutate/onSettled are registered once by mutationKey in
+  // registerFoodLogMutationDefaults (see query-client.ts) — this hook only
+  // builds the self-contained `variables` a queued mutation needs to
+  // survive a restart, at the exact moment mutate() is called below.
+  const addFoodLogMutation = useMutation<void, unknown, AddFoodLogVariables>({ mutationKey: FOOD_LOG_ADD_KEY, scope });
+  const updateFoodLogMutation = useMutation<void, unknown, UpdateFoodLogVariables>({
+    mutationKey: FOOD_LOG_UPDATE_KEY,
+    scope,
+  });
+  const deleteFoodLogMutation = useMutation<void, unknown, DeleteFoodLogVariables>({
+    mutationKey: FOOD_LOG_DELETE_KEY,
+    scope,
+  });
+
+  const addFoodLog = {
+    ...addFoodLogMutation,
+    mutate: (entry: NewFoodLog, options?: Parameters<typeof addFoodLogMutation.mutate>[1]) => {
       if (!userId) {
-        throw new Error('Не вдалося визначити користувача');
+        throw new AppError('errors.userNotFound');
       }
-      const { error } = await supabase.from('food_logs').insert({ ...entry, user_id: userId, date: today });
-      if (error) {
-        throw error;
-      }
+      return addFoodLogMutation.mutate({ userId, date, id: generateUuid(), entry }, options);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
-  });
+  };
 
-  const updateFoodLog = useMutation({
-    mutationFn: async ({ id, ...entry }: NewFoodLog & { id: string }) => {
-      const { error } = await supabase.from('food_logs').update(entry).eq('id', id);
-      if (error) {
-        throw error;
+  const updateFoodLog = {
+    ...updateFoodLogMutation,
+    mutate: (
+      { id, ...entry }: NewFoodLog & { id: string },
+      options?: Parameters<typeof updateFoodLogMutation.mutate>[1]
+    ) => {
+      if (!userId) {
+        throw new AppError('errors.userNotFound');
       }
+      return updateFoodLogMutation.mutate({ userId, date, id, entry }, options);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
-  });
+  };
 
-  const deleteFoodLog = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from('food_logs').delete().eq('id', id);
-      if (error) {
-        throw error;
+  const deleteFoodLog = {
+    ...deleteFoodLogMutation,
+    mutate: (id: string, options?: Parameters<typeof deleteFoodLogMutation.mutate>[1]) => {
+      if (!userId) {
+        throw new AppError('errors.userNotFound');
       }
+      return deleteFoodLogMutation.mutate({ userId, date, id }, options);
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
-  });
+  };
 
   return { ...query, addFoodLog, updateFoodLog, deleteFoodLog };
 }

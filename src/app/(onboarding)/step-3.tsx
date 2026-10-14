@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -7,14 +8,16 @@ import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { OptionList } from '@/components/onboarding/option-list';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
-import { ACTIVITY_LEVEL_OPTIONS } from '@/features/onboarding/activity-levels';
+import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';
 import type { ActivityLevel } from '@/lib/calorieMath';
 
 export default function OnboardingStep3() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { state, updateOnboarding } = useOnboarding();
   const [activityLevel, setActivityLevel] = useState<ActivityLevel | null>(state.activityLevel);
+  const activityLevelOptions = useMemo(() => getActivityLevelOptions(t), [t]);
 
   function handleNext() {
     if (activityLevel === null) {
@@ -27,12 +30,12 @@ export default function OnboardingStep3() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">Рівень активності</ThemedText>
+        <ThemedText type="subtitle">{t('settings.activityLevelLabel')}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          Оберіть варіант, що найкраще описує ваш звичайний тиждень.
+          {t('onboarding.step3.subtitle')}
         </ThemedText>
 
-        <OptionList options={ACTIVITY_LEVEL_OPTIONS} value={activityLevel} onChange={setActivityLevel} />
+        <OptionList options={activityLevelOptions} value={activityLevel} onChange={setActivityLevel} />
       </ScrollView>
 
       <View style={styles.footer}>

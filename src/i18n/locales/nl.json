@@ -1,0 +1,267 @@
+{
+  "modals": {
+    "foodSearch": "Product zoeken",
+    "barcodeScanner": "Scannen",
+    "addFood": "Eten toevoegen",
+    "editFood": "Item bewerken",
+    "settings": "Instellingen"
+  },
+  "settings": {
+    "linkAccountTitle": "Koppel je account",
+    "linkAccountSubtitle": "Je account is momenteel anoniem. Voeg een e-mailadres en wachtwoord toe zodat je je voortgang niet verliest.",
+    "linkedTitle": "Account gekoppeld!",
+    "linkedSubtitle": "Je kunt nu met dit e-mailadres op elk apparaat inloggen.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Wachtwoord",
+    "passwordPlaceholder": "••••••••",
+    "invalidEmail": "Ongeldig e-mailformaat",
+    "minPasswordLength": "Minimaal {{min}} tekens",
+    "codeSentMessage": "We hebben een code gestuurd naar {{email}}. Voer deze hieronder in.",
+    "codeLabel": "Verificatiecode",
+    "codePlaceholder": "123456",
+    "sendCode": "Code versturen",
+    "confirm": "Bevestigen",
+    "accountTitle": "Account",
+    "planTitle": "Jouw plan",
+    "unitsLabel": "Eenheden",
+    "unitsMetric": "kg / cm",
+    "unitsImperial": "lb / ft",
+    "goalWeightLabel": "Streefgewicht",
+    "invalidWeight": "Voer een geldig gewicht in",
+    "invalidWaterGoal": "Voer een geldig waterdoel in",
+    "timeframeLabel": "Periode",
+    "weeksSuffix": "weken",
+    "invalidTimeframe": "Geef een periode van {{min}} tot {{max}} weken op",
+    "activityLevelLabel": "Activiteitsniveau",
+    "dailyCalorieTarget": "Dagelijks calorieëndoel",
+    "protein": "Eiwitten",
+    "carbs": "Koolhydraten",
+    "fat": "Vetten",
+    "expectedPace": "Verwacht tempo",
+    "kgPerWeek": "kg/week",
+    "attentionTitle": "Let op",
+    "saveChanges": "Wijzigingen opslaan",
+    "saved": "Opgeslagen",
+    "signOut": "Uitloggen",
+    "signOutConfirmTitle": "Uitloggen zonder account op te slaan?",
+    "signOutConfirmMessage": "Je account is anoniem en heeft geen gekoppeld e-mailadres. Als je nu uitlogt, raak je al je voortgang en je eet- en gewichtsgeschiedenis voorgoed kwijt.",
+    "deleteAccountTitle": "Account verwijderen",
+    "deleteAccountDescription": "Verwijdert je account en alle gegevens permanent — profiel, eetgeschiedenis, gewichtsgeschiedenis. Deze actie kan niet ongedaan worden gemaakt.",
+    "deleteAccountConfirmTitle": "Account voorgoed verwijderen?",
+    "deleteAccountConfirmMessage": "Deze actie kan niet ongedaan worden gemaakt. Al je gegevens — profiel, eetgeschiedenis, gewichtsgeschiedenis — worden permanent verwijderd.",
+    "language": "Taal"
+  },
+  "common": {
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "delete": "Verwijderen",
+    "loading": "Bezig met laden...",
+    "genericError": "Er is iets misgegaan. Probeer het opnieuw.",
+    "kcal": "kcal",
+    "grams": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "back": "Terug",
+    "next": "Volgende",
+    "stepProgress": "Stap {{step}} van {{totalSteps}}",
+    "loadError": "Gegevens konden niet worden geladen."
+  },
+  "activityLevels": {
+    "sedentary": {
+      "label": "Zittende levensstijl",
+      "description": "Weinig of geen beweging, kantoorbaan"
+    },
+    "light": {
+      "label": "Lichte activiteit",
+      "description": "1–3 trainingen per week"
+    },
+    "moderate": {
+      "label": "Matige activiteit",
+      "description": "3–5 trainingen per week"
+    },
+    "active": {
+      "label": "Hoge activiteit",
+      "description": "6–7 trainingen per week"
+    },
+    "veryActive": {
+      "label": "Zeer hoge activiteit",
+      "description": "Fysiek zwaar werk of 2 trainingen per dag"
+    }
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Over jou",
+      "subtitle": "Deze gegevens zijn nodig om je dagelijkse calorieëndoel te berekenen.",
+      "ageLabel": "Leeftijd",
+      "ageSuffix": "jaar",
+      "ageError": "Geef een leeftijd tussen {{min}} en {{max}} op",
+      "sexLabel": "Geslacht",
+      "sexFemale": "Vrouw",
+      "sexMale": "Man",
+      "heightLabel": "Lengte",
+      "heightSuffix": "cm",
+      "heightError": "Voer een geldige lengte in",
+      "heightFeetLabel": "Lengte (voet)",
+      "heightInchesLabel": "Lengte (inch)",
+      "currentWeightLabel": "Huidig gewicht"
+    },
+    "step2": {
+      "title": "Jouw doel",
+      "subtitle": "Hoeveel je wilt wegen en in welke periode."
+    },
+    "step3": {
+      "subtitle": "Kies de optie die jouw gebruikelijke week het beste beschrijft."
+    },
+    "step5": {
+      "title": "Account aanmaken",
+      "subtitle": "Om je voortgang op te slaan en toegang te hebben op andere apparaten.",
+      "skip": "Overslaan"
+    },
+    "step4": {
+      "userNotFoundError": "De gebruiker kon niet worden geïdentificeerd. Probeer de app opnieuw te starten."
+    }
+  },
+  "today": {
+    "tabLabel": "Vandaag",
+    "yesterdayLabel": "Gisteren",
+    "calories": "Calorieën",
+    "emptyToday": "Geen items voor vandaag.",
+    "emptyOtherDay": "Geen items voor deze dag.",
+    "addFoodHint": "Tik op «Eten toevoegen».",
+    "deleteEntryTitle": "Item verwijderen?",
+    "proteinShort": "E",
+    "carbsShort": "K",
+    "fatShort": "V"
+  },
+  "progress": {
+    "title": "Voortgang",
+    "weightToday": "Gewicht vandaag",
+    "saveError": "Gewicht kon niet worden opgeslagen.",
+    "currentWeight": "Huidig gewicht",
+    "goal": "Doel",
+    "remaining": "Resterend",
+    "noWeightEntries": "Nog geen gewichtsgegevens.",
+    "needMoreEntries": "Voeg nog een meting toe om de grafiek te zien."
+  },
+  "foodSearch": {
+    "productNameLabel": "Productnaam",
+    "productNamePlaceholder": "Bijv. Melk",
+    "scanBarcode": "Streepjescode scannen",
+    "idleHint": "Voer een productnaam in (minimaal 2 tekens).",
+    "searching": "Zoeken...",
+    "searchFailed": "De zoekopdracht kon niet worden uitgevoerd. Controleer je verbinding.",
+    "empty": "Niets gevonden.",
+    "manualEntry": "Handmatig invoeren",
+    "caloriesPer100g": "{{value}} kcal/100g"
+  },
+  "barcodeScanner": {
+    "checkingPermissions": "Machtigingen controleren...",
+    "permissionRequired": "Cameratoegang is vereist om streepjescodes te scannen.",
+    "grantPermission": "Toegang verlenen",
+    "lookingUp": "Streepjescode controleren...",
+    "notFound": "Product niet gevonden.",
+    "scanAgain": "Opnieuw scannen",
+    "checkFailed": "Streepjescode kon niet worden gecontroleerd.",
+    "genericError": "Er is iets misgegaan."
+  },
+  "addFoodLog": {
+    "nameLabel": "Naam",
+    "namePlaceholder": "Bijv. Havermout met banaan",
+    "nameError": "Voer een naam in",
+    "mealTypeLabel": "Maaltijd",
+    "quantityLabel": "Hoeveelheid",
+    "addButton": "Toevoegen"
+  },
+  "foodLog": {
+    "mealTypes": {
+      "breakfast": "Ontbijt",
+      "lunch": "Lunch",
+      "dinner": "Diner",
+      "snack": "Tussendoortje"
+    }
+  },
+  "calorieMath": {
+    "warnings": {
+      "paceCapped": "De gekozen periode ({{timeframeWeeks}} wk.) houdt een tempo van meer dan {{maxPace}} kg/week in. Het tempo is beperkt tot een veilig niveau — een realistische periode voor dit doel is ~{{achievableWeeks}} wk.",
+      "belowSafetyFloor": "Het berekende doel ({{target}} kcal) ligt onder het veilige minimum ({{floor}} kcal) voor jouw geslacht. De minimaal veilige waarde is gebruikt.",
+      "carbsFloored": "Het berekende doel is te laag om aan de minimale eiwit- en vetbehoefte te voldoen; koolhydraten zijn op 0 gezet. We raden aan de periode of het doel te herzien."
+    }
+  },
+  "errors": {
+    "invalidCredentials": "Onjuist e-mailadres of wachtwoord",
+    "emailAlreadyRegistered": "Dit e-mailadres is al geregistreerd",
+    "passwordTooShort": "Wachtwoord is te kort (minimaal 6 tekens)",
+    "invalidOrExpiredCode": "De code is onjuist of verlopen. Probeer het opnieuw",
+    "emailNotConfirmed": "E-mailadres nog niet bevestigd",
+    "invalidEmailFormat": "Ongeldig e-mailformaat",
+    "noInternetConnection": "Geen internetverbinding.",
+    "rateLimited": "Om veiligheidsredenen kun je dit pas na enige tijd opnieuw aanvragen. Probeer het later",
+    "missingAuthHeader": "Je sessie kon niet worden geverifieerd. Probeer uit te loggen en opnieuw in te loggen.",
+    "expiredSession": "Je sessie is verlopen. Probeer uit te loggen en opnieuw in te loggen.",
+    "requestTimeout": "Time-out bij het verzoek. Controleer je internetverbinding.",
+    "serviceUnavailable": "De productzoekservice is tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+    "productFetchFailed": "Productgegevens konden niet worden opgehaald. Probeer het opnieuw.",
+    "userNotFound": "De gebruiker kon niet worden geïdentificeerd."
+  },
+  "auth": {
+    "welcomeSubtitle": "Bereken je dagelijkse calorieëndoel en volg je voortgang.",
+    "getStarted": "Beginnen",
+    "signIn": "Inloggen",
+    "loginTitle": "Inloggen",
+    "forgotPassword": "Wachtwoord vergeten?",
+    "forgotPasswordTitle": "Wachtwoord opnieuw instellen",
+    "forgotPasswordIntro": "Voer je e-mailadres in — we sturen je een verificatiecode.",
+    "codeSentWithNewPassword": "We hebben een code gestuurd naar {{email}}. Voer deze samen met je nieuwe wachtwoord hieronder in.",
+    "newPasswordLabel": "Nieuw wachtwoord",
+    "setPassword": "Wachtwoord instellen"
+  },
+  "errorBoundary": {
+    "title": "Er is iets misgegaan",
+    "message": "De app heeft een onverwachte fout ondervonden. Je kunt het opnieuw proberen.",
+    "retry": "Opnieuw proberen"
+  },
+  "offline": {
+    "bannerMessage": "Geen internetverbinding",
+    "searchRequiresInternet": "Er is een internetverbinding nodig om producten te zoeken.",
+    "noCachedData": "Geen gegevens beschikbaar offline. Maak verbinding met internet.",
+    "pendingSync": "Wacht op synchronisatie: {{count}}"
+  },
+  "connectionRequired": {
+    "title": "Verbinding vereist",
+    "message": "We konden je account niet verifiëren — er is geen internet of de service is niet beschikbaar. Maak verbinding met een netwerk en probeer het opnieuw."
+  },
+  "sync": {
+    "dismiss": "Begrepen",
+    "notSynced": "niet gesynchroniseerd",
+    "pendingBadge": "synchronisatie in behandeling",
+    "unsyncedChangesWarning": "Niet-gesynchroniseerde wijzigingen: {{count}}. Deze gaan verloren.",
+    "rejectedFood": "Deze maaltijd kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
+    "rejectedWeight": "Je gewicht kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
+    "rejectedProfile": "Je plan kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
+    "rejectedWater": "Deze waterregistratie kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
+  },
+  "water": {
+    "title": "Water",
+    "custom": "Aangepast",
+    "undoLast": "Laatste ongedaan maken",
+    "unavailable": "Water is niet beschikbaar",
+    "dailyGoalLabel": "Dagelijks waterdoel",
+    "autoGoalHint": "Laat leeg voor een automatische berekening",
+    "invalidAmount": "Voer een hoeveelheid tussen 1 en 5000 ml in"
+  },
+  "bmi": {
+    "title": "BMI",
+    "note": "BMI is een indicatieve waarde",
+    "underweight": "Ondergewicht",
+    "normal": "Normaal",
+    "overweight": "Overgewicht",
+    "obese": "Obesitas"
+  },
+  "theme": {
+    "title": "Thema",
+    "system": "Systeem",
+    "light": "Licht",
+    "dark": "Donker"
+  }
+}

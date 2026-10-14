@@ -1,18 +1,31 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LanguagePicker } from '@/components/form/language-picker';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { translateAuthError } from '@/features/auth/auth-errors';
+import { getAuthErrorMessage } from '@/features/auth/auth-errors';
+import { changeAppLanguage } from '@/i18n';
+import { SUPPORTED_LANGUAGES, type LanguageCode } from '@/i18n/languages';
 import { supabase } from '@/lib/supabase';
 
 export default function AuthWelcome() {
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const [startingOnboarding, setStartingOnboarding] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
+
+  const currentLanguage = SUPPORTED_LANGUAGES.find((lang) => lang.code === i18n.language);
+
+  function handleLanguageChange(code: LanguageCode) {
+    changeAppLanguage(code);
+    setLanguagePickerOpen(false);
+  }
 
   async function handleGetStarted() {
     setStartingOnboarding(true);
@@ -24,7 +37,7 @@ export default function AuthWelcome() {
       }
       // The auth guard in the root layout reacts to the new session on its own.
     } catch (e) {
-      setError(e instanceof Error ? translateAuthError(e.message) : 'Сталася помилка. Спробуйте ще раз.');
+      setError(e instanceof Error ? getAuthErrorMessage(e.message, t) : t('common.genericError'));
     } finally {
       setStartingOnboarding(false);
     }
@@ -32,12 +45,12 @@ export default function AuthWelcome() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.content}>
+      <ScrollView contentContainerStyle={styles.content}>
         <ThemedText type="title" style={styles.title}>
           CcallApp
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary" style={styles.subtitle}>
-          Розрахуйте свою денну норму калорій і слідкуйте за прогресом.
+          {t('auth.welcomeSubtitle')}
         </ThemedText>
 
         {error ? (
@@ -52,7 +65,7 @@ export default function AuthWelcome() {
             disabled={startingOnboarding}
             style={({ pressed }) => pressed && styles.pressed}>
             <ThemedView type="backgroundSelected" style={[styles.button, startingOnboarding && styles.disabled]}>
-              <ThemedText type="smallBold">{startingOnboarding ? '...' : 'Почати'}</ThemedText>
+              <ThemedText type="smallBold">{startingOnboarding ? '...' : t('auth.getStarted')}</ThemedText>
             </ThemedView>
           </Pressable>
 
@@ -60,11 +73,25 @@ export default function AuthWelcome() {
             onPress={() => router.push('/(auth)/login')}
             style={({ pressed }) => pressed && styles.pressed}>
             <ThemedView type="backgroundElement" style={styles.button}>
-              <ThemedText type="smallBold">Увійти</ThemedText>
+              <ThemedText type="smallBold">{t('auth.signIn')}</ThemedText>
             </ThemedView>
           </Pressable>
         </View>
-      </View>
+
+        <View style={styles.languageSection}>
+          <ThemedText type="small" themeColor="textSecondary">
+            {t('settings.language')}
+          </ThemedText>
+          <Pressable onPress={() => setLanguagePickerOpen((prev) => !prev)} style={({ pressed }) => pressed && styles.pressed}>
+            <ThemedText type="linkPrimary">{currentLanguage?.nativeLabel}</ThemedText>
+          </Pressable>
+          {languagePickerOpen ? (
+            <View style={styles.languagePickerWrapper}>
+              <LanguagePicker value={i18n.language as LanguageCode} onChange={handleLanguageChange} />
+            </View>
+          ) : null}
+        </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -74,7 +101,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    flex: 1,
+    flexGrow: 1,
     justifyContent: 'center',
     padding: Spacing.four,
     gap: Spacing.four,
@@ -91,6 +118,14 @@ const styles = StyleSheet.create({
   },
   buttons: {
     gap: Spacing.two,
+  },
+  languageSection: {
+    alignItems: 'center',
+    gap: Spacing.one,
+  },
+  languagePickerWrapper: {
+    alignSelf: 'stretch',
+    paddingTop: Spacing.two,
   },
   button: {
     borderRadius: Spacing.three,

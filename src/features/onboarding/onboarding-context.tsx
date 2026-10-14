@@ -39,6 +39,10 @@ export interface ProfileInsert {
   daily_protein_g: number;
   daily_carbs_g: number;
   daily_fat_g: number;
+  // Optional: omitted entirely by onboarding's insert (step-4.tsx), which
+  // leaves the column at its DB default (null = auto-calculated goal). Only
+  // settings.tsx's water goal field ever sets it explicitly.
+  water_goal_ml?: number | null;
 }
 
 interface OnboardingContextValue {

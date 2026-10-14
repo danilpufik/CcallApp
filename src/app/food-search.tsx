@@ -1,5 +1,6 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -9,21 +10,29 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useProductSearch } from '@/features/food-search/use-product-search';
+import { AppError } from '@/lib/app-error';
+import { getLocalDateString } from '@/lib/date';
+import { useIsOnline } from '@/lib/network';
 import type { OffProduct } from '@/lib/open-food-facts';
 
 export default function FoodSearchScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
+  const params = useLocalSearchParams<{ date?: string }>();
+  const date = params.date ?? getLocalDateString();
   const [query, setQuery] = useState('');
   const { data: results, isLoading, error, isFetching } = useProductSearch(query);
+  const isOnline = useIsOnline();
 
   function goToManualEntry() {
-    router.replace('/add-food-log');
+    router.replace({ pathname: '/add-food-log', params: { date } });
   }
 
   function handleSelectProduct(product: OffProduct) {
     router.replace({
       pathname: '/add-food-log',
       params: {
+        date,
         name: product.name,
         ...(product.caloriesPer100g !== null ? { caloriesPer100g: String(product.caloriesPer100g) } : {}),
         ...(product.proteinPer100g !== null ? { proteinPer100g: String(product.proteinPer100g) } : {}),
@@ -41,34 +50,40 @@ export default function FoodSearchScreen() {
     <SafeAreaView style={styles.safeArea}>
       <View style={styles.content}>
         <AuthField
-          label="Назва продукту"
+          label={t('foodSearch.productNameLabel')}
           value={query}
           onChangeText={setQuery}
-          placeholder="Напр. Кефір"
+          placeholder={t('foodSearch.productNamePlaceholder')}
           autoCapitalize="sentences"
         />
 
-        <Pressable onPress={() => router.push('/barcode-scanner')} style={({ pressed }) => pressed && styles.pressed}>
+        <Pressable
+          onPress={() => router.push({ pathname: '/barcode-scanner', params: { date } })}
+          style={({ pressed }) => pressed && styles.pressed}>
           <ThemedView type="backgroundElement" style={styles.scanButton}>
-            <ThemedText type="smallBold">Сканувати штрихкод</ThemedText>
+            <ThemedText type="smallBold">{t('foodSearch.scanBarcode')}</ThemedText>
           </ThemedView>
         </Pressable>
 
-        {showIdle ? (
+        {!isOnline ? (
           <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-            Введіть назву продукту (мінімум 2 символи).
+            {t('offline.searchRequiresInternet')}
+          </ThemedText>
+        ) : showIdle ? (
+          <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
+            {t('foodSearch.idleHint')}
           </ThemedText>
         ) : isLoading ? (
           <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-            Пошук...
+            {t('foodSearch.searching')}
           </ThemedText>
         ) : error ? (
           <ThemedText type="small" style={styles.error}>
-            {error instanceof Error ? error.message : 'Не вдалося виконати пошук. Перевірте з’єднання.'}
+            {error instanceof AppError ? t(error.i18nKey) : t('foodSearch.searchFailed')}
           </ThemedText>
         ) : showEmpty ? (
           <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-            Нічого не знайдено.
+            {t('foodSearch.empty')}
           </ThemedText>
         ) : (
           <FlatList
@@ -81,7 +96,7 @@ export default function FoodSearchScreen() {
 
         <Pressable onPress={goToManualEntry} style={({ pressed }) => pressed && styles.pressed}>
           <ThemedText type="linkPrimary" style={styles.centerText}>
-            Ввести вручну
+            {t('foodSearch.manualEntry')}
           </ThemedText>
         </Pressable>
       </View>

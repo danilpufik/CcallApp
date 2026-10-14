@@ -1,3 +1,5 @@
+import type { TFunction } from 'i18next';
+
 import { ACTIVITY_LEVELS, type ActivityLevel } from '@/lib/calorieMath';
 
 export interface ActivityLevelOption {
@@ -6,37 +8,23 @@ export interface ActivityLevelOption {
   description: string;
 }
 
-export const ACTIVITY_LEVEL_OPTIONS: ActivityLevelOption[] = ACTIVITY_LEVELS.map((value) => {
-  switch (value) {
-    case 'sedentary':
-      return {
-        value,
-        label: 'Сидячий спосіб життя',
-        description: 'Мало або без фізичних навантажень, сидяча робота',
-      };
-    case 'light':
-      return {
-        value,
-        label: 'Легка активність',
-        description: '1–3 тренування на тиждень',
-      };
-    case 'moderate':
-      return {
-        value,
-        label: 'Помірна активність',
-        description: '3–5 тренувань на тиждень',
-      };
-    case 'active':
-      return {
-        value,
-        label: 'Висока активність',
-        description: '6–7 тренувань на тиждень',
-      };
-    case 'very_active':
-      return {
-        value,
-        label: 'Дуже висока активність',
-        description: 'Важка фізична робота або 2 тренування на день',
-      };
-  }
-});
+export function getActivityLevelOptions(t: TFunction): ActivityLevelOption[] {
+  return ACTIVITY_LEVELS.map((value) => {
+    switch (value) {
+      case 'sedentary':
+        return { value, label: t('activityLevels.sedentary.label'), description: t('activityLevels.sedentary.description') };
+      case 'light':
+        return { value, label: t('activityLevels.light.label'), description: t('activityLevels.light.description') };
+      case 'moderate':
+        return { value, label: t('activityLevels.moderate.label'), description: t('activityLevels.moderate.description') };
+      case 'active':
+        return { value, label: t('activityLevels.active.label'), description: t('activityLevels.active.description') };
+      case 'very_active':
+        return {
+          value,
+          label: t('activityLevels.veryActive.label'),
+          description: t('activityLevels.veryActive.description'),
+        };
+    }
+  });
+}

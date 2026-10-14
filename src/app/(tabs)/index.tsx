@@ -1,30 +1,48 @@
 import { useRouter } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
+import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FoodLogRow } from '@/components/today/food-log-row';
 import { ProgressBar } from '@/components/today/progress-bar';
+import { WaterCard } from '@/components/today/water-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import type { FoodLog, MealType } from '@/features/food-log/use-today-food-logs';
-import { useTodayFoodLogs } from '@/features/food-log/use-today-food-logs';
+import { useFoodLogs } from '@/features/food-log/use-today-food-logs';
 import { useProfile } from '@/features/profile/use-profile';
-
-const MEAL_SECTIONS: { value: MealType; label: string }[] = [
-  { value: 'breakfast', label: 'Сніданок' },
-  { value: 'lunch', label: 'Обід' },
-  { value: 'dinner', label: 'Вечеря' },
-  { value: 'snack', label: 'Перекус' },
-];
+import { useTheme } from '@/hooks/use-theme';
+import { addDays, formatDisplayDate, getLocalDateString } from '@/lib/date';
 
 export default function TodayScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const profileQuery = useProfile();
-  const { data: entries, isLoading: entriesLoading, error: entriesError, deleteFoodLog } = useTodayFoodLogs();
+  const [selectedDate, setSelectedDate] = useState(() => getLocalDateString());
+  const {
+    data: entries,
+    isLoading: entriesLoading,
+    error: entriesError,
+    fetchStatus: entriesFetchStatus,
+    deleteFoodLog,
+  } = useFoodLogs(selectedDate);
+  const mealSections = useMemo(() => getMealTypeOptions(t), [t]);
 
+  const isToday = selectedDate === getLocalDateString();
   const isLoading = profileQuery.isLoading || entriesLoading;
   const loadError = profileQuery.error ?? entriesError;
+  // First launch offline, nothing cached yet: the query is 'paused' (not
+  // loading, not an error) with no data — without this check it silently
+  // falls through to the "no entries today" empty state below, which reads
+  // as "you have no food logged" rather than "we can't tell, you're offline".
+  const isPausedWithoutData =
+    (profileQuery.fetchStatus === 'paused' && profileQuery.data === undefined) ||
+    (entriesFetchStatus === 'paused' && entries === undefined);
 
   const totals = (entries ?? []).reduce(
     (acc, entry) => ({
@@ -48,65 +66,103 @@ export default function TodayScreen() {
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
-          <ThemedText type="title" style={styles.title}>
-            Сьогодні
-          </ThemedText>
+          <View style={styles.dateSwitcher}>
+            <Pressable
+              onPress={() => setSelectedDate((prev) => addDays(prev, -1))}
+              hitSlop={8}
+              style={({ pressed }) => pressed && styles.pressed}>
+              <SymbolView
+                name={{ ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }}
+                size={22}
+                tintColor={theme.text}
+              />
+            </Pressable>
+            <ThemedText type="title" style={styles.title}>
+              {formatDisplayDate(selectedDate, t)}
+            </ThemedText>
+            <Pressable
+              onPress={() => setSelectedDate((prev) => addDays(prev, 1))}
+              disabled={isToday}
+              hitSlop={8}
+              style={({ pressed }) => pressed && styles.pressed}>
+              <SymbolView
+                name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
+                size={22}
+                tintColor={isToday ? theme.textSecondary : theme.text}
+              />
+            </Pressable>
+          </View>
         </View>
 
         {isLoading ? (
           <ThemedText type="small" themeColor="textSecondary">
-            Завантаження...
+            {t('common.loading')}
           </ThemedText>
         ) : loadError ? (
           <ThemedText type="small" style={styles.error}>
-            {loadError instanceof Error ? loadError.message : 'Не вдалося завантажити дані.'}
+            {t('common.loadError')}
+          </ThemedText>
+        ) : isPausedWithoutData ? (
+          <ThemedText type="small" themeColor="textSecondary">
+            {t('offline.noCachedData')}
           </ThemedText>
         ) : (
-          <>
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
             <ThemedView type="backgroundElement" style={styles.progressCard}>
               <ProgressBar
-                label="Калорії"
+                label={t('today.calories')}
                 consumed={totals.calories}
                 target={profileQuery.data?.daily_calorie_target ?? 0}
-                unit="ккал"
+                unit={t('common.kcal')}
               />
               <ProgressBar
-                label="Білки"
+                label={t('settings.protein')}
                 consumed={totals.protein}
                 target={profileQuery.data?.daily_protein_g ?? 0}
-                unit="г"
+                unit={t('common.grams')}
               />
               <ProgressBar
-                label="Вуглеводи"
+                label={t('settings.carbs')}
                 consumed={totals.carbs}
                 target={profileQuery.data?.daily_carbs_g ?? 0}
-                unit="г"
+                unit={t('common.grams')}
               />
-              <ProgressBar label="Жири" consumed={totals.fat} target={profileQuery.data?.daily_fat_g ?? 0} unit="г" />
+              <ProgressBar
+                label={t('settings.fat')}
+                consumed={totals.fat}
+                target={profileQuery.data?.daily_fat_g ?? 0}
+                unit={t('common.grams')}
+              />
             </ThemedView>
+
+            <WaterCard date={selectedDate} />
 
             <View style={styles.list}>
               {hasEntries ? (
-                MEAL_SECTIONS.filter((section) => entriesByMeal.has(section.value)).map((section) => (
-                  <View key={section.value} style={styles.mealSection}>
-                    <ThemedText type="smallBold">{section.label}</ThemedText>
-                    {entriesByMeal.get(section.value)!.map((entry) => (
-                      <FoodLogRow key={entry.id} entry={entry} onDelete={(id) => deleteFoodLog.mutate(id)} />
-                    ))}
-                  </View>
-                ))
+                mealSections
+                  .filter((section) => entriesByMeal.has(section.value))
+                  .map((section) => (
+                    <View key={section.value} style={styles.mealSection}>
+                      <ThemedText type="smallBold">{section.label}</ThemedText>
+                      {entriesByMeal.get(section.value)!.map((entry) => (
+                        <FoodLogRow key={entry.id} entry={entry} onDelete={(id) => deleteFoodLog.mutate(id)} />
+                      ))}
+                    </View>
+                  ))
               ) : (
                 <ThemedText type="small" themeColor="textSecondary" style={styles.emptyText}>
-                  Немає записів сьогодні. Натисніть «Додати їжу».
+                  {isToday ? t('today.emptyToday') : t('today.emptyOtherDay')} {t('today.addFoodHint')}
                 </ThemedText>
               )}
             </View>
-          </>
+          </ScrollView>
         )}
 
-        <Pressable onPress={() => router.push('/food-search')} style={({ pressed }) => pressed && styles.pressed}>
+        <Pressable
+          onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate } })}
+          style={({ pressed }) => pressed && styles.pressed}>
           <ThemedView type="backgroundSelected" style={styles.addButton}>
-            <ThemedText type="smallBold">Додати їжу</ThemedText>
+            <ThemedText type="smallBold">{t('modals.addFood')}</ThemedText>
           </ThemedView>
         </Pressable>
       </SafeAreaView>
@@ -134,13 +190,25 @@ const styles = StyleSheet.create({
     fontSize: 32,
     lineHeight: 40,
   },
+  dateSwitcher: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: Spacing.four,
+  },
+  scroll: {
+    flex: 1,
+  },
+  scrollContent: {
+    gap: Spacing.four,
+    paddingBottom: Spacing.three,
+  },
   progressCard: {
     borderRadius: Spacing.three,
     padding: Spacing.four,
     gap: Spacing.three,
   },
   list: {
-    flex: 1,
     gap: Spacing.four,
   },
   mealSection: {

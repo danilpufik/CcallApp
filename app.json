@@ -38,7 +38,8 @@
         {
           "cameraPermission": "CcallApp використовує камеру для сканування штрихкодів продуктів."
         }
-      ]
+      ],
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true,

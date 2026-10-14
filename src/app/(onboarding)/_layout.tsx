@@ -1,17 +1,20 @@
 import { Stack } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
 import { OnboardingProvider } from '@/features/onboarding/onboarding-context';
 
 export default function OnboardingLayout() {
+  const { t } = useTranslation();
+
   return (
     <OnboardingProvider>
       <Stack>
         <Stack.Screen name="index" options={{ headerShown: false }} />
-        <Stack.Screen name="step-1" options={{ title: 'Крок 1 з 4' }} />
-        <Stack.Screen name="step-2" options={{ title: 'Крок 2 з 4' }} />
-        <Stack.Screen name="step-3" options={{ title: 'Крок 3 з 4' }} />
-        <Stack.Screen name="step-4" options={{ title: 'Крок 4 з 4' }} />
-        <Stack.Screen name="step-5" options={{ title: 'Створити акаунт' }} />
+        <Stack.Screen name="step-1" options={{ title: t('common.stepProgress', { step: 1, totalSteps: 4 }) }} />
+        <Stack.Screen name="step-2" options={{ title: t('common.stepProgress', { step: 2, totalSteps: 4 }) }} />
+        <Stack.Screen name="step-3" options={{ title: t('common.stepProgress', { step: 3, totalSteps: 4 }) }} />
+        <Stack.Screen name="step-4" options={{ title: t('common.stepProgress', { step: 4, totalSteps: 4 }) }} />
+        <Stack.Screen name="step-5" options={{ title: t('onboarding.step5.title') }} />
       </Stack>
     </OnboardingProvider>
   );

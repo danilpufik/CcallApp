@@ -1,25 +1,33 @@
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
+import { AppError } from '@/lib/app-error';
+import { getLocalDateString } from '@/lib/date';
+import { useIsOnline } from '@/lib/network';
 import { getProductByBarcode } from '@/lib/open-food-facts';
 
 type ScanStatus = 'scanning' | 'looking-up' | 'not-found' | 'error';
 
 export default function BarcodeScannerScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
+  const params = useLocalSearchParams<{ date?: string }>();
+  const date = params.date ?? getLocalDateString();
   const [permission, requestPermission] = useCameraPermissions();
   const [status, setStatus] = useState<ScanStatus>('scanning');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const scannedRef = useRef(false);
+  const isOnline = useIsOnline();
 
   function goToManualEntry() {
-    router.replace('/add-food-log');
+    router.replace({ pathname: '/add-food-log', params: { date } });
   }
 
   function handleScanAgain() {
@@ -33,6 +41,11 @@ export default function BarcodeScannerScreen() {
       return;
     }
     scannedRef.current = true;
+    if (!isOnline) {
+      setErrorMessage(t('offline.searchRequiresInternet'));
+      setStatus('error');
+      return;
+    }
     setStatus('looking-up');
     try {
       const product = await getProductByBarcode(result.data);
@@ -43,6 +56,7 @@ export default function BarcodeScannerScreen() {
       router.replace({
         pathname: '/add-food-log',
         params: {
+          date,
           name: product.name,
           ...(product.caloriesPer100g !== null ? { caloriesPer100g: String(product.caloriesPer100g) } : {}),
           ...(product.proteinPer100g !== null ? { proteinPer100g: String(product.proteinPer100g) } : {}),
@@ -51,7 +65,7 @@ export default function BarcodeScannerScreen() {
         },
       });
     } catch (e) {
-      setErrorMessage(e instanceof Error ? e.message : 'Не вдалося перевірити штрихкод.');
+      setErrorMessage(e instanceof AppError ? t(e.i18nKey) : t('barcodeScanner.checkFailed'));
       setStatus('error');
     }
   }
@@ -59,7 +73,7 @@ export default function BarcodeScannerScreen() {
   if (!permission) {
     return (
       <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="small">Перевірка дозволів...</ThemedText>
+        <ThemedText type="small">{t('barcodeScanner.checkingPermissions')}</ThemedText>
       </SafeAreaView>
     );
   }
@@ -69,15 +83,15 @@ export default function BarcodeScannerScreen() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centerContent}>
           <ThemedText type="small" style={styles.centerText}>
-            Потрібен дозвіл на використання камери для сканування штрихкодів.
+            {t('barcodeScanner.permissionRequired')}
           </ThemedText>
           <Pressable onPress={requestPermission} style={({ pressed }) => pressed && styles.pressed}>
             <ThemedView type="backgroundSelected" style={styles.button}>
-              <ThemedText type="smallBold">Надати дозвіл</ThemedText>
+              <ThemedText type="smallBold">{t('barcodeScanner.grantPermission')}</ThemedText>
             </ThemedView>
           </Pressable>
           <Pressable onPress={goToManualEntry} style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedText type="linkPrimary">Ввести вручну</ThemedText>
+            <ThemedText type="linkPrimary">{t('foodSearch.manualEntry')}</ThemedText>
           </Pressable>
         </View>
       </SafeAreaView>
@@ -98,7 +112,7 @@ export default function BarcodeScannerScreen() {
       {status === 'looking-up' ? (
         <View style={styles.overlay}>
           <ThemedView type="backgroundElement" style={styles.overlayCard}>
-            <ThemedText type="small">Перевіряємо штрихкод...</ThemedText>
+            <ThemedText type="small">{t('barcodeScanner.lookingUp')}</ThemedText>
           </ThemedView>
         </View>
       ) : null}
@@ -107,15 +121,15 @@ export default function BarcodeScannerScreen() {
         <View style={styles.overlay}>
           <ThemedView type="backgroundElement" style={styles.overlayCard}>
             <ThemedText type="small" style={styles.centerText}>
-              {status === 'not-found' ? 'Продукт не знайдено.' : (errorMessage ?? 'Сталася помилка.')}
+              {status === 'not-found' ? t('barcodeScanner.notFound') : (errorMessage ?? t('barcodeScanner.genericError'))}
             </ThemedText>
             <Pressable onPress={handleScanAgain} style={({ pressed }) => pressed && styles.pressed}>
               <ThemedView type="backgroundSelected" style={styles.button}>
-                <ThemedText type="smallBold">Сканувати ще</ThemedText>
+                <ThemedText type="smallBold">{t('barcodeScanner.scanAgain')}</ThemedText>
               </ThemedView>
             </Pressable>
             <Pressable onPress={goToManualEntry} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedText type="linkPrimary">Ввести вручну</ThemedText>
+              <ThemedText type="linkPrimary">{t('foodSearch.manualEntry')}</ThemedText>
             </Pressable>
           </ThemedView>
         </View>

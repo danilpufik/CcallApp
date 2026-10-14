@@ -1,0 +1,267 @@
+{
+  "modals": {
+    "foodSearch": "Ürün bul",
+    "barcodeScanner": "Tarama",
+    "addFood": "Yemek ekle",
+    "editFood": "Kaydı düzenle",
+    "settings": "Ayarlar"
+  },
+  "settings": {
+    "linkAccountTitle": "Hesabınızı bağlayın",
+    "linkAccountSubtitle": "Hesabınız şu anda anonim. İlerlemenizi kaybetmemek için bir e-posta ve şifre ekleyin.",
+    "linkedTitle": "Hesap bağlandı!",
+    "linkedSubtitle": "Artık bu e-posta ile herhangi bir cihazda oturum açabilirsiniz.",
+    "emailLabel": "E-posta",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Şifre",
+    "passwordPlaceholder": "••••••••",
+    "invalidEmail": "Geçersiz e-posta biçimi",
+    "minPasswordLength": "En az {{min}} karakter",
+    "codeSentMessage": "{{email}} adresine bir kod gönderdik. Aşağıya girin.",
+    "codeLabel": "Doğrulama kodu",
+    "codePlaceholder": "123456",
+    "sendCode": "Kodu gönder",
+    "confirm": "Onayla",
+    "accountTitle": "Hesap",
+    "planTitle": "Planınız",
+    "unitsLabel": "Birimler",
+    "unitsMetric": "kg / cm",
+    "unitsImperial": "lb / ft",
+    "goalWeightLabel": "Hedef kilo",
+    "invalidWeight": "Geçerli bir kilo girin",
+    "invalidWaterGoal": "Geçerli bir su hedefi girin",
+    "timeframeLabel": "Süre",
+    "weeksSuffix": "hafta",
+    "invalidTimeframe": "{{min}} ile {{max}} hafta arasında bir süre girin",
+    "activityLevelLabel": "Aktivite düzeyi",
+    "dailyCalorieTarget": "Günlük kalori hedefi",
+    "protein": "Protein",
+    "carbs": "Karbonhidrat",
+    "fat": "Yağ",
+    "expectedPace": "Beklenen hız",
+    "kgPerWeek": "kg/hafta",
+    "attentionTitle": "Dikkat",
+    "saveChanges": "Değişiklikleri kaydet",
+    "saved": "Kaydedildi",
+    "signOut": "Çıkış yap",
+    "signOutConfirmTitle": "Hesap kaydedilmeden çıkış yapılsın mı?",
+    "signOutConfirmMessage": "Hesabınız anonim ve bağlı bir e-postası yok. Şimdi çıkış yaparsanız tüm ilerlemeniz, yemek ve kilo geçmişiniz kalıcı olarak kaybolacak.",
+    "deleteAccountTitle": "Hesabı sil",
+    "deleteAccountDescription": "Hesabınızı ve tüm verilerinizi — profil, yemek geçmişi, kilo geçmişi — kalıcı olarak siler. Bu işlem geri alınamaz.",
+    "deleteAccountConfirmTitle": "Hesap kalıcı olarak silinsin mi?",
+    "deleteAccountConfirmMessage": "Bu işlem geri alınamaz. Tüm verileriniz — profil, yemek geçmişi, kilo geçmişi — kalıcı olarak silinecek.",
+    "language": "Dil"
+  },
+  "common": {
+    "save": "Kaydet",
+    "cancel": "İptal",
+    "delete": "Sil",
+    "loading": "Yükleniyor...",
+    "genericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "kcal": "kcal",
+    "grams": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "back": "Geri",
+    "next": "İleri",
+    "stepProgress": "Adım {{step}} / {{totalSteps}}",
+    "loadError": "Veriler yüklenemedi."
+  },
+  "activityLevels": {
+    "sedentary": {
+      "label": "Hareketsiz yaşam tarzı",
+      "description": "Az ya da hiç egzersiz yok, masa başı iş"
+    },
+    "light": {
+      "label": "Hafif aktivite",
+      "description": "Haftada 1–3 antrenman"
+    },
+    "moderate": {
+      "label": "Orta düzey aktivite",
+      "description": "Haftada 3–5 antrenman"
+    },
+    "active": {
+      "label": "Yüksek aktivite",
+      "description": "Haftada 6–7 antrenman"
+    },
+    "veryActive": {
+      "label": "Çok yüksek aktivite",
+      "description": "Fiziksel olarak yorucu iş veya günde 2 antrenman"
+    }
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Hakkınızda",
+      "subtitle": "Bu bilgiler günlük kalori hedefinizi hesaplamak için gereklidir.",
+      "ageLabel": "Yaş",
+      "ageSuffix": "yaş",
+      "ageError": "{{min}} ile {{max}} arasında bir yaş girin",
+      "sexLabel": "Cinsiyet",
+      "sexFemale": "Kadın",
+      "sexMale": "Erkek",
+      "heightLabel": "Boy",
+      "heightSuffix": "cm",
+      "heightError": "Geçerli bir boy girin",
+      "heightFeetLabel": "Boy (fit)",
+      "heightInchesLabel": "Boy (inç)",
+      "currentWeightLabel": "Mevcut kilo"
+    },
+    "step2": {
+      "title": "Hedefiniz",
+      "subtitle": "Ne kadar kiloda olmak istediğiniz ve hangi sürede."
+    },
+    "step3": {
+      "subtitle": "Tipik haftanızı en iyi tanımlayan seçeneği belirleyin."
+    },
+    "step5": {
+      "title": "Hesap oluştur",
+      "subtitle": "İlerlemenizi kaydetmek ve diğer cihazlardan erişmek için.",
+      "skip": "Atla"
+    },
+    "step4": {
+      "userNotFoundError": "Kullanıcı tanımlanamadı. Uygulamayı yeniden başlatmayı deneyin."
+    }
+  },
+  "today": {
+    "tabLabel": "Bugün",
+    "yesterdayLabel": "Dün",
+    "calories": "Kalori",
+    "emptyToday": "Bugün için kayıt yok.",
+    "emptyOtherDay": "Bu gün için kayıt yok.",
+    "addFoodHint": "«Yemek ekle»ye dokunun.",
+    "deleteEntryTitle": "Kayıt silinsin mi?",
+    "proteinShort": "P",
+    "carbsShort": "K",
+    "fatShort": "Y"
+  },
+  "progress": {
+    "title": "İlerleme",
+    "weightToday": "Bugünkü kilo",
+    "saveError": "Kilo kaydedilemedi.",
+    "currentWeight": "Mevcut kilo",
+    "goal": "Hedef",
+    "remaining": "Kalan",
+    "noWeightEntries": "Henüz kilo kaydı yok.",
+    "needMoreEntries": "Grafiği görmek için bir kayıt daha ekleyin."
+  },
+  "foodSearch": {
+    "productNameLabel": "Ürün adı",
+    "productNamePlaceholder": "Örn. Süt",
+    "scanBarcode": "Barkod tara",
+    "idleHint": "Bir ürün adı girin (en az 2 karakter).",
+    "searching": "Aranıyor...",
+    "searchFailed": "Arama yapılamadı. Bağlantınızı kontrol edin.",
+    "empty": "Hiçbir şey bulunamadı.",
+    "manualEntry": "Manuel olarak gir",
+    "caloriesPer100g": "{{value}} kcal/100g"
+  },
+  "barcodeScanner": {
+    "checkingPermissions": "İzinler kontrol ediliyor...",
+    "permissionRequired": "Barkod taramak için kamera erişimi gereklidir.",
+    "grantPermission": "İzin ver",
+    "lookingUp": "Barkod kontrol ediliyor...",
+    "notFound": "Ürün bulunamadı.",
+    "scanAgain": "Tekrar tara",
+    "checkFailed": "Barkod kontrol edilemedi.",
+    "genericError": "Bir hata oluştu."
+  },
+  "addFoodLog": {
+    "nameLabel": "Ad",
+    "namePlaceholder": "Örn. Muzlu yulaf",
+    "nameError": "Bir ad girin",
+    "mealTypeLabel": "Öğün",
+    "quantityLabel": "Miktar",
+    "addButton": "Ekle"
+  },
+  "foodLog": {
+    "mealTypes": {
+      "breakfast": "Kahvaltı",
+      "lunch": "Öğle yemeği",
+      "dinner": "Akşam yemeği",
+      "snack": "Atıştırmalık"
+    }
+  },
+  "calorieMath": {
+    "warnings": {
+      "paceCapped": "Seçilen süre ({{timeframeWeeks}} hf.) {{maxPace}} kg/hafta üzerinde bir hız gerektiriyor. Hız güvenli bir düzeye sınırlandırıldı — bu hedef için gerçekçi süre ~{{achievableWeeks}} hf.",
+      "belowSafetyFloor": "Hesaplanan hedef ({{target}} kcal), cinsiyetiniz için güvenli minimumun ({{floor}} kcal) altında. Güvenli minimum değer kullanıldı.",
+      "carbsFloored": "Hesaplanan hedef, minimum protein ve yağ ihtiyacını karşılamak için çok düşük; karbonhidrat 0 olarak ayarlandı. Süreyi veya hedefi gözden geçirmenizi öneririz."
+    }
+  },
+  "errors": {
+    "invalidCredentials": "Yanlış e-posta veya şifre",
+    "emailAlreadyRegistered": "Bu e-posta zaten kayıtlı",
+    "passwordTooShort": "Şifre çok kısa (en az 6 karakter)",
+    "invalidOrExpiredCode": "Kod yanlış veya süresi dolmuş. Lütfen tekrar deneyin",
+    "emailNotConfirmed": "E-posta henüz onaylanmadı",
+    "invalidEmailFormat": "Geçersiz e-posta biçimi",
+    "noInternetConnection": "İnternet bağlantısı yok.",
+    "rateLimited": "Güvenlik nedeniyle bunu yalnızca bir süre sonra tekrar talep edebilirsiniz. Lütfen daha sonra deneyin",
+    "missingAuthHeader": "Oturumunuz doğrulanamadı. Çıkış yapıp tekrar girmeyi deneyin.",
+    "expiredSession": "Oturumunuzun süresi doldu. Çıkış yapıp tekrar girmeyi deneyin.",
+    "requestTimeout": "İstek zaman aşımına uğradı. İnternet bağlantınızı kontrol edin.",
+    "serviceUnavailable": "Ürün arama hizmeti geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+    "productFetchFailed": "Ürün verileri alınamadı. Lütfen tekrar deneyin.",
+    "userNotFound": "Kullanıcı tanımlanamadı."
+  },
+  "auth": {
+    "welcomeSubtitle": "Günlük kalori hedefinizi hesaplayın ve ilerlemenizi takip edin.",
+    "getStarted": "Başla",
+    "signIn": "Giriş yap",
+    "loginTitle": "Giriş",
+    "forgotPassword": "Şifrenizi mi unuttunuz?",
+    "forgotPasswordTitle": "Şifreyi sıfırla",
+    "forgotPasswordIntro": "E-postanızı girin — size bir doğrulama kodu gönderelim.",
+    "codeSentWithNewPassword": "{{email}} adresine bir kod gönderdik. Aşağıya kodu ve yeni şifrenizi girin.",
+    "newPasswordLabel": "Yeni şifre",
+    "setPassword": "Şifreyi belirle"
+  },
+  "errorBoundary": {
+    "title": "Bir şeyler ters gitti",
+    "message": "Uygulamada beklenmedik bir hata oluştu. Tekrar deneyebilirsiniz.",
+    "retry": "Tekrar dene"
+  },
+  "offline": {
+    "bannerMessage": "İnternet bağlantısı yok",
+    "searchRequiresInternet": "Ürün aramak için internet bağlantısı gerekir.",
+    "noCachedData": "Çevrimdışıyken veri yok. İnternete bağlanın.",
+    "pendingSync": "Senkronizasyon bekleniyor: {{count}}"
+  },
+  "connectionRequired": {
+    "title": "Bağlantı gerekli",
+    "message": "Hesabınızı doğrulayamadık — internet yok veya hizmet kullanılamıyor. Bir ağa bağlanıp tekrar deneyin."
+  },
+  "sync": {
+    "dismiss": "Anladım",
+    "notSynced": "senkronize edilmedi",
+    "pendingBadge": "senkronizasyon bekliyor",
+    "unsyncedChangesWarning": "Senkronize edilmemiş değişiklikler: {{count}}. Bunlar kaybolacak.",
+    "rejectedFood": "Bu yemek kaydı kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
+    "rejectedWeight": "Kilonuz kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
+    "rejectedProfile": "Planınız kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
+    "rejectedWater": "Bu su kaydı kaydedilemedi. Bilgileri kontrol edip tekrar deneyin."
+  },
+  "water": {
+    "title": "Su",
+    "custom": "Özel",
+    "undoLast": "Sonuncuyu geri al",
+    "unavailable": "Su kullanılamıyor",
+    "dailyGoalLabel": "Günlük su hedefi",
+    "autoGoalHint": "Otomatik hesaplama için boş bırakın",
+    "invalidAmount": "1 ile 5000 ml arasında bir miktar girin"
+  },
+  "bmi": {
+    "title": "BKİ",
+    "note": "BKİ yaklaşık bir göstergedir",
+    "underweight": "Düşük kilolu",
+    "normal": "Normal",
+    "overweight": "Kilolu",
+    "obese": "Obez"
+  },
+  "theme": {
+    "title": "Tema",
+    "system": "Sistem",
+    "light": "Açık",
+    "dark": "Koyu"
+  }
+}

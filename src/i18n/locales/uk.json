@@ -1,0 +1,267 @@
+{
+  "modals": {
+    "foodSearch": "Знайти продукт",
+    "barcodeScanner": "Сканування",
+    "addFood": "Додати їжу",
+    "editFood": "Редагувати запис",
+    "settings": "Налаштування"
+  },
+  "settings": {
+    "linkAccountTitle": "Прив'яжіть акаунт",
+    "linkAccountSubtitle": "Зараз ваш акаунт анонімний. Додайте email і пароль, щоб не втратити прогрес.",
+    "linkedTitle": "Акаунт прив'язано!",
+    "linkedSubtitle": "Тепер ви можете увійти з цим email на будь-якому пристрої.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Пароль",
+    "passwordPlaceholder": "••••••••",
+    "invalidEmail": "Некоректний формат email",
+    "minPasswordLength": "Мінімум {{min}} символів",
+    "codeSentMessage": "Ми надіслали код на {{email}}. Введіть його нижче.",
+    "codeLabel": "Код підтвердження",
+    "codePlaceholder": "123456",
+    "sendCode": "Надіслати код",
+    "confirm": "Підтвердити",
+    "accountTitle": "Акаунт",
+    "planTitle": "Ваш план",
+    "unitsLabel": "Одиниці виміру",
+    "unitsMetric": "Кг / см",
+    "unitsImperial": "Фунти / фути",
+    "goalWeightLabel": "Бажана вага",
+    "invalidWeight": "Вкажіть коректну вагу",
+    "invalidWaterGoal": "Вкажіть коректну ціль води",
+    "timeframeLabel": "Термін досягнення",
+    "weeksSuffix": "тижнів",
+    "invalidTimeframe": "Вкажіть термін від {{min}} до {{max}} тижнів",
+    "activityLevelLabel": "Рівень активності",
+    "dailyCalorieTarget": "Денна норма калорій",
+    "protein": "Білки",
+    "carbs": "Вуглеводи",
+    "fat": "Жири",
+    "expectedPace": "Очікуваний темп",
+    "kgPerWeek": "кг/тиждень",
+    "attentionTitle": "Зверніть увагу",
+    "saveChanges": "Зберегти зміни",
+    "saved": "Збережено",
+    "signOut": "Вийти",
+    "signOutConfirmTitle": "Вийти без збереження акаунту?",
+    "signOutConfirmMessage": "У вас анонімний акаунт без прив'язаного email. Якщо вийдете зараз, весь прогрес, історія їжі та ваги будуть втрачені назавжди.",
+    "deleteAccountTitle": "Видалити акаунт",
+    "deleteAccountDescription": "Назавжди видаляє акаунт і всі дані — профіль, історію харчування, історію ваги. Цю дію неможливо скасувати.",
+    "deleteAccountConfirmTitle": "Видалити акаунт назавжди?",
+    "deleteAccountConfirmMessage": "Цю дію неможливо скасувати. Усі ваші дані — профіль, історія харчування, історія ваги — будуть видалені назавжди.",
+    "language": "Мова"
+  },
+  "common": {
+    "save": "Зберегти",
+    "cancel": "Скасувати",
+    "delete": "Видалити",
+    "loading": "Завантаження...",
+    "genericError": "Сталася помилка. Спробуйте ще раз.",
+    "kcal": "ккал",
+    "grams": "г",
+    "kg": "кг",
+    "ml": "мл",
+    "back": "Назад",
+    "next": "Далі",
+    "stepProgress": "Крок {{step}} з {{totalSteps}}",
+    "loadError": "Не вдалося завантажити дані."
+  },
+  "activityLevels": {
+    "sedentary": {
+      "label": "Сидячий спосіб життя",
+      "description": "Мало або без фізичних навантажень, сидяча робота"
+    },
+    "light": {
+      "label": "Легка активність",
+      "description": "1–3 тренування на тиждень"
+    },
+    "moderate": {
+      "label": "Помірна активність",
+      "description": "3–5 тренувань на тиждень"
+    },
+    "active": {
+      "label": "Висока активність",
+      "description": "6–7 тренувань на тиждень"
+    },
+    "veryActive": {
+      "label": "Дуже висока активність",
+      "description": "Важка фізична робота або 2 тренування на день"
+    }
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Про вас",
+      "subtitle": "Ці дані потрібні для розрахунку добової норми калорій.",
+      "ageLabel": "Вік",
+      "ageSuffix": "років",
+      "ageError": "Вкажіть вік від {{min}} до {{max}}",
+      "sexLabel": "Стать",
+      "sexFemale": "Жіноча",
+      "sexMale": "Чоловіча",
+      "heightLabel": "Зріст",
+      "heightSuffix": "см",
+      "heightError": "Вкажіть коректний зріст",
+      "heightFeetLabel": "Зріст (фути)",
+      "heightInchesLabel": "Зріст (дюйми)",
+      "currentWeightLabel": "Поточна вага"
+    },
+    "step2": {
+      "title": "Ваша ціль",
+      "subtitle": "Скільки ви хочете важити і за який термін."
+    },
+    "step3": {
+      "subtitle": "Оберіть варіант, що найкраще описує ваш звичайний тиждень."
+    },
+    "step5": {
+      "title": "Створіть акаунт",
+      "subtitle": "Щоб зберегти прогрес і мати доступ з інших пристроїв.",
+      "skip": "Пропустити"
+    },
+    "step4": {
+      "userNotFoundError": "Не вдалося визначити користувача. Спробуйте перезапустити застосунок."
+    }
+  },
+  "today": {
+    "tabLabel": "Сьогодні",
+    "yesterdayLabel": "Вчора",
+    "calories": "Калорії",
+    "emptyToday": "Немає записів сьогодні.",
+    "emptyOtherDay": "Немає записів за цей день.",
+    "addFoodHint": "Натисніть «Додати їжу».",
+    "deleteEntryTitle": "Видалити запис?",
+    "proteinShort": "Б",
+    "carbsShort": "В",
+    "fatShort": "Ж"
+  },
+  "progress": {
+    "title": "Прогрес",
+    "weightToday": "Вага сьогодні",
+    "saveError": "Не вдалося зберегти вагу.",
+    "currentWeight": "Поточна вага",
+    "goal": "Ціль",
+    "remaining": "Залишилось",
+    "noWeightEntries": "Ще немає записів ваги.",
+    "needMoreEntries": "Додайте ще один запис, щоб побачити графік."
+  },
+  "foodSearch": {
+    "productNameLabel": "Назва продукту",
+    "productNamePlaceholder": "Напр. Кефір",
+    "scanBarcode": "Сканувати штрихкод",
+    "idleHint": "Введіть назву продукту (мінімум 2 символи).",
+    "searching": "Пошук...",
+    "searchFailed": "Не вдалося виконати пошук. Перевірте з'єднання.",
+    "empty": "Нічого не знайдено.",
+    "manualEntry": "Ввести вручну",
+    "caloriesPer100g": "{{value}} ккал/100г"
+  },
+  "barcodeScanner": {
+    "checkingPermissions": "Перевірка дозволів...",
+    "permissionRequired": "Потрібен дозвіл на використання камери для сканування штрихкодів.",
+    "grantPermission": "Надати дозвіл",
+    "lookingUp": "Перевіряємо штрихкод...",
+    "notFound": "Продукт не знайдено.",
+    "scanAgain": "Сканувати ще",
+    "checkFailed": "Не вдалося перевірити штрихкод.",
+    "genericError": "Сталася помилка."
+  },
+  "addFoodLog": {
+    "nameLabel": "Назва",
+    "namePlaceholder": "Напр. Вівсянка з бананом",
+    "nameError": "Вкажіть назву",
+    "mealTypeLabel": "Прийом їжі",
+    "quantityLabel": "Кількість",
+    "addButton": "Додати"
+  },
+  "foodLog": {
+    "mealTypes": {
+      "breakfast": "Сніданок",
+      "lunch": "Обід",
+      "dinner": "Вечеря",
+      "snack": "Перекус"
+    }
+  },
+  "calorieMath": {
+    "warnings": {
+      "paceCapped": "Обраний термін ({{timeframeWeeks}} тиж.) дає темп більше {{maxPace}} кг/тиждень. Темп обмежено до безпечного рівня — реалістичний термін для цієї цілі: ~{{achievableWeeks}} тиж.",
+      "belowSafetyFloor": "Розрахований таргет ({{target}} ккал) нижчий за безпечний мінімум ({{floor}} ккал) для вашої статі. Використано мінімально безпечне значення.",
+      "carbsFloored": "Розрахований таргет замалий для покриття мінімальних потреб у білку й жирі; вуглеводи встановлено на 0. Рекомендуємо переглянути термін або ціль."
+    }
+  },
+  "errors": {
+    "invalidCredentials": "Неправильний email або пароль",
+    "emailAlreadyRegistered": "Цей email вже зареєстровано",
+    "passwordTooShort": "Пароль закороткий (мінімум 6 символів)",
+    "invalidOrExpiredCode": "Код невірний або застарів. Спробуйте ще раз",
+    "emailNotConfirmed": "Email ще не підтверджено",
+    "invalidEmailFormat": "Некоректний формат email",
+    "noInternetConnection": "Немає з'єднання з інтернетом.",
+    "rateLimited": "З міркувань безпеки повторний запит можна зробити лише через деякий час. Спробуйте пізніше",
+    "missingAuthHeader": "Не вдалося підтвердити сесію. Спробуйте вийти і зайти знову.",
+    "expiredSession": "Сесія застаріла. Спробуйте вийти і зайти знову.",
+    "requestTimeout": "Перевищено час очікування. Перевірте з'єднання з інтернетом.",
+    "serviceUnavailable": "Сервіс пошуку продуктів тимчасово недоступний. Спробуйте пізніше.",
+    "productFetchFailed": "Не вдалося отримати дані про продукт. Спробуйте ще раз.",
+    "userNotFound": "Не вдалося визначити користувача."
+  },
+  "auth": {
+    "welcomeSubtitle": "Розрахуйте свою денну норму калорій і слідкуйте за прогресом.",
+    "getStarted": "Почати",
+    "signIn": "Увійти",
+    "loginTitle": "Вхід",
+    "forgotPassword": "Забули пароль?",
+    "forgotPasswordTitle": "Відновити пароль",
+    "forgotPasswordIntro": "Введіть email — надішлемо код підтвердження.",
+    "codeSentWithNewPassword": "Ми надіслали код на {{email}}. Введіть його та новий пароль нижче.",
+    "newPasswordLabel": "Новий пароль",
+    "setPassword": "Встановити пароль"
+  },
+  "errorBoundary": {
+    "title": "Щось пішло не так",
+    "message": "Додаток зіткнувся з несподіваною помилкою. Можете спробувати ще раз.",
+    "retry": "Спробувати ще"
+  },
+  "offline": {
+    "bannerMessage": "Немає з'єднання з інтернетом",
+    "searchRequiresInternet": "Для пошуку продуктів потрібен інтернет.",
+    "noCachedData": "Дані недоступні офлайн. Підключіться до інтернету.",
+    "pendingSync": "Очікують синхронізації: {{count}}"
+  },
+  "connectionRequired": {
+    "title": "Потрібне з'єднання",
+    "message": "Не вдалося перевірити ваш акаунт — немає інтернету або сервіс недоступний. Підключіться до мережі й спробуйте ще раз."
+  },
+  "sync": {
+    "dismiss": "Зрозуміло",
+    "notSynced": "не синхронізовано",
+    "pendingBadge": "очікує синхронізації",
+    "unsyncedChangesWarning": "Незбережені зміни: {{count}}. Вони будуть втрачені.",
+    "rejectedFood": "Не вдалося зберегти запис їжі. Перевірте дані й спробуйте ще раз.",
+    "rejectedWeight": "Не вдалося зберегти вагу. Перевірте дані й спробуйте ще раз.",
+    "rejectedProfile": "Не вдалося зберегти план. Перевірте дані й спробуйте ще раз.",
+    "rejectedWater": "Не вдалося зберегти запис води. Перевірте дані й спробуйте ще раз."
+  },
+  "water": {
+    "title": "Вода",
+    "custom": "Своє",
+    "undoLast": "Скасувати останнє",
+    "unavailable": "Вода недоступна",
+    "dailyGoalLabel": "Денна ціль води",
+    "autoGoalHint": "Залиште порожнім для автоматичного розрахунку",
+    "invalidAmount": "Вкажіть кількість від 1 до 5000 мл"
+  },
+  "bmi": {
+    "title": "ІМТ",
+    "note": "ІМТ — орієнтовний показник",
+    "underweight": "Недостатня вага",
+    "normal": "Норма",
+    "overweight": "Надмірна вага",
+    "obese": "Ожиріння"
+  },
+  "theme": {
+    "title": "Тема",
+    "system": "Системна",
+    "light": "Світла",
+    "dark": "Темна"
+  }
+}

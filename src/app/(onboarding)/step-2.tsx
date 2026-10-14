@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -16,6 +17,7 @@ const MIN_TIMEFRAME_WEEKS = 1;
 const MAX_TIMEFRAME_WEEKS = 104;
 
 export default function OnboardingStep2() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { state, updateOnboarding } = useOnboarding();
   const isImperial = state.unitsPreference === 'imperial';
@@ -62,30 +64,30 @@ export default function OnboardingStep2() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">Ваша ціль</ThemedText>
+        <ThemedText type="subtitle">{t('onboarding.step2.title')}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          Скільки ви хочете важити і за який термін.
+          {t('onboarding.step2.subtitle')}
         </ThemedText>
 
         <NumberField
-          label="Бажана вага"
+          label={t('settings.goalWeightLabel')}
           value={goalWeightText}
           onChangeText={handleGoalWeightChange}
           placeholder={isImperial ? '154' : '70'}
-          suffix={isImperial ? 'lb' : 'кг'}
-          error={goalWeightText.length > 0 && !isGoalWeightValid ? 'Вкажіть коректну вагу' : undefined}
+          suffix={isImperial ? 'lb' : t('common.kg')}
+          error={goalWeightText.length > 0 && !isGoalWeightValid ? t('settings.invalidWeight') : undefined}
         />
 
         <NumberField
-          label="Бажаний термін"
+          label={t('settings.timeframeLabel')}
           value={timeframeText}
           onChangeText={setTimeframeText}
           placeholder="12"
-          suffix="тижнів"
+          suffix={t('settings.weeksSuffix')}
           keyboardType="number-pad"
           error={
             timeframeText.length > 0 && !isTimeframeValid
-              ? `Вкажіть термін від ${MIN_TIMEFRAME_WEEKS} до ${MAX_TIMEFRAME_WEEKS} тижнів`
+              ? t('settings.invalidTimeframe', { min: MIN_TIMEFRAME_WEEKS, max: MAX_TIMEFRAME_WEEKS })
               : undefined
           }
         />

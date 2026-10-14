@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -7,7 +8,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
-import { translateAuthError } from '@/features/auth/auth-errors';
+import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { supabase } from '@/lib/supabase';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -16,6 +17,7 @@ const MIN_PASSWORD_LENGTH = 6;
 type Phase = 'form' | 'verify';
 
 export default function OnboardingStep5() {
+  const { t } = useTranslation();
   const { refreshProfile } = useAuth();
   const [phase, setPhase] = useState<Phase>('form');
   const [email, setEmail] = useState('');
@@ -42,7 +44,7 @@ export default function OnboardingStep5() {
       }
       setPhase('verify');
     } catch (e) {
-      setError(e instanceof Error ? translateAuthError(e.message) : 'Сталася помилка. Спробуйте ще раз.');
+      setError(e instanceof Error ? getAuthErrorMessage(e.message, t) : t('common.genericError'));
     } finally {
       setSubmitting(false);
     }
@@ -71,7 +73,7 @@ export default function OnboardingStep5() {
 
       await refreshProfile();
     } catch (e) {
-      setError(e instanceof Error ? translateAuthError(e.message) : 'Сталася помилка. Спробуйте ще раз.');
+      setError(e instanceof Error ? getAuthErrorMessage(e.message, t) : t('common.genericError'));
     } finally {
       setSubmitting(false);
     }
@@ -86,40 +88,42 @@ export default function OnboardingStep5() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">Створіть акаунт</ThemedText>
+        <ThemedText type="subtitle">{t('onboarding.step5.title')}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          Щоб зберегти прогрес і мати доступ з інших пристроїв.
+          {t('onboarding.step5.subtitle')}
         </ThemedText>
 
         {phase === 'form' ? (
           <>
             <AuthField
-              label="Email"
+              label={t('settings.emailLabel')}
               value={email}
               onChangeText={setEmail}
-              placeholder="you@example.com"
+              placeholder={t('settings.emailPlaceholder')}
               keyboardType="email-address"
-              error={email.length > 0 && !isEmailValid ? 'Некоректний формат email' : undefined}
+              error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
             />
             <AuthField
-              label="Пароль"
+              label={t('settings.passwordLabel')}
               value={password}
               onChangeText={setPassword}
-              placeholder="••••••••"
+              placeholder={t('settings.passwordPlaceholder')}
               secureTextEntry
               error={
-                password.length > 0 && !isPasswordValid ? `Мінімум ${MIN_PASSWORD_LENGTH} символів` : undefined
+                password.length > 0 && !isPasswordValid
+                  ? t('settings.minPasswordLength', { min: MIN_PASSWORD_LENGTH })
+                  : undefined
               }
             />
           </>
         ) : (
           <>
-            <ThemedText type="small">Ми надіслали код на {email}. Введіть його нижче.</ThemedText>
+            <ThemedText type="small">{t('settings.codeSentMessage', { email })}</ThemedText>
             <AuthField
-              label="Код підтвердження"
+              label={t('settings.codeLabel')}
               value={code}
               onChangeText={setCode}
-              placeholder="123456"
+              placeholder={t('settings.codePlaceholder')}
               keyboardType="number-pad"
             />
           </>
@@ -138,14 +142,14 @@ export default function OnboardingStep5() {
             style={({ pressed }) => pressed && styles.pressed}>
             <ThemedView type="backgroundSelected" style={[styles.button, primaryDisabled && styles.disabled]}>
               <ThemedText type="smallBold">
-                {submitting ? '...' : phase === 'form' ? 'Надіслати код' : 'Підтвердити'}
+                {submitting ? '...' : phase === 'form' ? t('settings.sendCode') : t('settings.confirm')}
               </ThemedText>
             </ThemedView>
           </Pressable>
 
           <Pressable onPress={handleSkip} disabled={submitting} style={({ pressed }) => pressed && styles.pressed}>
             <ThemedText type="link" themeColor="textSecondary" style={styles.skip}>
-              Пропустити
+              {t('onboarding.step5.skip')}
             </ThemedText>
           </Pressable>
         </View>

@@ -1,0 +1,267 @@
+{
+  "modals": {
+    "foodSearch": "Find a product",
+    "barcodeScanner": "Scan",
+    "addFood": "Add food",
+    "editFood": "Edit entry",
+    "settings": "Settings"
+  },
+  "settings": {
+    "linkAccountTitle": "Link your account",
+    "linkAccountSubtitle": "Your account is currently anonymous. Add an email and password so you don't lose your progress.",
+    "linkedTitle": "Account linked!",
+    "linkedSubtitle": "You can now sign in with this email on any device.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Password",
+    "passwordPlaceholder": "••••••••",
+    "invalidEmail": "Invalid email format",
+    "minPasswordLength": "At least {{min}} characters",
+    "codeSentMessage": "We sent a code to {{email}}. Enter it below.",
+    "codeLabel": "Verification code",
+    "codePlaceholder": "123456",
+    "sendCode": "Send code",
+    "confirm": "Confirm",
+    "accountTitle": "Account",
+    "planTitle": "Your plan",
+    "unitsLabel": "Units",
+    "unitsMetric": "kg / cm",
+    "unitsImperial": "lb / ft",
+    "goalWeightLabel": "Goal weight",
+    "invalidWeight": "Enter a valid weight",
+    "invalidWaterGoal": "Enter a valid water goal",
+    "timeframeLabel": "Timeframe",
+    "weeksSuffix": "weeks",
+    "invalidTimeframe": "Enter a timeframe between {{min}} and {{max}} weeks",
+    "activityLevelLabel": "Activity level",
+    "dailyCalorieTarget": "Daily calorie target",
+    "protein": "Protein",
+    "carbs": "Carbs",
+    "fat": "Fat",
+    "expectedPace": "Expected pace",
+    "kgPerWeek": "kg/week",
+    "attentionTitle": "Please note",
+    "saveChanges": "Save changes",
+    "saved": "Saved",
+    "signOut": "Sign out",
+    "signOutConfirmTitle": "Sign out without saving your account?",
+    "signOutConfirmMessage": "Your account is anonymous with no linked email. If you sign out now, all your progress, food and weight history will be lost forever.",
+    "deleteAccountTitle": "Delete account",
+    "deleteAccountDescription": "Permanently deletes your account and all data — profile, food history, weight history. This action cannot be undone.",
+    "deleteAccountConfirmTitle": "Delete account forever?",
+    "deleteAccountConfirmMessage": "This action cannot be undone. All your data — profile, food history, weight history — will be permanently deleted.",
+    "language": "Language"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "loading": "Loading...",
+    "genericError": "Something went wrong. Please try again.",
+    "kcal": "kcal",
+    "grams": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "back": "Back",
+    "next": "Next",
+    "stepProgress": "Step {{step}} of {{totalSteps}}",
+    "loadError": "Could not load data."
+  },
+  "activityLevels": {
+    "sedentary": {
+      "label": "Sedentary lifestyle",
+      "description": "Little or no exercise, a desk job"
+    },
+    "light": {
+      "label": "Light activity",
+      "description": "1–3 workouts per week"
+    },
+    "moderate": {
+      "label": "Moderate activity",
+      "description": "3–5 workouts per week"
+    },
+    "active": {
+      "label": "High activity",
+      "description": "6–7 workouts per week"
+    },
+    "veryActive": {
+      "label": "Very high activity",
+      "description": "Physically demanding job or 2 workouts a day"
+    }
+  },
+  "onboarding": {
+    "step1": {
+      "title": "About you",
+      "subtitle": "This information is needed to calculate your daily calorie target.",
+      "ageLabel": "Age",
+      "ageSuffix": "years",
+      "ageError": "Enter an age between {{min}} and {{max}}",
+      "sexLabel": "Sex",
+      "sexFemale": "Female",
+      "sexMale": "Male",
+      "heightLabel": "Height",
+      "heightSuffix": "cm",
+      "heightError": "Enter a valid height",
+      "heightFeetLabel": "Height (feet)",
+      "heightInchesLabel": "Height (inches)",
+      "currentWeightLabel": "Current weight"
+    },
+    "step2": {
+      "title": "Your goal",
+      "subtitle": "How much you want to weigh and in what timeframe."
+    },
+    "step3": {
+      "subtitle": "Choose the option that best describes your typical week."
+    },
+    "step5": {
+      "title": "Create an account",
+      "subtitle": "To save your progress and access it on other devices.",
+      "skip": "Skip"
+    },
+    "step4": {
+      "userNotFoundError": "Could not identify the user. Try restarting the app."
+    }
+  },
+  "today": {
+    "tabLabel": "Today",
+    "yesterdayLabel": "Yesterday",
+    "calories": "Calories",
+    "emptyToday": "No entries for today.",
+    "emptyOtherDay": "No entries for this day.",
+    "addFoodHint": "Tap “Add food”.",
+    "deleteEntryTitle": "Delete entry?",
+    "proteinShort": "P",
+    "carbsShort": "C",
+    "fatShort": "F"
+  },
+  "progress": {
+    "title": "Progress",
+    "weightToday": "Weight today",
+    "saveError": "Could not save weight.",
+    "currentWeight": "Current weight",
+    "goal": "Goal",
+    "remaining": "Remaining",
+    "noWeightEntries": "No weight entries yet.",
+    "needMoreEntries": "Add one more entry to see the chart."
+  },
+  "foodSearch": {
+    "productNameLabel": "Product name",
+    "productNamePlaceholder": "e.g. Milk",
+    "scanBarcode": "Scan barcode",
+    "idleHint": "Enter a product name (minimum 2 characters).",
+    "searching": "Searching...",
+    "searchFailed": "Could not perform the search. Check your connection.",
+    "empty": "Nothing found.",
+    "manualEntry": "Enter manually",
+    "caloriesPer100g": "{{value}} kcal/100g"
+  },
+  "barcodeScanner": {
+    "checkingPermissions": "Checking permissions...",
+    "permissionRequired": "Camera access is required to scan barcodes.",
+    "grantPermission": "Grant permission",
+    "lookingUp": "Checking barcode...",
+    "notFound": "Product not found.",
+    "scanAgain": "Scan again",
+    "checkFailed": "Could not check the barcode.",
+    "genericError": "Something went wrong."
+  },
+  "addFoodLog": {
+    "nameLabel": "Name",
+    "namePlaceholder": "e.g. Oatmeal with banana",
+    "nameError": "Enter a name",
+    "mealTypeLabel": "Meal",
+    "quantityLabel": "Quantity",
+    "addButton": "Add"
+  },
+  "foodLog": {
+    "mealTypes": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "snack": "Snack"
+    }
+  },
+  "calorieMath": {
+    "warnings": {
+      "paceCapped": "The selected timeframe ({{timeframeWeeks}} wk.) implies a pace above {{maxPace}} kg/week. The pace has been capped to a safe level — a realistic timeframe for this goal is ~{{achievableWeeks}} wk.",
+      "belowSafetyFloor": "The calculated target ({{target}} kcal) is below the safe minimum ({{floor}} kcal) for your sex. The minimum safe value has been used instead.",
+      "carbsFloored": "The calculated target is too low to cover minimum protein and fat needs; carbs have been set to 0. We recommend revisiting the timeframe or goal."
+    }
+  },
+  "errors": {
+    "invalidCredentials": "Incorrect email or password",
+    "emailAlreadyRegistered": "This email is already registered",
+    "passwordTooShort": "Password is too short (minimum 6 characters)",
+    "invalidOrExpiredCode": "The code is invalid or has expired. Please try again",
+    "emailNotConfirmed": "Email not yet confirmed",
+    "invalidEmailFormat": "Invalid email format",
+    "noInternetConnection": "No internet connection.",
+    "rateLimited": "For security reasons, you can only request this again after some time. Please try later",
+    "missingAuthHeader": "Could not verify your session. Try signing out and back in.",
+    "expiredSession": "Your session has expired. Try signing out and back in.",
+    "requestTimeout": "Request timed out. Check your internet connection.",
+    "serviceUnavailable": "The product search service is temporarily unavailable. Please try again later.",
+    "productFetchFailed": "Could not fetch product data. Please try again.",
+    "userNotFound": "Could not identify the user."
+  },
+  "auth": {
+    "welcomeSubtitle": "Calculate your daily calorie target and track your progress.",
+    "getStarted": "Get started",
+    "signIn": "Sign in",
+    "loginTitle": "Sign in",
+    "forgotPassword": "Forgot password?",
+    "forgotPasswordTitle": "Reset password",
+    "forgotPasswordIntro": "Enter your email — we'll send a verification code.",
+    "codeSentWithNewPassword": "We sent a code to {{email}}. Enter it and your new password below.",
+    "newPasswordLabel": "New password",
+    "setPassword": "Set password"
+  },
+  "errorBoundary": {
+    "title": "Something went wrong",
+    "message": "The app ran into an unexpected error. You can try again.",
+    "retry": "Try again"
+  },
+  "offline": {
+    "bannerMessage": "No internet connection",
+    "searchRequiresInternet": "You need an internet connection to search for products.",
+    "noCachedData": "No data available offline. Connect to the internet.",
+    "pendingSync": "Waiting to sync: {{count}}"
+  },
+  "connectionRequired": {
+    "title": "Connection required",
+    "message": "We couldn't verify your account — there's no internet or the service is unavailable. Connect to a network and try again."
+  },
+  "sync": {
+    "dismiss": "Got it",
+    "notSynced": "not synced",
+    "pendingBadge": "pending sync",
+    "unsyncedChangesWarning": "Unsynced changes: {{count}}. They will be lost.",
+    "rejectedFood": "Couldn't save this food entry. Check the details and try again.",
+    "rejectedWeight": "Couldn't save your weight. Check the details and try again.",
+    "rejectedProfile": "Couldn't save your plan. Check the details and try again.",
+    "rejectedWater": "Couldn't save this water entry. Check the details and try again."
+  },
+  "water": {
+    "title": "Water",
+    "custom": "Custom",
+    "undoLast": "Undo last",
+    "unavailable": "Water is unavailable",
+    "dailyGoalLabel": "Daily water goal",
+    "autoGoalHint": "Leave empty for an automatic calculation",
+    "invalidAmount": "Enter an amount between 1 and 5000 ml"
+  },
+  "bmi": {
+    "title": "BMI",
+    "note": "BMI is an approximate indicator",
+    "underweight": "Underweight",
+    "normal": "Normal",
+    "overweight": "Overweight",
+    "obese": "Obese"
+  },
+  "theme": {
+    "title": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  }
+}

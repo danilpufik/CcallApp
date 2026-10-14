@@ -1,0 +1,267 @@
+{
+  "modals": {
+    "foodSearch": "Najít produkt",
+    "barcodeScanner": "Skenování",
+    "addFood": "Přidat jídlo",
+    "editFood": "Upravit záznam",
+    "settings": "Nastavení"
+  },
+  "settings": {
+    "linkAccountTitle": "Propojte svůj účet",
+    "linkAccountSubtitle": "Váš účet je momentálně anonymní. Přidejte e-mail a heslo, abyste nepřišli o svůj pokrok.",
+    "linkedTitle": "Účet propojen!",
+    "linkedSubtitle": "Nyní se můžete přihlásit pomocí tohoto e-mailu na jakémkoli zařízení.",
+    "emailLabel": "E-mail",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Heslo",
+    "passwordPlaceholder": "••••••••",
+    "invalidEmail": "Neplatný formát e-mailu",
+    "minPasswordLength": "Minimálně {{min}} znaků",
+    "codeSentMessage": "Odeslali jsme kód na {{email}}. Zadejte ho níže.",
+    "codeLabel": "Ověřovací kód",
+    "codePlaceholder": "123456",
+    "sendCode": "Odeslat kód",
+    "confirm": "Potvrdit",
+    "accountTitle": "Účet",
+    "planTitle": "Váš plán",
+    "unitsLabel": "Jednotky",
+    "unitsMetric": "kg / cm",
+    "unitsImperial": "lb / ft",
+    "goalWeightLabel": "Cílová váha",
+    "invalidWeight": "Zadejte platnou váhu",
+    "invalidWaterGoal": "Zadejte platný cíl pro vodu",
+    "timeframeLabel": "Časový rámec",
+    "weeksSuffix": "týdnů",
+    "invalidTimeframe": "Zadejte časový rámec {{min}} až {{max}} týdnů",
+    "activityLevelLabel": "Úroveň aktivity",
+    "dailyCalorieTarget": "Denní cíl kalorií",
+    "protein": "Bílkoviny",
+    "carbs": "Sacharidy",
+    "fat": "Tuky",
+    "expectedPace": "Očekávané tempo",
+    "kgPerWeek": "kg/týden",
+    "attentionTitle": "Upozornění",
+    "saveChanges": "Uložit změny",
+    "saved": "Uloženo",
+    "signOut": "Odhlásit se",
+    "signOutConfirmTitle": "Odhlásit se bez uložení účtu?",
+    "signOutConfirmMessage": "Váš účet je anonymní a nemá propojený e-mail. Pokud se nyní odhlásíte, veškerý váš pokrok a historie jídel a váhy budou navždy ztraceny.",
+    "deleteAccountTitle": "Smazat účet",
+    "deleteAccountDescription": "Trvale smaže váš účet a všechna data — profil, historii jídel, historii váhy. Tuto akci nelze vrátit zpět.",
+    "deleteAccountConfirmTitle": "Smazat účet navždy?",
+    "deleteAccountConfirmMessage": "Tuto akci nelze vrátit zpět. Všechna vaše data — profil, historie jídel, historie váhy — budou trvale smazána.",
+    "language": "Jazyk"
+  },
+  "common": {
+    "save": "Uložit",
+    "cancel": "Zrušit",
+    "delete": "Smazat",
+    "loading": "Načítání...",
+    "genericError": "Něco se pokazilo. Zkuste to znovu.",
+    "kcal": "kcal",
+    "grams": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "back": "Zpět",
+    "next": "Další",
+    "stepProgress": "Krok {{step}} z {{totalSteps}}",
+    "loadError": "Data se nepodařilo načíst."
+  },
+  "activityLevels": {
+    "sedentary": {
+      "label": "Sedavý způsob života",
+      "description": "Málo nebo žádný pohyb, sedavé zaměstnání"
+    },
+    "light": {
+      "label": "Lehká aktivita",
+      "description": "1–3 tréninky týdně"
+    },
+    "moderate": {
+      "label": "Střední aktivita",
+      "description": "3–5 tréninků týdně"
+    },
+    "active": {
+      "label": "Vysoká aktivita",
+      "description": "6–7 tréninků týdně"
+    },
+    "veryActive": {
+      "label": "Velmi vysoká aktivita",
+      "description": "Fyzicky náročná práce nebo 2 tréninky denně"
+    }
+  },
+  "onboarding": {
+    "step1": {
+      "title": "O vás",
+      "subtitle": "Tyto údaje jsou potřeba k výpočtu vašeho denního cíle kalorií.",
+      "ageLabel": "Věk",
+      "ageSuffix": "let",
+      "ageError": "Zadejte věk od {{min}} do {{max}}",
+      "sexLabel": "Pohlaví",
+      "sexFemale": "Žena",
+      "sexMale": "Muž",
+      "heightLabel": "Výška",
+      "heightSuffix": "cm",
+      "heightError": "Zadejte platnou výšku",
+      "heightFeetLabel": "Výška (stopy)",
+      "heightInchesLabel": "Výška (palce)",
+      "currentWeightLabel": "Současná váha"
+    },
+    "step2": {
+      "title": "Váš cíl",
+      "subtitle": "Kolik chcete vážit a za jak dlouho."
+    },
+    "step3": {
+      "subtitle": "Vyberte možnost, která nejlépe popisuje váš typický týden."
+    },
+    "step5": {
+      "title": "Vytvořte účet",
+      "subtitle": "Abyste si uložili svůj pokrok a měli k němu přístup z jiných zařízení.",
+      "skip": "Přeskočit"
+    },
+    "step4": {
+      "userNotFoundError": "Nepodařilo se identifikovat uživatele. Zkuste aplikaci restartovat."
+    }
+  },
+  "today": {
+    "tabLabel": "Dnes",
+    "yesterdayLabel": "Včera",
+    "calories": "Kalorie",
+    "emptyToday": "Žádné záznamy pro dnešek.",
+    "emptyOtherDay": "Žádné záznamy pro tento den.",
+    "addFoodHint": "Klepněte na „Přidat jídlo“.",
+    "deleteEntryTitle": "Smazat záznam?",
+    "proteinShort": "B",
+    "carbsShort": "S",
+    "fatShort": "T"
+  },
+  "progress": {
+    "title": "Pokrok",
+    "weightToday": "Dnešní váha",
+    "saveError": "Váhu se nepodařilo uložit.",
+    "currentWeight": "Současná váha",
+    "goal": "Cíl",
+    "remaining": "Zbývá",
+    "noWeightEntries": "Zatím žádné záznamy váhy.",
+    "needMoreEntries": "Přidejte ještě jeden záznam, abyste viděli graf."
+  },
+  "foodSearch": {
+    "productNameLabel": "Název produktu",
+    "productNamePlaceholder": "Např. Mléko",
+    "scanBarcode": "Skenovat čárový kód",
+    "idleHint": "Zadejte název produktu (minimálně 2 znaky).",
+    "searching": "Hledání...",
+    "searchFailed": "Vyhledávání se nezdařilo. Zkontrolujte připojení.",
+    "empty": "Nic nenalezeno.",
+    "manualEntry": "Zadat ručně",
+    "caloriesPer100g": "{{value}} kcal/100g"
+  },
+  "barcodeScanner": {
+    "checkingPermissions": "Kontrola oprávnění...",
+    "permissionRequired": "Pro skenování čárových kódů je nutný přístup ke fotoaparátu.",
+    "grantPermission": "Udělit oprávnění",
+    "lookingUp": "Kontrola čárového kódu...",
+    "notFound": "Produkt nenalezen.",
+    "scanAgain": "Skenovat znovu",
+    "checkFailed": "Čárový kód se nepodařilo zkontrolovat.",
+    "genericError": "Došlo k chybě."
+  },
+  "addFoodLog": {
+    "nameLabel": "Název",
+    "namePlaceholder": "Např. Ovesná kaše s banánem",
+    "nameError": "Zadejte název",
+    "mealTypeLabel": "Jídlo",
+    "quantityLabel": "Množství",
+    "addButton": "Přidat"
+  },
+  "foodLog": {
+    "mealTypes": {
+      "breakfast": "Snídaně",
+      "lunch": "Oběd",
+      "dinner": "Večeře",
+      "snack": "Svačina"
+    }
+  },
+  "calorieMath": {
+    "warnings": {
+      "paceCapped": "Zvolené období ({{timeframeWeeks}} týd.) znamená tempo vyšší než {{maxPace}} kg/týden. Tempo bylo omezeno na bezpečnou úroveň — reálné období pro tento cíl je ~{{achievableWeeks}} týd.",
+      "belowSafetyFloor": "Vypočítaný cíl ({{target}} kcal) je nižší než bezpečné minimum ({{floor}} kcal) pro vaše pohlaví. Byla použita minimální bezpečná hodnota.",
+      "carbsFloored": "Vypočítaný cíl je příliš nízký na pokrytí minimální potřeby bílkovin a tuků; sacharidy byly nastaveny na 0. Doporučujeme upravit období nebo cíl."
+    }
+  },
+  "errors": {
+    "invalidCredentials": "Nesprávný email nebo heslo",
+    "emailAlreadyRegistered": "Tento email je již zaregistrován",
+    "passwordTooShort": "Heslo je příliš krátké (minimálně 6 znaků)",
+    "invalidOrExpiredCode": "Kód je neplatný nebo vypršel. Zkuste to znovu",
+    "emailNotConfirmed": "Email zatím nebyl potvrzen",
+    "invalidEmailFormat": "Neplatný formát emailu",
+    "noInternetConnection": "Žádné připojení k internetu.",
+    "rateLimited": "Z bezpečnostních důvodů můžete o toto požádat znovu až po určité době. Zkuste to prosím později",
+    "missingAuthHeader": "Vaši relaci se nepodařilo ověřit. Zkuste se odhlásit a znovu přihlásit.",
+    "expiredSession": "Vaše relace vypršela. Zkuste se odhlásit a znovu přihlásit.",
+    "requestTimeout": "Vypršel časový limit požadavku. Zkontrolujte připojení k internetu.",
+    "serviceUnavailable": "Služba vyhledávání produktů je dočasně nedostupná. Zkuste to prosím později.",
+    "productFetchFailed": "Data o produktu se nepodařilo získat. Zkuste to prosím znovu.",
+    "userNotFound": "Nepodařilo se identifikovat uživatele."
+  },
+  "auth": {
+    "welcomeSubtitle": "Vypočítejte si svůj denní cíl kalorií a sledujte svůj pokrok.",
+    "getStarted": "Začít",
+    "signIn": "Přihlásit se",
+    "loginTitle": "Přihlášení",
+    "forgotPassword": "Zapomněli jste heslo?",
+    "forgotPasswordTitle": "Obnovit heslo",
+    "forgotPasswordIntro": "Zadejte svůj email — zašleme vám ověřovací kód.",
+    "codeSentWithNewPassword": "Odeslali jsme kód na {{email}}. Zadejte ho spolu s novým heslem níže.",
+    "newPasswordLabel": "Nové heslo",
+    "setPassword": "Nastavit heslo"
+  },
+  "errorBoundary": {
+    "title": "Něco se pokazilo",
+    "message": "V aplikaci došlo k neočekávané chybě. Můžete to zkusit znovu.",
+    "retry": "Zkusit znovu"
+  },
+  "offline": {
+    "bannerMessage": "Žádné připojení k internetu",
+    "searchRequiresInternet": "Pro vyhledávání produktů je potřeba připojení k internetu.",
+    "noCachedData": "Offline nejsou k dispozici žádná data. Připojte se k internetu.",
+    "pendingSync": "Čeká na synchronizaci: {{count}}"
+  },
+  "connectionRequired": {
+    "title": "Je vyžadováno připojení",
+    "message": "Nepodařilo se ověřit váš účet — chybí internet nebo je služba nedostupná. Připojte se k síti a zkuste to znovu."
+  },
+  "sync": {
+    "dismiss": "Rozumím",
+    "notSynced": "nesynchronizováno",
+    "pendingBadge": "čeká na synchronizaci",
+    "unsyncedChangesWarning": "Nesynchronizované změny: {{count}}. Budou ztraceny.",
+    "rejectedFood": "Tento záznam jídla se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
+    "rejectedWeight": "Vaši váhu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
+    "rejectedProfile": "Váš plán se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
+    "rejectedWater": "Tento záznam vody se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
+  },
+  "water": {
+    "title": "Voda",
+    "custom": "Vlastní",
+    "undoLast": "Vrátit poslední",
+    "unavailable": "Voda není dostupná",
+    "dailyGoalLabel": "Denní cíl pro pití vody",
+    "autoGoalHint": "Nechte prázdné pro automatický výpočet",
+    "invalidAmount": "Zadejte množství od 1 do 5000 ml"
+  },
+  "bmi": {
+    "title": "BMI",
+    "note": "BMI je orientační ukazatel",
+    "underweight": "Podváha",
+    "normal": "Normální",
+    "overweight": "Nadváha",
+    "obese": "Obezita"
+  },
+  "theme": {
+    "title": "Vzhled",
+    "system": "Systémový",
+    "light": "Světlý",
+    "dark": "Tmavý"
+  }
+}

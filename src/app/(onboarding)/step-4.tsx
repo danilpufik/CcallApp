@@ -1,5 +1,6 @@
 import { Redirect, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -13,6 +14,7 @@ import { calculateCalorieTargets } from '@/lib/calorieMath';
 import { supabase } from '@/lib/supabase';
 
 export default function OnboardingStep4() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { session } = useAuth();
   const { state } = useOnboarding();
@@ -54,7 +56,7 @@ export default function OnboardingStep4() {
     }
     const userId = session?.user.id;
     if (!userId) {
-      setError('Не вдалося визначити користувача. Спробуйте перезапустити застосунок.');
+      setError(t('onboarding.step4.userNotFoundError'));
       return;
     }
 
@@ -84,7 +86,7 @@ export default function OnboardingStep4() {
 
       router.push('/(onboarding)/step-5');
     } catch (e) {
-      setError(e instanceof Error ? e.message : 'Сталася помилка. Спробуйте ще раз.');
+      setError(e instanceof Error ? e.message : t('common.genericError'));
     } finally {
       setSubmitting(false);
     }
@@ -93,22 +95,25 @@ export default function OnboardingStep4() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">Ваш план</ThemedText>
+        <ThemedText type="subtitle">{t('settings.planTitle')}</ThemedText>
 
         <ThemedView type="backgroundElement" style={styles.summaryCard}>
-          <SummaryRow label="Денна норма калорій" value={`${result.dailyCalorieTarget} ккал`} />
-          <SummaryRow label="Білки" value={`${result.dailyProteinG} г`} />
-          <SummaryRow label="Вуглеводи" value={`${result.dailyCarbsG} г`} />
-          <SummaryRow label="Жири" value={`${result.dailyFatG} г`} />
-          <SummaryRow label="Очікуваний темп" value={`${result.paceKgPerWeek.toFixed(2)} кг/тиждень`} />
+          <SummaryRow label={t('settings.dailyCalorieTarget')} value={`${result.dailyCalorieTarget} ${t('common.kcal')}`} />
+          <SummaryRow label={t('settings.protein')} value={`${result.dailyProteinG} ${t('common.grams')}`} />
+          <SummaryRow label={t('settings.carbs')} value={`${result.dailyCarbsG} ${t('common.grams')}`} />
+          <SummaryRow label={t('settings.fat')} value={`${result.dailyFatG} ${t('common.grams')}`} />
+          <SummaryRow
+            label={t('settings.expectedPace')}
+            value={`${result.paceKgPerWeek.toFixed(2)} ${t('settings.kgPerWeek')}`}
+          />
         </ThemedView>
 
         {result.warnings.length > 0 ? (
           <ThemedView type="backgroundSelected" style={styles.warningsCard}>
-            <ThemedText type="smallBold">Зверніть увагу</ThemedText>
+            <ThemedText type="smallBold">{t('settings.attentionTitle')}</ThemedText>
             {result.warnings.map((warning) => (
-              <ThemedText key={warning} type="small">
-                {warning}
+              <ThemedText key={warning.key} type="small">
+                {t(warning.key, warning.params)}
               </ThemedText>
             ))}
           </ThemedView>
@@ -127,7 +132,7 @@ export default function OnboardingStep4() {
           totalSteps={4}
           onBack={() => router.back()}
           onNext={handleConfirm}
-          nextLabel="Підтвердити"
+          nextLabel={t('settings.confirm')}
           nextLoading={submitting}
         />
       </View>

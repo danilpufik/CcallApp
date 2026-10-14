@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -12,16 +13,6 @@ import { useOnboarding } from '@/features/onboarding/onboarding-context';
 import type { Sex } from '@/lib/calorieMath';
 import { cmToFeetInches, feetInchesToCm, kgToLb, lbToKg, type UnitsPreference } from '@/lib/units';
 
-const SEX_OPTIONS: { value: Sex; label: string }[] = [
-  { value: 'female', label: 'Жіноча' },
-  { value: 'male', label: 'Чоловіча' },
-];
-
-const UNITS_OPTIONS: { value: UnitsPreference; label: string }[] = [
-  { value: 'metric', label: 'Кг / см' },
-  { value: 'imperial', label: 'Фунти / фути' },
-];
-
 const MIN_AGE = 13;
 const MAX_AGE = 100;
 const MIN_HEIGHT_CM = 100;
@@ -30,8 +21,19 @@ const MIN_WEIGHT_KG = 30;
 const MAX_WEIGHT_KG = 300;
 
 export default function OnboardingStep1() {
+  const { t } = useTranslation();
   const router = useRouter();
   const { state, updateOnboarding } = useOnboarding();
+
+  const SEX_OPTIONS: { value: Sex; label: string }[] = [
+    { value: 'female', label: t('onboarding.step1.sexFemale') },
+    { value: 'male', label: t('onboarding.step1.sexMale') },
+  ];
+
+  const UNITS_OPTIONS: { value: UnitsPreference; label: string }[] = [
+    { value: 'metric', label: t('settings.unitsMetric') },
+    { value: 'imperial', label: t('settings.unitsImperial') },
+  ];
 
   const [ageText, setAgeText] = useState(state.age !== null ? String(state.age) : '');
   const [sex, setSex] = useState<Sex | null>(state.sex);
@@ -123,48 +125,52 @@ export default function OnboardingStep1() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">Про вас</ThemedText>
+        <ThemedText type="subtitle">{t('onboarding.step1.title')}</ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          Ці дані потрібні для розрахунку добової норми калорій.
+          {t('onboarding.step1.subtitle')}
         </ThemedText>
 
         <View style={styles.field}>
           <ThemedText type="small" themeColor="textSecondary">
-            Одиниці виміру
+            {t('settings.unitsLabel')}
           </ThemedText>
           <SegmentedControl options={UNITS_OPTIONS} value={unitsPreference} onChange={handleUnitsChange} />
         </View>
 
         <NumberField
-          label="Вік"
+          label={t('onboarding.step1.ageLabel')}
           value={ageText}
           onChangeText={handleAgeChange}
           placeholder="25"
-          suffix="років"
+          suffix={t('onboarding.step1.ageSuffix')}
           keyboardType="number-pad"
-          error={ageText.length > 0 && !isAgeValid ? `Вкажіть вік від ${MIN_AGE} до ${MAX_AGE}` : undefined}
+          error={
+            ageText.length > 0 && !isAgeValid
+              ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE })
+              : undefined
+          }
         />
 
         <View style={styles.field}>
           <ThemedText type="small" themeColor="textSecondary">
-            Стать
+            {t('onboarding.step1.sexLabel')}
           </ThemedText>
           <SegmentedControl options={SEX_OPTIONS} value={sex} onChange={setSex} />
         </View>
 
         {unitsPreference === 'metric' ? (
           <NumberField
-            label="Зріст"
+            label={t('onboarding.step1.heightLabel')}
             value={heightCmText}
             onChangeText={handleHeightCmChange}
             placeholder="170"
-            suffix="см"
-            error={heightCmText.length > 0 && !isHeightValid ? 'Вкажіть коректний зріст' : undefined}
+            suffix={t('onboarding.step1.heightSuffix')}
+            error={heightCmText.length > 0 && !isHeightValid ? t('onboarding.step1.heightError') : undefined}
           />
         ) : (
           <View style={styles.row}>
             <NumberField
-              label="Зріст (фути)"
+              label={t('onboarding.step1.heightFeetLabel')}
               value={heightFeetText}
               onChangeText={handleFeetChange}
               placeholder="5"
@@ -173,7 +179,7 @@ export default function OnboardingStep1() {
               style={styles.rowField}
             />
             <NumberField
-              label="Зріст (дюйми)"
+              label={t('onboarding.step1.heightInchesLabel')}
               value={heightInchesText}
               onChangeText={handleInchesChange}
               placeholder="7"
@@ -185,17 +191,17 @@ export default function OnboardingStep1() {
         )}
         {unitsPreference === 'imperial' && heightFeetText.length > 0 && !isHeightValid ? (
           <ThemedText type="small" style={styles.error}>
-            Вкажіть коректний зріст
+            {t('onboarding.step1.heightError')}
           </ThemedText>
         ) : null}
 
         <NumberField
-          label="Поточна вага"
+          label={t('onboarding.step1.currentWeightLabel')}
           value={weightText}
           onChangeText={handleWeightChange}
           placeholder={unitsPreference === 'metric' ? '70' : '154'}
-          suffix={unitsPreference === 'metric' ? 'кг' : 'lb'}
-          error={weightText.length > 0 && !isWeightValid ? 'Вкажіть коректну вагу' : undefined}
+          suffix={unitsPreference === 'metric' ? t('common.kg') : 'lb'}
+          error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
         />
       </ScrollView>
 

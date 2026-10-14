@@ -1,8 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 
 import { useAuth } from '@/features/auth/auth-context';
+import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { supabase } from '@/lib/supabase';
+
+import { WEIGHT_LOG_KEY, buildWeightLogVariables, weightScopeId, type WeightLogVariables } from './weight-log-mutations';
 
 export interface WeightLog {
   id: string;
@@ -21,7 +24,6 @@ function daysAgoDateString(days: number): string {
 export function useWeightLogs(days = 90) {
   const { session } = useAuth();
   const userId = session?.user.id;
-  const queryClient = useQueryClient();
   const queryKey = ['weight-logs', userId, days];
 
   const query = useQuery({
@@ -41,20 +43,27 @@ export function useWeightLogs(days = 90) {
     enabled: !!userId,
   });
 
-  const addOrUpdateWeightLog = useMutation({
-    mutationFn: async (weightKg: number) => {
-      if (!userId) {
-        throw new Error('Не вдалося визначити користувача');
-      }
-      const { error } = await supabase
-        .from('weight_logs')
-        .upsert({ user_id: userId, date: getLocalDateString(), weight_kg: weightKg }, { onConflict: 'user_id,date' });
-      if (error) {
-        throw error;
-      }
-    },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey }),
+  // mutationFn/onMutate/onSettled are registered once in
+  // registerWeightLogMutationDefaults (see query-client.ts).
+  const weightLogMutation = useMutation<void, unknown, WeightLogVariables>({
+    mutationKey: WEIGHT_LOG_KEY,
+    scope: { id: weightScopeId(userId ?? '') },
   });
+
+  const addOrUpdateWeightLog = {
+    ...weightLogMutation,
+    mutate: (weightKg: number, options?: Parameters<typeof weightLogMutation.mutate>[1]) => {
+      if (!userId) {
+        throw new AppError('errors.userNotFound');
+      }
+      // buildWeightLogVariables reads the date HERE, at the moment of the
+      // tap — not inside the mutationFn, which may only run much later
+      // (queued offline, or retried after a restart). A record saved at
+      // 23:59 must still land on today's date even if it finally reaches
+      // the server after midnight.
+      return weightLogMutation.mutate(buildWeightLogVariables(userId, weightKg), options);
+    },
+  };
 
   return { ...query, addOrUpdateWeightLog };
 }

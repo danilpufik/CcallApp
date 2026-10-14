@@ -1,0 +1,267 @@
+{
+  "modals": {
+    "foodSearch": "Rechercher un produit",
+    "barcodeScanner": "Scanner",
+    "addFood": "Ajouter un aliment",
+    "editFood": "Modifier l'entrée",
+    "settings": "Réglages"
+  },
+  "settings": {
+    "linkAccountTitle": "Associez votre compte",
+    "linkAccountSubtitle": "Votre compte est actuellement anonyme. Ajoutez un email et un mot de passe pour ne pas perdre votre progression.",
+    "linkedTitle": "Compte associé !",
+    "linkedSubtitle": "Vous pouvez désormais vous connecter avec cet email sur n'importe quel appareil.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Mot de passe",
+    "passwordPlaceholder": "••••••••",
+    "invalidEmail": "Format d'email incorrect",
+    "minPasswordLength": "Minimum {{min}} caractères",
+    "codeSentMessage": "Nous avons envoyé un code à {{email}}. Saisissez-le ci-dessous.",
+    "codeLabel": "Code de vérification",
+    "codePlaceholder": "123456",
+    "sendCode": "Envoyer le code",
+    "confirm": "Confirmer",
+    "accountTitle": "Compte",
+    "planTitle": "Votre plan",
+    "unitsLabel": "Unités",
+    "unitsMetric": "kg / cm",
+    "unitsImperial": "lb / ft",
+    "goalWeightLabel": "Poids cible",
+    "invalidWeight": "Indiquez un poids valide",
+    "invalidWaterGoal": "Indiquez un objectif d'eau valide",
+    "timeframeLabel": "Délai",
+    "weeksSuffix": "semaines",
+    "invalidTimeframe": "Indiquez un délai entre {{min}} et {{max}} semaines",
+    "activityLevelLabel": "Niveau d'activité",
+    "dailyCalorieTarget": "Objectif calorique quotidien",
+    "protein": "Protéines",
+    "carbs": "Glucides",
+    "fat": "Lipides",
+    "expectedPace": "Rythme prévu",
+    "kgPerWeek": "kg/semaine",
+    "attentionTitle": "À noter",
+    "saveChanges": "Enregistrer les modifications",
+    "saved": "Enregistré",
+    "signOut": "Se déconnecter",
+    "signOutConfirmTitle": "Se déconnecter sans enregistrer le compte ?",
+    "signOutConfirmMessage": "Votre compte est anonyme et n'a pas d'email associé. Si vous vous déconnectez maintenant, toute votre progression ainsi que votre historique d'aliments et de poids seront définitivement perdus.",
+    "deleteAccountTitle": "Supprimer le compte",
+    "deleteAccountDescription": "Supprime définitivement votre compte et toutes les données — profil, historique alimentaire, historique de poids. Cette action est irréversible.",
+    "deleteAccountConfirmTitle": "Supprimer le compte définitivement ?",
+    "deleteAccountConfirmMessage": "Cette action est irréversible. Toutes vos données — profil, historique alimentaire, historique de poids — seront définitivement supprimées.",
+    "language": "Langue"
+  },
+  "common": {
+    "save": "Enregistrer",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "loading": "Chargement...",
+    "genericError": "Une erreur est survenue. Veuillez réessayer.",
+    "kcal": "kcal",
+    "grams": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "back": "Retour",
+    "next": "Suivant",
+    "stepProgress": "Étape {{step}} sur {{totalSteps}}",
+    "loadError": "Impossible de charger les données."
+  },
+  "activityLevels": {
+    "sedentary": {
+      "label": "Mode de vie sédentaire",
+      "description": "Peu ou pas d'exercice, travail de bureau"
+    },
+    "light": {
+      "label": "Activité légère",
+      "description": "1 à 3 entraînements par semaine"
+    },
+    "moderate": {
+      "label": "Activité modérée",
+      "description": "3 à 5 entraînements par semaine"
+    },
+    "active": {
+      "label": "Activité élevée",
+      "description": "6 à 7 entraînements par semaine"
+    },
+    "veryActive": {
+      "label": "Activité très élevée",
+      "description": "Travail physique exigeant ou 2 entraînements par jour"
+    }
+  },
+  "onboarding": {
+    "step1": {
+      "title": "À propos de vous",
+      "subtitle": "Ces informations sont nécessaires pour calculer votre objectif calorique quotidien.",
+      "ageLabel": "Âge",
+      "ageSuffix": "ans",
+      "ageError": "Indiquez un âge entre {{min}} et {{max}}",
+      "sexLabel": "Sexe",
+      "sexFemale": "Féminin",
+      "sexMale": "Masculin",
+      "heightLabel": "Taille",
+      "heightSuffix": "cm",
+      "heightError": "Indiquez une taille valide",
+      "heightFeetLabel": "Taille (pieds)",
+      "heightInchesLabel": "Taille (pouces)",
+      "currentWeightLabel": "Poids actuel"
+    },
+    "step2": {
+      "title": "Votre objectif",
+      "subtitle": "Combien vous voulez peser et en combien de temps."
+    },
+    "step3": {
+      "subtitle": "Choisissez l'option qui décrit le mieux votre semaine type."
+    },
+    "step5": {
+      "title": "Créez un compte",
+      "subtitle": "Pour enregistrer votre progression et y accéder depuis d'autres appareils.",
+      "skip": "Passer"
+    },
+    "step4": {
+      "userNotFoundError": "Impossible d'identifier l'utilisateur. Essayez de redémarrer l'application."
+    }
+  },
+  "today": {
+    "tabLabel": "Aujourd'hui",
+    "yesterdayLabel": "Hier",
+    "calories": "Calories",
+    "emptyToday": "Aucune entrée pour aujourd'hui.",
+    "emptyOtherDay": "Aucune entrée pour ce jour.",
+    "addFoodHint": "Appuyez sur « Ajouter un aliment ».",
+    "deleteEntryTitle": "Supprimer l'entrée ?",
+    "proteinShort": "P",
+    "carbsShort": "G",
+    "fatShort": "L"
+  },
+  "progress": {
+    "title": "Progrès",
+    "weightToday": "Poids du jour",
+    "saveError": "Impossible d'enregistrer le poids.",
+    "currentWeight": "Poids actuel",
+    "goal": "Objectif",
+    "remaining": "Restant",
+    "noWeightEntries": "Aucun relevé de poids pour le moment.",
+    "needMoreEntries": "Ajoutez un relevé supplémentaire pour voir le graphique."
+  },
+  "foodSearch": {
+    "productNameLabel": "Nom du produit",
+    "productNamePlaceholder": "Ex. Lait",
+    "scanBarcode": "Scanner un code-barres",
+    "idleHint": "Saisissez le nom d'un produit (2 caractères minimum).",
+    "searching": "Recherche...",
+    "searchFailed": "Impossible d’effectuer la recherche. Vérifiez votre connexion.",
+    "empty": "Aucun résultat.",
+    "manualEntry": "Saisir manuellement",
+    "caloriesPer100g": "{{value}} kcal/100g"
+  },
+  "barcodeScanner": {
+    "checkingPermissions": "Vérification des autorisations...",
+    "permissionRequired": "L'accès à la caméra est nécessaire pour scanner les codes-barres.",
+    "grantPermission": "Autoriser l'accès",
+    "lookingUp": "Vérification du code-barres...",
+    "notFound": "Produit introuvable.",
+    "scanAgain": "Scanner à nouveau",
+    "checkFailed": "Impossible de vérifier le code-barres.",
+    "genericError": "Une erreur est survenue."
+  },
+  "addFoodLog": {
+    "nameLabel": "Nom",
+    "namePlaceholder": "Ex. Flocons d'avoine à la banane",
+    "nameError": "Indiquez un nom",
+    "mealTypeLabel": "Repas",
+    "quantityLabel": "Quantité",
+    "addButton": "Ajouter"
+  },
+  "foodLog": {
+    "mealTypes": {
+      "breakfast": "Petit-déjeuner",
+      "lunch": "Déjeuner",
+      "dinner": "Dîner",
+      "snack": "Collation"
+    }
+  },
+  "calorieMath": {
+    "warnings": {
+      "paceCapped": "Le délai choisi ({{timeframeWeeks}} sem.) implique un rythme supérieur à {{maxPace}} kg/semaine. Le rythme a été limité à un niveau sûr — un délai réaliste pour cet objectif est d'environ {{achievableWeeks}} sem.",
+      "belowSafetyFloor": "L'objectif calculé ({{target}} kcal) est inférieur au minimum sûr ({{floor}} kcal) pour votre sexe. La valeur minimale sûre a été utilisée.",
+      "carbsFloored": "L'objectif calculé est trop bas pour couvrir les besoins minimaux en protéines et en lipides ; les glucides ont été fixés à 0. Nous recommandons de revoir le délai ou l'objectif."
+    }
+  },
+  "errors": {
+    "invalidCredentials": "Email ou mot de passe incorrect",
+    "emailAlreadyRegistered": "Cet email est déjà enregistré",
+    "passwordTooShort": "Le mot de passe est trop court (minimum 6 caractères)",
+    "invalidOrExpiredCode": "Le code est incorrect ou a expiré. Veuillez réessayer",
+    "emailNotConfirmed": "Email pas encore confirmé",
+    "invalidEmailFormat": "Format d'email incorrect",
+    "noInternetConnection": "Aucune connexion internet.",
+    "rateLimited": "Pour des raisons de sécurité, vous ne pouvez refaire cette demande qu’après un certain délai. Veuillez réessayer plus tard",
+    "missingAuthHeader": "Impossible de vérifier votre session. Essayez de vous déconnecter puis de vous reconnecter.",
+    "expiredSession": "Votre session a expiré. Essayez de vous déconnecter puis de vous reconnecter.",
+    "requestTimeout": "Délai d’attente dépassé. Vérifiez votre connexion internet.",
+    "serviceUnavailable": "Le service de recherche de produits est temporairement indisponible. Veuillez réessayer plus tard.",
+    "productFetchFailed": "Impossible de récupérer les données du produit. Veuillez réessayer.",
+    "userNotFound": "Impossible d'identifier l'utilisateur."
+  },
+  "auth": {
+    "welcomeSubtitle": "Calculez votre objectif calorique quotidien et suivez votre progression.",
+    "getStarted": "Commencer",
+    "signIn": "Se connecter",
+    "loginTitle": "Connexion",
+    "forgotPassword": "Mot de passe oublié ?",
+    "forgotPasswordTitle": "Réinitialiser le mot de passe",
+    "forgotPasswordIntro": "Saisissez votre email — nous vous enverrons un code de vérification.",
+    "codeSentWithNewPassword": "Nous avons envoyé un code à {{email}}. Saisissez-le ainsi que votre nouveau mot de passe ci-dessous.",
+    "newPasswordLabel": "Nouveau mot de passe",
+    "setPassword": "Définir le mot de passe"
+  },
+  "errorBoundary": {
+    "title": "Une erreur est survenue",
+    "message": "L'application a rencontré une erreur inattendue. Vous pouvez réessayer.",
+    "retry": "Réessayer"
+  },
+  "offline": {
+    "bannerMessage": "Aucune connexion internet",
+    "searchRequiresInternet": "Une connexion internet est nécessaire pour rechercher des produits.",
+    "noCachedData": "Aucune donnée disponible hors connexion. Connectez-vous à internet.",
+    "pendingSync": "En attente de synchronisation : {{count}}"
+  },
+  "connectionRequired": {
+    "title": "Connexion requise",
+    "message": "Nous n'avons pas pu vérifier votre compte — pas d'internet ou le service est indisponible. Connectez-vous à un réseau et réessayez."
+  },
+  "sync": {
+    "dismiss": "Compris",
+    "notSynced": "non synchronisé",
+    "pendingBadge": "synchronisation en attente",
+    "unsyncedChangesWarning": "Modifications non synchronisées : {{count}}. Elles seront perdues.",
+    "rejectedFood": "Impossible d'enregistrer cet aliment. Vérifiez les informations et réessayez.",
+    "rejectedWeight": "Impossible d'enregistrer votre poids. Vérifiez les informations et réessayez.",
+    "rejectedProfile": "Impossible d'enregistrer votre plan. Vérifiez les informations et réessayez.",
+    "rejectedWater": "Impossible d'enregistrer cette entrée d'eau. Vérifiez les informations et réessayez."
+  },
+  "water": {
+    "title": "Eau",
+    "custom": "Personnalisé",
+    "undoLast": "Annuler le dernier",
+    "unavailable": "L'eau n'est pas disponible",
+    "dailyGoalLabel": "Objectif quotidien d'eau",
+    "autoGoalHint": "Laissez vide pour un calcul automatique",
+    "invalidAmount": "Indiquez une quantité entre 1 et 5000 ml"
+  },
+  "bmi": {
+    "title": "IMC",
+    "note": "L'IMC est un indicateur approximatif",
+    "underweight": "Insuffisance pondérale",
+    "normal": "Normal",
+    "overweight": "Surpoids",
+    "obese": "Obésité"
+  },
+  "theme": {
+    "title": "Thème",
+    "system": "Système",
+    "light": "Clair",
+    "dark": "Sombre"
+  }
+}

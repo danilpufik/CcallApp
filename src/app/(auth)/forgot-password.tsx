@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -6,7 +7,7 @@ import { AuthField } from '@/components/auth/auth-field';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { translateAuthError } from '@/features/auth/auth-errors';
+import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { supabase } from '@/lib/supabase';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -15,6 +16,7 @@ const MIN_PASSWORD_LENGTH = 6;
 type Phase = 'email' | 'verify';
 
 export default function ForgotPasswordScreen() {
+  const { t } = useTranslation();
   const [phase, setPhase] = useState<Phase>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -41,7 +43,7 @@ export default function ForgotPasswordScreen() {
       }
       setPhase('verify');
     } catch (e) {
-      setError(e instanceof Error ? translateAuthError(e.message) : 'Сталася помилка. Спробуйте ще раз.');
+      setError(e instanceof Error ? getAuthErrorMessage(e.message, t) : t('common.genericError'));
     } finally {
       setSubmitting(false);
     }
@@ -70,7 +72,7 @@ export default function ForgotPasswordScreen() {
 
       // The auth guard in the root layout reacts to the new session on its own.
     } catch (e) {
-      setError(e instanceof Error ? translateAuthError(e.message) : 'Сталася помилка. Спробуйте ще раз.');
+      setError(e instanceof Error ? getAuthErrorMessage(e.message, t) : t('common.genericError'));
     } finally {
       setSubmitting(false);
     }
@@ -79,40 +81,42 @@ export default function ForgotPasswordScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">Відновити пароль</ThemedText>
+        <ThemedText type="subtitle">{t('auth.forgotPasswordTitle')}</ThemedText>
 
         {phase === 'email' ? (
           <>
             <ThemedText type="small" themeColor="textSecondary">
-              Введіть email — надішлемо код підтвердження.
+              {t('auth.forgotPasswordIntro')}
             </ThemedText>
             <AuthField
-              label="Email"
+              label={t('settings.emailLabel')}
               value={email}
               onChangeText={setEmail}
-              placeholder="you@example.com"
+              placeholder={t('settings.emailPlaceholder')}
               keyboardType="email-address"
-              error={email.length > 0 && !isEmailValid ? 'Некоректний формат email' : undefined}
+              error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
             />
           </>
         ) : (
           <>
-            <ThemedText type="small">Ми надіслали код на {email}. Введіть його та новий пароль нижче.</ThemedText>
+            <ThemedText type="small">{t('auth.codeSentWithNewPassword', { email })}</ThemedText>
             <AuthField
-              label="Код підтвердження"
+              label={t('settings.codeLabel')}
               value={code}
               onChangeText={setCode}
-              placeholder="123456"
+              placeholder={t('settings.codePlaceholder')}
               keyboardType="number-pad"
             />
             <AuthField
-              label="Новий пароль"
+              label={t('auth.newPasswordLabel')}
               value={newPassword}
               onChangeText={setNewPassword}
-              placeholder="••••••••"
+              placeholder={t('settings.passwordPlaceholder')}
               secureTextEntry
               error={
-                newPassword.length > 0 && !isPasswordValid ? `Мінімум ${MIN_PASSWORD_LENGTH} символів` : undefined
+                newPassword.length > 0 && !isPasswordValid
+                  ? t('settings.minPasswordLength', { min: MIN_PASSWORD_LENGTH })
+                  : undefined
               }
             />
           </>
@@ -130,7 +134,7 @@ export default function ForgotPasswordScreen() {
           style={({ pressed }) => pressed && styles.pressed}>
           <ThemedView type="backgroundSelected" style={[styles.button, primaryDisabled && styles.disabled]}>
             <ThemedText type="smallBold">
-              {submitting ? '...' : phase === 'email' ? 'Надіслати код' : 'Встановити пароль'}
+              {submitting ? '...' : phase === 'email' ? t('settings.sendCode') : t('auth.setPassword')}
             </ThemedText>
           </ThemedView>
         </Pressable>

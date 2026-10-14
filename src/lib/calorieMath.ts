@@ -34,6 +34,11 @@ export interface CalorieMathInput {
   activityLevel: ActivityLevel;
 }
 
+export interface CalorieWarning {
+  key: string;
+  params?: Record<string, string | number>;
+}
+
 export interface CalorieMathResult {
   bmr: number;
   tdee: number;
@@ -42,7 +47,7 @@ export interface CalorieMathResult {
   dailyCarbsG: number;
   dailyFatG: number;
   paceKgPerWeek: number;
-  warnings: string[];
+  warnings: CalorieWarning[];
 }
 
 export function calculateBmr({ age, sex, heightCm, weightKg }: Pick<CalorieMathInput, 'age' | 'sex' | 'heightCm' | 'weightKg'>): number {
@@ -55,7 +60,7 @@ export function calculateTdee(bmr: number, activityLevel: ActivityLevel): number
 }
 
 export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathResult {
-  const warnings: string[] = [];
+  const warnings: CalorieWarning[] = [];
 
   const bmr = calculateBmr(input);
   const tdee = calculateTdee(bmr, input.activityLevel);
@@ -68,10 +73,10 @@ export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathRes
   if (requestedDailyAdjustment > maxDailyAdjustment) {
     dailyAdjustment = maxDailyAdjustment;
     const achievableWeeks = Math.ceil((Math.abs(deltaKg) * CALORIES_PER_KG) / maxDailyAdjustment / 7);
-    warnings.push(
-      `Обраний термін (${input.timeframeWeeks} тиж.) дає темп більше ${MAX_SAFE_PACE_KG_PER_WEEK} кг/тиждень. ` +
-        `Темп обмежено до безпечного рівня — реалістичний термін для цієї цілі: ~${achievableWeeks} тиж.`
-    );
+    warnings.push({
+      key: 'calorieMath.warnings.paceCapped',
+      params: { timeframeWeeks: input.timeframeWeeks, maxPace: MAX_SAFE_PACE_KG_PER_WEEK, achievableWeeks },
+    });
   }
 
   const signedAdjustment = deltaKg < 0 ? -dailyAdjustment : dailyAdjustment;
@@ -79,10 +84,10 @@ export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathRes
 
   const floor = SAFETY_FLOOR_KCAL[input.sex];
   if (dailyCalorieTarget < floor) {
-    warnings.push(
-      `Розрахований таргет (${dailyCalorieTarget} ккал) нижчий за безпечний мінімум (${floor} ккал) ` +
-        `для вашої статі. Використано мінімально безпечне значення.`
-    );
+    warnings.push({
+      key: 'calorieMath.warnings.belowSafetyFloor',
+      params: { target: dailyCalorieTarget, floor },
+    });
     dailyCalorieTarget = floor;
   }
 
@@ -94,10 +99,7 @@ export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathRes
   const dailyCarbsG = Math.max(0, Math.round(remainingCaloriesForCarbs / 4));
 
   if (remainingCaloriesForCarbs < 0) {
-    warnings.push(
-      'Розрахований таргет замалий для покриття мінімальних потреб у білку й жирі; вуглеводи встановлено на 0. ' +
-        'Рекомендуємо переглянути термін або ціль.'
-    );
+    warnings.push({ key: 'calorieMath.warnings.carbsFloored' });
   }
 
   return {

@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -11,6 +12,8 @@ type ProductResultRowProps = {
 };
 
 export function ProductResultRow({ product, onPress }: ProductResultRowProps) {
+  const { t } = useTranslation();
+
   return (
     <Pressable onPress={() => onPress(product)} style={({ pressed }) => pressed && styles.pressed}>
       <ThemedView type="backgroundElement" style={styles.row}>
@@ -23,7 +26,9 @@ export function ProductResultRow({ product, onPress }: ProductResultRowProps) {
           ) : null}
         </View>
         <ThemedText type="small" themeColor="textSecondary">
-          {product.caloriesPer100g !== null ? `${Math.round(product.caloriesPer100g)} ккал/100г` : '—'}
+          {product.caloriesPer100g !== null
+            ? t('foodSearch.caloriesPer100g', { value: Math.round(product.caloriesPer100g) })
+            : '—'}
         </ThemedText>
       </ThemedView>
     </Pressable>

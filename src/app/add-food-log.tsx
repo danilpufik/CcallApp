@@ -1,5 +1,6 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -9,14 +10,12 @@ import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
-import { useTodayFoodLogs, type MealType } from '@/features/food-log/use-today-food-logs';
-
-const MEAL_TYPE_OPTIONS: { value: MealType; label: string }[] = [
-  { value: 'breakfast', label: 'Сніданок' },
-  { value: 'lunch', label: 'Обід' },
-  { value: 'dinner', label: 'Вечеря' },
-  { value: 'snack', label: 'Перекус' },
-];
+import { getMealTypeOptions } from '@/features/food-log/meal-types';
+import { useFoodLogs, type MealType } from '@/features/food-log/use-today-food-logs';
+import { AppError } from '@/lib/app-error';
+import { getLocalDateString } from '@/lib/date';
+import { useIsOnline } from '@/lib/network';
+import { asString, parseNonNegativeInt, parseParamNumber } from '@/lib/parsers';
 
 interface Per100g {
   calories: number | null;
@@ -25,32 +24,22 @@ interface Per100g {
   fat: number | null;
 }
 
-function asString(value: string | string[] | undefined): string | undefined {
-  return typeof value === 'string' ? value : undefined;
-}
-
-function parseParamNumber(value: string | string[] | undefined): number | null {
-  const raw = asString(value);
-  if (raw === undefined) {
-    return null;
-  }
-  const parsed = Number(raw);
-  return Number.isFinite(parsed) ? parsed : null;
-}
-
-function isMealType(value: string | undefined): value is MealType {
-  return MEAL_TYPE_OPTIONS.some((option) => option.value === value);
-}
-
 function textFor(value: number | null): string {
   return value !== null ? String(Math.round(value)) : '';
 }
 
 export default function AddFoodLogScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
-  const { addFoodLog, updateFoodLog } = useTodayFoodLogs();
+  const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
+
+  function isMealType(value: string | undefined): value is MealType {
+    return mealTypeOptions.some((option) => option.value === value);
+  }
+
   const params = useLocalSearchParams<{
     id?: string;
+    date?: string;
     name?: string;
     mealType?: string;
     calories?: string;
@@ -62,6 +51,10 @@ export default function AddFoodLogScreen() {
     carbsPer100g?: string;
     fatPer100g?: string;
   }>();
+
+  const date = asString(params.date) ?? getLocalDateString();
+  const { addFoodLog, updateFoodLog } = useFoodLogs(date);
+  const isOnline = useIsOnline();
 
   const editingId = asString(params.id) ?? null;
   const isEditing = editingId !== null;
@@ -111,13 +104,6 @@ export default function AddFoodLogScreen() {
     }
   }
 
-  function parseNonNegativeInt(text: string): number | null {
-    if (!/^\d+$/.test(text)) {
-      return null;
-    }
-    return parseInt(text, 10);
-  }
-
   const isNameValid = name.trim().length > 0;
   const calories = parseNonNegativeInt(caloriesText);
   const protein = parseNonNegativeInt(proteinText);
@@ -140,86 +126,89 @@ export default function AddFoodLogScreen() {
       fat_g: fat,
     };
     if (isEditing && editingId) {
-      updateFoodLog.mutate(
-        { id: editingId, ...entry },
-        {
-          onSuccess: () => router.back(),
-        }
-      );
+      updateFoodLog.mutate({ id: editingId, ...entry }, isOnline ? { onSuccess: () => router.back() } : undefined);
     } else {
-      addFoodLog.mutate(entry, {
-        onSuccess: () => router.back(),
-      });
+      addFoodLog.mutate(entry, isOnline ? { onSuccess: () => router.back() } : undefined);
+    }
+    if (!isOnline) {
+      // Queued (see food-log-mutations.ts): don't wait for a server
+      // round-trip that can't happen right now — the optimistic update
+      // already landed in the cache, so there's nothing to show here.
+      router.back();
     }
   }
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <Stack.Screen options={{ title: isEditing ? 'Редагувати запис' : 'Додати їжу' }} />
+      <Stack.Screen options={{ title: isEditing ? t('modals.editFood') : t('modals.addFood') }} />
       <ScrollView contentContainerStyle={styles.content}>
         <AuthField
-          label="Назва"
+          label={t('addFoodLog.nameLabel')}
           value={name}
           onChangeText={setName}
-          placeholder="Напр. Вівсянка з бананом"
+          placeholder={t('addFoodLog.namePlaceholder')}
           autoCapitalize="sentences"
-          error={name.length === 0 ? undefined : !isNameValid ? 'Вкажіть назву' : undefined}
+          error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
         />
 
         <View style={styles.field}>
           <ThemedText type="small" themeColor="textSecondary">
-            Прийом їжі
+            {t('addFoodLog.mealTypeLabel')}
           </ThemedText>
-          <SegmentedControl options={MEAL_TYPE_OPTIONS} value={mealType} onChange={setMealType} />
+          <SegmentedControl options={mealTypeOptions} value={mealType} onChange={setMealType} />
         </View>
 
         {per100g ? (
           <NumberField
-            label="Кількість"
+            label={t('addFoodLog.quantityLabel')}
             value={quantityText}
             onChangeText={handleQuantityChange}
             placeholder="100"
-            suffix="г"
+            suffix={t('common.grams')}
             keyboardType="number-pad"
           />
         ) : null}
 
         <NumberField
-          label="Калорії"
+          label={t('today.calories')}
           value={caloriesText}
           onChangeText={setCaloriesText}
           placeholder="0"
-          suffix="ккал"
+          suffix={t('common.kcal')}
           keyboardType="number-pad"
         />
         <NumberField
-          label="Білки"
+          label={t('settings.protein')}
           value={proteinText}
           onChangeText={setProteinText}
           placeholder="0"
-          suffix="г"
+          suffix={t('common.grams')}
           keyboardType="number-pad"
         />
         <NumberField
-          label="Вуглеводи"
+          label={t('settings.carbs')}
           value={carbsText}
           onChangeText={setCarbsText}
           placeholder="0"
-          suffix="г"
+          suffix={t('common.grams')}
           keyboardType="number-pad"
         />
         <NumberField
-          label="Жири"
+          label={t('settings.fat')}
           value={fatText}
           onChangeText={setFatText}
           placeholder="0"
-          suffix="г"
+          suffix={t('common.grams')}
           keyboardType="number-pad"
         />
 
         {activeMutation.error ? (
           <ThemedText type="small" style={styles.error}>
-            {activeMutation.error instanceof Error ? activeMutation.error.message : 'Сталася помилка. Спробуйте ще раз.'}
+            {activeMutation.error instanceof AppError
+              ? t(activeMutation.error.i18nKey)
+              : activeMutation.error instanceof Error
+                ? activeMutation.error.message
+                : t('common.genericError')}
           </ThemedText>
         ) : null}
 
@@ -231,7 +220,7 @@ export default function AddFoodLogScreen() {
             type={isValid ? 'backgroundSelected' : 'backgroundElement'}
             style={[styles.button, (!isValid || activeMutation.isPending) && styles.disabled]}>
             <ThemedText type="smallBold">
-              {activeMutation.isPending ? '...' : isEditing ? 'Зберегти зміни' : 'Додати'}
+              {activeMutation.isPending ? '...' : isEditing ? t('settings.saveChanges') : t('addFoodLog.addButton')}
             </ThemedText>
           </ThemedView>
         </Pressable>

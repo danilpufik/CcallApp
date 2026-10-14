@@ -1,0 +1,267 @@
+{
+  "modals": {
+    "foodSearch": "Buscar producto",
+    "barcodeScanner": "Escanear",
+    "addFood": "Añadir comida",
+    "editFood": "Editar registro",
+    "settings": "Ajustes"
+  },
+  "settings": {
+    "linkAccountTitle": "Vincula tu cuenta",
+    "linkAccountSubtitle": "Tu cuenta es actualmente anónima. Añade un email y una contraseña para no perder tu progreso.",
+    "linkedTitle": "¡Cuenta vinculada!",
+    "linkedSubtitle": "Ahora puedes iniciar sesión con este email en cualquier dispositivo.",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "passwordLabel": "Contraseña",
+    "passwordPlaceholder": "••••••••",
+    "invalidEmail": "Formato de email incorrecto",
+    "minPasswordLength": "Mínimo {{min}} caracteres",
+    "codeSentMessage": "Hemos enviado un código a {{email}}. Introdúcelo a continuación.",
+    "codeLabel": "Código de verificación",
+    "codePlaceholder": "123456",
+    "sendCode": "Enviar código",
+    "confirm": "Confirmar",
+    "accountTitle": "Cuenta",
+    "planTitle": "Tu plan",
+    "unitsLabel": "Unidades",
+    "unitsMetric": "kg / cm",
+    "unitsImperial": "lb / ft",
+    "goalWeightLabel": "Peso objetivo",
+    "invalidWeight": "Introduce un peso válido",
+    "invalidWaterGoal": "Introduce un objetivo de agua válido",
+    "timeframeLabel": "Plazo",
+    "weeksSuffix": "semanas",
+    "invalidTimeframe": "Indica un plazo de entre {{min}} y {{max}} semanas",
+    "activityLevelLabel": "Nivel de actividad",
+    "dailyCalorieTarget": "Objetivo diario de calorías",
+    "protein": "Proteínas",
+    "carbs": "Carbohidratos",
+    "fat": "Grasas",
+    "expectedPace": "Ritmo previsto",
+    "kgPerWeek": "kg/semana",
+    "attentionTitle": "Ten en cuenta",
+    "saveChanges": "Guardar cambios",
+    "saved": "Guardado",
+    "signOut": "Cerrar sesión",
+    "signOutConfirmTitle": "¿Cerrar sesión sin guardar tu cuenta?",
+    "signOutConfirmMessage": "Tu cuenta es anónima y no tiene un email vinculado. Si cierras sesión ahora, perderás para siempre todo tu progreso e historial de comidas y peso.",
+    "deleteAccountTitle": "Eliminar cuenta",
+    "deleteAccountDescription": "Elimina permanentemente tu cuenta y todos los datos: perfil, historial de comidas, historial de peso. Esta acción no se puede deshacer.",
+    "deleteAccountConfirmTitle": "¿Eliminar la cuenta para siempre?",
+    "deleteAccountConfirmMessage": "Esta acción no se puede deshacer. Todos tus datos (perfil, historial de comidas, historial de peso) se eliminarán permanentemente.",
+    "language": "Idioma"
+  },
+  "common": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "delete": "Eliminar",
+    "loading": "Cargando...",
+    "genericError": "Ha ocurrido un error. Inténtalo de nuevo.",
+    "kcal": "kcal",
+    "grams": "g",
+    "kg": "kg",
+    "ml": "ml",
+    "back": "Atrás",
+    "next": "Siguiente",
+    "stepProgress": "Paso {{step}} de {{totalSteps}}",
+    "loadError": "No se pudieron cargar los datos."
+  },
+  "activityLevels": {
+    "sedentary": {
+      "label": "Estilo de vida sedentario",
+      "description": "Poco o ningún ejercicio, trabajo de oficina"
+    },
+    "light": {
+      "label": "Actividad ligera",
+      "description": "1–3 entrenamientos por semana"
+    },
+    "moderate": {
+      "label": "Actividad moderada",
+      "description": "3–5 entrenamientos por semana"
+    },
+    "active": {
+      "label": "Actividad alta",
+      "description": "6–7 entrenamientos por semana"
+    },
+    "veryActive": {
+      "label": "Actividad muy alta",
+      "description": "Trabajo físico exigente o 2 entrenamientos al día"
+    }
+  },
+  "onboarding": {
+    "step1": {
+      "title": "Sobre ti",
+      "subtitle": "Necesitamos estos datos para calcular tu objetivo diario de calorías.",
+      "ageLabel": "Edad",
+      "ageSuffix": "años",
+      "ageError": "Indica una edad entre {{min}} y {{max}}",
+      "sexLabel": "Sexo",
+      "sexFemale": "Femenino",
+      "sexMale": "Masculino",
+      "heightLabel": "Altura",
+      "heightSuffix": "cm",
+      "heightError": "Introduce una altura válida",
+      "heightFeetLabel": "Altura (pies)",
+      "heightInchesLabel": "Altura (pulgadas)",
+      "currentWeightLabel": "Peso actual"
+    },
+    "step2": {
+      "title": "Tu objetivo",
+      "subtitle": "Cuánto quieres pesar y en qué plazo."
+    },
+    "step3": {
+      "subtitle": "Elige la opción que mejor describa tu semana habitual."
+    },
+    "step5": {
+      "title": "Crea una cuenta",
+      "subtitle": "Para guardar tu progreso y acceder desde otros dispositivos.",
+      "skip": "Omitir"
+    },
+    "step4": {
+      "userNotFoundError": "No se pudo identificar al usuario. Intenta reiniciar la aplicación."
+    }
+  },
+  "today": {
+    "tabLabel": "Hoy",
+    "yesterdayLabel": "Ayer",
+    "calories": "Calorías",
+    "emptyToday": "No hay registros para hoy.",
+    "emptyOtherDay": "No hay registros para este día.",
+    "addFoodHint": "Toca «Añadir comida».",
+    "deleteEntryTitle": "¿Eliminar registro?",
+    "proteinShort": "P",
+    "carbsShort": "C",
+    "fatShort": "G"
+  },
+  "progress": {
+    "title": "Progreso",
+    "weightToday": "Peso de hoy",
+    "saveError": "No se pudo guardar el peso.",
+    "currentWeight": "Peso actual",
+    "goal": "Objetivo",
+    "remaining": "Restante",
+    "noWeightEntries": "Aún no hay registros de peso.",
+    "needMoreEntries": "Añade otro registro para ver el gráfico."
+  },
+  "foodSearch": {
+    "productNameLabel": "Nombre del producto",
+    "productNamePlaceholder": "Ej. Leche",
+    "scanBarcode": "Escanear código de barras",
+    "idleHint": "Introduce el nombre de un producto (mínimo 2 caracteres).",
+    "searching": "Buscando...",
+    "searchFailed": "No se pudo realizar la búsqueda. Comprueba tu conexión.",
+    "empty": "No se encontró nada.",
+    "manualEntry": "Introducir manualmente",
+    "caloriesPer100g": "{{value}} kcal/100g"
+  },
+  "barcodeScanner": {
+    "checkingPermissions": "Comprobando permisos...",
+    "permissionRequired": "Se necesita acceso a la cámara para escanear códigos de barras.",
+    "grantPermission": "Conceder permiso",
+    "lookingUp": "Comprobando código de barras...",
+    "notFound": "Producto no encontrado.",
+    "scanAgain": "Escanear de nuevo",
+    "checkFailed": "No se pudo comprobar el código de barras.",
+    "genericError": "Ha ocurrido un error."
+  },
+  "addFoodLog": {
+    "nameLabel": "Nombre",
+    "namePlaceholder": "Ej. Avena con plátano",
+    "nameError": "Indica un nombre",
+    "mealTypeLabel": "Comida",
+    "quantityLabel": "Cantidad",
+    "addButton": "Añadir"
+  },
+  "foodLog": {
+    "mealTypes": {
+      "breakfast": "Desayuno",
+      "lunch": "Almuerzo",
+      "dinner": "Cena",
+      "snack": "Snack"
+    }
+  },
+  "calorieMath": {
+    "warnings": {
+      "paceCapped": "El plazo elegido ({{timeframeWeeks}} sem.) implica un ritmo superior a {{maxPace}} kg/semana. El ritmo se ha limitado a un nivel seguro — un plazo realista para este objetivo es ~{{achievableWeeks}} sem.",
+      "belowSafetyFloor": "El objetivo calculado ({{target}} kcal) es inferior al mínimo seguro ({{floor}} kcal) para tu sexo. Se ha usado el valor mínimo seguro.",
+      "carbsFloored": "El objetivo calculado es demasiado bajo para cubrir las necesidades mínimas de proteínas y grasas; los carbohidratos se han fijado en 0. Te recomendamos revisar el plazo o el objetivo."
+    }
+  },
+  "errors": {
+    "invalidCredentials": "Email o contraseña incorrectos",
+    "emailAlreadyRegistered": "Este email ya está registrado",
+    "passwordTooShort": "La contraseña es demasiado corta (mínimo 6 caracteres)",
+    "invalidOrExpiredCode": "El código es incorrecto o ha caducado. Inténtalo de nuevo",
+    "emailNotConfirmed": "El email aún no se ha confirmado",
+    "invalidEmailFormat": "Formato de email incorrecto",
+    "noInternetConnection": "No hay conexión a internet.",
+    "rateLimited": "Por motivos de seguridad, solo puedes solicitarlo de nuevo pasado un tiempo. Inténtalo más tarde",
+    "missingAuthHeader": "No se pudo verificar tu sesión. Intenta cerrar sesión y volver a entrar.",
+    "expiredSession": "Tu sesión ha caducado. Intenta cerrar sesión y volver a entrar.",
+    "requestTimeout": "Se agotó el tiempo de espera. Comprueba tu conexión a internet.",
+    "serviceUnavailable": "El servicio de búsqueda de productos no está disponible temporalmente. Inténtalo más tarde.",
+    "productFetchFailed": "No se pudieron obtener los datos del producto. Inténtalo de nuevo.",
+    "userNotFound": "No se pudo identificar al usuario."
+  },
+  "auth": {
+    "welcomeSubtitle": "Calcula tu objetivo diario de calorías y sigue tu progreso.",
+    "getStarted": "Empezar",
+    "signIn": "Iniciar sesión",
+    "loginTitle": "Iniciar sesión",
+    "forgotPassword": "¿Olvidaste tu contraseña?",
+    "forgotPasswordTitle": "Restablecer contraseña",
+    "forgotPasswordIntro": "Introduce tu email y te enviaremos un código de verificación.",
+    "codeSentWithNewPassword": "Hemos enviado un código a {{email}}. Introdúcelo junto con tu nueva contraseña a continuación.",
+    "newPasswordLabel": "Nueva contraseña",
+    "setPassword": "Establecer contraseña"
+  },
+  "errorBoundary": {
+    "title": "Algo salió mal",
+    "message": "La aplicación encontró un error inesperado. Puedes intentarlo de nuevo.",
+    "retry": "Intentar de nuevo"
+  },
+  "offline": {
+    "bannerMessage": "Sin conexión a internet",
+    "searchRequiresInternet": "Necesitas conexión a internet para buscar productos.",
+    "noCachedData": "No hay datos disponibles sin conexión. Conéctate a internet.",
+    "pendingSync": "Pendientes de sincronizar: {{count}}"
+  },
+  "connectionRequired": {
+    "title": "Se requiere conexión",
+    "message": "No pudimos verificar tu cuenta: no hay internet o el servicio no está disponible. Conéctate a una red e inténtalo de nuevo."
+  },
+  "sync": {
+    "dismiss": "Entendido",
+    "notSynced": "sin sincronizar",
+    "pendingBadge": "pendiente de sincronizar",
+    "unsyncedChangesWarning": "Cambios sin sincronizar: {{count}}. Se perderán.",
+    "rejectedFood": "No se pudo guardar este registro de comida. Comprueba los datos e inténtalo de nuevo.",
+    "rejectedWeight": "No se pudo guardar tu peso. Comprueba los datos e inténtalo de nuevo.",
+    "rejectedProfile": "No se pudo guardar tu plan. Comprueba los datos e inténtalo de nuevo.",
+    "rejectedWater": "No se pudo guardar este registro de agua. Comprueba los datos e inténtalo de nuevo."
+  },
+  "water": {
+    "title": "Agua",
+    "custom": "Personalizado",
+    "undoLast": "Deshacer el último",
+    "unavailable": "El agua no está disponible",
+    "dailyGoalLabel": "Objetivo diario de agua",
+    "autoGoalHint": "Déjalo vacío para un cálculo automático",
+    "invalidAmount": "Introduce una cantidad entre 1 y 5000 ml"
+  },
+  "bmi": {
+    "title": "IMC",
+    "note": "El IMC es un indicador aproximado",
+    "underweight": "Peso insuficiente",
+    "normal": "Normal",
+    "overweight": "Sobrepeso",
+    "obese": "Obesidad"
+  },
+  "theme": {
+    "title": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  }
+}

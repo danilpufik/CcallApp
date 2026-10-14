@@ -1,16 +1,25 @@
-const KNOWN_ERRORS: [substring: string, translation: string][] = [
-  ['Invalid login credentials', 'Неправильний email або пароль'],
-  ['User already registered', 'Цей email вже зареєстровано'],
-  ['already been registered', 'Цей email вже зареєстровано'],
-  ['Password should be at least', 'Пароль закороткий (мінімум 6 символів)'],
-  ['Token has expired or is invalid', 'Код невірний або застарів. Спробуйте ще раз'],
-  ['Email not confirmed', 'Email ще не підтверджено'],
-  ['Unable to validate email address', 'Некоректний формат email'],
-  ['Network request failed', 'Немає з’єднання з інтернетом'],
-  ['For security purposes, you can only request this after', 'З міркувань безпеки повторний запит можна зробити лише через деякий час. Спробуйте пізніше'],
+import type { TFunction } from 'i18next';
+
+const KNOWN_ERRORS: [substring: string, i18nKey: string][] = [
+  ['Invalid login credentials', 'errors.invalidCredentials'],
+  ['User already registered', 'errors.emailAlreadyRegistered'],
+  ['already been registered', 'errors.emailAlreadyRegistered'],
+  ['Password should be at least', 'errors.passwordTooShort'],
+  ['Token has expired or is invalid', 'errors.invalidOrExpiredCode'],
+  ['Email not confirmed', 'errors.emailNotConfirmed'],
+  ['Unable to validate email address', 'errors.invalidEmailFormat'],
+  ['Network request failed', 'errors.noInternetConnection'],
+  ['For security purposes, you can only request this after', 'errors.rateLimited'],
+  ['Missing Authorization header', 'errors.missingAuthHeader'],
+  ['Invalid or expired session', 'errors.expiredSession'],
 ];
 
-export function translateAuthError(message: string): string {
+export function getAuthErrorKey(message: string): string | null {
   const match = KNOWN_ERRORS.find(([substring]) => message.includes(substring));
-  return match ? match[1] : message;
+  return match ? match[1] : null;
+}
+
+export function getAuthErrorMessage(message: string, t: TFunction): string {
+  const key = getAuthErrorKey(message);
+  return key ? t(key) : message;
 }

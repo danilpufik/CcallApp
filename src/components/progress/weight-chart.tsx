@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Circle, Polyline, Svg } from 'react-native-svg';
 
@@ -19,12 +20,13 @@ const VIEW_HEIGHT = 120;
 const PADDING = 10;
 
 export function WeightChart({ entries }: WeightChartProps) {
+  const { t } = useTranslation();
   const theme = useTheme();
 
   if (entries.length === 0) {
     return (
       <ThemedText type="small" themeColor="textSecondary" style={styles.placeholder}>
-        Ще немає записів ваги.
+        {t('progress.noWeightEntries')}
       </ThemedText>
     );
   }
@@ -32,7 +34,7 @@ export function WeightChart({ entries }: WeightChartProps) {
   if (entries.length === 1) {
     return (
       <ThemedText type="small" themeColor="textSecondary" style={styles.placeholder}>
-        Додайте ще один запис, щоб побачити графік.
+        {t('progress.needMoreEntries')}
       </ThemedText>
     );
   }
@@ -54,7 +56,7 @@ export function WeightChart({ entries }: WeightChartProps) {
     <View>
       <View style={styles.labelRow}>
         <ThemedText type="small" themeColor="textSecondary">
-          {maxWeight.toFixed(1)} кг
+          {maxWeight.toFixed(1)} {t('common.kg')}
         </ThemedText>
       </View>
       <Svg width="100%" height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}>
@@ -68,7 +70,7 @@ export function WeightChart({ entries }: WeightChartProps) {
           {entries[0].date}
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          {minWeight.toFixed(1)} кг
+          {minWeight.toFixed(1)} {t('common.kg')}
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
           {entries[entries.length - 1].date}

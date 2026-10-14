@@ -1,3 +1,4 @@
+import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
@@ -19,20 +20,22 @@ export function OnboardingFooter({
   totalSteps,
   onBack,
   onNext,
-  nextLabel = 'Далі',
+  nextLabel,
   nextDisabled = false,
   nextLoading = false,
 }: OnboardingFooterProps) {
+  const { t } = useTranslation();
+
   return (
     <View style={styles.container}>
       <ThemedText type="small" themeColor="textSecondary" style={styles.progress}>
-        Крок {step} з {totalSteps}
+        {t('common.stepProgress', { step, totalSteps })}
       </ThemedText>
       <View style={styles.buttonRow}>
         {onBack ? (
           <Pressable onPress={onBack} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
             <ThemedView type="backgroundElement" style={styles.buttonInner}>
-              <ThemedText type="smallBold">Назад</ThemedText>
+              <ThemedText type="smallBold">{t('common.back')}</ThemedText>
             </ThemedView>
           </Pressable>
         ) : (
@@ -45,7 +48,7 @@ export function OnboardingFooter({
           <ThemedView
             type={nextDisabled ? 'backgroundElement' : 'backgroundSelected'}
             style={[styles.buttonInner, (nextDisabled || nextLoading) && styles.disabled]}>
-            <ThemedText type="smallBold">{nextLoading ? '...' : nextLabel}</ThemedText>
+            <ThemedText type="smallBold">{nextLoading ? '...' : (nextLabel ?? t('common.next'))}</ThemedText>
           </ThemedView>
         </Pressable>
       </View>

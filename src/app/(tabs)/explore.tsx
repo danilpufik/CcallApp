@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -10,31 +11,35 @@ import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 import { useProfile } from '@/features/profile/use-profile';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
+import { calculateBmi, getBmiCategory } from '@/lib/bmi';
 import { getLocalDateString } from '@/lib/date';
+import { parseWeightKg } from '@/lib/parsers';
 import { kgToLb, lbToKg } from '@/lib/units';
-
-function parseWeightKg(text: string): number | null {
-  const normalized = text.replace(',', '.');
-  if (!/^\d+(\.\d)?$/.test(normalized)) {
-    return null;
-  }
-  const value = parseFloat(normalized);
-  return value > 0 ? value : null;
-}
 
 function formatWeight(kg: number, isImperial: boolean): string {
   return (isImperial ? kgToLb(kg) : kg).toFixed(1);
 }
 
 export default function ProgressScreen() {
+  const { t } = useTranslation();
   const router = useRouter();
   const profileQuery = useProfile();
-  const { data: weightLogs, isLoading: logsLoading, error: logsError, addOrUpdateWeightLog } = useWeightLogs();
+  const {
+    data: weightLogs,
+    isLoading: logsLoading,
+    error: logsError,
+    fetchStatus: logsFetchStatus,
+    addOrUpdateWeightLog,
+  } = useWeightLogs();
 
   const isImperial = profileQuery.data?.units_preference === 'imperial';
   const today = getLocalDateString();
   const todayEntry = weightLogs?.find((log) => log.date === today) ?? null;
   const isLoading = profileQuery.isLoading || logsLoading;
+  // Same "paused, first launch offline, nothing cached" case as today's screen.
+  const isPausedWithoutData =
+    (profileQuery.fetchStatus === 'paused' && profileQuery.data === undefined) ||
+    (logsFetchStatus === 'paused' && weightLogs === undefined);
 
   const [weightText, setWeightText] = useState('');
   const [hasSyncedInitialWeight, setHasSyncedInitialWeight] = useState(false);
@@ -73,30 +78,40 @@ export default function ProgressScreen() {
   const goalWeightKg = profileQuery.data?.goal_weight_kg ?? null;
   const remainingKg = currentWeightKg !== null && goalWeightKg !== null ? currentWeightKg - goalWeightKg : null;
 
+  const heightCm = profileQuery.data?.height_cm ?? null;
+  const bmi = currentWeightKg !== null && heightCm !== null ? calculateBmi(currentWeightKg, heightCm) : null;
+  // Category is only meaningful with adult reference ranges; under-18 gets
+  // the raw value without a category label (see lib/bmi.ts).
+  const showBmiCategory = (profileQuery.data?.age ?? 0) >= 18;
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
           <ThemedText type="title" style={styles.title}>
-            Прогрес
+            {t('progress.title')}
           </ThemedText>
 
           {isLoading ? (
             <ThemedText type="small" themeColor="textSecondary">
-              Завантаження...
+              {t('common.loading')}
             </ThemedText>
           ) : loadError ? (
             <ThemedText type="small" style={styles.error}>
-              {loadError instanceof Error ? loadError.message : 'Не вдалося завантажити дані.'}
+              {t('common.loadError')}
+            </ThemedText>
+          ) : isPausedWithoutData ? (
+            <ThemedText type="small" themeColor="textSecondary">
+              {t('offline.noCachedData')}
             </ThemedText>
           ) : (
             <>
               <NumberField
-                label="Вага сьогодні"
+                label={t('progress.weightToday')}
                 value={weightText}
                 onChangeText={setWeightText}
                 placeholder={isImperial ? '154.0' : '70.0'}
-                suffix={isImperial ? 'lb' : 'кг'}
+                suffix={isImperial ? 'lb' : t('common.kg')}
                 keyboardType="decimal-pad"
               />
 
@@ -107,15 +122,13 @@ export default function ProgressScreen() {
                 <ThemedView
                   type={isValid ? 'backgroundSelected' : 'backgroundElement'}
                   style={[styles.button, (!isValid || addOrUpdateWeightLog.isPending) && styles.disabled]}>
-                  <ThemedText type="smallBold">{addOrUpdateWeightLog.isPending ? '...' : 'Зберегти'}</ThemedText>
+                  <ThemedText type="smallBold">{addOrUpdateWeightLog.isPending ? '...' : t('common.save')}</ThemedText>
                 </ThemedView>
               </Pressable>
 
               {addOrUpdateWeightLog.error ? (
                 <ThemedText type="small" style={styles.error}>
-                  {addOrUpdateWeightLog.error instanceof Error
-                    ? addOrUpdateWeightLog.error.message
-                    : 'Не вдалося зберегти вагу.'}
+                  {t('progress.saveError')}
                 </ThemedText>
               ) : null}
 
@@ -125,12 +138,31 @@ export default function ProgressScreen() {
 
               {currentWeightKg !== null && goalWeightKg !== null && remainingKg !== null ? (
                 <ThemedView type="backgroundElement" style={styles.summaryCard}>
-                  <SummaryRow label="Поточна вага" value={`${formatWeight(currentWeightKg, isImperial)} ${isImperial ? 'lb' : 'кг'}`} />
-                  <SummaryRow label="Ціль" value={`${formatWeight(goalWeightKg, isImperial)} ${isImperial ? 'lb' : 'кг'}`} />
                   <SummaryRow
-                    label="Залишилось"
-                    value={`${formatWeight(Math.abs(remainingKg), isImperial)} ${isImperial ? 'lb' : 'кг'}`}
+                    label={t('progress.currentWeight')}
+                    value={`${formatWeight(currentWeightKg, isImperial)} ${isImperial ? 'lb' : t('common.kg')}`}
                   />
+                  <SummaryRow
+                    label={t('progress.goal')}
+                    value={`${formatWeight(goalWeightKg, isImperial)} ${isImperial ? 'lb' : t('common.kg')}`}
+                  />
+                  <SummaryRow
+                    label={t('progress.remaining')}
+                    value={`${formatWeight(Math.abs(remainingKg), isImperial)} ${isImperial ? 'lb' : t('common.kg')}`}
+                  />
+                </ThemedView>
+              ) : null}
+
+              {bmi !== null ? (
+                <ThemedView type="backgroundElement" style={styles.summaryCard}>
+                  <ThemedText type="subtitle">{t('bmi.title')}</ThemedText>
+                  <SummaryRow
+                    label={t('bmi.title')}
+                    value={showBmiCategory ? `${bmi.toFixed(1)} · ${t(`bmi.${getBmiCategory(bmi)}`)}` : bmi.toFixed(1)}
+                  />
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {t('bmi.note')}
+                  </ThemedText>
                 </ThemedView>
               ) : null}
             </>
@@ -140,7 +172,7 @@ export default function ProgressScreen() {
             onPress={() => router.push('/settings')}
             style={({ pressed }) => [styles.settingsButtonWrapper, pressed && styles.pressed]}>
             <ThemedView type="backgroundSelected" style={styles.settingsButton}>
-              <ThemedText type="linkPrimary">Налаштування</ThemedText>
+              <ThemedText type="linkPrimary">{t('modals.settings')}</ThemedText>
             </ThemedView>
           </Pressable>
         </ScrollView>
