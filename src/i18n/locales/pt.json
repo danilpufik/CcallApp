@@ -47,9 +47,9 @@
     "signOutConfirmTitle": "Terminar sessão sem guardar a conta?",
     "signOutConfirmMessage": "A sua conta é anónima e não tem um email vinculado. Se terminar a sessão agora, todo o seu progresso e o histórico de alimentação e peso serão perdidos para sempre.",
     "deleteAccountTitle": "Eliminar conta",
-    "deleteAccountDescription": "Elimina permanentemente a sua conta e todos os dados — perfil, histórico de alimentação, histórico de peso. Esta ação não pode ser revertida.",
+    "deleteAccountDescription": "Elimina permanentemente a sua conta e todos os dados — perfil, histórico de alimentação, histórico de peso, histórico de água e Os meus alimentos. Esta ação não pode ser revertida.",
     "deleteAccountConfirmTitle": "Eliminar a conta para sempre?",
-    "deleteAccountConfirmMessage": "Esta ação não pode ser revertida. Todos os seus dados — perfil, histórico de alimentação, histórico de peso — serão eliminados permanentemente.",
+    "deleteAccountConfirmMessage": "Esta ação não pode ser revertida. Todos os seus dados — perfil, histórico de alimentação, histórico de peso, histórico de água e Os meus alimentos — serão eliminados permanentemente.",
     "language": "Idioma"
   },
   "common": {
@@ -132,7 +132,8 @@
     "deleteEntryTitle": "Eliminar registo?",
     "proteinShort": "P",
     "carbsShort": "H",
-    "fatShort": "G"
+    "fatShort": "G",
+    "copyFromPreviousDay": "Copiar do dia anterior"
   },
   "progress": {
     "title": "Progresso",
@@ -142,7 +143,21 @@
     "goal": "Meta",
     "remaining": "Restante",
     "noWeightEntries": "Ainda não há registos de peso.",
-    "needMoreEntries": "Adicione mais um registo para ver o gráfico."
+    "needMoreEntries": "Adicione mais um registo para ver o gráfico.",
+    "period7": "7 dias",
+    "period30": "30 dias",
+    "period90": "90 dias",
+    "period365": "1 ano",
+    "tabWeight": "Peso",
+    "tabCalories": "Calorias",
+    "tabMacros": "Macros",
+    "streakLabel": "Sequência: {{count}}",
+    "analyticsUnavailable": "Análise indisponível",
+    "noDataInPeriod": "Sem dados para este período",
+    "averageCaloriesLabel": "Média nos dias com registos",
+    "daysWithRecordsLabel": "Dias com registos: {{days}} de {{total}}",
+    "daysOnTargetLabel": "Dias dentro da meta (±10%)",
+    "weightChangeLabel": "Variação de peso no período"
   },
   "foodSearch": {
     "productNameLabel": "Nome do produto",
@@ -239,7 +254,8 @@
     "rejectedFood": "Não foi possível guardar este registo de refeição. Verifique os dados e tente novamente.",
     "rejectedWeight": "Não foi possível guardar o seu peso. Verifique os dados e tente novamente.",
     "rejectedProfile": "Não foi possível guardar o seu plano. Verifique os dados e tente novamente.",
-    "rejectedWater": "Não foi possível guardar este registo de água. Verifique os dados e tente novamente."
+    "rejectedWater": "Não foi possível guardar este registo de água. Verifique os dados e tente novamente.",
+    "rejectedSavedFood": "Não foi possível guardar este alimento. Verifique os dados e tente novamente."
   },
   "water": {
     "title": "Água",
@@ -263,5 +279,25 @@
     "system": "Sistema",
     "light": "Claro",
     "dark": "Escuro"
+  },
+  "savedFoods": {
+    "title": "Os meus alimentos",
+    "createTitle": "Criar o seu próprio alimento",
+    "editTitle": "Editar alimento",
+    "caloriesPer100gLabel": "Calorias por 100 g",
+    "proteinPer100gLabel": "Proteínas por 100 g",
+    "carbsPer100gLabel": "Hidratos de carbono por 100 g",
+    "fatPer100gLabel": "Gorduras por 100 g",
+    "caloriesError": "Indique um valor entre 0 e 2000",
+    "macroError": "Indique um valor entre 0 e 1000",
+    "emptyList": "Ainda não tem alimentos personalizados.",
+    "addToMyFoods": "Adicionar aos Meus alimentos",
+    "savedState": "Guardado",
+    "editAction": "Editar",
+    "removeFromMyFoods": "Remover dos Meus alimentos"
+  },
+  "recentFoods": {
+    "title": "Recentes",
+    "emptyList": "Ainda não há alimentos recentes."
   }
 }

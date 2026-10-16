@@ -47,9 +47,9 @@
     "signOutConfirmTitle": "Ohne Speichern des Kontos abmelden?",
     "signOutConfirmMessage": "Dein Konto ist anonym und hat keine verknüpfte E-Mail-Adresse. Wenn du dich jetzt abmeldest, gehen dein gesamter Fortschritt sowie der Ernährungs- und Gewichtsverlauf unwiderruflich verloren.",
     "deleteAccountTitle": "Konto löschen",
-    "deleteAccountDescription": "Löscht dein Konto und alle Daten dauerhaft — Profil, Ernährungsverlauf, Gewichtsverlauf. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "deleteAccountDescription": "Löscht dein Konto und alle Daten dauerhaft — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf und Meine Lebensmittel. Diese Aktion kann nicht rückgängig gemacht werden.",
     "deleteAccountConfirmTitle": "Konto endgültig löschen?",
-    "deleteAccountConfirmMessage": "Diese Aktion kann nicht rückgängig gemacht werden. Alle deine Daten — Profil, Ernährungsverlauf, Gewichtsverlauf — werden dauerhaft gelöscht.",
+    "deleteAccountConfirmMessage": "Diese Aktion kann nicht rückgängig gemacht werden. Alle deine Daten — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf und Meine Lebensmittel — werden dauerhaft gelöscht.",
     "language": "Sprache"
   },
   "common": {
@@ -132,7 +132,8 @@
     "deleteEntryTitle": "Eintrag löschen?",
     "proteinShort": "E",
     "carbsShort": "K",
-    "fatShort": "F"
+    "fatShort": "F",
+    "copyFromPreviousDay": "Vom Vortag kopieren"
   },
   "progress": {
     "title": "Fortschritt",
@@ -142,7 +143,21 @@
     "goal": "Ziel",
     "remaining": "Verbleibend",
     "noWeightEntries": "Noch keine Gewichtseinträge.",
-    "needMoreEntries": "Füge einen weiteren Eintrag hinzu, um das Diagramm zu sehen."
+    "needMoreEntries": "Füge einen weiteren Eintrag hinzu, um das Diagramm zu sehen.",
+    "period7": "7 Tage",
+    "period30": "30 Tage",
+    "period90": "90 Tage",
+    "period365": "1 Jahr",
+    "tabWeight": "Gewicht",
+    "tabCalories": "Kalorien",
+    "tabMacros": "Makros",
+    "streakLabel": "Serie: {{count}}",
+    "analyticsUnavailable": "Analyse nicht verfügbar",
+    "noDataInPeriod": "Keine Daten für diesen Zeitraum",
+    "averageCaloriesLabel": "Durchschnitt an Tagen mit Einträgen",
+    "daysWithRecordsLabel": "Tage mit Einträgen: {{days}} von {{total}}",
+    "daysOnTargetLabel": "Tage im Zielbereich (±10%)",
+    "weightChangeLabel": "Gewichtsveränderung im Zeitraum"
   },
   "foodSearch": {
     "productNameLabel": "Produktname",
@@ -239,7 +254,8 @@
     "rejectedFood": "Dieser Eintrag konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
     "rejectedWeight": "Dein Gewicht konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
     "rejectedProfile": "Dein Plan konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
-    "rejectedWater": "Dieser Wassereintrag konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut."
+    "rejectedWater": "Dieser Wassereintrag konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
+    "rejectedSavedFood": "Dieses Lebensmittel konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut."
   },
   "water": {
     "title": "Wasser",
@@ -263,5 +279,25 @@
     "system": "System",
     "light": "Hell",
     "dark": "Dunkel"
+  },
+  "savedFoods": {
+    "title": "Meine Lebensmittel",
+    "createTitle": "Eigenes Lebensmittel erstellen",
+    "editTitle": "Lebensmittel bearbeiten",
+    "caloriesPer100gLabel": "Kalorien pro 100 g",
+    "proteinPer100gLabel": "Eiweiß pro 100 g",
+    "carbsPer100gLabel": "Kohlenhydrate pro 100 g",
+    "fatPer100gLabel": "Fett pro 100 g",
+    "caloriesError": "Gib einen Wert zwischen 0 und 2000 ein",
+    "macroError": "Gib einen Wert zwischen 0 und 1000 ein",
+    "emptyList": "Du hast noch keine eigenen Lebensmittel.",
+    "addToMyFoods": "Zu Meine Lebensmittel hinzufügen",
+    "savedState": "Gespeichert",
+    "editAction": "Bearbeiten",
+    "removeFromMyFoods": "Aus Meine Lebensmittel entfernen"
+  },
+  "recentFoods": {
+    "title": "Zuletzt verwendet",
+    "emptyList": "Noch keine zuletzt verwendeten Lebensmittel."
   }
 }

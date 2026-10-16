@@ -5,6 +5,7 @@ import { Circle, Polyline, Svg } from 'react-native-svg';
 import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { formatChartLabel } from '@/lib/chart-label';
 
 type WeightChartEntry = {
   date: string;
@@ -67,13 +68,13 @@ export function WeightChart({ entries }: WeightChartProps) {
       </Svg>
       <View style={styles.labelRow}>
         <ThemedText type="small" themeColor="textSecondary">
-          {entries[0].date}
+          {formatChartLabel(entries[0].date)}
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
           {minWeight.toFixed(1)} {t('common.kg')}
         </ThemedText>
         <ThemedText type="small" themeColor="textSecondary">
-          {entries[entries.length - 1].date}
+          {formatChartLabel(entries[entries.length - 1].date)}
         </ThemedText>
       </View>
     </View>

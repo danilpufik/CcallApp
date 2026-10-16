@@ -47,9 +47,9 @@
     "signOutConfirmTitle": "Hesap kaydedilmeden çıkış yapılsın mı?",
     "signOutConfirmMessage": "Hesabınız anonim ve bağlı bir e-postası yok. Şimdi çıkış yaparsanız tüm ilerlemeniz, yemek ve kilo geçmişiniz kalıcı olarak kaybolacak.",
     "deleteAccountTitle": "Hesabı sil",
-    "deleteAccountDescription": "Hesabınızı ve tüm verilerinizi — profil, yemek geçmişi, kilo geçmişi — kalıcı olarak siler. Bu işlem geri alınamaz.",
+    "deleteAccountDescription": "Hesabınızı ve tüm verilerinizi — profil, yemek geçmişi, kilo geçmişi, su geçmişi ve Yiyeceklerim — kalıcı olarak siler. Bu işlem geri alınamaz.",
     "deleteAccountConfirmTitle": "Hesap kalıcı olarak silinsin mi?",
-    "deleteAccountConfirmMessage": "Bu işlem geri alınamaz. Tüm verileriniz — profil, yemek geçmişi, kilo geçmişi — kalıcı olarak silinecek.",
+    "deleteAccountConfirmMessage": "Bu işlem geri alınamaz. Tüm verileriniz — profil, yemek geçmişi, kilo geçmişi, su geçmişi ve Yiyeceklerim — kalıcı olarak silinecek.",
     "language": "Dil"
   },
   "common": {
@@ -132,7 +132,8 @@
     "deleteEntryTitle": "Kayıt silinsin mi?",
     "proteinShort": "P",
     "carbsShort": "K",
-    "fatShort": "Y"
+    "fatShort": "Y",
+    "copyFromPreviousDay": "Önceki günden kopyala"
   },
   "progress": {
     "title": "İlerleme",
@@ -142,7 +143,21 @@
     "goal": "Hedef",
     "remaining": "Kalan",
     "noWeightEntries": "Henüz kilo kaydı yok.",
-    "needMoreEntries": "Grafiği görmek için bir kayıt daha ekleyin."
+    "needMoreEntries": "Grafiği görmek için bir kayıt daha ekleyin.",
+    "period7": "7 gün",
+    "period30": "30 gün",
+    "period90": "90 gün",
+    "period365": "1 yıl",
+    "tabWeight": "Kilo",
+    "tabCalories": "Kalori",
+    "tabMacros": "Makrolar",
+    "streakLabel": "Seri: {{count}}",
+    "analyticsUnavailable": "Analiz kullanılamıyor",
+    "noDataInPeriod": "Bu dönem için veri yok",
+    "averageCaloriesLabel": "Kayıt olan günlerdeki ortalama",
+    "daysWithRecordsLabel": "Kayıtlı gün: {{days}} / {{total}}",
+    "daysOnTargetLabel": "Hedefte olan günler (±%10)",
+    "weightChangeLabel": "Dönem içindeki kilo değişimi"
   },
   "foodSearch": {
     "productNameLabel": "Ürün adı",
@@ -239,7 +254,8 @@
     "rejectedFood": "Bu yemek kaydı kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
     "rejectedWeight": "Kilonuz kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
     "rejectedProfile": "Planınız kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
-    "rejectedWater": "Bu su kaydı kaydedilemedi. Bilgileri kontrol edip tekrar deneyin."
+    "rejectedWater": "Bu su kaydı kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
+    "rejectedSavedFood": "Bu yiyecek kaydedilemedi. Bilgileri kontrol edip tekrar deneyin."
   },
   "water": {
     "title": "Su",
@@ -263,5 +279,25 @@
     "system": "Sistem",
     "light": "Açık",
     "dark": "Koyu"
+  },
+  "savedFoods": {
+    "title": "Yiyeceklerim",
+    "createTitle": "Kendi yiyeceğinizi oluşturun",
+    "editTitle": "Yiyeceği düzenle",
+    "caloriesPer100gLabel": "100 g başına kalori",
+    "proteinPer100gLabel": "100 g başına protein",
+    "carbsPer100gLabel": "100 g başına karbonhidrat",
+    "fatPer100gLabel": "100 g başına yağ",
+    "caloriesError": "0 ile 2000 arasında bir değer girin",
+    "macroError": "0 ile 1000 arasında bir değer girin",
+    "emptyList": "Henüz özel bir yiyeceğiniz yok.",
+    "addToMyFoods": "Yiyeceklerime ekle",
+    "savedState": "Kaydedildi",
+    "editAction": "Düzenle",
+    "removeFromMyFoods": "Yiyeceklerimden kaldır"
+  },
+  "recentFoods": {
+    "title": "Son kullanılanlar",
+    "emptyList": "Henüz son kullanılan yiyecek yok."
   }
 }

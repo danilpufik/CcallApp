@@ -14,6 +14,17 @@ export function parseNonNegativeInt(text: string): number | null {
   return parseInt(text, 10);
 }
 
+// Accepts a comma or dot as the decimal separator, at most one digit after
+// it (matching this app's numeric(x,1) columns), zero included (unlike
+// parseWeightKg, which requires strictly positive).
+export function parseNonNegativeDecimal1(text: string): number | null {
+  const normalized = text.replace(',', '.');
+  if (!/^\d+(\.\d)?$/.test(normalized)) {
+    return null;
+  }
+  return parseFloat(normalized);
+}
+
 export function asString(value: string | string[] | undefined): string | undefined {
   return typeof value === 'string' ? value : undefined;
 }

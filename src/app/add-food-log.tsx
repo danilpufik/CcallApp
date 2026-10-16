@@ -1,4 +1,5 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -12,17 +13,16 @@ import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import { useFoodLogs, type MealType } from '@/features/food-log/use-today-food-logs';
+import { canSaveToMyFoods, findSavedFoodMatch, roundTo1, type Per100gValues } from '@/features/saved-foods/saved-food-match';
+import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
+import { useConfirmAction } from '@/hooks/use-confirm-action';
+import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { useIsOnline } from '@/lib/network';
 import { asString, parseNonNegativeInt, parseParamNumber } from '@/lib/parsers';
 
-interface Per100g {
-  calories: number | null;
-  protein: number | null;
-  carbs: number | null;
-  fat: number | null;
-}
+type Per100g = Per100gValues;
 
 function textFor(value: number | null): string {
   return value !== null ? String(Math.round(value)) : '';
@@ -31,6 +31,7 @@ function textFor(value: number | null): string {
 export default function AddFoodLogScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
 
   function isMealType(value: string | undefined): value is MealType {
@@ -41,6 +42,8 @@ export default function AddFoodLogScreen() {
     id?: string;
     date?: string;
     name?: string;
+    brand?: string;
+    barcode?: string;
     mealType?: string;
     calories?: string;
     protein?: string;
@@ -54,7 +57,12 @@ export default function AddFoodLogScreen() {
 
   const date = asString(params.date) ?? getLocalDateString();
   const { addFoodLog, updateFoodLog } = useFoodLogs(date);
+  const { data: savedFoods, addSavedFood, deleteSavedFood } = useSavedFoods();
   const isOnline = useIsOnline();
+  // Empty strings mean "absent" — saved_foods has a unique (user_id, barcode)
+  // index, so an empty-string barcode would collide across barcode-less products.
+  const brand = asString(params.brand)?.trim() || null;
+  const barcode = asString(params.barcode)?.trim() || null;
 
   const editingId = asString(params.id) ?? null;
   const isEditing = editingId !== null;
@@ -113,6 +121,54 @@ export default function AddFoodLogScreen() {
 
   const activeMutation = isEditing ? updateFoodLog : addFoodLog;
 
+  // The star button only makes sense when we know the per-100g nutrition
+  // (an OFF product or a saved food) — a manual entry has no per100g at all,
+  // and saved_foods' four nutrient columns are all NOT NULL, so a partial
+  // per100g (e.g. OFF missing protein) can't be saved either.
+  const canSaveAsFood = canSaveToMyFoods(per100g);
+  const savedMatch = canSaveAsFood && per100g !== null ? findSavedFoodMatch(savedFoods ?? [], barcode, name, per100g) : null;
+  const alreadySaved = savedMatch !== null;
+
+  function handleSaveToMyFoods() {
+    if (!canSaveAsFood || per100g === null) {
+      return;
+    }
+    const { calories: c, protein: p, carbs: cb, fat: f } = per100g;
+    if (c === null || p === null || cb === null || f === null) {
+      return;
+    }
+    addSavedFood.mutate({
+      name: name.trim(),
+      brand,
+      barcode,
+      calories_per_100g: roundTo1(c),
+      protein_per_100g: roundTo1(p),
+      carbs_per_100g: roundTo1(cb),
+      fat_per_100g: roundTo1(f),
+      is_custom: false,
+    });
+  }
+
+  function handleRemoveFromMyFoods() {
+    if (savedMatch) {
+      deleteSavedFood.mutate(savedMatch.id);
+    }
+  }
+
+  // The star becomes a toggle: tapping it again while saved removes the
+  // record instead. Alert.alert is a no-op on web (see use-confirm-action.ts),
+  // so the second tap is gated by the same timed confirm as everywhere else,
+  // rather than a native-only dialog.
+  const { armed: removeArmed, press: pressStar } = useConfirmAction(handleRemoveFromMyFoods);
+
+  function handleStarPress() {
+    if (alreadySaved) {
+      pressStar();
+    } else {
+      handleSaveToMyFoods();
+    }
+  }
+
   function handleSubmit() {
     if (!isValid || calories === null || protein === null || carbs === null || fat === null) {
       return;
@@ -150,6 +206,32 @@ export default function AddFoodLogScreen() {
           autoCapitalize="sentences"
           error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
         />
+
+        {canSaveAsFood ? (
+          <Pressable
+            onPress={handleStarPress}
+            disabled={addSavedFood.isPending || deleteSavedFood.isPending}
+            style={({ pressed }) => pressed && styles.pressed}>
+            <ThemedView type={alreadySaved ? 'backgroundElement' : 'backgroundSelected'} style={styles.starRow}>
+              <SymbolView
+                name={{
+                  ios: alreadySaved ? 'star.fill' : 'star',
+                  android: alreadySaved ? 'star' : 'star_border',
+                  web: alreadySaved ? 'star' : 'star_border',
+                }}
+                size={16}
+                tintColor={theme.text}
+              />
+              <ThemedText type="small">
+                {alreadySaved
+                  ? removeArmed
+                    ? t('settings.confirm')
+                    : t('savedFoods.savedState')
+                  : t('savedFoods.addToMyFoods')}
+              </ThemedText>
+            </ThemedView>
+          </Pressable>
+        ) : null}
 
         <View style={styles.field}>
           <ThemedText type="small" themeColor="textSecondary">
@@ -239,6 +321,15 @@ const styles = StyleSheet.create({
   },
   field: {
     gap: Spacing.two,
+  },
+  starRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+    borderRadius: Spacing.two,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.two,
+    alignSelf: 'flex-start',
   },
   error: {
     color: '#E5484D',

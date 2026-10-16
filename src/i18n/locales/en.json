@@ -47,9 +47,9 @@
     "signOutConfirmTitle": "Sign out without saving your account?",
     "signOutConfirmMessage": "Your account is anonymous with no linked email. If you sign out now, all your progress, food and weight history will be lost forever.",
     "deleteAccountTitle": "Delete account",
-    "deleteAccountDescription": "Permanently deletes your account and all data — profile, food history, weight history. This action cannot be undone.",
+    "deleteAccountDescription": "Permanently deletes your account and all data — profile, food history, weight history, water history, and My foods. This action cannot be undone.",
     "deleteAccountConfirmTitle": "Delete account forever?",
-    "deleteAccountConfirmMessage": "This action cannot be undone. All your data — profile, food history, weight history — will be permanently deleted.",
+    "deleteAccountConfirmMessage": "This action cannot be undone. All your data — profile, food history, weight history, water history, and My foods — will be permanently deleted.",
     "language": "Language"
   },
   "common": {
@@ -132,7 +132,8 @@
     "deleteEntryTitle": "Delete entry?",
     "proteinShort": "P",
     "carbsShort": "C",
-    "fatShort": "F"
+    "fatShort": "F",
+    "copyFromPreviousDay": "Copy from previous day"
   },
   "progress": {
     "title": "Progress",
@@ -142,7 +143,21 @@
     "goal": "Goal",
     "remaining": "Remaining",
     "noWeightEntries": "No weight entries yet.",
-    "needMoreEntries": "Add one more entry to see the chart."
+    "needMoreEntries": "Add one more entry to see the chart.",
+    "period7": "7 days",
+    "period30": "30 days",
+    "period90": "90 days",
+    "period365": "1 year",
+    "tabWeight": "Weight",
+    "tabCalories": "Calories",
+    "tabMacros": "Macros",
+    "streakLabel": "Streak: {{count}}",
+    "analyticsUnavailable": "Analytics unavailable",
+    "noDataInPeriod": "No data for this period",
+    "averageCaloriesLabel": "Average on days with records",
+    "daysWithRecordsLabel": "Days with records: {{days}} of {{total}}",
+    "daysOnTargetLabel": "Days on target (±10%)",
+    "weightChangeLabel": "Weight change over period"
   },
   "foodSearch": {
     "productNameLabel": "Product name",
@@ -239,7 +254,8 @@
     "rejectedFood": "Couldn't save this food entry. Check the details and try again.",
     "rejectedWeight": "Couldn't save your weight. Check the details and try again.",
     "rejectedProfile": "Couldn't save your plan. Check the details and try again.",
-    "rejectedWater": "Couldn't save this water entry. Check the details and try again."
+    "rejectedWater": "Couldn't save this water entry. Check the details and try again.",
+    "rejectedSavedFood": "Couldn't save this food. Check the details and try again."
   },
   "water": {
     "title": "Water",
@@ -263,5 +279,25 @@
     "system": "System",
     "light": "Light",
     "dark": "Dark"
+  },
+  "savedFoods": {
+    "title": "My foods",
+    "createTitle": "Create your own food",
+    "editTitle": "Edit food",
+    "caloriesPer100gLabel": "Calories per 100 g",
+    "proteinPer100gLabel": "Protein per 100 g",
+    "carbsPer100gLabel": "Carbs per 100 g",
+    "fatPer100gLabel": "Fat per 100 g",
+    "caloriesError": "Enter a value between 0 and 2000",
+    "macroError": "Enter a value between 0 and 1000",
+    "emptyList": "You don't have any custom foods yet.",
+    "addToMyFoods": "Add to My foods",
+    "savedState": "Saved",
+    "editAction": "Edit",
+    "removeFromMyFoods": "Remove from My foods"
+  },
+  "recentFoods": {
+    "title": "Recent",
+    "emptyList": "No recent foods yet."
   }
 }

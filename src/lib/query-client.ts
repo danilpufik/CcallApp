@@ -4,6 +4,7 @@ import { MutationCache, QueryClient } from '@tanstack/react-query';
 
 import { registerFoodLogMutationDefaults } from '@/features/food-log/food-log-mutations';
 import { registerProfileMutationDefaults } from '@/features/profile/profile-mutations';
+import { registerSavedFoodMutationDefaults } from '@/features/saved-foods/saved-food-mutations';
 import { registerWaterMutationDefaults } from '@/features/water-log/water-log-mutations';
 import { registerWeightLogMutationDefaults } from '@/features/weight-log/weight-log-mutations';
 import { pushSyncNotice } from '@/features/sync/sync-notices';
@@ -26,6 +27,9 @@ const REJECTION_NOTICE_KEYS: Record<string, string> = {
   'profile-update': 'sync.rejectedProfile',
   'water-add': 'sync.rejectedWater',
   'water-delete': 'sync.rejectedWater',
+  'saved-food-add': 'sync.rejectedSavedFood',
+  'saved-food-update': 'sync.rejectedSavedFood',
+  'saved-food-delete': 'sync.rejectedSavedFood',
 };
 
 export const queryClient = new QueryClient({
@@ -70,6 +74,7 @@ registerFoodLogMutationDefaults(queryClient);
 registerWeightLogMutationDefaults(queryClient);
 registerProfileMutationDefaults(queryClient);
 registerWaterMutationDefaults(queryClient);
+registerSavedFoodMutationDefaults(queryClient);
 
 export const persister = createAsyncStoragePersister({
   storage: AsyncStorage,

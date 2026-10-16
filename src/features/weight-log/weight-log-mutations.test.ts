@@ -1,12 +1,22 @@
-import { applyWeightUpsert, buildWeightLogVariables, weightScopeId } from './weight-log-mutations';
+import { QueryClient } from '@tanstack/react-query';
+
+import { supabase } from '@/lib/supabase';
+
+import {
+  WEIGHT_LOG_KEY,
+  applyWeightUpsert,
+  buildWeightLogVariables,
+  registerWeightLogMutationDefaults,
+  weightScopeId,
+} from './weight-log-mutations';
 import type { WeightLog } from './use-weight-logs';
 
 // weight-log-mutations.ts also imports '@/lib/supabase' for
-// registerWeightLogMutationDefaults's mutationFn (not exercised by these
-// pure-function tests) — mocked (and hoisted above these imports by Jest's
-// babel transform regardless of this placement) so this test doesn't have
-// to load the real module's AsyncStorage/native import.
-jest.mock('@/lib/supabase', () => ({ supabase: {} }));
+// registerWeightLogMutationDefaults's mutationFn — mocked with an explicit
+// factory (and hoisted above these imports by Jest's babel transform
+// regardless of this placement) so this test doesn't have to load the real
+// module's AsyncStorage/native import.
+jest.mock('@/lib/supabase', () => ({ supabase: { from: jest.fn() } }));
 
 const EXISTING: WeightLog = {
   id: 'w1',
@@ -53,5 +63,28 @@ describe('buildWeightLogVariables', () => {
     jest.useFakeTimers().setSystemTime(new Date(2026, 0, 1, 23, 59, 0));
     expect(buildWeightLogVariables('u1', 70)).toEqual({ userId: 'u1', date: '2026-01-01', weightKg: 70 });
     jest.useRealTimers();
+  });
+});
+
+describe('optimistic update applies to every cached days-variant (item 4: not just 90)', () => {
+  it('updates a 7-day AND a 90-day cached ["weight-logs", userId, days] query simultaneously', async () => {
+    const upsertMock = jest.fn().mockResolvedValue({ error: null });
+    (supabase.from as jest.Mock).mockReturnValue({ upsert: upsertMock });
+
+    const client = new QueryClient({
+      defaultOptions: { queries: { gcTime: Infinity }, mutations: { networkMode: 'online', gcTime: Infinity } },
+    });
+    registerWeightLogMutationDefaults(client);
+    client.setQueryData(['weight-logs', 'u1', 7], [EXISTING]);
+    client.setQueryData(['weight-logs', 'u1', 90], [EXISTING]);
+
+    const mutation = client
+      .getMutationCache()
+      .build(client, { mutationKey: WEIGHT_LOG_KEY, scope: { id: weightScopeId('u1') } });
+    await mutation.execute({ userId: 'u1', date: '2026-01-02', weightKg: 71 });
+
+    const expected = [EXISTING, expect.objectContaining({ date: '2026-01-02', weight_kg: 71 })];
+    expect(client.getQueryData(['weight-logs', 'u1', 7])).toEqual(expected);
+    expect(client.getQueryData(['weight-logs', 'u1', 90])).toEqual(expected);
   });
 });

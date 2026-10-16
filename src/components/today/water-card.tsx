@@ -91,7 +91,10 @@ export function WaterCard({ date }: WaterCardProps) {
         {quickAmounts.map((amount) => (
           <Pressable
             key={amount.displayValue}
-            onPress={() => addWaterLog.mutate(amount.amountMl)}
+            onPress={() => {
+              setCustomError(null);
+              addWaterLog.mutate(amount.amountMl);
+            }}
             style={({ pressed }) => pressed && styles.pressed}>
             <ThemedView type="backgroundSelected" style={styles.quickButton}>
               <ThemedText type="small">
@@ -131,7 +134,10 @@ export function WaterCard({ date }: WaterCardProps) {
       </View>
 
       <Pressable
-        onPress={deleteLatest}
+        onPress={() => {
+          setCustomError(null);
+          deleteLatest();
+        }}
         disabled={(entries ?? []).length === 0}
         style={({ pressed }) => pressed && styles.pressed}>
         <ThemedView

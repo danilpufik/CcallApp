@@ -58,6 +58,8 @@ export default function BarcodeScannerScreen() {
         params: {
           date,
           name: product.name,
+          ...(product.brand ? { brand: product.brand } : {}),
+          barcode: product.barcode,
           ...(product.caloriesPer100g !== null ? { caloriesPer100g: String(product.caloriesPer100g) } : {}),
           ...(product.proteinPer100g !== null ? { proteinPer100g: String(product.proteinPer100g) } : {}),
           ...(product.carbsPer100g !== null ? { carbsPer100g: String(product.carbsPer100g) } : {}),

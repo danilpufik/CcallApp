@@ -1,4 +1,4 @@
-import { asString, parseNonNegativeInt, parseParamNumber, parseWeightKg } from './parsers';
+import { asString, parseNonNegativeDecimal1, parseNonNegativeInt, parseParamNumber, parseWeightKg } from './parsers';
 
 describe('parseWeightKg', () => {
   it('accepts an integer', () => {
@@ -77,6 +77,40 @@ describe('parseNonNegativeInt', () => {
     expect(parseNonNegativeInt(' 5')).toBeNull();
     expect(parseNonNegativeInt('5 ')).toBeNull();
     expect(parseNonNegativeInt('abc')).toBeNull();
+  });
+});
+
+describe('parseNonNegativeDecimal1', () => {
+  it('accepts an integer', () => {
+    expect(parseNonNegativeDecimal1('200')).toBe(200);
+  });
+
+  it('accepts zero (unlike parseWeightKg)', () => {
+    expect(parseNonNegativeDecimal1('0')).toBe(0);
+  });
+
+  it('accepts exactly one decimal digit, with a dot', () => {
+    expect(parseNonNegativeDecimal1('12.5')).toBe(12.5);
+  });
+
+  it('accepts a comma as the decimal separator', () => {
+    expect(parseNonNegativeDecimal1('12,5')).toBe(12.5);
+  });
+
+  it('rejects more than one decimal digit', () => {
+    expect(parseNonNegativeDecimal1('12.55')).toBeNull();
+  });
+
+  it('rejects a negative number', () => {
+    expect(parseNonNegativeDecimal1('-5')).toBeNull();
+  });
+
+  it('rejects an empty string', () => {
+    expect(parseNonNegativeDecimal1('')).toBeNull();
+  });
+
+  it('rejects non-numeric text', () => {
+    expect(parseNonNegativeDecimal1('abc')).toBeNull();
   });
 });
 

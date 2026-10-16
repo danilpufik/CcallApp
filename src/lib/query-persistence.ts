@@ -13,7 +13,15 @@ export const PERSIST_MAX_AGE = 1000 * 60 * 60 * 24 * 7; // 7 days
 // to invalidate caches written by an older build.
 export const PERSIST_BUSTER = 'v1';
 
-const PERSISTABLE_QUERY_KEYS = new Set(['food-logs', 'weight-logs', 'profile', 'water-logs']);
+const PERSISTABLE_QUERY_KEYS = new Set([
+  'food-logs',
+  'weight-logs',
+  'profile',
+  'water-logs',
+  'saved-foods',
+  'food-recents',
+  'daily-totals',
+]);
 
 export function shouldPersistQuery(query: Query): boolean {
   return query.state.status === 'success' && PERSISTABLE_QUERY_KEYS.has(query.queryKey[0] as string);

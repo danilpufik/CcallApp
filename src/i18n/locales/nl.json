@@ -47,9 +47,9 @@
     "signOutConfirmTitle": "Uitloggen zonder account op te slaan?",
     "signOutConfirmMessage": "Je account is anoniem en heeft geen gekoppeld e-mailadres. Als je nu uitlogt, raak je al je voortgang en je eet- en gewichtsgeschiedenis voorgoed kwijt.",
     "deleteAccountTitle": "Account verwijderen",
-    "deleteAccountDescription": "Verwijdert je account en alle gegevens permanent — profiel, eetgeschiedenis, gewichtsgeschiedenis. Deze actie kan niet ongedaan worden gemaakt.",
+    "deleteAccountDescription": "Verwijdert je account en alle gegevens permanent — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis en Mijn voeding. Deze actie kan niet ongedaan worden gemaakt.",
     "deleteAccountConfirmTitle": "Account voorgoed verwijderen?",
-    "deleteAccountConfirmMessage": "Deze actie kan niet ongedaan worden gemaakt. Al je gegevens — profiel, eetgeschiedenis, gewichtsgeschiedenis — worden permanent verwijderd.",
+    "deleteAccountConfirmMessage": "Deze actie kan niet ongedaan worden gemaakt. Al je gegevens — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis en Mijn voeding — worden permanent verwijderd.",
     "language": "Taal"
   },
   "common": {
@@ -132,7 +132,8 @@
     "deleteEntryTitle": "Item verwijderen?",
     "proteinShort": "E",
     "carbsShort": "K",
-    "fatShort": "V"
+    "fatShort": "V",
+    "copyFromPreviousDay": "Kopiëren van de vorige dag"
   },
   "progress": {
     "title": "Voortgang",
@@ -142,7 +143,21 @@
     "goal": "Doel",
     "remaining": "Resterend",
     "noWeightEntries": "Nog geen gewichtsgegevens.",
-    "needMoreEntries": "Voeg nog een meting toe om de grafiek te zien."
+    "needMoreEntries": "Voeg nog een meting toe om de grafiek te zien.",
+    "period7": "7 dagen",
+    "period30": "30 dagen",
+    "period90": "90 dagen",
+    "period365": "1 jaar",
+    "tabWeight": "Gewicht",
+    "tabCalories": "Calorieën",
+    "tabMacros": "Macro's",
+    "streakLabel": "Reeks: {{count}}",
+    "analyticsUnavailable": "Analyse niet beschikbaar",
+    "noDataInPeriod": "Geen gegevens voor deze periode",
+    "averageCaloriesLabel": "Gemiddelde op dagen met registraties",
+    "daysWithRecordsLabel": "Dagen met registraties: {{days}} van {{total}}",
+    "daysOnTargetLabel": "Dagen binnen doel (±10%)",
+    "weightChangeLabel": "Gewichtsverandering over de periode"
   },
   "foodSearch": {
     "productNameLabel": "Productnaam",
@@ -239,7 +254,8 @@
     "rejectedFood": "Deze maaltijd kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedWeight": "Je gewicht kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedProfile": "Je plan kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
-    "rejectedWater": "Deze waterregistratie kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
+    "rejectedWater": "Deze waterregistratie kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
+    "rejectedSavedFood": "Dit voedingsmiddel kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
   },
   "water": {
     "title": "Water",
@@ -263,5 +279,25 @@
     "system": "Systeem",
     "light": "Licht",
     "dark": "Donker"
+  },
+  "savedFoods": {
+    "title": "Mijn voeding",
+    "createTitle": "Maak je eigen voedingsmiddel",
+    "editTitle": "Voedingsmiddel bewerken",
+    "caloriesPer100gLabel": "Calorieën per 100 g",
+    "proteinPer100gLabel": "Eiwitten per 100 g",
+    "carbsPer100gLabel": "Koolhydraten per 100 g",
+    "fatPer100gLabel": "Vetten per 100 g",
+    "caloriesError": "Voer een waarde tussen 0 en 2000 in",
+    "macroError": "Voer een waarde tussen 0 en 1000 in",
+    "emptyList": "Je hebt nog geen eigen voedingsmiddelen.",
+    "addToMyFoods": "Toevoegen aan Mijn voeding",
+    "savedState": "Opgeslagen",
+    "editAction": "Bewerken",
+    "removeFromMyFoods": "Verwijderen uit Mijn voeding"
+  },
+  "recentFoods": {
+    "title": "Recent",
+    "emptyList": "Nog geen recente voedingsmiddelen."
   }
 }

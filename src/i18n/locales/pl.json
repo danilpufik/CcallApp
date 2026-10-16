@@ -47,9 +47,9 @@
     "signOutConfirmTitle": "Wylogować się bez zapisania konta?",
     "signOutConfirmMessage": "Twoje konto jest anonimowe i nie ma powiązanego emaila. Jeśli wylogujesz się teraz, cały postęp oraz historia posiłków i wagi zostaną utracone na zawsze.",
     "deleteAccountTitle": "Usuń konto",
-    "deleteAccountDescription": "Trwale usuwa konto i wszystkie dane — profil, historię posiłków, historię wagi. Tej czynności nie można cofnąć.",
+    "deleteAccountDescription": "Trwale usuwa konto i wszystkie dane — profil, historię posiłków, historię wagi, historię nawodnienia i Moje produkty. Tej czynności nie można cofnąć.",
     "deleteAccountConfirmTitle": "Usunąć konto na zawsze?",
-    "deleteAccountConfirmMessage": "Tej czynności nie można cofnąć. Wszystkie Twoje dane — profil, historia posiłków, historia wagi — zostaną trwale usunięte.",
+    "deleteAccountConfirmMessage": "Tej czynności nie można cofnąć. Wszystkie Twoje dane — profil, historia posiłków, historia wagi, historia nawodnienia i Moje produkty — zostaną trwale usunięte.",
     "language": "Język"
   },
   "common": {
@@ -132,7 +132,8 @@
     "deleteEntryTitle": "Usunąć wpis?",
     "proteinShort": "B",
     "carbsShort": "W",
-    "fatShort": "T"
+    "fatShort": "T",
+    "copyFromPreviousDay": "Skopiuj z poprzedniego dnia"
   },
   "progress": {
     "title": "Postęp",
@@ -142,7 +143,21 @@
     "goal": "Cel",
     "remaining": "Pozostało",
     "noWeightEntries": "Brak jeszcze wpisów wagi.",
-    "needMoreEntries": "Dodaj jeszcze jeden wpis, aby zobaczyć wykres."
+    "needMoreEntries": "Dodaj jeszcze jeden wpis, aby zobaczyć wykres.",
+    "period7": "7 dni",
+    "period30": "30 dni",
+    "period90": "90 dni",
+    "period365": "1 rok",
+    "tabWeight": "Waga",
+    "tabCalories": "Kalorie",
+    "tabMacros": "Makro",
+    "streakLabel": "Seria: {{count}}",
+    "analyticsUnavailable": "Analiza niedostępna",
+    "noDataInPeriod": "Brak danych dla tego okresu",
+    "averageCaloriesLabel": "Średnia w dniach z wpisami",
+    "daysWithRecordsLabel": "Dni z wpisami: {{days}} z {{total}}",
+    "daysOnTargetLabel": "Dni w normie (±10%)",
+    "weightChangeLabel": "Zmiana wagi w okresie"
   },
   "foodSearch": {
     "productNameLabel": "Nazwa produktu",
@@ -239,7 +254,8 @@
     "rejectedFood": "Nie udało się zapisać tego wpisu posiłku. Sprawdź dane i spróbuj ponownie.",
     "rejectedWeight": "Nie udało się zapisać Twojej wagi. Sprawdź dane i spróbuj ponownie.",
     "rejectedProfile": "Nie udało się zapisać Twojego planu. Sprawdź dane i spróbuj ponownie.",
-    "rejectedWater": "Nie udało się zapisać tego wpisu wody. Sprawdź dane i spróbuj ponownie."
+    "rejectedWater": "Nie udało się zapisać tego wpisu wody. Sprawdź dane i spróbuj ponownie.",
+    "rejectedSavedFood": "Nie udało się zapisać tego produktu. Sprawdź dane i spróbuj ponownie."
   },
   "water": {
     "title": "Woda",
@@ -263,5 +279,25 @@
     "system": "Systemowy",
     "light": "Jasny",
     "dark": "Ciemny"
+  },
+  "savedFoods": {
+    "title": "Moje produkty",
+    "createTitle": "Utwórz własny produkt",
+    "editTitle": "Edytuj produkt",
+    "caloriesPer100gLabel": "Kalorie na 100 g",
+    "proteinPer100gLabel": "Białko na 100 g",
+    "carbsPer100gLabel": "Węglowodany na 100 g",
+    "fatPer100gLabel": "Tłuszcz na 100 g",
+    "caloriesError": "Podaj wartość od 0 do 2000",
+    "macroError": "Podaj wartość od 0 do 1000",
+    "emptyList": "Nie masz jeszcze własnych produktów.",
+    "addToMyFoods": "Dodaj do Moje produkty",
+    "savedState": "Zapisano",
+    "editAction": "Edytuj",
+    "removeFromMyFoods": "Usuń z Moje produkty"
+  },
+  "recentFoods": {
+    "title": "Ostatnie",
+    "emptyList": "Jeszcze nie ma ostatnich produktów."
   }
 }

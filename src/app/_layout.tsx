@@ -67,6 +67,10 @@ function RootNavigator() {
               options={{ presentation: 'modal', headerShown: true, title: t('modals.addFood') }}
             />
             <Stack.Screen
+              name="custom-food"
+              options={{ presentation: 'modal', headerShown: true, title: t('savedFoods.createTitle') }}
+            />
+            <Stack.Screen
               name="settings"
               options={{ presentation: 'modal', headerShown: true, title: t('modals.settings') }}
             />

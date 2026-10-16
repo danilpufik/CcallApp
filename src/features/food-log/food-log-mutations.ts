@@ -50,6 +50,15 @@ function foodLogsQueryKey(userId: string, date: string) {
   return ['food-logs', userId, date] as const;
 }
 
+// Shared by all three onSettled handlers below: whenever food-logs for a day
+// are invalidated, the per-day totals behind the Progress screen's analytics
+// (useDailyTotals) are stale too. Not touched optimistically in onMutate —
+// only invalidated here, same as food-logs itself — since the RPC sums
+// server-side and there's no cheap way to patch it locally.
+function invalidateDailyTotals(client: QueryClient, userId: string): void {
+  client.invalidateQueries({ queryKey: ['daily-totals', userId], exact: false });
+}
+
 /**
  * Registers the mutationFn + optimistic-update callbacks for all three food
  * log mutations by mutationKey, so a mutation rebuilt by hydrate() after an
@@ -86,6 +95,7 @@ export function registerFoodLogMutationDefaults(client: QueryClient): void {
     onSettled: (_data, _error, vars: AddFoodLogVariables) => {
       if (isOnlyPendingMutationForScope(client, foodLogScopeId(vars.userId, vars.date))) {
         client.invalidateQueries({ queryKey: foodLogsQueryKey(vars.userId, vars.date) });
+        invalidateDailyTotals(client, vars.userId);
       }
     },
   });
@@ -108,6 +118,7 @@ export function registerFoodLogMutationDefaults(client: QueryClient): void {
     onSettled: (_data, _error, vars: UpdateFoodLogVariables) => {
       if (isOnlyPendingMutationForScope(client, foodLogScopeId(vars.userId, vars.date))) {
         client.invalidateQueries({ queryKey: foodLogsQueryKey(vars.userId, vars.date) });
+        invalidateDailyTotals(client, vars.userId);
       }
     },
   });
@@ -129,6 +140,7 @@ export function registerFoodLogMutationDefaults(client: QueryClient): void {
     onSettled: (_data, _error, vars: DeleteFoodLogVariables) => {
       if (isOnlyPendingMutationForScope(client, foodLogScopeId(vars.userId, vars.date))) {
         client.invalidateQueries({ queryKey: foodLogsQueryKey(vars.userId, vars.date) });
+        invalidateDailyTotals(client, vars.userId);
       }
     },
   });

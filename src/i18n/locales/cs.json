@@ -47,9 +47,9 @@
     "signOutConfirmTitle": "Odhlásit se bez uložení účtu?",
     "signOutConfirmMessage": "Váš účet je anonymní a nemá propojený e-mail. Pokud se nyní odhlásíte, veškerý váš pokrok a historie jídel a váhy budou navždy ztraceny.",
     "deleteAccountTitle": "Smazat účet",
-    "deleteAccountDescription": "Trvale smaže váš účet a všechna data — profil, historii jídel, historii váhy. Tuto akci nelze vrátit zpět.",
+    "deleteAccountDescription": "Trvale smaže váš účet a všechna data — profil, historii jídel, historii váhy, historii pití vody a Moje potraviny. Tuto akci nelze vrátit zpět.",
     "deleteAccountConfirmTitle": "Smazat účet navždy?",
-    "deleteAccountConfirmMessage": "Tuto akci nelze vrátit zpět. Všechna vaše data — profil, historie jídel, historie váhy — budou trvale smazána.",
+    "deleteAccountConfirmMessage": "Tuto akci nelze vrátit zpět. Všechna vaše data — profil, historie jídel, historie váhy, historie pití vody a Moje potraviny — budou trvale smazána.",
     "language": "Jazyk"
   },
   "common": {
@@ -132,7 +132,8 @@
     "deleteEntryTitle": "Smazat záznam?",
     "proteinShort": "B",
     "carbsShort": "S",
-    "fatShort": "T"
+    "fatShort": "T",
+    "copyFromPreviousDay": "Zkopírovat z předchozího dne"
   },
   "progress": {
     "title": "Pokrok",
@@ -142,7 +143,21 @@
     "goal": "Cíl",
     "remaining": "Zbývá",
     "noWeightEntries": "Zatím žádné záznamy váhy.",
-    "needMoreEntries": "Přidejte ještě jeden záznam, abyste viděli graf."
+    "needMoreEntries": "Přidejte ještě jeden záznam, abyste viděli graf.",
+    "period7": "7 dní",
+    "period30": "30 dní",
+    "period90": "90 dní",
+    "period365": "1 rok",
+    "tabWeight": "Váha",
+    "tabCalories": "Kalorie",
+    "tabMacros": "Makra",
+    "streakLabel": "Řada: {{count}}",
+    "analyticsUnavailable": "Analýza není dostupná",
+    "noDataInPeriod": "Žádná data za toto období",
+    "averageCaloriesLabel": "Průměr ve dnech se záznamy",
+    "daysWithRecordsLabel": "Dny se záznamy: {{days}} z {{total}}",
+    "daysOnTargetLabel": "Dny v normě (±10 %)",
+    "weightChangeLabel": "Změna váhy za období"
   },
   "foodSearch": {
     "productNameLabel": "Název produktu",
@@ -239,7 +254,8 @@
     "rejectedFood": "Tento záznam jídla se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedWeight": "Vaši váhu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedProfile": "Váš plán se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
-    "rejectedWater": "Tento záznam vody se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
+    "rejectedWater": "Tento záznam vody se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
+    "rejectedSavedFood": "Tuto potravinu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
   },
   "water": {
     "title": "Voda",
@@ -263,5 +279,25 @@
     "system": "Systémový",
     "light": "Světlý",
     "dark": "Tmavý"
+  },
+  "savedFoods": {
+    "title": "Moje potraviny",
+    "createTitle": "Vytvořit vlastní potravinu",
+    "editTitle": "Upravit potravinu",
+    "caloriesPer100gLabel": "Kalorie na 100 g",
+    "proteinPer100gLabel": "Bílkoviny na 100 g",
+    "carbsPer100gLabel": "Sacharidy na 100 g",
+    "fatPer100gLabel": "Tuky na 100 g",
+    "caloriesError": "Zadejte hodnotu od 0 do 2000",
+    "macroError": "Zadejte hodnotu od 0 do 1000",
+    "emptyList": "Zatím nemáte žádné vlastní potraviny.",
+    "addToMyFoods": "Přidat do Moje potraviny",
+    "savedState": "Uloženo",
+    "editAction": "Upravit",
+    "removeFromMyFoods": "Odstranit z Moje potraviny"
+  },
+  "recentFoods": {
+    "title": "Nedávné",
+    "emptyList": "Zatím žádné nedávné potraviny."
   }
 }

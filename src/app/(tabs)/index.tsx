@@ -10,13 +10,16 @@ import { ProgressBar } from '@/components/today/progress-bar';
 import { WaterCard } from '@/components/today/water-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { BottomTabInset, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
+import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import type { FoodLog, MealType } from '@/features/food-log/use-today-food-logs';
 import { useFoodLogs } from '@/features/food-log/use-today-food-logs';
 import { useProfile } from '@/features/profile/use-profile';
 import { useTheme } from '@/hooks/use-theme';
 import { addDays, formatDisplayDate, getLocalDateString } from '@/lib/date';
+
+const COPY_FROM_PREVIOUS_DAY_LIMIT = 50;
 
 export default function TodayScreen() {
   const { t } = useTranslation();
@@ -29,8 +32,14 @@ export default function TodayScreen() {
     isLoading: entriesLoading,
     error: entriesError,
     fetchStatus: entriesFetchStatus,
+    addFoodLog,
     deleteFoodLog,
   } = useFoodLogs(selectedDate);
+  const previousDate = addDays(selectedDate, -1);
+  // Read-only: only .data is used, to check whether the previous day has
+  // anything to offer "Copy from previous day" — never mutated through this.
+  const { data: previousDayEntries } = useFoodLogs(previousDate);
+  const [isCopying, setIsCopying] = useState(false);
   const mealSections = useMemo(() => getMealTypeOptions(t), [t]);
 
   const isToday = selectedDate === getLocalDateString();
@@ -61,6 +70,22 @@ export default function TodayScreen() {
     entriesByMeal.set(entry.meal_type, list);
   }
   const hasEntries = (entries ?? []).length > 0;
+  const canCopyFromPreviousDay = !hasEntries && (previousDayEntries ?? []).length > 0;
+
+  function handleCopyFromPreviousDay() {
+    // The button disappears on its own once the first optimistic entry
+    // lands (hasEntries flips true, see canCopyFromPreviousDay above) — this
+    // flag only guards the brief synchronous window before that re-render.
+    if (isCopying) {
+      return;
+    }
+    setIsCopying(true);
+    const newEntries = mapEntriesForCopy(previousDayEntries ?? [], COPY_FROM_PREVIOUS_DAY_LIMIT);
+    for (const entry of newEntries) {
+      addFoodLog.mutate(entry);
+    }
+    setIsCopying(false);
+  }
 
   return (
     <ThemedView style={styles.container}>
@@ -150,9 +175,21 @@ export default function TodayScreen() {
                     </View>
                   ))
               ) : (
-                <ThemedText type="small" themeColor="textSecondary" style={styles.emptyText}>
-                  {isToday ? t('today.emptyToday') : t('today.emptyOtherDay')} {t('today.addFoodHint')}
-                </ThemedText>
+                <View style={styles.emptyState}>
+                  <ThemedText type="small" themeColor="textSecondary" style={styles.emptyText}>
+                    {isToday ? t('today.emptyToday') : t('today.emptyOtherDay')} {t('today.addFoodHint')}
+                  </ThemedText>
+                  {canCopyFromPreviousDay ? (
+                    <Pressable
+                      onPress={handleCopyFromPreviousDay}
+                      disabled={isCopying}
+                      style={({ pressed }) => pressed && styles.pressed}>
+                      <ThemedView type="backgroundElement" style={styles.copyButton}>
+                        <ThemedText type="smallBold">{t('today.copyFromPreviousDay')}</ThemedText>
+                      </ThemedView>
+                    </Pressable>
+                  ) : null}
+                </View>
               )}
             </View>
           </ScrollView>
@@ -184,7 +221,7 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
   },
   header: {
-    paddingTop: Spacing.three,
+    paddingTop: Spacing.three + TopTabInset,
   },
   title: {
     fontSize: 32,
@@ -214,9 +251,18 @@ const styles = StyleSheet.create({
   mealSection: {
     gap: Spacing.two,
   },
+  emptyState: {
+    gap: Spacing.three,
+    alignItems: 'center',
+    paddingVertical: Spacing.five,
+  },
   emptyText: {
     textAlign: 'center',
-    paddingVertical: Spacing.five,
+  },
+  copyButton: {
+    paddingHorizontal: Spacing.four,
+    paddingVertical: Spacing.three,
+    borderRadius: Spacing.three,
   },
   error: {
     color: '#E5484D',

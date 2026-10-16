@@ -47,9 +47,9 @@
     "signOutConfirmTitle": "Se déconnecter sans enregistrer le compte ?",
     "signOutConfirmMessage": "Votre compte est anonyme et n'a pas d'email associé. Si vous vous déconnectez maintenant, toute votre progression ainsi que votre historique d'aliments et de poids seront définitivement perdus.",
     "deleteAccountTitle": "Supprimer le compte",
-    "deleteAccountDescription": "Supprime définitivement votre compte et toutes les données — profil, historique alimentaire, historique de poids. Cette action est irréversible.",
+    "deleteAccountDescription": "Supprime définitivement votre compte et toutes les données — profil, historique alimentaire, historique de poids, historique d'eau et Mes aliments. Cette action est irréversible.",
     "deleteAccountConfirmTitle": "Supprimer le compte définitivement ?",
-    "deleteAccountConfirmMessage": "Cette action est irréversible. Toutes vos données — profil, historique alimentaire, historique de poids — seront définitivement supprimées.",
+    "deleteAccountConfirmMessage": "Cette action est irréversible. Toutes vos données — profil, historique alimentaire, historique de poids, historique d'eau et Mes aliments — seront définitivement supprimées.",
     "language": "Langue"
   },
   "common": {
@@ -132,7 +132,8 @@
     "deleteEntryTitle": "Supprimer l'entrée ?",
     "proteinShort": "P",
     "carbsShort": "G",
-    "fatShort": "L"
+    "fatShort": "L",
+    "copyFromPreviousDay": "Copier le jour précédent"
   },
   "progress": {
     "title": "Progrès",
@@ -142,7 +143,21 @@
     "goal": "Objectif",
     "remaining": "Restant",
     "noWeightEntries": "Aucun relevé de poids pour le moment.",
-    "needMoreEntries": "Ajoutez un relevé supplémentaire pour voir le graphique."
+    "needMoreEntries": "Ajoutez un relevé supplémentaire pour voir le graphique.",
+    "period7": "7 jours",
+    "period30": "30 jours",
+    "period90": "90 jours",
+    "period365": "1 an",
+    "tabWeight": "Poids",
+    "tabCalories": "Calories",
+    "tabMacros": "Macros",
+    "streakLabel": "Série : {{count}}",
+    "analyticsUnavailable": "Analyse indisponible",
+    "noDataInPeriod": "Aucune donnée pour cette période",
+    "averageCaloriesLabel": "Moyenne sur les jours avec des entrées",
+    "daysWithRecordsLabel": "Jours avec des entrées : {{days}} sur {{total}}",
+    "daysOnTargetLabel": "Jours dans l'objectif (±10 %)",
+    "weightChangeLabel": "Variation de poids sur la période"
   },
   "foodSearch": {
     "productNameLabel": "Nom du produit",
@@ -239,7 +254,8 @@
     "rejectedFood": "Impossible d'enregistrer cet aliment. Vérifiez les informations et réessayez.",
     "rejectedWeight": "Impossible d'enregistrer votre poids. Vérifiez les informations et réessayez.",
     "rejectedProfile": "Impossible d'enregistrer votre plan. Vérifiez les informations et réessayez.",
-    "rejectedWater": "Impossible d'enregistrer cette entrée d'eau. Vérifiez les informations et réessayez."
+    "rejectedWater": "Impossible d'enregistrer cette entrée d'eau. Vérifiez les informations et réessayez.",
+    "rejectedSavedFood": "Impossible d'enregistrer cet aliment. Vérifiez les informations et réessayez."
   },
   "water": {
     "title": "Eau",
@@ -263,5 +279,25 @@
     "system": "Système",
     "light": "Clair",
     "dark": "Sombre"
+  },
+  "savedFoods": {
+    "title": "Mes aliments",
+    "createTitle": "Créer votre propre aliment",
+    "editTitle": "Modifier l'aliment",
+    "caloriesPer100gLabel": "Calories pour 100 g",
+    "proteinPer100gLabel": "Protéines pour 100 g",
+    "carbsPer100gLabel": "Glucides pour 100 g",
+    "fatPer100gLabel": "Lipides pour 100 g",
+    "caloriesError": "Indiquez une valeur entre 0 et 2000",
+    "macroError": "Indiquez une valeur entre 0 et 1000",
+    "emptyList": "Vous n'avez pas encore d'aliments personnalisés.",
+    "addToMyFoods": "Ajouter à Mes aliments",
+    "savedState": "Enregistré",
+    "editAction": "Modifier",
+    "removeFromMyFoods": "Retirer de Mes aliments"
+  },
+  "recentFoods": {
+    "title": "Récents",
+    "emptyList": "Aucun aliment récent pour le moment."
   }
 }

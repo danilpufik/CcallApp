@@ -403,7 +403,12 @@ describe('g) onSettled only invalidates once nothing else for that resource is s
     pendingResolvers[1]!();
     await secondExec;
 
-    expect(invalidateSpy).toHaveBeenCalledTimes(1);
+    // Two invalidations per settle: food-logs itself, and daily-totals
+    // (the Progress screen's analytics — see invalidateDailyTotals in
+    // food-log-mutations.ts), each exactly once, not duplicated by the
+    // sibling mutation that was still in flight a moment ago.
+    expect(invalidateSpy).toHaveBeenCalledTimes(2);
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['food-logs', USER_ID, DATE] });
+    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['daily-totals', USER_ID], exact: false });
   });
 });
