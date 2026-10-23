@@ -256,7 +256,8 @@
     "rejectedProfile": "Não foi possível guardar o seu plano. Verifique os dados e tente novamente.",
     "rejectedWater": "Não foi possível guardar este registo de água. Verifique os dados e tente novamente.",
     "rejectedSavedFood": "Não foi possível guardar este alimento. Verifique os dados e tente novamente.",
-    "rejectedRecipe": "Não foi possível guardar a receita. Verifica os dados e tenta novamente."
+    "rejectedRecipe": "Não foi possível guardar a receita. Verifica os dados e tenta novamente.",
+    "rejectedPlanEntry": "Não foi possível guardar o registo do plano. Verifica os dados e tenta novamente."
   },
   "water": {
     "title": "Água",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Adicionar",
     "ingredientIncompleteData": "Dados nutricionais insuficientes para este produto.",
     "removeIngredientAction": "Remover ingrediente"
+  },
+  "mealPlan": {
+    "title": "Plano de refeições",
+    "weekPlanButton": "Plano da semana",
+    "thisWeekButton": "Esta semana",
+    "dayCaloriesSummary": "Planeado: {{planned}} kcal / meta {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Planeado: {{planned}} kcal",
+    "addEntryButton": "+ Adicionar",
+    "pickRecipeTitle": "Escolhe uma receita",
+    "addToPlanButton": "Adicionar ao plano",
+    "recipeUnavailable": "Receita não disponível",
+    "servingsShort": "porç."
   }
 }

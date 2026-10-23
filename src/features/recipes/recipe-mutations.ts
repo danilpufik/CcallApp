@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 
+import type { MealPlanEntry } from '@/features/meal-plan/plan-types';
 import { isOnlyPendingMutationForScope, mutationRetryDelay, shouldRetryMutation } from '@/lib/mutation-sync';
 import { supabase } from '@/lib/supabase';
 
@@ -119,10 +120,24 @@ export function registerRecipeMutationDefaults(client: QueryClient): void {
       const queryKey = recipesQueryKey(vars.userId);
       await client.cancelQueries({ queryKey });
       client.setQueryData<Recipe[]>(queryKey, (old) => applyRecipeDelete(old ?? [], vars.id));
+      // The server cascades this delete onto meal_plan_entries (on delete
+      // cascade), but any already-cached week would otherwise keep showing
+      // a "ghost" entry pointing at a recipe that no longer exists until
+      // that week's query happens to be invalidated on its own. Purge it
+      // from every cached week right away — a prefix match over
+      // ['meal-plan', userId] (no weekStart) finds all of them, regardless
+      // of which weeks are currently loaded.
+      client.getQueryCache().findAll({ queryKey: ['meal-plan', vars.userId] }).forEach((query) => {
+        client.setQueryData<MealPlanEntry[]>(
+          query.queryKey as readonly unknown[],
+          (old) => old?.filter((entry) => entry.recipe_id !== vars.id)
+        );
+      });
     },
     onSettled: (_data, _error, vars: DeleteRecipeVariables) => {
       if (isOnlyPendingMutationForScope(client, recipeScopeId(vars.userId))) {
         client.invalidateQueries({ queryKey: recipesQueryKey(vars.userId) });
+        client.invalidateQueries({ queryKey: ['meal-plan', vars.userId] });
       }
     },
   });

@@ -22,6 +22,7 @@ const PERSISTABLE_QUERY_KEYS = new Set([
   'food-recents',
   'daily-totals',
   'recipes',
+  'meal-plan',
 ]);
 
 export function shouldPersistQuery(query: Query): boolean {

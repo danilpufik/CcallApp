@@ -256,7 +256,8 @@
     "rejectedProfile": "Je plan kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedWater": "Deze waterregistratie kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedSavedFood": "Dit voedingsmiddel kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
-    "rejectedRecipe": "Recept kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
+    "rejectedRecipe": "Recept kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
+    "rejectedPlanEntry": "Planitem kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
   },
   "water": {
     "title": "Water",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Toevoegen",
     "ingredientIncompleteData": "Onvoldoende voedingswaarde-gegevens voor dit product.",
     "removeIngredientAction": "Ingrediënt verwijderen"
+  },
+  "mealPlan": {
+    "title": "Maaltijdplan",
+    "weekPlanButton": "Weekplan",
+    "thisWeekButton": "Deze week",
+    "dayCaloriesSummary": "Gepland: {{planned}} kcal / doel {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Gepland: {{planned}} kcal",
+    "addEntryButton": "+ Toevoegen",
+    "pickRecipeTitle": "Kies een recept",
+    "addToPlanButton": "Toevoegen aan plan",
+    "recipeUnavailable": "Recept niet beschikbaar",
+    "servingsShort": "port."
   }
 }

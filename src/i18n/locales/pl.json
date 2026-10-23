@@ -256,7 +256,8 @@
     "rejectedProfile": "Nie udało się zapisać Twojego planu. Sprawdź dane i spróbuj ponownie.",
     "rejectedWater": "Nie udało się zapisać tego wpisu wody. Sprawdź dane i spróbuj ponownie.",
     "rejectedSavedFood": "Nie udało się zapisać tego produktu. Sprawdź dane i spróbuj ponownie.",
-    "rejectedRecipe": "Nie udało się zapisać przepisu. Sprawdź dane i spróbuj ponownie."
+    "rejectedRecipe": "Nie udało się zapisać przepisu. Sprawdź dane i spróbuj ponownie.",
+    "rejectedPlanEntry": "Nie udało się zapisać wpisu planu. Sprawdź dane i spróbuj ponownie."
   },
   "water": {
     "title": "Woda",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Dodaj",
     "ingredientIncompleteData": "Niewystarczające dane o wartościach odżywczych dla tego produktu.",
     "removeIngredientAction": "Usuń składnik"
+  },
+  "mealPlan": {
+    "title": "Plan posiłków",
+    "weekPlanButton": "Plan tygodnia",
+    "thisWeekButton": "Ten tydzień",
+    "dayCaloriesSummary": "Zaplanowano: {{planned}} kcal / cel {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Zaplanowano: {{planned}} kcal",
+    "addEntryButton": "+ Dodaj",
+    "pickRecipeTitle": "Wybierz przepis",
+    "addToPlanButton": "Dodaj do planu",
+    "recipeUnavailable": "Przepis niedostępny",
+    "servingsShort": "porcj."
   }
 }

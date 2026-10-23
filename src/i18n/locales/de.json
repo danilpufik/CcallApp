@@ -256,7 +256,8 @@
     "rejectedProfile": "Dein Plan konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
     "rejectedWater": "Dieser Wassereintrag konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
     "rejectedSavedFood": "Dieses Lebensmittel konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
-    "rejectedRecipe": "Rezept konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut."
+    "rejectedRecipe": "Rezept konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut.",
+    "rejectedPlanEntry": "Planeintrag konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut."
   },
   "water": {
     "title": "Wasser",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Hinzufügen",
     "ingredientIncompleteData": "Nicht genug Nährwertdaten für dieses Produkt.",
     "removeIngredientAction": "Zutat entfernen"
+  },
+  "mealPlan": {
+    "title": "Essensplan",
+    "weekPlanButton": "Wochenplan",
+    "thisWeekButton": "Diese Woche",
+    "dayCaloriesSummary": "Geplant: {{planned}} kcal / Ziel {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Geplant: {{planned}} kcal",
+    "addEntryButton": "+ Hinzufügen",
+    "pickRecipeTitle": "Rezept auswählen",
+    "addToPlanButton": "Zum Plan hinzufügen",
+    "recipeUnavailable": "Rezept nicht verfügbar",
+    "servingsShort": "Port."
   }
 }

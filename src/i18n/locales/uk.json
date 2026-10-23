@@ -256,7 +256,8 @@
     "rejectedProfile": "Не вдалося зберегти план. Перевірте дані й спробуйте ще раз.",
     "rejectedWater": "Не вдалося зберегти запис води. Перевірте дані й спробуйте ще раз.",
     "rejectedSavedFood": "Не вдалося зберегти продукт. Перевірте дані й спробуйте ще раз.",
-    "rejectedRecipe": "Не вдалося зберегти рецепт. Перевірте дані й спробуйте ще раз."
+    "rejectedRecipe": "Не вдалося зберегти рецепт. Перевірте дані й спробуйте ще раз.",
+    "rejectedPlanEntry": "Не вдалося зберегти запис плану. Перевірте дані й спробуйте ще раз."
   },
   "water": {
     "title": "Вода",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Додати",
     "ingredientIncompleteData": "Недостатньо даних про КБЖВ для цього продукту.",
     "removeIngredientAction": "Видалити інгредієнт"
+  },
+  "mealPlan": {
+    "title": "План харчування",
+    "weekPlanButton": "План тижня",
+    "thisWeekButton": "Цей тиждень",
+    "dayCaloriesSummary": "Заплановано: {{planned}} ккал / ціль {{target}} ккал",
+    "dayCaloriesSummaryNoTarget": "Заплановано: {{planned}} ккал",
+    "addEntryButton": "+ Додати",
+    "pickRecipeTitle": "Оберіть рецепт",
+    "addToPlanButton": "Додати в план",
+    "recipeUnavailable": "Рецепт недоступний",
+    "servingsShort": "порц."
   }
 }

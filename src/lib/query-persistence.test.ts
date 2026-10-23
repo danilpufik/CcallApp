@@ -16,6 +16,7 @@ describe('shouldPersistQuery', () => {
     ['food-recents', 'a-user'],
     ['daily-totals', 'a-user', 90],
     ['recipes', 'a-user'],
+    ['meal-plan', 'a-user', '2026-01-05'],
   ])('persists a successful %s query', (...queryKey) => {
     expect(shouldPersistQuery(fakeQuery(queryKey, 'success'))).toBe(true);
   });

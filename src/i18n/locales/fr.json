@@ -256,7 +256,8 @@
     "rejectedProfile": "Impossible d'enregistrer votre plan. Vérifiez les informations et réessayez.",
     "rejectedWater": "Impossible d'enregistrer cette entrée d'eau. Vérifiez les informations et réessayez.",
     "rejectedSavedFood": "Impossible d'enregistrer cet aliment. Vérifiez les informations et réessayez.",
-    "rejectedRecipe": "Impossible d'enregistrer la recette. Vérifiez les données et réessayez."
+    "rejectedRecipe": "Impossible d'enregistrer la recette. Vérifiez les données et réessayez.",
+    "rejectedPlanEntry": "Impossible d'enregistrer l'entrée du plan. Vérifiez les données et réessayez."
   },
   "water": {
     "title": "Eau",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Ajouter",
     "ingredientIncompleteData": "Données nutritionnelles insuffisantes pour ce produit.",
     "removeIngredientAction": "Supprimer l'ingrédient"
+  },
+  "mealPlan": {
+    "title": "Plan de repas",
+    "weekPlanButton": "Plan de la semaine",
+    "thisWeekButton": "Cette semaine",
+    "dayCaloriesSummary": "Prévu : {{planned}} kcal / objectif {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Prévu : {{planned}} kcal",
+    "addEntryButton": "+ Ajouter",
+    "pickRecipeTitle": "Choisir une recette",
+    "addToPlanButton": "Ajouter au plan",
+    "recipeUnavailable": "Recette indisponible",
+    "servingsShort": "part."
   }
 }

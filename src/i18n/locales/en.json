@@ -256,7 +256,8 @@
     "rejectedProfile": "Couldn't save your plan. Check the details and try again.",
     "rejectedWater": "Couldn't save this water entry. Check the details and try again.",
     "rejectedSavedFood": "Couldn't save this food. Check the details and try again.",
-    "rejectedRecipe": "Couldn't save the recipe. Check the data and try again."
+    "rejectedRecipe": "Couldn't save the recipe. Check the data and try again.",
+    "rejectedPlanEntry": "Couldn't save the plan entry. Check the data and try again."
   },
   "water": {
     "title": "Water",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Add",
     "ingredientIncompleteData": "Not enough nutrition data for this product.",
     "removeIngredientAction": "Remove ingredient"
+  },
+  "mealPlan": {
+    "title": "Meal plan",
+    "weekPlanButton": "Week plan",
+    "thisWeekButton": "This week",
+    "dayCaloriesSummary": "Planned: {{planned}} kcal / goal {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Planned: {{planned}} kcal",
+    "addEntryButton": "+ Add",
+    "pickRecipeTitle": "Choose a recipe",
+    "addToPlanButton": "Add to plan",
+    "recipeUnavailable": "Recipe unavailable",
+    "servingsShort": "srv"
   }
 }

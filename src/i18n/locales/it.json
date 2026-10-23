@@ -256,7 +256,8 @@
     "rejectedProfile": "Impossibile salvare il tuo piano. Controlla i dati e riprova.",
     "rejectedWater": "Impossibile salvare questa voce di acqua. Controlla i dati e riprova.",
     "rejectedSavedFood": "Impossibile salvare questo alimento. Controlla i dati e riprova.",
-    "rejectedRecipe": "Impossibile salvare la ricetta. Controlla i dati e riprova."
+    "rejectedRecipe": "Impossibile salvare la ricetta. Controlla i dati e riprova.",
+    "rejectedPlanEntry": "Impossibile salvare la voce del piano. Controlla i dati e riprova."
   },
   "water": {
     "title": "Acqua",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Aggiungi",
     "ingredientIncompleteData": "Dati nutrizionali insufficienti per questo prodotto.",
     "removeIngredientAction": "Rimuovi ingrediente"
+  },
+  "mealPlan": {
+    "title": "Piano alimentare",
+    "weekPlanButton": "Piano settimanale",
+    "thisWeekButton": "Questa settimana",
+    "dayCaloriesSummary": "Pianificato: {{planned}} kcal / obiettivo {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Pianificato: {{planned}} kcal",
+    "addEntryButton": "+ Aggiungi",
+    "pickRecipeTitle": "Scegli una ricetta",
+    "addToPlanButton": "Aggiungi al piano",
+    "recipeUnavailable": "Ricetta non disponibile",
+    "servingsShort": "porz."
   }
 }

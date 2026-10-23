@@ -256,7 +256,8 @@
     "rejectedProfile": "Váš plán se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedWater": "Tento záznam vody se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedSavedFood": "Tuto potravinu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
-    "rejectedRecipe": "Recept se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
+    "rejectedRecipe": "Recept se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
+    "rejectedPlanEntry": "Záznam plánu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
   },
   "water": {
     "title": "Voda",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Přidat",
     "ingredientIncompleteData": "Nedostatek nutričních údajů pro tento produkt.",
     "removeIngredientAction": "Odstranit ingredienci"
+  },
+  "mealPlan": {
+    "title": "Plán jídel",
+    "weekPlanButton": "Plán týdne",
+    "thisWeekButton": "Tento týden",
+    "dayCaloriesSummary": "Naplánováno: {{planned}} kcal / cíl {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Naplánováno: {{planned}} kcal",
+    "addEntryButton": "+ Přidat",
+    "pickRecipeTitle": "Vyberte recept",
+    "addToPlanButton": "Přidat do plánu",
+    "recipeUnavailable": "Recept není k dispozici",
+    "servingsShort": "porc."
   }
 }

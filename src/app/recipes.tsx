@@ -31,11 +31,20 @@ export default function RecipesScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('recipes.title') }} />
       <View style={styles.content}>
-        <Pressable onPress={goToCreate} style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView type="backgroundSelected" style={styles.createButton}>
-            <ThemedText type="smallBold">{t('recipes.createButton')}</ThemedText>
-          </ThemedView>
-        </Pressable>
+        <View style={styles.headerButtons}>
+          <Pressable onPress={goToCreate} style={({ pressed }) => [styles.headerButton, pressed && styles.pressed]}>
+            <ThemedView type="backgroundSelected" style={styles.createButton}>
+              <ThemedText type="smallBold">{t('recipes.createButton')}</ThemedText>
+            </ThemedView>
+          </Pressable>
+          <Pressable
+            onPress={() => router.push('/meal-plan')}
+            style={({ pressed }) => [styles.headerButton, pressed && styles.pressed]}>
+            <ThemedView type="backgroundElement" style={styles.createButton}>
+              <ThemedText type="smallBold">{t('mealPlan.weekPlanButton')}</ThemedText>
+            </ThemedView>
+          </Pressable>
+        </View>
 
         {isPending && fetchStatus === 'paused' ? (
           // Offline with nothing cached: the query is paused, not loading —
@@ -77,6 +86,13 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: Spacing.four,
     gap: Spacing.three,
+  },
+  headerButtons: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+  },
+  headerButton: {
+    flex: 1,
   },
   createButton: {
     borderRadius: Spacing.two,

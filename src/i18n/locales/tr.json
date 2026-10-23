@@ -256,7 +256,8 @@
     "rejectedProfile": "Planınız kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
     "rejectedWater": "Bu su kaydı kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
     "rejectedSavedFood": "Bu yiyecek kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
-    "rejectedRecipe": "Tarif kaydedilemedi. Verileri kontrol edip tekrar deneyin."
+    "rejectedRecipe": "Tarif kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
+    "rejectedPlanEntry": "Plan kaydı kaydedilemedi. Verileri kontrol edip tekrar deneyin."
   },
   "water": {
     "title": "Su",
@@ -394,5 +395,17 @@
     "saveIngredientButton": "Ekle",
     "ingredientIncompleteData": "Bu ürün için yeterli besin verisi yok.",
     "removeIngredientAction": "Malzemeyi kaldır"
+  },
+  "mealPlan": {
+    "title": "Yemek planı",
+    "weekPlanButton": "Haftalık plan",
+    "thisWeekButton": "Bu hafta",
+    "dayCaloriesSummary": "Planlanan: {{planned}} kcal / hedef {{target}} kcal",
+    "dayCaloriesSummaryNoTarget": "Planlanan: {{planned}} kcal",
+    "addEntryButton": "+ Ekle",
+    "pickRecipeTitle": "Bir tarif seçin",
+    "addToPlanButton": "Plana ekle",
+    "recipeUnavailable": "Tarif kullanılamıyor",
+    "servingsShort": "porsiyon"
   }
 }

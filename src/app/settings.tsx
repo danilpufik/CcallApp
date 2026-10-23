@@ -618,6 +618,17 @@ export default function SettingsScreen() {
           </ThemedView>
         </Pressable>
 
+        <Pressable
+          onPress={() => router.push('/meal-plan')}
+          style={({ pressed }) => [styles.remindersLinkWrapper, pressed && styles.pressed]}>
+          <ThemedView type="backgroundElement" style={styles.remindersLinkRow}>
+            <ThemedText type="smallBold">{t('mealPlan.title')}</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              →
+            </ThemedText>
+          </ThemedView>
+        </Pressable>
+
         <Pressable onPress={handleSignOutPress} style={({ pressed }) => [styles.signOutWrapper, pressed && styles.pressed]}>
           <ThemedView type="backgroundElement" style={styles.button}>
             <ThemedText type="smallBold">{t('settings.signOut')}</ThemedText>
