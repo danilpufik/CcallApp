@@ -1,4 +1,5 @@
 import { useIsMutating } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, ScrollView, StyleSheet, View } from 'react-native';
@@ -41,6 +42,7 @@ type Phase = 'form' | 'verify';
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
+  const router = useRouter();
   const { session, refreshProfile } = useAuth();
   const [phase, setPhase] = useState<Phase>('form');
   const [email, setEmail] = useState('');
@@ -594,6 +596,28 @@ export default function SettingsScreen() {
           </View>
         ) : null}
 
+        <Pressable
+          onPress={() => router.push('/reminders')}
+          style={({ pressed }) => [styles.remindersLinkWrapper, pressed && styles.pressed]}>
+          <ThemedView type="backgroundElement" style={styles.remindersLinkRow}>
+            <ThemedText type="smallBold">{t('reminders.title')}</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              →
+            </ThemedText>
+          </ThemedView>
+        </Pressable>
+
+        <Pressable
+          onPress={() => router.push('/recipes')}
+          style={({ pressed }) => [styles.remindersLinkWrapper, pressed && styles.pressed]}>
+          <ThemedView type="backgroundElement" style={styles.remindersLinkRow}>
+            <ThemedText type="smallBold">{t('recipes.title')}</ThemedText>
+            <ThemedText type="small" themeColor="textSecondary">
+              →
+            </ThemedText>
+          </ThemedView>
+        </Pressable>
+
         <Pressable onPress={handleSignOutPress} style={({ pressed }) => [styles.signOutWrapper, pressed && styles.pressed]}>
           <ThemedView type="backgroundElement" style={styles.button}>
             <ThemedText type="smallBold">{t('settings.signOut')}</ThemedText>
@@ -697,6 +721,17 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  remindersLinkWrapper: {
+    paddingTop: Spacing.five,
+  },
+  remindersLinkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderRadius: Spacing.three,
+    paddingHorizontal: Spacing.four,
+    paddingVertical: Spacing.three,
   },
   signOutWrapper: {
     paddingTop: Spacing.three,

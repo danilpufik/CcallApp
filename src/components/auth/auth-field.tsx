@@ -14,6 +14,7 @@ type AuthFieldProps = {
   secureTextEntry?: boolean;
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
   keyboardType?: KeyboardTypeOptions;
+  multiline?: boolean;
 };
 
 export function AuthField({
@@ -25,6 +26,7 @@ export function AuthField({
   secureTextEntry = false,
   autoCapitalize = 'none',
   keyboardType = 'default',
+  multiline = false,
 }: AuthFieldProps) {
   const theme = useTheme();
 
@@ -43,7 +45,8 @@ export function AuthField({
           autoCapitalize={autoCapitalize}
           autoCorrect={false}
           keyboardType={keyboardType}
-          style={[styles.input, { color: theme.text }]}
+          multiline={multiline}
+          style={[styles.input, { color: theme.text }, multiline && styles.multilineInput]}
         />
       </ThemedView>
       {error ? (
@@ -69,6 +72,10 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     fontWeight: '500',
     padding: 0,
+  },
+  multilineInput: {
+    minHeight: 72,
+    textAlignVertical: 'top',
   },
   error: {
     color: '#E5484D',

@@ -1,7 +1,9 @@
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider, type ErrorBoundaryProps } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, type ErrorBoundaryProps } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Platform } from 'react-native';
 
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 
@@ -11,8 +13,10 @@ import { ErrorFallback } from '@/components/error-fallback';
 import { OfflineBanner } from '@/components/offline-banner';
 import { SyncNoticeBanner } from '@/components/sync-notice-banner';
 import { AuthProvider, useAuth } from '@/features/auth/auth-context';
+import { getReminderSettings, loadReminderSettings } from '@/features/reminders/reminder-store';
+import { REMINDER_CHANNEL_ID, syncReminders } from '@/features/reminders/reminder-scheduler';
 import { useEffectiveColorScheme } from '@/hooks/use-effective-color-scheme';
-import { initI18n } from '@/i18n';
+import i18nInstance, { initI18n } from '@/i18n';
 import { initNetworkMonitoring } from '@/lib/network';
 import { loadThemePreference } from '@/lib/theme-store';
 import {
@@ -34,9 +38,60 @@ export function ErrorBoundary({ error, retry }: ErrorBoundaryProps) {
 
 SplashScreen.preventAutoHideAsync();
 
+// Registered once at module scope, not per-render. Safe on web too (it only
+// registers a JS-side event listener — confirmed in the installed package,
+// NotificationsHandler.js — it never touches a native module directly).
+Notifications.setNotificationHandler({
+  handleNotification: async () => ({
+    shouldShowBanner: true,
+    shouldShowList: true,
+    shouldPlaySound: false,
+    shouldSetBadge: false,
+  }),
+});
+
+// A tap on a meal/water reminder goes to "Today"; a weigh-in or weekly
+// summary reminder goes to "Progress" — matches each reminder's own content.
+function navigateForReminderKind(router: ReturnType<typeof useRouter>, kind: unknown): void {
+  if (kind === 'weigh-in' || kind === 'weekly-summary') {
+    router.push('/explore');
+  } else if (kind === 'meal' || kind === 'water') {
+    router.push('/');
+  }
+}
+
 function RootNavigator() {
   const { status, refreshProfile } = useAuth();
   const { t } = useTranslation();
+  const router = useRouter();
+  const handledColdStartRef = useRef(false);
+
+  useEffect(() => {
+    // Nothing is ever scheduled on web (see reminder-permissions.ts), so a
+    // tap can never happen there either — skip subscribing entirely.
+    // Also wait for a signed-in, onboarded user: before that the target tab
+    // routes aren't mounted yet (Stack.Protected), so a push would be lost.
+    if (Platform.OS === 'web' || status !== 'ready') {
+      return;
+    }
+
+    if (!handledColdStartRef.current) {
+      handledColdStartRef.current = true;
+      // The `Async` variant is deprecated in favor of this synchronous one
+      // in the installed package (node_modules/expo-notifications/build/
+      // NotificationsEmitter.d.ts) — contrary to what the public docs page
+      // states; they're otherwise identical (the async one just wraps this).
+      const response = Notifications.getLastNotificationResponse();
+      if (response) {
+        navigateForReminderKind(router, response.notification.request.content.data?.kind);
+      }
+    }
+
+    const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
+      navigateForReminderKind(router, response.notification.request.content.data?.kind);
+    });
+    return () => subscription.remove();
+  }, [router, status]);
 
   return (
     <>
@@ -74,12 +129,43 @@ function RootNavigator() {
               name="settings"
               options={{ presentation: 'modal', headerShown: true, title: t('modals.settings') }}
             />
+            <Stack.Screen
+              name="reminders"
+              options={{ presentation: 'modal', headerShown: true, title: t('reminders.title') }}
+            />
+            <Stack.Screen
+              name="recipes"
+              options={{ presentation: 'modal', headerShown: true, title: t('recipes.title') }}
+            />
+            <Stack.Screen
+              name="recipe-edit"
+              options={{ presentation: 'modal', headerShown: true, title: t('recipes.createTitle') }}
+            />
+            <Stack.Screen
+              name="recipe-ingredient"
+              options={{ presentation: 'modal', headerShown: true, title: t('recipes.ingredientTitle') }}
+            />
           </Stack.Protected>
         </Stack>
       )}
       <AnimatedSplashOverlay ready={status !== 'loading'} />
     </>
   );
+}
+
+// Guards every reminder-scheduling call: confirmed in the installed package
+// (NotificationScheduler has no web implementation) that
+// getAllScheduledNotificationsAsync/scheduleNotificationAsync throw
+// UnavailabilityError on web, so syncReminders would always reject there.
+async function syncRemindersIfSupported(): Promise<void> {
+  if (Platform.OS === 'web') {
+    return;
+  }
+  await Notifications.setNotificationChannelAsync(REMINDER_CHANNEL_ID, {
+    name: 'Reminders',
+    importance: Notifications.AndroidImportance.DEFAULT,
+  });
+  await syncReminders(getReminderSettings(), i18nInstance.t).catch(() => {});
 }
 
 export default function RootLayout() {
@@ -90,7 +176,21 @@ export default function RootLayout() {
     initNetworkMonitoring();
     // Both must resolve before the first render, so the app never flashes
     // the wrong language or the wrong theme and then corrects itself.
-    Promise.all([initI18n(), loadThemePreference()]).then(() => setStartupReady(true));
+    Promise.all([initI18n(), loadThemePreference(), loadReminderSettings()]).then(() => {
+      setStartupReady(true);
+      syncRemindersIfSupported();
+    });
+
+    // Reminder texts are localized at the moment they're scheduled, not
+    // read dynamically when they fire — so a language change must
+    // re-schedule everything with freshly-translated text.
+    const handleLanguageChanged = () => {
+      syncRemindersIfSupported();
+    };
+    i18nInstance.on('languageChanged', handleLanguageChanged);
+    return () => {
+      i18nInstance.off('languageChanged', handleLanguageChanged);
+    };
   }, []);
 
   if (!startupReady) {

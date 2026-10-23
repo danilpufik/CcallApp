@@ -1,7 +1,10 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type PropsWithChildren } from 'react';
+import { Platform } from 'react-native';
 
+import { cancelAllReminders } from '@/features/reminders/reminder-scheduler';
+import { clearReminderSettings } from '@/features/reminders/reminder-store';
 import { useIsOnline } from '@/lib/network';
 import { clearPersistedCache } from '@/lib/query-client';
 import { supabase } from '@/lib/supabase';
@@ -81,6 +84,16 @@ export function AuthProvider({ children }: PropsWithChildren) {
           AsyncStorage.removeItem(PROFILE_EXISTS_PREFIX + previousUserId);
         }
         clearPersistedCache();
+        // Reminders are a device property, not an account property (see
+        // reminder-store.ts), but leaving them scheduled against a
+        // no-longer-signed-in device would be confusing, so they're wiped
+        // alongside the rest of this user's local state. Guarded for web
+        // the same way as everywhere else — scheduling calls throw
+        // UnavailabilityError there (no native module).
+        if (Platform.OS !== 'web') {
+          cancelAllReminders().catch(() => {});
+        }
+        clearReminderSettings();
       }
       evaluateSession(nextSession);
     });
