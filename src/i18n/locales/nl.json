@@ -407,5 +407,18 @@
     "addToPlanButton": "Toevoegen aan plan",
     "recipeUnavailable": "Recept niet beschikbaar",
     "servingsShort": "port."
+  },
+  "shoppingList": {
+    "title": "Boodschappenlijst",
+    "shareTitle": "Boodschappenlijst ({{range}})",
+    "shareButton": "Delen",
+    "resetButton": "Vinkjes resetten",
+    "copiedMessage": "Gekopieerd",
+    "emptyPlanMessage": "Voeg recepten toe aan het plan",
+    "backToPlanButton": "Terug naar plan",
+    "noDaysSelectedMessage": "Kies minstens één dag",
+    "skippedEntriesNotice": "Sommige recepten zijn niet beschikbaar en zijn overgeslagen",
+    "checkedCountLabel": "Gekocht: {{checked}} / {{total}}",
+    "pieceUnitShort": "st."
   }
 }

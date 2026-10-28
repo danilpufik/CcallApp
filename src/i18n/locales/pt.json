@@ -407,5 +407,18 @@
     "addToPlanButton": "Adicionar ao plano",
     "recipeUnavailable": "Receita não disponível",
     "servingsShort": "porç."
+  },
+  "shoppingList": {
+    "title": "Lista de compras",
+    "shareTitle": "Lista de compras ({{range}})",
+    "shareButton": "Partilhar",
+    "resetButton": "Repor marcações",
+    "copiedMessage": "Copiado",
+    "emptyPlanMessage": "Adiciona receitas ao plano",
+    "backToPlanButton": "Voltar ao plano",
+    "noDaysSelectedMessage": "Escolhe pelo menos um dia",
+    "skippedEntriesNotice": "Algumas receitas não estão disponíveis e foram ignoradas",
+    "checkedCountLabel": "Comprado: {{checked}} / {{total}}",
+    "pieceUnitShort": "un."
   }
 }

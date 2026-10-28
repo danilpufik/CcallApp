@@ -407,5 +407,18 @@
     "addToPlanButton": "Plana ekle",
     "recipeUnavailable": "Tarif kullanılamıyor",
     "servingsShort": "porsiyon"
+  },
+  "shoppingList": {
+    "title": "Alışveriş listesi",
+    "shareTitle": "Alışveriş listesi ({{range}})",
+    "shareButton": "Paylaş",
+    "resetButton": "İşaretleri sıfırla",
+    "copiedMessage": "Kopyalandı",
+    "emptyPlanMessage": "Plana tarif ekleyin",
+    "backToPlanButton": "Plana dön",
+    "noDaysSelectedMessage": "En az bir gün seçin",
+    "skippedEntriesNotice": "Bazı tarifler kullanılamıyor ve atlandı",
+    "checkedCountLabel": "Alındı: {{checked}} / {{total}}",
+    "pieceUnitShort": "adet"
   }
 }

@@ -407,5 +407,18 @@
     "addToPlanButton": "Añadir al plan",
     "recipeUnavailable": "Receta no disponible",
     "servingsShort": "rac."
+  },
+  "shoppingList": {
+    "title": "Lista de la compra",
+    "shareTitle": "Lista de la compra ({{range}})",
+    "shareButton": "Compartir",
+    "resetButton": "Reiniciar marcas",
+    "copiedMessage": "Copiado",
+    "emptyPlanMessage": "Añade recetas al plan",
+    "backToPlanButton": "Volver al plan",
+    "noDaysSelectedMessage": "Elige al menos un día",
+    "skippedEntriesNotice": "Algunas recetas no están disponibles y se omitieron",
+    "checkedCountLabel": "Comprado: {{checked}} / {{total}}",
+    "pieceUnitShort": "ud."
   }
 }

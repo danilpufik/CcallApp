@@ -9,7 +9,7 @@ import { ThemedView } from '@/components/themed-view';
 import { Spacing } from '@/constants/theme';
 import type { MealType } from '@/features/food-log/use-today-food-logs';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
-import { getWeekStart, shiftWeek, weekDates } from '@/features/meal-plan/week';
+import { formatRangeLabel, getWeekStart, shiftWeek, weekDates } from '@/features/meal-plan/week';
 import { dayTotals } from '@/features/meal-plan/plan-nutrition';
 import type { MealPlanEntry } from '@/features/meal-plan/plan-types';
 import { useMealPlan } from '@/features/meal-plan/use-meal-plan';
@@ -28,12 +28,6 @@ const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
 
 function roundServings(value: number): number {
   return Math.round(value * 10) / 10;
-}
-
-function formatRangeLabel(weekStart: string, weekEnd: string): string {
-  const [, startMonth, startDay] = weekStart.split('-');
-  const [, endMonth, endDay] = weekEnd.split('-');
-  return `${startDay}.${startMonth}–${endDay}.${endMonth}`;
 }
 
 // Reuses reminders.weekday1..7 (1=Mon..7=Sun, same convention as this
@@ -191,6 +185,14 @@ export default function MealPlanScreen() {
         </Pressable>
       </View>
 
+      <Pressable
+        onPress={() => router.push({ pathname: '/shopping-list', params: { weekStart } })}
+        style={({ pressed }) => [styles.shoppingListButtonWrapper, pressed && styles.pressed]}>
+        <ThemedView type="backgroundElement" style={styles.shoppingListButton}>
+          <ThemedText type="smallBold">{t('shoppingList.title')}</ThemedText>
+        </ThemedView>
+      </Pressable>
+
       {isPausedNoCache ? (
         <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
           {t('offline.noCachedData')}
@@ -270,6 +272,14 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.three,
   },
   weekLabel: {
+    alignItems: 'center',
+  },
+  shoppingListButtonWrapper: {
+    paddingHorizontal: Spacing.four,
+  },
+  shoppingListButton: {
+    borderRadius: Spacing.two,
+    paddingVertical: Spacing.two,
     alignItems: 'center',
   },
   content: {

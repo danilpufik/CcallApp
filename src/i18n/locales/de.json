@@ -407,5 +407,18 @@
     "addToPlanButton": "Zum Plan hinzufügen",
     "recipeUnavailable": "Rezept nicht verfügbar",
     "servingsShort": "Port."
+  },
+  "shoppingList": {
+    "title": "Einkaufsliste",
+    "shareTitle": "Einkaufsliste ({{range}})",
+    "shareButton": "Teilen",
+    "resetButton": "Markierungen zurücksetzen",
+    "copiedMessage": "Kopiert",
+    "emptyPlanMessage": "Füge Rezepte zum Plan hinzu",
+    "backToPlanButton": "Zurück zum Plan",
+    "noDaysSelectedMessage": "Wähle mindestens einen Tag",
+    "skippedEntriesNotice": "Einige Rezepte sind nicht verfügbar und wurden übersprungen",
+    "checkedCountLabel": "Gekauft: {{checked}} / {{total}}",
+    "pieceUnitShort": "Stk."
   }
 }

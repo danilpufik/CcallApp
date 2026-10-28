@@ -25,3 +25,11 @@ export function weekDates(weekStart: string): string[] {
 export function shiftWeek(weekStart: string, deltaWeeks: number): string {
   return addDays(weekStart, deltaWeeks * 7);
 }
+
+/** "DD.MM–DD.MM" — shared between meal-plan.tsx and shopping-list.tsx so
+ * the week range reads identically on both screens. No Intl/new deps. */
+export function formatRangeLabel(weekStart: string, weekEnd: string): string {
+  const [, startMonth, startDay] = weekStart.split('-');
+  const [, endMonth, endDay] = weekEnd.split('-');
+  return `${startDay}.${startMonth}–${endDay}.${endMonth}`;
+}

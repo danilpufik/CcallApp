@@ -5,6 +5,7 @@ import { Platform } from 'react-native';
 
 import { cancelAllReminders } from '@/features/reminders/reminder-scheduler';
 import { clearReminderSettings } from '@/features/reminders/reminder-store';
+import { clearShoppingChecked } from '@/features/shopping-list/checked-store';
 import { useIsOnline } from '@/lib/network';
 import { clearPersistedCache } from '@/lib/query-client';
 import { supabase } from '@/lib/supabase';
@@ -94,6 +95,10 @@ export function AuthProvider({ children }: PropsWithChildren) {
           cancelAllReminders().catch(() => {});
         }
         clearReminderSettings();
+        // Shopping-list "bought" checkmarks are the same kind of device-only
+        // state as reminder settings — wiped alongside them for the same
+        // reason (see clearReminderSettings' comment above).
+        clearShoppingChecked();
       }
       evaluateSession(nextSession);
     });

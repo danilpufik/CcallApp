@@ -407,5 +407,18 @@
     "addToPlanButton": "Add to plan",
     "recipeUnavailable": "Recipe unavailable",
     "servingsShort": "srv"
+  },
+  "shoppingList": {
+    "title": "Shopping list",
+    "shareTitle": "Shopping list ({{range}})",
+    "shareButton": "Share",
+    "resetButton": "Reset checks",
+    "copiedMessage": "Copied",
+    "emptyPlanMessage": "Add recipes to the plan",
+    "backToPlanButton": "Back to plan",
+    "noDaysSelectedMessage": "Choose at least one day",
+    "skippedEntriesNotice": "Some recipes are unavailable and were skipped",
+    "checkedCountLabel": "Bought: {{checked}} / {{total}}",
+    "pieceUnitShort": "pc."
   }
 }

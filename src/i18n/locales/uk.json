@@ -407,5 +407,18 @@
     "addToPlanButton": "Додати в план",
     "recipeUnavailable": "Рецепт недоступний",
     "servingsShort": "порц."
+  },
+  "shoppingList": {
+    "title": "Список покупок",
+    "shareTitle": "Список покупок ({{range}})",
+    "shareButton": "Поділитися",
+    "resetButton": "Скинути позначки",
+    "copiedMessage": "Скопійовано",
+    "emptyPlanMessage": "Додайте рецепти в план",
+    "backToPlanButton": "До плану",
+    "noDaysSelectedMessage": "Оберіть хоча б один день",
+    "skippedEntriesNotice": "Деякі рецепти недоступні й пропущені",
+    "checkedCountLabel": "Куплено: {{checked}} / {{total}}",
+    "pieceUnitShort": "шт."
   }
 }

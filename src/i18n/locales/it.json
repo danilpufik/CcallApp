@@ -407,5 +407,18 @@
     "addToPlanButton": "Aggiungi al piano",
     "recipeUnavailable": "Ricetta non disponibile",
     "servingsShort": "porz."
+  },
+  "shoppingList": {
+    "title": "Lista della spesa",
+    "shareTitle": "Lista della spesa ({{range}})",
+    "shareButton": "Condividi",
+    "resetButton": "Azzera le spunte",
+    "copiedMessage": "Copiato",
+    "emptyPlanMessage": "Aggiungi ricette al piano",
+    "backToPlanButton": "Torna al piano",
+    "noDaysSelectedMessage": "Scegli almeno un giorno",
+    "skippedEntriesNotice": "Alcune ricette non sono disponibili e sono state saltate",
+    "checkedCountLabel": "Comprato: {{checked}} / {{total}}",
+    "pieceUnitShort": "pz."
   }
 }

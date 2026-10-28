@@ -407,5 +407,18 @@
     "addToPlanButton": "Přidat do plánu",
     "recipeUnavailable": "Recept není k dispozici",
     "servingsShort": "porc."
+  },
+  "shoppingList": {
+    "title": "Nákupní seznam",
+    "shareTitle": "Nákupní seznam ({{range}})",
+    "shareButton": "Sdílet",
+    "resetButton": "Resetovat zaškrtnutí",
+    "copiedMessage": "Zkopírováno",
+    "emptyPlanMessage": "Přidejte recepty do plánu",
+    "backToPlanButton": "Zpět na plán",
+    "noDaysSelectedMessage": "Vyberte alespoň jeden den",
+    "skippedEntriesNotice": "Některé recepty jsou nedostupné a byly vynechány",
+    "checkedCountLabel": "Koupeno: {{checked}} / {{total}}",
+    "pieceUnitShort": "ks"
   }
 }

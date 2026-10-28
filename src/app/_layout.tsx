@@ -153,6 +153,10 @@ function RootNavigator() {
               name="plan-pick-recipe"
               options={{ presentation: 'modal', headerShown: true, title: t('mealPlan.pickRecipeTitle') }}
             />
+            <Stack.Screen
+              name="shopping-list"
+              options={{ presentation: 'modal', headerShown: true, title: t('shoppingList.title') }}
+            />
           </Stack.Protected>
         </Stack>
       )}

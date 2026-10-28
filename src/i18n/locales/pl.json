@@ -407,5 +407,18 @@
     "addToPlanButton": "Dodaj do planu",
     "recipeUnavailable": "Przepis niedostępny",
     "servingsShort": "porcj."
+  },
+  "shoppingList": {
+    "title": "Lista zakupów",
+    "shareTitle": "Lista zakupów ({{range}})",
+    "shareButton": "Udostępnij",
+    "resetButton": "Zresetuj zaznaczenia",
+    "copiedMessage": "Skopiowano",
+    "emptyPlanMessage": "Dodaj przepisy do planu",
+    "backToPlanButton": "Wróć do planu",
+    "noDaysSelectedMessage": "Wybierz przynajmniej jeden dzień",
+    "skippedEntriesNotice": "Niektóre przepisy są niedostępne i zostały pominięte",
+    "checkedCountLabel": "Kupiono: {{checked}} / {{total}}",
+    "pieceUnitShort": "szt."
   }
 }
