@@ -8,6 +8,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { FoodLogRow } from '@/components/today/food-log-row';
 import { ProgressBar } from '@/components/today/progress-bar';
 import { WaterCard } from '@/components/today/water-card';
+import { WorkoutCard } from '@/components/today/workout-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
@@ -16,6 +17,10 @@ import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import type { FoodLog, MealType } from '@/features/food-log/use-today-food-logs';
 import { useFoodLogs } from '@/features/food-log/use-today-food-logs';
 import { useProfile } from '@/features/profile/use-profile';
+import { useActivitySettings } from '@/features/workouts/activity-settings-store';
+import { effectiveCalorieTarget } from '@/features/workouts/activity-settings';
+import { totalBurned } from '@/features/workouts/workout-types';
+import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
 import { useTheme } from '@/hooks/use-theme';
 import { addDays, formatDisplayDate, getLocalDateString } from '@/lib/date';
 
@@ -35,6 +40,11 @@ export default function TodayScreen() {
     addFoodLog,
     deleteFoodLog,
   } = useFoodLogs(selectedDate);
+  // Read-only here: only .data (for the calorie-bar adjustment) is used;
+  // WorkoutCard below owns the mutations and renders from the same cached
+  // query (TanStack dedupes by queryKey — this doesn't add a second request).
+  const { data: workoutLogs } = useWorkoutLogs(selectedDate);
+  const activitySettings = useActivitySettings();
   const previousDate = addDays(selectedDate, -1);
   // Read-only: only .data is used, to check whether the previous day has
   // anything to offer "Copy from previous day" — never mutated through this.
@@ -137,9 +147,18 @@ export default function TodayScreen() {
               <ProgressBar
                 label={t('today.calories')}
                 consumed={totals.calories}
-                target={profileQuery.data?.daily_calorie_target ?? 0}
+                target={effectiveCalorieTarget(profileQuery.data?.daily_calorie_target ?? 0, totalBurned(workoutLogs ?? []), activitySettings)}
                 unit={t('common.kcal')}
               />
+              {activitySettings.addBurnedToLimit && totalBurned(workoutLogs ?? []) > 0 ? (
+                <ThemedText type="small" themeColor="textSecondary">
+                  {t('workouts.limitSummary', {
+                    target: profileQuery.data?.daily_calorie_target ?? 0,
+                    burned: Math.round(totalBurned(workoutLogs ?? []) * activitySettings.limitShare),
+                    sharePercent: activitySettings.limitShare * 100,
+                  })}
+                </ThemedText>
+              ) : null}
               <ProgressBar
                 label={t('settings.protein')}
                 consumed={totals.protein}
@@ -161,6 +180,8 @@ export default function TodayScreen() {
             </ThemedView>
 
             <WaterCard date={selectedDate} />
+
+            <WorkoutCard date={selectedDate} />
 
             <View style={styles.list}>
               {hasEntries ? (

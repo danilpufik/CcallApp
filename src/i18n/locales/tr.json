@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "dk",
     "ml": "ml",
     "back": "Geri",
     "next": "İleri",
@@ -257,7 +258,8 @@
     "rejectedWater": "Bu su kaydı kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
     "rejectedSavedFood": "Bu yiyecek kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
     "rejectedRecipe": "Tarif kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
-    "rejectedPlanEntry": "Plan kaydı kaydedilemedi. Verileri kontrol edip tekrar deneyin."
+    "rejectedPlanEntry": "Plan kaydı kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
+    "rejectedWorkout": "Antrenman kaydedilemedi. Verileri kontrol edip tekrar deneyin."
   },
   "water": {
     "title": "Su",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Bazı tarifler kullanılamıyor ve atlandı",
     "checkedCountLabel": "Alındı: {{checked}} / {{total}}",
     "pieceUnitShort": "adet"
+  },
+  "workouts": {
+    "title": "Aktivite",
+    "addTitle": "Antrenman ekle",
+    "addButton": "+ Antrenman ekle",
+    "unavailable": "Aktivite geçici olarak kullanılamıyor",
+    "emptyMessage": "Bu gün için henüz antrenman kaydedilmedi.",
+    "burnedSummary": "Yakılan: {{value}} kcal",
+    "estimateNote": "tahmini",
+    "activityLabel": "Aktivite türü",
+    "durationLabel": "Süre",
+    "durationError": "1 ile 1440 dakika arasında bir süre girin",
+    "estimatedCaloriesText": "≈ {{value}} kcal (tahmini)",
+    "manualCaloriesButton": "Kalorileri manuel değiştir",
+    "useEstimateButton": "Tahmini kullan",
+    "caloriesLabel": "Kalori",
+    "caloriesError": "0 ile 10000 arasında bir değer girin",
+    "addBurnedToLimitLabel": "Yakılan kalorileri limite ekle",
+    "shareLabel": "Eklenen oran",
+    "share50": "%50",
+    "share100": "%100",
+    "addBurnedHint": "Hedefiniz zaten olağan aktivite düzeyinizi hesaba katıyor; yakılan kalorileri dikkatli ekleyin.",
+    "limitSummary": "Limit: {{target}} + {{burned}} kcal (yakılanın %{{sharePercent}}'i)",
+    "activity": {
+      "walking": "Yürüyüş",
+      "brisk_walking": "Hızlı yürüyüş",
+      "running": "Koşu",
+      "cycling": "Bisiklet",
+      "strength": "Kuvvet antrenmanı",
+      "swimming": "Yüzme",
+      "yoga": "Yoga",
+      "hiit": "HIIT",
+      "dancing": "Dans",
+      "football": "Futbol",
+      "basketball": "Basketbol",
+      "hiking": "Doğa yürüyüşü",
+      "jump_rope": "İp atlama",
+      "stretching": "Esneme",
+      "other": "Diğer"
+    }
   }
 }

@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "min",
     "ml": "ml",
     "back": "Wstecz",
     "next": "Dalej",
@@ -257,7 +258,8 @@
     "rejectedWater": "Nie udało się zapisać tego wpisu wody. Sprawdź dane i spróbuj ponownie.",
     "rejectedSavedFood": "Nie udało się zapisać tego produktu. Sprawdź dane i spróbuj ponownie.",
     "rejectedRecipe": "Nie udało się zapisać przepisu. Sprawdź dane i spróbuj ponownie.",
-    "rejectedPlanEntry": "Nie udało się zapisać wpisu planu. Sprawdź dane i spróbuj ponownie."
+    "rejectedPlanEntry": "Nie udało się zapisać wpisu planu. Sprawdź dane i spróbuj ponownie.",
+    "rejectedWorkout": "Nie udało się zapisać treningu. Sprawdź dane i spróbuj ponownie."
   },
   "water": {
     "title": "Woda",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Niektóre przepisy są niedostępne i zostały pominięte",
     "checkedCountLabel": "Kupiono: {{checked}} / {{total}}",
     "pieceUnitShort": "szt."
+  },
+  "workouts": {
+    "title": "Aktywność",
+    "addTitle": "Dodaj trening",
+    "addButton": "+ Dodaj trening",
+    "unavailable": "Aktywność jest tymczasowo niedostępna",
+    "emptyMessage": "Brak zarejestrowanych treningów tego dnia.",
+    "burnedSummary": "Spalono: {{value}} kcal",
+    "estimateNote": "szacunkowo",
+    "activityLabel": "Typ aktywności",
+    "durationLabel": "Czas trwania",
+    "durationError": "Podaj czas trwania od 1 do 1440 min",
+    "estimatedCaloriesText": "≈ {{value}} kcal (szacunkowo)",
+    "manualCaloriesButton": "Zmień kalorie ręcznie",
+    "useEstimateButton": "Użyj szacunku",
+    "caloriesLabel": "Kalorie",
+    "caloriesError": "Podaj wartość od 0 do 10000",
+    "addBurnedToLimitLabel": "Dodawaj spalone kalorie do limitu",
+    "shareLabel": "Dodawana część",
+    "share50": "50%",
+    "share100": "100%",
+    "addBurnedHint": "Twój cel już uwzględnia typową aktywność; dodawaj spalone kalorie z rozwagą.",
+    "limitSummary": "Limit: {{target}} + {{burned}} kcal ({{sharePercent}}% spalonych)",
+    "activity": {
+      "walking": "Chodzenie",
+      "brisk_walking": "Szybki marsz",
+      "running": "Bieganie",
+      "cycling": "Jazda na rowerze",
+      "strength": "Trening siłowy",
+      "swimming": "Pływanie",
+      "yoga": "Joga",
+      "hiit": "HIIT",
+      "dancing": "Taniec",
+      "football": "Piłka nożna",
+      "basketball": "Koszykówka",
+      "hiking": "Wędrówka",
+      "jump_rope": "Skakanka",
+      "stretching": "Rozciąganie",
+      "other": "Inne"
+    }
   }
 }

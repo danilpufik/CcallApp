@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "Min.",
     "ml": "ml",
     "back": "Zurück",
     "next": "Weiter",
@@ -257,7 +258,8 @@
     "rejectedWater": "Dieser Wassereintrag konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
     "rejectedSavedFood": "Dieses Lebensmittel konnte nicht gespeichert werden. Überprüfe die Angaben und versuche es erneut.",
     "rejectedRecipe": "Rezept konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut.",
-    "rejectedPlanEntry": "Planeintrag konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut."
+    "rejectedPlanEntry": "Planeintrag konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut.",
+    "rejectedWorkout": "Training konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut."
   },
   "water": {
     "title": "Wasser",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Einige Rezepte sind nicht verfügbar und wurden übersprungen",
     "checkedCountLabel": "Gekauft: {{checked}} / {{total}}",
     "pieceUnitShort": "Stk."
+  },
+  "workouts": {
+    "title": "Aktivität",
+    "addTitle": "Training hinzufügen",
+    "addButton": "+ Training hinzufügen",
+    "unavailable": "Aktivität ist vorübergehend nicht verfügbar",
+    "emptyMessage": "Für diesen Tag sind noch keine Trainings erfasst.",
+    "burnedSummary": "Verbrannt: {{value}} kcal",
+    "estimateNote": "geschätzt",
+    "activityLabel": "Aktivitätstyp",
+    "durationLabel": "Dauer",
+    "durationError": "Gib eine Dauer von 1 bis 1440 Min. ein",
+    "estimatedCaloriesText": "≈ {{value}} kcal (geschätzt)",
+    "manualCaloriesButton": "Kalorien manuell ändern",
+    "useEstimateButton": "Schätzung verwenden",
+    "caloriesLabel": "Kalorien",
+    "caloriesError": "Gib einen Wert von 0 bis 10000 ein",
+    "addBurnedToLimitLabel": "Verbrannte Kalorien zum Limit hinzufügen",
+    "shareLabel": "Hinzugefügter Anteil",
+    "share50": "50%",
+    "share100": "100%",
+    "addBurnedHint": "Dein Ziel berücksichtigt bereits dein übliches Aktivitätsniveau; füge verbrannte Kalorien mit Vorsicht hinzu.",
+    "limitSummary": "Limit: {{target}} + {{burned}} kcal ({{sharePercent}}% des Verbrauchten)",
+    "activity": {
+      "walking": "Spazieren",
+      "brisk_walking": "Zügiges Gehen",
+      "running": "Laufen",
+      "cycling": "Radfahren",
+      "strength": "Krafttraining",
+      "swimming": "Schwimmen",
+      "yoga": "Yoga",
+      "hiit": "HIIT",
+      "dancing": "Tanzen",
+      "football": "Fußball",
+      "basketball": "Basketball",
+      "hiking": "Wandern",
+      "jump_rope": "Seilspringen",
+      "stretching": "Dehnen",
+      "other": "Sonstiges"
+    }
   }
 }

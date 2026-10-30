@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "min",
     "ml": "ml",
     "back": "Terug",
     "next": "Volgende",
@@ -257,7 +258,8 @@
     "rejectedWater": "Deze waterregistratie kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedSavedFood": "Dit voedingsmiddel kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedRecipe": "Recept kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
-    "rejectedPlanEntry": "Planitem kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
+    "rejectedPlanEntry": "Planitem kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
+    "rejectedWorkout": "Training kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
   },
   "water": {
     "title": "Water",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Sommige recepten zijn niet beschikbaar en zijn overgeslagen",
     "checkedCountLabel": "Gekocht: {{checked}} / {{total}}",
     "pieceUnitShort": "st."
+  },
+  "workouts": {
+    "title": "Activiteit",
+    "addTitle": "Training toevoegen",
+    "addButton": "+ Training toevoegen",
+    "unavailable": "Activiteit is tijdelijk niet beschikbaar",
+    "emptyMessage": "Nog geen trainingen geregistreerd voor deze dag.",
+    "burnedSummary": "Verbrand: {{value}} kcal",
+    "estimateNote": "schatting",
+    "activityLabel": "Soort activiteit",
+    "durationLabel": "Duur",
+    "durationError": "Voer een duur van 1 tot 1440 min in",
+    "estimatedCaloriesText": "≈ {{value}} kcal (schatting)",
+    "manualCaloriesButton": "Calorieën handmatig aanpassen",
+    "useEstimateButton": "Schatting gebruiken",
+    "caloriesLabel": "Calorieën",
+    "caloriesError": "Voer een waarde van 0 tot 10000 in",
+    "addBurnedToLimitLabel": "Verbrande calorieën toevoegen aan je limiet",
+    "shareLabel": "Toegevoegd aandeel",
+    "share50": "50%",
+    "share100": "100%",
+    "addBurnedHint": "Je doel houdt al rekening met je gebruikelijke activiteitsniveau; voeg verbrande calorieën met zorg toe.",
+    "limitSummary": "Limiet: {{target}} + {{burned}} kcal ({{sharePercent}}% van het verbrande)",
+    "activity": {
+      "walking": "Wandelen",
+      "brisk_walking": "Stevig wandelen",
+      "running": "Hardlopen",
+      "cycling": "Fietsen",
+      "strength": "Krachttraining",
+      "swimming": "Zwemmen",
+      "yoga": "Yoga",
+      "hiit": "HIIT",
+      "dancing": "Dansen",
+      "football": "Voetbal",
+      "basketball": "Basketbal",
+      "hiking": "Wandelen in de natuur",
+      "jump_rope": "Touwtjespringen",
+      "stretching": "Rekoefeningen",
+      "other": "Overig"
+    }
   }
 }

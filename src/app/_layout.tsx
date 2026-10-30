@@ -15,6 +15,7 @@ import { SyncNoticeBanner } from '@/components/sync-notice-banner';
 import { AuthProvider, useAuth } from '@/features/auth/auth-context';
 import { getReminderSettings, loadReminderSettings } from '@/features/reminders/reminder-store';
 import { REMINDER_CHANNEL_ID, syncReminders } from '@/features/reminders/reminder-scheduler';
+import { loadActivitySettings } from '@/features/workouts/activity-settings-store';
 import { useEffectiveColorScheme } from '@/hooks/use-effective-color-scheme';
 import i18nInstance, { initI18n } from '@/i18n';
 import { initNetworkMonitoring } from '@/lib/network';
@@ -157,6 +158,10 @@ function RootNavigator() {
               name="shopping-list"
               options={{ presentation: 'modal', headerShown: true, title: t('shoppingList.title') }}
             />
+            <Stack.Screen
+              name="workout-add"
+              options={{ presentation: 'modal', headerShown: true, title: t('workouts.addTitle') }}
+            />
           </Stack.Protected>
         </Stack>
       )}
@@ -188,7 +193,7 @@ export default function RootLayout() {
     initNetworkMonitoring();
     // Both must resolve before the first render, so the app never flashes
     // the wrong language or the wrong theme and then corrects itself.
-    Promise.all([initI18n(), loadThemePreference(), loadReminderSettings()]).then(() => {
+    Promise.all([initI18n(), loadThemePreference(), loadReminderSettings(), loadActivitySettings()]).then(() => {
       setStartupReady(true);
       syncRemindersIfSupported();
     });

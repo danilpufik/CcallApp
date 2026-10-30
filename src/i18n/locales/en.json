@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "min",
     "ml": "ml",
     "back": "Back",
     "next": "Next",
@@ -257,7 +258,8 @@
     "rejectedWater": "Couldn't save this water entry. Check the details and try again.",
     "rejectedSavedFood": "Couldn't save this food. Check the details and try again.",
     "rejectedRecipe": "Couldn't save the recipe. Check the data and try again.",
-    "rejectedPlanEntry": "Couldn't save the plan entry. Check the data and try again."
+    "rejectedPlanEntry": "Couldn't save the plan entry. Check the data and try again.",
+    "rejectedWorkout": "Couldn't save the workout. Check the data and try again."
   },
   "water": {
     "title": "Water",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Some recipes are unavailable and were skipped",
     "checkedCountLabel": "Bought: {{checked}} / {{total}}",
     "pieceUnitShort": "pc."
+  },
+  "workouts": {
+    "title": "Activity",
+    "addTitle": "Add workout",
+    "addButton": "+ Add workout",
+    "unavailable": "Activity is temporarily unavailable",
+    "emptyMessage": "No workouts logged for this day yet.",
+    "burnedSummary": "Burned: {{value}} kcal",
+    "estimateNote": "estimate",
+    "activityLabel": "Activity type",
+    "durationLabel": "Duration",
+    "durationError": "Enter a duration from 1 to 1440 min",
+    "estimatedCaloriesText": "≈ {{value}} kcal (estimate)",
+    "manualCaloriesButton": "Edit calories manually",
+    "useEstimateButton": "Use estimate",
+    "caloriesLabel": "Calories",
+    "caloriesError": "Enter a value from 0 to 10000",
+    "addBurnedToLimitLabel": "Add burned calories to your limit",
+    "shareLabel": "Share added",
+    "share50": "50%",
+    "share100": "100%",
+    "addBurnedHint": "Your target already accounts for your usual activity level; add burned calories with care.",
+    "limitSummary": "Limit: {{target}} + {{burned}} kcal ({{sharePercent}}% of burned)",
+    "activity": {
+      "walking": "Walking",
+      "brisk_walking": "Brisk walking",
+      "running": "Running",
+      "cycling": "Cycling",
+      "strength": "Strength training",
+      "swimming": "Swimming",
+      "yoga": "Yoga",
+      "hiit": "HIIT",
+      "dancing": "Dancing",
+      "football": "Football",
+      "basketball": "Basketball",
+      "hiking": "Hiking",
+      "jump_rope": "Jump rope",
+      "stretching": "Stretching",
+      "other": "Other"
+    }
   }
 }

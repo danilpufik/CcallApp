@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "min",
     "ml": "ml",
     "back": "Zpět",
     "next": "Další",
@@ -257,7 +258,8 @@
     "rejectedWater": "Tento záznam vody se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedSavedFood": "Tuto potravinu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedRecipe": "Recept se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
-    "rejectedPlanEntry": "Záznam plánu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
+    "rejectedPlanEntry": "Záznam plánu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
+    "rejectedWorkout": "Trénink se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
   },
   "water": {
     "title": "Voda",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Některé recepty jsou nedostupné a byly vynechány",
     "checkedCountLabel": "Koupeno: {{checked}} / {{total}}",
     "pieceUnitShort": "ks"
+  },
+  "workouts": {
+    "title": "Aktivita",
+    "addTitle": "Přidat trénink",
+    "addButton": "+ Přidat trénink",
+    "unavailable": "Aktivita je dočasně nedostupná",
+    "emptyMessage": "Pro tento den ještě nejsou zaznamenány žádné tréninky.",
+    "burnedSummary": "Spáleno: {{value}} kcal",
+    "estimateNote": "odhad",
+    "activityLabel": "Typ aktivity",
+    "durationLabel": "Doba trvání",
+    "durationError": "Zadejte dobu trvání od 1 do 1440 min",
+    "estimatedCaloriesText": "≈ {{value}} kcal (odhad)",
+    "manualCaloriesButton": "Upravit kalorie manuálně",
+    "useEstimateButton": "Použít odhad",
+    "caloriesLabel": "Kalorie",
+    "caloriesError": "Zadejte hodnotu od 0 do 10000",
+    "addBurnedToLimitLabel": "Přidávat spálené kalorie k limitu",
+    "shareLabel": "Přidávaný podíl",
+    "share50": "50 %",
+    "share100": "100 %",
+    "addBurnedHint": "Váš cíl už zohledňuje vaši běžnou aktivitu; spálené kalorie přidávejte opatrně.",
+    "limitSummary": "Limit: {{target}} + {{burned}} kcal ({{sharePercent}} % ze spáleného)",
+    "activity": {
+      "walking": "Chůze",
+      "brisk_walking": "Rychlá chůze",
+      "running": "Běh",
+      "cycling": "Cyklistika",
+      "strength": "Posilování",
+      "swimming": "Plavání",
+      "yoga": "Jóga",
+      "hiit": "HIIT",
+      "dancing": "Tanec",
+      "football": "Fotbal",
+      "basketball": "Basketbal",
+      "hiking": "Turistika",
+      "jump_rope": "Skákání přes švihadlo",
+      "stretching": "Strečing",
+      "other": "Jiné"
+    }
   }
 }

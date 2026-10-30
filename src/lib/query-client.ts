@@ -9,6 +9,7 @@ import { registerRecipeMutationDefaults } from '@/features/recipes/recipe-mutati
 import { registerSavedFoodMutationDefaults } from '@/features/saved-foods/saved-food-mutations';
 import { registerWaterMutationDefaults } from '@/features/water-log/water-log-mutations';
 import { registerWeightLogMutationDefaults } from '@/features/weight-log/weight-log-mutations';
+import { registerWorkoutMutationDefaults } from '@/features/workouts/workout-mutations';
 import { pushSyncNotice } from '@/features/sync/sync-notices';
 
 import { classifyMutationError } from './mutation-errors';
@@ -38,6 +39,8 @@ const REJECTION_NOTICE_KEYS: Record<string, string> = {
   'plan-add': 'sync.rejectedPlanEntry',
   'plan-update': 'sync.rejectedPlanEntry',
   'plan-delete': 'sync.rejectedPlanEntry',
+  'workout-add': 'sync.rejectedWorkout',
+  'workout-delete': 'sync.rejectedWorkout',
 };
 
 export const queryClient = new QueryClient({
@@ -85,6 +88,7 @@ registerWaterMutationDefaults(queryClient);
 registerSavedFoodMutationDefaults(queryClient);
 registerRecipeMutationDefaults(queryClient);
 registerPlanMutationDefaults(queryClient);
+registerWorkoutMutationDefaults(queryClient);
 
 export const persister = createAsyncStoragePersister({
   storage: AsyncStorage,

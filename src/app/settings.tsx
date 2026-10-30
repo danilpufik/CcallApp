@@ -18,6 +18,8 @@ import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { useIsProfileSyncPending } from '@/features/profile/profile-mutations';
 import { useProfile, useUpdateProfile } from '@/features/profile/use-profile';
+import type { CalorieLimitShare } from '@/features/workouts/activity-settings';
+import { setActivitySettings, useActivitySettings } from '@/features/workouts/activity-settings-store';
 import { changeAppLanguage } from '@/i18n';
 import type { LanguageCode } from '@/i18n/languages';
 import { AppError } from '@/lib/app-error';
@@ -134,6 +136,17 @@ export default function SettingsScreen() {
   const UNITS_OPTIONS: { value: UnitsPreference; label: string }[] = [
     { value: 'metric', label: t('settings.unitsMetric') },
     { value: 'imperial', label: t('settings.unitsImperial') },
+  ];
+
+  const activitySettings = useActivitySettings();
+  type OnOff = 'on' | 'off';
+  const ACTIVITY_ON_OFF_OPTIONS: { value: OnOff; label: string }[] = [
+    { value: 'on', label: t('reminders.enabledLabel') },
+    { value: 'off', label: t('reminders.disabledLabel') },
+  ];
+  const ACTIVITY_SHARE_OPTIONS: { value: '0.5' | '1'; label: string }[] = [
+    { value: '0.5', label: t('workouts.share50') },
+    { value: '1', label: t('workouts.share100') },
   ];
   const activityLevelOptions = useMemo(() => getActivityLevelOptions(t), [t]);
 
@@ -595,6 +608,37 @@ export default function SettingsScreen() {
             </Pressable>
           </View>
         ) : null}
+
+        <View style={styles.planSection}>
+          <ThemedText type="subtitle">{t('workouts.title')}</ThemedText>
+          <View style={styles.field}>
+            <ThemedText type="small" themeColor="textSecondary">
+              {t('workouts.addBurnedToLimitLabel')}
+            </ThemedText>
+            <SegmentedControl
+              options={ACTIVITY_ON_OFF_OPTIONS}
+              value={activitySettings.addBurnedToLimit ? 'on' : 'off'}
+              onChange={(value) => setActivitySettings({ ...activitySettings, addBurnedToLimit: value === 'on' })}
+            />
+          </View>
+          {activitySettings.addBurnedToLimit ? (
+            <View style={styles.field}>
+              <ThemedText type="small" themeColor="textSecondary">
+                {t('workouts.shareLabel')}
+              </ThemedText>
+              <SegmentedControl
+                options={ACTIVITY_SHARE_OPTIONS}
+                value={String(activitySettings.limitShare) as '0.5' | '1'}
+                onChange={(value) =>
+                  setActivitySettings({ ...activitySettings, limitShare: (value === '1' ? 1 : 0.5) as CalorieLimitShare })
+                }
+              />
+            </View>
+          ) : null}
+          <ThemedText type="small" themeColor="textSecondary">
+            {t('workouts.addBurnedHint')}
+          </ThemedText>
+        </View>
 
         <Pressable
           onPress={() => router.push('/reminders')}

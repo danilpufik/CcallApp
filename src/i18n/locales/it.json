@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "min",
     "ml": "ml",
     "back": "Indietro",
     "next": "Avanti",
@@ -257,7 +258,8 @@
     "rejectedWater": "Impossibile salvare questa voce di acqua. Controlla i dati e riprova.",
     "rejectedSavedFood": "Impossibile salvare questo alimento. Controlla i dati e riprova.",
     "rejectedRecipe": "Impossibile salvare la ricetta. Controlla i dati e riprova.",
-    "rejectedPlanEntry": "Impossibile salvare la voce del piano. Controlla i dati e riprova."
+    "rejectedPlanEntry": "Impossibile salvare la voce del piano. Controlla i dati e riprova.",
+    "rejectedWorkout": "Impossibile salvare l'allenamento. Controlla i dati e riprova."
   },
   "water": {
     "title": "Acqua",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Alcune ricette non sono disponibili e sono state saltate",
     "checkedCountLabel": "Comprato: {{checked}} / {{total}}",
     "pieceUnitShort": "pz."
+  },
+  "workouts": {
+    "title": "Attività",
+    "addTitle": "Aggiungi allenamento",
+    "addButton": "+ Aggiungi allenamento",
+    "unavailable": "L'attività non è temporaneamente disponibile",
+    "emptyMessage": "Nessun allenamento registrato per questo giorno.",
+    "burnedSummary": "Bruciate: {{value}} kcal",
+    "estimateNote": "stima",
+    "activityLabel": "Tipo di attività",
+    "durationLabel": "Durata",
+    "durationError": "Inserisci una durata da 1 a 1440 min",
+    "estimatedCaloriesText": "≈ {{value}} kcal (stima)",
+    "manualCaloriesButton": "Modifica calorie manualmente",
+    "useEstimateButton": "Usa la stima",
+    "caloriesLabel": "Calorie",
+    "caloriesError": "Inserisci un valore da 0 a 10000",
+    "addBurnedToLimitLabel": "Aggiungi le calorie bruciate al limite",
+    "shareLabel": "Quota aggiunta",
+    "share50": "50%",
+    "share100": "100%",
+    "addBurnedHint": "Il tuo obiettivo tiene già conto della tua attività abituale; aggiungi le calorie bruciate con cautela.",
+    "limitSummary": "Limite: {{target}} + {{burned}} kcal ({{sharePercent}}% delle bruciate)",
+    "activity": {
+      "walking": "Camminata",
+      "brisk_walking": "Camminata veloce",
+      "running": "Corsa",
+      "cycling": "Ciclismo",
+      "strength": "Allenamento di forza",
+      "swimming": "Nuoto",
+      "yoga": "Yoga",
+      "hiit": "HIIT",
+      "dancing": "Ballo",
+      "football": "Calcio",
+      "basketball": "Basket",
+      "hiking": "Escursionismo",
+      "jump_rope": "Salto con la corda",
+      "stretching": "Stretching",
+      "other": "Altro"
+    }
   }
 }

@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
 import { cancelAllReminders } from '@/features/reminders/reminder-scheduler';
 import { clearReminderSettings } from '@/features/reminders/reminder-store';
 import { clearShoppingChecked } from '@/features/shopping-list/checked-store';
+import { clearActivitySettings } from '@/features/workouts/activity-settings-store';
 import { useIsOnline } from '@/lib/network';
 import { clearPersistedCache } from '@/lib/query-client';
 import { supabase } from '@/lib/supabase';
@@ -99,6 +100,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         // state as reminder settings — wiped alongside them for the same
         // reason (see clearReminderSettings' comment above).
         clearShoppingChecked();
+        clearActivitySettings();
       }
       evaluateSession(nextSession);
     });

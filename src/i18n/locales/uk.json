@@ -61,6 +61,7 @@
     "kcal": "ккал",
     "grams": "г",
     "kg": "кг",
+    "min": "хв",
     "ml": "мл",
     "back": "Назад",
     "next": "Далі",
@@ -257,7 +258,8 @@
     "rejectedWater": "Не вдалося зберегти запис води. Перевірте дані й спробуйте ще раз.",
     "rejectedSavedFood": "Не вдалося зберегти продукт. Перевірте дані й спробуйте ще раз.",
     "rejectedRecipe": "Не вдалося зберегти рецепт. Перевірте дані й спробуйте ще раз.",
-    "rejectedPlanEntry": "Не вдалося зберегти запис плану. Перевірте дані й спробуйте ще раз."
+    "rejectedPlanEntry": "Не вдалося зберегти запис плану. Перевірте дані й спробуйте ще раз.",
+    "rejectedWorkout": "Не вдалося зберегти тренування. Перевірте дані й спробуйте ще раз."
   },
   "water": {
     "title": "Вода",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Деякі рецепти недоступні й пропущені",
     "checkedCountLabel": "Куплено: {{checked}} / {{total}}",
     "pieceUnitShort": "шт."
+  },
+  "workouts": {
+    "title": "Активність",
+    "addTitle": "Додати тренування",
+    "addButton": "+ Додати тренування",
+    "unavailable": "Активність тимчасово недоступна",
+    "emptyMessage": "Ще немає тренувань за цей день.",
+    "burnedSummary": "Спалено: {{value}} ккал",
+    "estimateNote": "орієнтовно",
+    "activityLabel": "Тип активності",
+    "durationLabel": "Тривалість",
+    "durationError": "Вкажіть тривалість від 1 до 1440 хв",
+    "estimatedCaloriesText": "≈ {{value}} ккал (орієнтовно)",
+    "manualCaloriesButton": "Змінити калорії вручну",
+    "useEstimateButton": "Використати оцінку",
+    "caloriesLabel": "Калорії",
+    "caloriesError": "Вкажіть значення від 0 до 10000",
+    "addBurnedToLimitLabel": "Додавати спалені калорії до ліміту",
+    "shareLabel": "Частка, що додається",
+    "share50": "50%",
+    "share100": "100%",
+    "addBurnedHint": "Ваша ціль вже враховує звичну активність; додавайте спалене обережно.",
+    "limitSummary": "Ліміт: {{target}} + {{burned}} ккал ({{sharePercent}}% від спаленого)",
+    "activity": {
+      "walking": "Прогулянка",
+      "brisk_walking": "Швидка хода",
+      "running": "Біг",
+      "cycling": "Велосипед",
+      "strength": "Силове тренування",
+      "swimming": "Плавання",
+      "yoga": "Йога",
+      "hiit": "HIIT",
+      "dancing": "Танці",
+      "football": "Футбол",
+      "basketball": "Баскетбол",
+      "hiking": "Похід",
+      "jump_rope": "Скакалка",
+      "stretching": "Розтяжка",
+      "other": "Інше"
+    }
   }
 }

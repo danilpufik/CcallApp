@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "min",
     "ml": "ml",
     "back": "Retour",
     "next": "Suivant",
@@ -257,7 +258,8 @@
     "rejectedWater": "Impossible d'enregistrer cette entrée d'eau. Vérifiez les informations et réessayez.",
     "rejectedSavedFood": "Impossible d'enregistrer cet aliment. Vérifiez les informations et réessayez.",
     "rejectedRecipe": "Impossible d'enregistrer la recette. Vérifiez les données et réessayez.",
-    "rejectedPlanEntry": "Impossible d'enregistrer l'entrée du plan. Vérifiez les données et réessayez."
+    "rejectedPlanEntry": "Impossible d'enregistrer l'entrée du plan. Vérifiez les données et réessayez.",
+    "rejectedWorkout": "Impossible d'enregistrer l'entraînement. Vérifiez les données et réessayez."
   },
   "water": {
     "title": "Eau",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Certaines recettes sont indisponibles et ont été ignorées",
     "checkedCountLabel": "Acheté : {{checked}} / {{total}}",
     "pieceUnitShort": "pce"
+  },
+  "workouts": {
+    "title": "Activité",
+    "addTitle": "Ajouter un entraînement",
+    "addButton": "+ Ajouter un entraînement",
+    "unavailable": "L'activité est temporairement indisponible",
+    "emptyMessage": "Aucun entraînement enregistré pour ce jour.",
+    "burnedSummary": "Brûlé : {{value}} kcal",
+    "estimateNote": "estimation",
+    "activityLabel": "Type d'activité",
+    "durationLabel": "Durée",
+    "durationError": "Indiquez une durée de 1 à 1440 min",
+    "estimatedCaloriesText": "≈ {{value}} kcal (estimation)",
+    "manualCaloriesButton": "Modifier les calories manuellement",
+    "useEstimateButton": "Utiliser l'estimation",
+    "caloriesLabel": "Calories",
+    "caloriesError": "Indiquez une valeur de 0 à 10000",
+    "addBurnedToLimitLabel": "Ajouter les calories brûlées à votre limite",
+    "shareLabel": "Part ajoutée",
+    "share50": "50%",
+    "share100": "100%",
+    "addBurnedHint": "Votre objectif tient déjà compte de votre niveau d'activité habituel ; ajoutez les calories brûlées avec prudence.",
+    "limitSummary": "Limite : {{target}} + {{burned}} kcal ({{sharePercent}}% du brûlé)",
+    "activity": {
+      "walking": "Marche",
+      "brisk_walking": "Marche rapide",
+      "running": "Course",
+      "cycling": "Vélo",
+      "strength": "Musculation",
+      "swimming": "Natation",
+      "yoga": "Yoga",
+      "hiit": "HIIT",
+      "dancing": "Danse",
+      "football": "Football",
+      "basketball": "Basket-ball",
+      "hiking": "Randonnée",
+      "jump_rope": "Corde à sauter",
+      "stretching": "Étirements",
+      "other": "Autre"
+    }
   }
 }

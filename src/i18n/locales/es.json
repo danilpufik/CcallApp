@@ -61,6 +61,7 @@
     "kcal": "kcal",
     "grams": "g",
     "kg": "kg",
+    "min": "min",
     "ml": "ml",
     "back": "Atrás",
     "next": "Siguiente",
@@ -257,7 +258,8 @@
     "rejectedWater": "No se pudo guardar este registro de agua. Comprueba los datos e inténtalo de nuevo.",
     "rejectedSavedFood": "No se pudo guardar este alimento. Comprueba los datos e inténtalo de nuevo.",
     "rejectedRecipe": "No se pudo guardar la receta. Comprueba los datos e inténtalo de nuevo.",
-    "rejectedPlanEntry": "No se pudo guardar el registro del plan. Comprueba los datos e inténtalo de nuevo."
+    "rejectedPlanEntry": "No se pudo guardar el registro del plan. Comprueba los datos e inténtalo de nuevo.",
+    "rejectedWorkout": "No se pudo guardar el entrenamiento. Comprueba los datos e inténtalo de nuevo."
   },
   "water": {
     "title": "Agua",
@@ -420,5 +422,45 @@
     "skippedEntriesNotice": "Algunas recetas no están disponibles y se omitieron",
     "checkedCountLabel": "Comprado: {{checked}} / {{total}}",
     "pieceUnitShort": "ud."
+  },
+  "workouts": {
+    "title": "Actividad",
+    "addTitle": "Añadir entrenamiento",
+    "addButton": "+ Añadir entrenamiento",
+    "unavailable": "La actividad no está disponible temporalmente",
+    "emptyMessage": "Aún no hay entrenamientos registrados este día.",
+    "burnedSummary": "Quemado: {{value}} kcal",
+    "estimateNote": "estimado",
+    "activityLabel": "Tipo de actividad",
+    "durationLabel": "Duración",
+    "durationError": "Indica una duración de 1 a 1440 min",
+    "estimatedCaloriesText": "≈ {{value}} kcal (estimado)",
+    "manualCaloriesButton": "Editar calorías manualmente",
+    "useEstimateButton": "Usar estimación",
+    "caloriesLabel": "Calorías",
+    "caloriesError": "Indica un valor de 0 a 10000",
+    "addBurnedToLimitLabel": "Añadir calorías quemadas a tu límite",
+    "shareLabel": "Porcentaje añadido",
+    "share50": "50%",
+    "share100": "100%",
+    "addBurnedHint": "Tu objetivo ya tiene en cuenta tu nivel de actividad habitual; añade las calorías quemadas con cuidado.",
+    "limitSummary": "Límite: {{target}} + {{burned}} kcal ({{sharePercent}}% de lo quemado)",
+    "activity": {
+      "walking": "Caminar",
+      "brisk_walking": "Caminata rápida",
+      "running": "Correr",
+      "cycling": "Ciclismo",
+      "strength": "Entrenamiento de fuerza",
+      "swimming": "Natación",
+      "yoga": "Yoga",
+      "hiit": "HIIT",
+      "dancing": "Baile",
+      "football": "Fútbol",
+      "basketball": "Baloncesto",
+      "hiking": "Senderismo",
+      "jump_rope": "Comba",
+      "stretching": "Estiramientos",
+      "other": "Otra"
+    }
   }
 }
