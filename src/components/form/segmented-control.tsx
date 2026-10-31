@@ -1,8 +1,13 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Layout, Radius } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+
+const SEGMENT_HEIGHT = 38;
+// Pads the real touch target up to Layout.minTouch without growing the
+// segment's own visual height — same idiom as Button's sm size/Chip.
+const SEGMENT_HIT_SLOP = Math.ceil((Layout.minTouch - SEGMENT_HEIGHT) / 2);
 
 type SegmentedControlProps<T extends string> = {
   options: { value: T; label: string }[];
@@ -11,18 +16,33 @@ type SegmentedControlProps<T extends string> = {
 };
 
 export function SegmentedControl<T extends string>({ options, value, onChange }: SegmentedControlProps<T>) {
+  const theme = useTheme();
+
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { backgroundColor: theme.muted }]}>
       {options.map((option) => {
         const selected = option.value === value;
         return (
           <Pressable
             key={option.value}
             onPress={() => onChange(option.value)}
+            hitSlop={SEGMENT_HIT_SLOP}
+            accessibilityRole="button"
+            accessibilityState={{ selected }}
             style={({ pressed }) => [styles.segment, pressed && styles.pressed]}>
-            <ThemedView type={selected ? 'backgroundSelected' : 'backgroundElement'} style={styles.segmentInner}>
-              <ThemedText type={selected ? 'smallBold' : 'small'}>{option.label}</ThemedText>
-            </ThemedView>
+            <View
+              style={[
+                styles.segmentInner,
+                {
+                  backgroundColor: selected ? theme.backgroundElement : 'transparent',
+                  borderWidth: selected ? 1 : 0,
+                  borderColor: theme.border,
+                },
+              ]}>
+              <ThemedText type={selected ? 'smallBold' : 'small'} themeColor={selected ? 'text' : 'textSecondary'}>
+                {option.label}
+              </ThemedText>
+            </View>
           </Pressable>
         );
       })}
@@ -33,15 +53,18 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    gap: Spacing.two,
+    borderRadius: Radius.md,
+    padding: 3,
+    gap: 2,
   },
   segment: {
     flex: 1,
   },
   segmentInner: {
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.two,
+    height: SEGMENT_HEIGHT,
+    borderRadius: Radius.sm,
     alignItems: 'center',
+    justifyContent: 'center',
   },
   pressed: {
     opacity: 0.7,

@@ -1,8 +1,8 @@
+import { useState } from 'react';
 import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Layout, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type NumberFieldProps = {
@@ -27,16 +27,21 @@ export function NumberField({
   style,
 }: NumberFieldProps) {
   const theme = useTheme();
+  const [focused, setFocused] = useState(false);
+
+  const borderColor = error ? theme.danger : focused ? theme.primary : theme.border;
 
   return (
     <View style={[styles.container, style]}>
-      <ThemedText type="small" themeColor="textSecondary">
+      <ThemedText type="caption" themeColor="textSecondary">
         {label}
       </ThemedText>
-      <ThemedView type="backgroundElement" style={styles.inputRow}>
+      <View style={[styles.inputRow, { backgroundColor: theme.background, borderColor }]}>
         <TextInput
           value={value}
           onChangeText={onChangeText}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
           placeholder={placeholder}
           placeholderTextColor={theme.textSecondary}
           keyboardType={keyboardType}
@@ -47,9 +52,9 @@ export function NumberField({
             {suffix}
           </ThemedText>
         ) : null}
-      </ThemedView>
+      </View>
       {error ? (
-        <ThemedText type="small" style={styles.error}>
+        <ThemedText type="small" themeColor="danger">
           {error}
         </ThemedText>
       ) : null}
@@ -65,9 +70,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
+    height: Layout.controlHeight,
+    borderWidth: 1,
+    borderRadius: Radius.md,
+    paddingHorizontal: 14,
   },
   input: {
     flex: 1,
@@ -75,8 +81,5 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     fontWeight: '500',
     padding: 0,
-  },
-  error: {
-    color: '#E5484D',
   },
 });

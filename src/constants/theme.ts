@@ -7,33 +7,65 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+// "Calm minimalism, green accent" — the approved redesign direction (see
+// ROADMAP.md's design section). backgroundElement/backgroundSelected are
+// legacy names kept for the whole app's sake (every existing screen depends
+// on them) — only their VALUES change here; new screens should prefer the
+// newer, more specific tokens (muted/border/primary/primarySoft/etc.).
+const light = {
+  text: '#18211C',
+  background: '#F6F7F4',
+  backgroundElement: '#FFFFFF', // legacy name for "surface"
+  backgroundSelected: '#E2F0E8', // legacy name; soft green fill, same value as primarySoft
+  textSecondary: '#5A6760',
+  muted: '#EEF1EC',
+  border: '#E2E6DF',
+  primary: '#2F7D5B',
+  primarySoft: '#E2F0E8',
+  onPrimary: '#FFFFFF',
+  onPrimarySoft: '#1F5A41',
+  protein: '#4A78B0',
+  carbs: '#B8822A',
+  fat: '#C0674F',
+  danger: '#C4423A',
+  chartTarget: '#8A958E',
+};
+
+const dark = {
+  text: '#E9F0EB',
+  background: '#0E1512',
+  backgroundElement: '#161F1A',
+  backgroundSelected: '#1B3328',
+  textSecondary: '#9BA9A1',
+  muted: '#1D2822',
+  border: '#26332C',
+  primary: '#5CBB8B',
+  primarySoft: '#1B3328',
+  onPrimary: '#08170F',
+  onPrimarySoft: '#8FD9B2',
+  protein: '#7FA6D6',
+  carbs: '#E0B557',
+  fat: '#E08A72',
+  danger: '#F07A72',
+  chartTarget: '#7E8C84',
+};
+
 export const Colors = {
   light: {
-    text: '#000000',
-    background: '#ffffff',
-    backgroundElement: '#F0F0F3',
-    backgroundSelected: '#E0E1E6',
-    textSecondary: '#60646C',
-    // Progress screen's per-macro charts (protein/carbs/fat) and their goal
-    // line — kept as their own tokens (not reused from elsewhere) so a
-    // future redesign can retune just these without touching UI chrome.
-    chart1: '#3C87F7',
-    chart2: '#30A46C',
-    chart3: '#F5A623',
-    chartTarget: '#8E8E93',
+    ...light,
+    // Progress screen's per-macro charts reuse the protein/carbs/fat tokens
+    // directly (not copies) so the two can never drift apart — the chart
+    // and the macro's own color anywhere else in the app are always the
+    // same hue.
+    chart1: light.protein,
+    chart2: light.carbs,
+    chart3: light.fat,
   },
   dark: {
-    text: '#ffffff',
-    background: '#000000',
-    backgroundElement: '#212225',
-    backgroundSelected: '#2E3135',
-    textSecondary: '#B0B4BA',
-    // Lightened versions of the light-theme hues for sufficient contrast
-    // against the dark backgrounds above.
-    chart1: '#5B9DFF',
-    chart2: '#4CC38A',
-    chart3: '#FFB84D',
-    chartTarget: '#9BA1A6',
+    ...dark,
+    chart1: dark.protein,
+    chart2: dark.carbs,
+    chart3: dark.fat,
   },
 } as const;
 
@@ -72,6 +104,24 @@ export const Spacing = {
   four: 24,
   five: 32,
   six: 64,
+} as const;
+
+export const Radius = {
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 24,
+  pill: 999,
+} as const;
+
+export const Layout = {
+  screenPadding: 20,
+  cardGap: 12,
+  cardPadding: 16,
+  cardPaddingLarge: 20,
+  minTouch: 44,
+  controlHeight: 48,
+  controlHeightSmall: 40,
 } as const;
 
 export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;

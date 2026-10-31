@@ -1,6 +1,7 @@
 import * as Notifications from 'expo-notifications';
-import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, type ErrorBoundaryProps } from 'expo-router';
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, type ErrorBoundaryProps, type Theme } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform } from 'react-native';
@@ -12,11 +13,13 @@ import { ConnectionRequired } from '@/components/connection-required';
 import { ErrorFallback } from '@/components/error-fallback';
 import { OfflineBanner } from '@/components/offline-banner';
 import { SyncNoticeBanner } from '@/components/sync-notice-banner';
+import { Colors } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/features/auth/auth-context';
 import { getReminderSettings, loadReminderSettings } from '@/features/reminders/reminder-store';
 import { REMINDER_CHANNEL_ID, syncReminders } from '@/features/reminders/reminder-scheduler';
 import { loadActivitySettings } from '@/features/workouts/activity-settings-store';
 import { useEffectiveColorScheme } from '@/hooks/use-effective-color-scheme';
+import { useTheme } from '@/hooks/use-theme';
 import i18nInstance, { initI18n } from '@/i18n';
 import { initNetworkMonitoring } from '@/lib/network';
 import { loadThemePreference } from '@/lib/theme-store';
@@ -29,6 +32,38 @@ import {
   shouldDehydrateMutation,
   shouldPersistQuery,
 } from '@/lib/query-client';
+
+// Built from DefaultTheme/DarkTheme (keeping their `fonts` — system font,
+// unchanged in D1) but with `colors` remapped onto our own tokens, so
+// anything that reads the navigation theme (the Stack header defaults,
+// native-stack's own chrome) picks up the redesign instead of React
+// Navigation's stock blue/white.
+const LightNavigationTheme: Theme = {
+  ...DefaultTheme,
+  dark: false,
+  colors: {
+    ...DefaultTheme.colors,
+    primary: Colors.light.primary,
+    background: Colors.light.background,
+    card: Colors.light.backgroundElement,
+    text: Colors.light.text,
+    border: Colors.light.border,
+    notification: Colors.light.danger,
+  },
+};
+const DarkNavigationTheme: Theme = {
+  ...DarkTheme,
+  dark: true,
+  colors: {
+    ...DarkTheme.colors,
+    primary: Colors.dark.primary,
+    background: Colors.dark.background,
+    card: Colors.dark.backgroundElement,
+    text: Colors.dark.text,
+    border: Colors.dark.border,
+    notification: Colors.dark.danger,
+  },
+};
 
 // Caught by expo-router's Try wrapper around the whole root layout, so this
 // renders OUTSIDE QueryClientProvider/AuthProvider/ThemeProvider below —
@@ -65,6 +100,7 @@ function RootNavigator() {
   const { status, refreshProfile } = useAuth();
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const handledColdStartRef = useRef(false);
 
   useEffect(() => {
@@ -101,7 +137,15 @@ function RootNavigator() {
       {status === 'unverified' ? (
         <ConnectionRequired onRetry={refreshProfile} />
       ) : (
-        <Stack screenOptions={{ headerShown: false }}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: theme.background },
+            headerStyle: { backgroundColor: theme.backgroundElement },
+            headerTintColor: theme.primary,
+            headerTitleStyle: { color: theme.text },
+            headerShadowVisible: false,
+          }}>
           <Stack.Protected guard={status === 'signed-out'}>
             <Stack.Screen name="(auth)" />
           </Stack.Protected>
@@ -227,7 +271,8 @@ export default function RootLayout() {
         },
       }}
       onSuccess={() => resumeMutationsAfterRestore(queryClient)}>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <ThemeProvider value={colorScheme === 'dark' ? DarkNavigationTheme : LightNavigationTheme}>
+        <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
         <AuthProvider>
           <RootNavigator />
         </AuthProvider>

@@ -10,9 +10,17 @@ export default function AppTabs() {
 
   return (
     <NativeTabs
-      backgroundColor={colors.background}
-      indicatorColor={colors.backgroundElement}
-      labelStyle={{ selected: { color: colors.text } }}>
+      backgroundColor={colors.backgroundElement}
+      // Per-state object form (see NativeTabsProps in the installed
+      // expo-router types — build/native-tabs/types.d.ts): `iconColor` and
+      // `labelStyle` both accept { default, selected } so the active tab
+      // reads as `primary` and the inactive ones as `textSecondary`
+      // without needing a separate top-level `tintColor`. `indicatorColor`
+      // (android/web only per the same types) uses the soft fill instead
+      // of a solid one, to stay consistent with Chip/Button's "soft" tone.
+      iconColor={{ default: colors.textSecondary, selected: colors.primary }}
+      indicatorColor={colors.primarySoft}
+      labelStyle={{ default: { color: colors.textSecondary }, selected: { color: colors.primary } }}>
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>{t('today.tabLabel')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon

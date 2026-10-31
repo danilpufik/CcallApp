@@ -1,33 +1,46 @@
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+
+import { computeProgressRatio } from './progress-ratio';
+
+type ProgressBarVariant = 'primary' | 'protein' | 'carbs' | 'fat';
+type ProgressBarThickness = 'regular' | 'thin';
 
 type ProgressBarProps = {
   label: string;
   consumed: number;
   target: number;
   unit: string;
+  /** Fill color when not over target — default 'primary' matches every
+   * existing call site's look exactly (old behavior, unchanged). */
+  variant?: ProgressBarVariant;
+  /** 8px (default) or 6px track height. */
+  thickness?: ProgressBarThickness;
 };
 
-export function ProgressBar({ label, consumed, target, unit }: ProgressBarProps) {
-  const ratio = target > 0 ? consumed / target : 0;
-  const widthPercent = Math.max(0, Math.min(100, ratio * 100));
+const THICKNESS_PX: Record<ProgressBarThickness, number> = { regular: 8, thin: 6 };
+
+export function ProgressBar({ label, consumed, target, unit, variant = 'primary', thickness = 'regular' }: ProgressBarProps) {
+  const theme = useTheme();
+  const { widthPercent, isOver } = computeProgressRatio(consumed, target);
+  const fillColor = isOver ? theme.danger : theme[variant];
 
   return (
     <View style={styles.container}>
       <View style={styles.labelRow}>
-        <ThemedText type="small" themeColor="textSecondary">
+        <ThemedText type="caption" style={styles.labelText}>
           {label}
         </ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
+        <ThemedText type="caption" themeColor="textSecondary" numeric>
           {consumed} / {target} {unit}
         </ThemedText>
       </View>
-      <ThemedView type="backgroundElement" style={styles.track}>
-        <ThemedView type="backgroundSelected" style={[styles.fill, { width: `${widthPercent}%` }]} />
-      </ThemedView>
+      <View style={[styles.track, { backgroundColor: theme.muted, height: THICKNESS_PX[thickness] }]}>
+        <View style={[styles.fill, { width: `${widthPercent}%`, backgroundColor: fillColor }]} />
+      </View>
     </View>
   );
 }
@@ -40,13 +53,15 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
   },
+  labelText: {
+    fontWeight: '600',
+  },
   track: {
-    height: Spacing.two,
-    borderRadius: Spacing.one,
+    borderRadius: Radius.pill,
     overflow: 'hidden',
   },
   fill: {
     height: '100%',
-    borderRadius: Spacing.one,
+    borderRadius: Radius.pill,
   },
 });
