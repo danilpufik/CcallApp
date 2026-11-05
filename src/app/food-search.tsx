@@ -1,19 +1,22 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
+import { SymbolView } from 'expo-symbols';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AuthField } from '@/components/auth/auth-field';
 import { ProductResultRow } from '@/components/food-search/product-result-row';
 import { RecentFoodRow } from '@/components/food-search/recent-food-row';
 import { RecipeRow } from '@/components/food-search/recipe-row';
 import { SavedFoodRow } from '@/components/food-search/saved-food-row';
+import { SearchField } from '@/components/form/search-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
-import type { FoodLog } from '@/features/food-log/use-today-food-logs';
+import { Button, Card, Chip, DashedNote, SectionHeader } from '@/components/ui';
+import { Layout, Radius, Spacing } from '@/constants/theme';
+import { defaultMealTypeForHour } from '@/features/food-log/default-meal';
+import { getMealTypeOptions, parseMealTypeParam } from '@/features/food-log/meal-types';
+import type { FoodLog, MealType } from '@/features/food-log/use-today-food-logs';
 import { useRecentFoods } from '@/features/food-log/use-recent-foods';
 import { useProductSearch } from '@/features/food-search/use-product-search';
 import { startDraft } from '@/features/recipes/recipe-draft-store';
@@ -23,17 +26,19 @@ import { useRecipes } from '@/features/recipes/use-recipes';
 import { canSaveToMyFoods } from '@/features/saved-foods/saved-food-match';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
 import type { SavedFood } from '@/features/saved-foods/use-saved-foods';
+import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { useIsOnline } from '@/lib/network';
 import type { OffProduct } from '@/lib/open-food-facts';
 
-type ListTab = 'recent' | 'saved' | 'recipes';
+type ListTab = 'search' | 'saved' | 'recipes';
 
 export default function FoodSearchScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const params = useLocalSearchParams<{ date?: string; pick?: string }>();
+  const theme = useTheme();
+  const params = useLocalSearchParams<{ date?: string; pick?: string; mealType?: string }>();
   const date = params.date ?? getLocalDateString();
   // 'ingredient' pick mode is entered only from recipe-edit.tsx's "Add
   // ingredient" button — selecting anything here then routes to
@@ -41,8 +46,12 @@ export default function FoodSearchScreen() {
   // (which has no matching pick-mode support) is hidden rather than extended,
   // see the report for why this was the simpler of the two options.
   const isPickingIngredient = params.pick === 'ingredient';
+  const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
+  const [mealType, setMealType] = useState<MealType>(() =>
+    parseMealTypeParam(params.mealType, defaultMealTypeForHour(new Date().getHours()))
+  );
   const [query, setQuery] = useState('');
-  const [listTab, setListTab] = useState<ListTab>('recent');
+  const [listTab, setListTab] = useState<ListTab>('search');
   const [pickError, setPickError] = useState<string | null>(null);
   const { data: results, isLoading, error, isFetching } = useProductSearch(query);
   const recentFoodsQuery = useRecentFoods();
@@ -52,11 +61,11 @@ export default function FoodSearchScreen() {
 
   const LIST_TAB_OPTIONS: { value: ListTab; label: string }[] = isPickingIngredient
     ? [
-        { value: 'recent', label: t('recentFoods.title') },
+        { value: 'search', label: t('foodSearch.tabSearch') },
         { value: 'saved', label: t('savedFoods.title') },
       ]
     : [
-        { value: 'recent', label: t('recentFoods.title') },
+        { value: 'search', label: t('foodSearch.tabSearch') },
         { value: 'saved', label: t('savedFoods.title') },
         { value: 'recipes', label: t('recipes.tabLabel') },
       ];
@@ -66,7 +75,7 @@ export default function FoodSearchScreen() {
       router.push({ pathname: '/recipe-ingredient', params: { source: 'manual' } });
       return;
     }
-    router.replace({ pathname: '/add-food-log', params: { date } });
+    router.replace({ pathname: '/add-food-log', params: { date, mealType } });
   }
 
   function goToCustomFood() {
@@ -109,6 +118,7 @@ export default function FoodSearchScreen() {
       pathname: '/add-food-log',
       params: {
         date,
+        mealType,
         name: product.name,
         ...(product.brand ? { brand: product.brand } : {}),
         ...(product.barcode ? { barcode: product.barcode } : {}),
@@ -135,14 +145,15 @@ export default function FoodSearchScreen() {
       });
       return;
     }
-    // Repeats the same portion as-is: no per100g params, so add-food-log.tsx
-    // won't show the quantity field (there's nothing to scale from).
+    // Repeats the same portion as-is (no per100g params, so add-food-log.tsx
+    // won't show the quantity field), but the currently selected meal-type
+    // chip OVERRIDES whatever meal this entry was originally logged under.
     router.replace({
       pathname: '/add-food-log',
       params: {
         date,
+        mealType,
         name: entry.name,
-        mealType: entry.meal_type,
         calories: String(entry.calories),
         protein: String(entry.protein_g),
         carbs: String(entry.carbs_g),
@@ -170,6 +181,7 @@ export default function FoodSearchScreen() {
       pathname: '/add-food-log',
       params: {
         date,
+        mealType,
         name: food.name,
         ...(food.brand ? { brand: food.brand } : {}),
         ...(food.barcode ? { barcode: food.barcode } : {}),
@@ -191,6 +203,7 @@ export default function FoodSearchScreen() {
       pathname: '/add-food-log',
       params: {
         date,
+        mealType,
         name: recipe.name,
         calories: String(onePortion.calories),
         protein: String(onePortion.protein),
@@ -221,123 +234,153 @@ export default function FoodSearchScreen() {
   const trimmedQuery = query.trim();
   const showIdle = trimmedQuery.length < 2;
   const showEmpty = !showIdle && !isFetching && !error && (results?.length ?? 0) === 0;
+  const recents = recentFoodsQuery.data ?? [];
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <View style={styles.content}>
-        <AuthField
-          label={t('foodSearch.productNameLabel')}
-          value={query}
-          onChangeText={setQuery}
-          placeholder={t('foodSearch.productNamePlaceholder')}
-          autoCapitalize="sentences"
-        />
-
-        {isPickingIngredient ? null : (
-          <Pressable
-            onPress={() => router.push({ pathname: '/barcode-scanner', params: { date } })}
-            style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type="backgroundElement" style={styles.scanButton}>
-              <ThemedText type="smallBold">{t('foodSearch.scanBarcode')}</ThemedText>
-            </ThemedView>
-          </Pressable>
-        )}
-
-        {pickError ? (
-          <ThemedText type="small" style={styles.error}>
-            {pickError}
-          </ThemedText>
+      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        {!isPickingIngredient ? (
+          <View style={styles.chipRow}>
+            {mealTypeOptions.map((option) => (
+              <Chip
+                key={option.value}
+                label={option.label}
+                tone="soft"
+                selected={option.value === mealType}
+                onPress={() => setMealType(option.value)}
+              />
+            ))}
+          </View>
         ) : null}
 
-        {showIdle ? (
-          <View style={styles.idleSection}>
-            <SegmentedControl options={LIST_TAB_OPTIONS} value={listTab} onChange={setListTab} />
+        <SegmentedControl options={LIST_TAB_OPTIONS} value={listTab} onChange={setListTab} />
 
-            {listTab === 'recent' ? (
-              <FlatList
-                data={recentFoodsQuery.data ?? []}
-                keyExtractor={(item) => item.id}
-                contentContainerStyle={styles.list}
-                ListEmptyComponent={
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-                    {t('recentFoods.emptyList')}
-                  </ThemedText>
-                }
-                renderItem={({ item }) => <RecentFoodRow entry={item} onPress={handleSelectRecent} />}
-              />
-            ) : listTab === 'saved' ? (
-              <FlatList
-                data={savedFoods ?? []}
-                keyExtractor={(item) => item.id}
-                contentContainerStyle={styles.list}
-                ListHeaderComponent={
-                  <Pressable onPress={goToCustomFood} style={({ pressed }) => pressed && styles.pressed}>
-                    <ThemedView type="backgroundSelected" style={styles.createButton}>
-                      <ThemedText type="smallBold">{t('savedFoods.createTitle')}</ThemedText>
-                    </ThemedView>
-                  </Pressable>
-                }
-                ListEmptyComponent={
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-                    {t('savedFoods.emptyList')}
-                  </ThemedText>
-                }
-                renderItem={({ item }) => (
-                  <SavedFoodRow food={item} onPress={handleSelectSaved} onEdit={handleEditSaved} onRemove={handleRemoveSaved} />
+        {listTab === 'search' ? (
+          <View style={styles.tabContent}>
+            <View style={styles.searchRow}>
+              <View style={styles.searchField}>
+                <SearchField
+                  value={query}
+                  onChangeText={setQuery}
+                  placeholder={t('foodSearch.productNamePlaceholder')}
+                  accessibilityLabel={t('foodSearch.productNameLabel')}
+                />
+              </View>
+              {!isPickingIngredient ? (
+                <Pressable
+                  onPress={() => router.push({ pathname: '/barcode-scanner', params: { date } })}
+                  accessibilityRole="button"
+                  accessibilityLabel={t('foodSearch.scanBarcode')}
+                  style={({ pressed }) => [
+                    styles.scanButton,
+                    { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+                    pressed && styles.pressed,
+                  ]}>
+                  <SymbolView
+                    name={{ ios: 'barcode.viewfinder', android: 'qr_code_scanner', web: 'qr_code_scanner' }}
+                    size={20}
+                    tintColor={theme.text}
+                  />
+                </Pressable>
+              ) : null}
+            </View>
+
+            {pickError ? (
+              <ThemedText type="small" themeColor="danger">
+                {pickError}
+              </ThemedText>
+            ) : null}
+
+            {showIdle ? (
+              <View style={styles.listSection}>
+                <SectionHeader title={t('recentFoods.title')} />
+                {recents.length > 0 ? (
+                  <Card padded={false}>
+                    {recents.map((item, index) => (
+                      <RecentFoodRow key={item.id} entry={item} onPress={handleSelectRecent} divider={index < recents.length - 1} />
+                    ))}
+                  </Card>
+                ) : (
+                  <DashedNote label={t('recentFoods.emptyList')} />
                 )}
-              />
+              </View>
+            ) : !isOnline ? (
+              <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
+                {t('offline.searchRequiresInternet')}
+              </ThemedText>
+            ) : isLoading ? (
+              <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
+                {t('foodSearch.searching')}
+              </ThemedText>
+            ) : error ? (
+              <ThemedText type="small" themeColor="danger" style={styles.centerText}>
+                {error instanceof AppError ? t(error.i18nKey) : t('foodSearch.searchFailed')}
+              </ThemedText>
+            ) : showEmpty ? (
+              <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
+                {t('foodSearch.empty')}
+              </ThemedText>
             ) : (
-              <FlatList
-                data={recipes ?? []}
-                keyExtractor={(item) => item.id}
-                contentContainerStyle={styles.list}
-                ListHeaderComponent={
-                  <Pressable onPress={goToCreateRecipe} style={({ pressed }) => pressed && styles.pressed}>
-                    <ThemedView type="backgroundSelected" style={styles.createButton}>
-                      <ThemedText type="smallBold">{t('recipes.createButton')}</ThemedText>
-                    </ThemedView>
-                  </Pressable>
-                }
-                ListEmptyComponent={
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-                    {t('recipes.emptyList')}
-                  </ThemedText>
-                }
-                renderItem={({ item }) => <RecipeRow recipe={item} onPress={handleSelectRecipe} />}
-              />
+              <View style={styles.listSection}>
+                <Card padded={false}>
+                  {(results ?? []).map((item, index) => (
+                    <ProductResultRow
+                      key={item.barcode || item.name}
+                      product={item}
+                      onPress={handleSelectProduct}
+                      divider={index < (results ?? []).length - 1}
+                    />
+                  ))}
+                </Card>
+                <ThemedText type="caption" themeColor="textSecondary" style={styles.centerText}>
+                  {t('foodSearch.dataSource')}
+                </ThemedText>
+              </View>
             )}
           </View>
-        ) : !isOnline ? (
-          <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-            {t('offline.searchRequiresInternet')}
-          </ThemedText>
-        ) : isLoading ? (
-          <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-            {t('foodSearch.searching')}
-          </ThemedText>
-        ) : error ? (
-          <ThemedText type="small" style={styles.error}>
-            {error instanceof AppError ? t(error.i18nKey) : t('foodSearch.searchFailed')}
-          </ThemedText>
-        ) : showEmpty ? (
-          <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-            {t('foodSearch.empty')}
-          </ThemedText>
+        ) : listTab === 'saved' ? (
+          <View style={styles.tabContent}>
+            <Button variant="soft" fullWidth onPress={goToCustomFood}>
+              {t('savedFoods.createTitle')}
+            </Button>
+            {(savedFoods ?? []).length > 0 ? (
+              <Card padded={false}>
+                {(savedFoods ?? []).map((food, index) => (
+                  <SavedFoodRow
+                    key={food.id}
+                    food={food}
+                    onPress={handleSelectSaved}
+                    onEdit={handleEditSaved}
+                    onRemove={handleRemoveSaved}
+                    divider={index < (savedFoods ?? []).length - 1}
+                  />
+                ))}
+              </Card>
+            ) : (
+              <DashedNote label={t('savedFoods.emptyList')} />
+            )}
+          </View>
         ) : (
-          <FlatList
-            data={results}
-            keyExtractor={(item) => item.barcode || item.name}
-            contentContainerStyle={styles.list}
-            renderItem={({ item }) => <ProductResultRow product={item} onPress={handleSelectProduct} />}
-          />
+          <View style={styles.tabContent}>
+            <Button variant="soft" fullWidth onPress={goToCreateRecipe}>
+              {t('recipes.createButton')}
+            </Button>
+            {(recipes ?? []).length > 0 ? (
+              <Card padded={false}>
+                {(recipes ?? []).map((recipe, index) => (
+                  <RecipeRow key={recipe.id} recipe={recipe} onPress={handleSelectRecipe} divider={index < (recipes ?? []).length - 1} />
+                ))}
+              </Card>
+            ) : (
+              <DashedNote label={t('recipes.emptyList')} />
+            )}
+          </View>
         )}
 
-        <Pressable onPress={goToManualEntry} style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedText type="linkPrimary" style={styles.centerText}>
-            {t('foodSearch.manualEntry')}
-          </ThemedText>
-        </Pressable>
-      </View>
+        <Button variant="secondary" fullWidth onPress={goToManualEntry}>
+          {t('foodSearch.manualEntry')}
+        </Button>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -347,34 +390,37 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
+  },
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+  },
+  tabContent: {
+    gap: Layout.cardGap,
+  },
+  searchRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  searchField: {
     flex: 1,
-    padding: Spacing.four,
-    gap: Spacing.three,
   },
   scanButton: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
+    width: 48,
+    height: 48,
+    borderWidth: 1,
+    borderRadius: Radius.md,
     alignItems: 'center',
+    justifyContent: 'center',
   },
-  idleSection: {
-    flex: 1,
-    gap: Spacing.three,
-  },
-  createButton: {
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-    marginBottom: Spacing.two,
-  },
-  list: {
+  listSection: {
     gap: Spacing.two,
-    flexGrow: 1,
   },
   centerText: {
-    textAlign: 'center',
-  },
-  error: {
-    color: '#E5484D',
     textAlign: 'center',
   },
   pressed: {

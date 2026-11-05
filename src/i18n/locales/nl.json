@@ -1,6 +1,5 @@
 {
   "modals": {
-    "foodSearch": "Product zoeken",
     "barcodeScanner": "Scannen",
     "addFood": "Eten toevoegen",
     "editFood": "Item bewerken",
@@ -127,14 +126,16 @@
     "tabLabel": "Vandaag",
     "yesterdayLabel": "Gisteren",
     "calories": "Calorieën",
-    "emptyToday": "Geen items voor vandaag.",
-    "emptyOtherDay": "Geen items voor deze dag.",
-    "addFoodHint": "Tik op «Eten toevoegen».",
-    "deleteEntryTitle": "Item verwijderen?",
     "proteinShort": "E",
     "carbsShort": "K",
     "fatShort": "V",
-    "copyFromPreviousDay": "Kopiëren van de vorige dag"
+    "copyFromPreviousDay": "Kopiëren van de vorige dag",
+    "previousDay": "Vorige dag",
+    "nextDay": "Volgende dag",
+    "ofTarget": "van {{target}} {{unit}}",
+    "remaining": "Resterend: {{value}} {{unit}}",
+    "overBy": "{{value}} {{unit}} overschreden",
+    "mealEmpty": "Nog geen items. Voeg je eerste gerecht toe."
   },
   "progress": {
     "title": "Voortgang",
@@ -164,12 +165,13 @@
     "productNameLabel": "Productnaam",
     "productNamePlaceholder": "Bijv. Melk",
     "scanBarcode": "Streepjescode scannen",
-    "idleHint": "Voer een productnaam in (minimaal 2 tekens).",
     "searching": "Zoeken...",
     "searchFailed": "De zoekopdracht kon niet worden uitgevoerd. Controleer je verbinding.",
     "empty": "Niets gevonden.",
     "manualEntry": "Handmatig invoeren",
-    "caloriesPer100g": "{{value}} kcal/100g"
+    "caloriesPer100g": "{{value}} kcal/100g",
+    "tabSearch": "Zoeken",
+    "dataSource": "Gegevens: Open Food Facts"
   },
   "barcodeScanner": {
     "checkingPermissions": "Machtigingen controleren...",
@@ -268,7 +270,9 @@
     "unavailable": "Water is niet beschikbaar",
     "dailyGoalLabel": "Dagelijks waterdoel",
     "autoGoalHint": "Laat leeg voor een automatische berekening",
-    "invalidAmount": "Voer een hoeveelheid tussen 1 en 5000 ml in"
+    "invalidAmount": "Voer een hoeveelheid tussen 1 en 5000 ml in",
+    "quickAdd": "+ {{value}} {{unit}}",
+    "openDetails": "Waterdetails openen"
   },
   "bmi": {
     "title": "BMI",
@@ -426,9 +430,7 @@
   "workouts": {
     "title": "Activiteit",
     "addTitle": "Training toevoegen",
-    "addButton": "+ Training toevoegen",
     "unavailable": "Activiteit is tijdelijk niet beschikbaar",
-    "emptyMessage": "Nog geen trainingen geregistreerd voor deze dag.",
     "burnedSummary": "Verbrand: {{value}} kcal",
     "estimateNote": "schatting",
     "activityLabel": "Soort activiteit",
@@ -461,6 +463,10 @@
       "jump_rope": "Touwtjespringen",
       "stretching": "Rekoefeningen",
       "other": "Overig"
-    }
+    },
+    "addShort": "+ Training",
+    "emptyShort": "Nog geen trainingen",
+    "moreCount": "{{count}} meer",
+    "sectionTitle": "Trainingen"
   }
 }

@@ -6,15 +6,18 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FoodLogRow } from '@/components/today/food-log-row';
-import { ProgressBar } from '@/components/today/progress-bar';
+import { ProgressBar, ProgressTrack } from '@/components/today/progress-bar';
+import { computeProgressRatio, resolveFillColorKey } from '@/components/today/progress-ratio';
 import { WaterCard } from '@/components/today/water-card';
-import { WorkoutCard } from '@/components/today/workout-card';
+import { ActivityCard, WorkoutListSection } from '@/components/today/workout-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
+import { Button, Card, DashedNote, SectionHeader } from '@/components/ui';
+import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
+import { getCalorieSummary } from '@/features/food-log/calorie-summary';
 import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
+import { groupByMeal } from '@/features/food-log/meal-sections';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
-import type { FoodLog, MealType } from '@/features/food-log/use-today-food-logs';
 import { useFoodLogs } from '@/features/food-log/use-today-food-logs';
 import { useProfile } from '@/features/profile/use-profile';
 import { useActivitySettings } from '@/features/workouts/activity-settings-store';
@@ -22,12 +25,13 @@ import { effectiveCalorieTarget } from '@/features/workouts/activity-settings';
 import { totalBurned } from '@/features/workouts/workout-types';
 import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
 import { useTheme } from '@/hooks/use-theme';
-import { addDays, formatDisplayDate, getLocalDateString } from '@/lib/date';
+import { addDays, formatDisplayDate, formatLongDate, getLocalDateString } from '@/lib/date';
+import { formatNumber } from '@/lib/format-number';
 
 const COPY_FROM_PREVIOUS_DAY_LIMIT = 50;
 
 export default function TodayScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
   const profileQuery = useProfile();
@@ -38,11 +42,11 @@ export default function TodayScreen() {
     error: entriesError,
     fetchStatus: entriesFetchStatus,
     addFoodLog,
-    deleteFoodLog,
   } = useFoodLogs(selectedDate);
   // Read-only here: only .data (for the calorie-bar adjustment) is used;
-  // WorkoutCard below owns the mutations and renders from the same cached
-  // query (TanStack dedupes by queryKey — this doesn't add a second request).
+  // ActivityCard/WorkoutListSection below own the mutations and render from
+  // the same cached query (TanStack dedupes by queryKey — this doesn't add
+  // a second request).
   const { data: workoutLogs } = useWorkoutLogs(selectedDate);
   const activitySettings = useActivitySettings();
   const previousDate = addDays(selectedDate, -1);
@@ -50,7 +54,7 @@ export default function TodayScreen() {
   // anything to offer "Copy from previous day" — never mutated through this.
   const { data: previousDayEntries } = useFoodLogs(previousDate);
   const [isCopying, setIsCopying] = useState(false);
-  const mealSections = useMemo(() => getMealTypeOptions(t), [t]);
+  const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
 
   const isToday = selectedDate === getLocalDateString();
   const isLoading = profileQuery.isLoading || entriesLoading;
@@ -73,14 +77,25 @@ export default function TodayScreen() {
     { calories: 0, protein: 0, carbs: 0, fat: 0 }
   );
 
-  const entriesByMeal = new Map<MealType, FoodLog[]>();
-  for (const entry of entries ?? []) {
-    const list = entriesByMeal.get(entry.meal_type) ?? [];
-    list.push(entry);
-    entriesByMeal.set(entry.meal_type, list);
-  }
+  const calorieTarget = effectiveCalorieTarget(
+    profileQuery.data?.daily_calorie_target ?? 0,
+    totalBurned(workoutLogs ?? []),
+    activitySettings
+  );
+  const calorieSummary = getCalorieSummary(totals.calories, calorieTarget);
+  const heroRatio = computeProgressRatio(totals.calories, calorieTarget);
+  const heroFillColor = theme[resolveFillColorKey('primary', heroRatio.isOver, true)];
+  const burnedCalories = totalBurned(workoutLogs ?? []);
+
+  const groupedMeals = groupByMeal(entries ?? []);
   const hasEntries = (entries ?? []).length > 0;
   const canCopyFromPreviousDay = !hasEntries && (previousDayEntries ?? []).length > 0;
+
+  const macros = [
+    { key: 'protein' as const, labelKey: 'settings.protein', value: totals.protein, target: profileQuery.data?.daily_protein_g ?? 0 },
+    { key: 'carbs' as const, labelKey: 'settings.carbs', value: totals.carbs, target: profileQuery.data?.daily_carbs_g ?? 0 },
+    { key: 'fat' as const, labelKey: 'settings.fat', value: totals.fat, target: profileQuery.data?.daily_fat_g ?? 0 },
+  ];
 
   function handleCopyFromPreviousDay() {
     // The button disappears on its own once the first optimistic entry
@@ -101,128 +116,166 @@ export default function TodayScreen() {
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
-          <View style={styles.dateSwitcher}>
+          <View style={styles.headerTitles}>
+            <ThemedText type="title">{formatDisplayDate(selectedDate, t)}</ThemedText>
+            <ThemedText type="caption" themeColor="textSecondary">
+              {formatLongDate(selectedDate, i18n.language)}
+            </ThemedText>
+          </View>
+          <View style={styles.headerIcons}>
             <Pressable
               onPress={() => setSelectedDate((prev) => addDays(prev, -1))}
               hitSlop={8}
-              style={({ pressed }) => pressed && styles.pressed}>
-              <SymbolView
-                name={{ ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }}
-                size={22}
-                tintColor={theme.text}
-              />
+              accessibilityRole="button"
+              accessibilityLabel={t('today.previousDay')}
+              style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}>
+              <SymbolView name={{ ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }} size={22} tintColor={theme.text} />
             </Pressable>
-            <ThemedText type="title" style={styles.title}>
-              {formatDisplayDate(selectedDate, t)}
-            </ThemedText>
+            {!isToday ? (
+              <Pressable
+                onPress={() => setSelectedDate((prev) => addDays(prev, 1))}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={t('today.nextDay')}
+                style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}>
+                <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={22} tintColor={theme.text} />
+              </Pressable>
+            ) : null}
             <Pressable
-              onPress={() => setSelectedDate((prev) => addDays(prev, 1))}
-              disabled={isToday}
+              onPress={() => router.push('/settings')}
               hitSlop={8}
-              style={({ pressed }) => pressed && styles.pressed}>
-              <SymbolView
-                name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }}
-                size={22}
-                tintColor={isToday ? theme.textSecondary : theme.text}
-              />
+              accessibilityRole="button"
+              accessibilityLabel={t('modals.settings')}
+              style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}>
+              <SymbolView name={{ ios: 'gearshape', android: 'settings', web: 'settings' }} size={22} tintColor={theme.textSecondary} />
             </Pressable>
           </View>
         </View>
 
         {isLoading ? (
-          <ThemedText type="small" themeColor="textSecondary">
+          <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
             {t('common.loading')}
           </ThemedText>
         ) : loadError ? (
-          <ThemedText type="small" style={styles.error}>
+          <ThemedText type="small" themeColor="danger" style={styles.statusText}>
             {t('common.loadError')}
           </ThemedText>
         ) : isPausedWithoutData ? (
-          <ThemedText type="small" themeColor="textSecondary">
+          <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
             {t('offline.noCachedData')}
           </ThemedText>
         ) : (
           <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-            <ThemedView type="backgroundElement" style={styles.progressCard}>
-              <ProgressBar
-                label={t('today.calories')}
-                consumed={totals.calories}
-                target={effectiveCalorieTarget(profileQuery.data?.daily_calorie_target ?? 0, totalBurned(workoutLogs ?? []), activitySettings)}
-                unit={t('common.kcal')}
-              />
-              {activitySettings.addBurnedToLimit && totalBurned(workoutLogs ?? []) > 0 ? (
-                <ThemedText type="small" themeColor="textSecondary">
-                  {t('workouts.limitSummary', {
-                    target: profileQuery.data?.daily_calorie_target ?? 0,
-                    burned: Math.round(totalBurned(workoutLogs ?? []) * activitySettings.limitShare),
-                    sharePercent: activitySettings.limitShare * 100,
-                  })}
+            <Card padded="large" style={styles.heroCard}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('today.calories')}
+              </ThemedText>
+              <View style={styles.heroBaselineRow}>
+                <ThemedText type="display" numeric>
+                  {formatNumber(totals.calories, i18n.language)}
                 </ThemedText>
-              ) : null}
-              <ProgressBar
-                label={t('settings.protein')}
-                consumed={totals.protein}
-                target={profileQuery.data?.daily_protein_g ?? 0}
-                unit={t('common.grams')}
-              />
-              <ProgressBar
-                label={t('settings.carbs')}
-                consumed={totals.carbs}
-                target={profileQuery.data?.daily_carbs_g ?? 0}
-                unit={t('common.grams')}
-              />
-              <ProgressBar
-                label={t('settings.fat')}
-                consumed={totals.fat}
-                target={profileQuery.data?.daily_fat_g ?? 0}
-                unit={t('common.grams')}
-              />
-            </ThemedView>
-
-            <WaterCard date={selectedDate} />
-
-            <WorkoutCard date={selectedDate} />
-
-            <View style={styles.list}>
-              {hasEntries ? (
-                mealSections
-                  .filter((section) => entriesByMeal.has(section.value))
-                  .map((section) => (
-                    <View key={section.value} style={styles.mealSection}>
-                      <ThemedText type="smallBold">{section.label}</ThemedText>
-                      {entriesByMeal.get(section.value)!.map((entry) => (
-                        <FoodLogRow key={entry.id} entry={entry} onDelete={(id) => deleteFoodLog.mutate(id)} />
-                      ))}
-                    </View>
-                  ))
-              ) : (
-                <View style={styles.emptyState}>
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.emptyText}>
-                    {isToday ? t('today.emptyToday') : t('today.emptyOtherDay')} {t('today.addFoodHint')}
+                {calorieSummary.state !== 'none' ? (
+                  <ThemedText type="default" themeColor="textSecondary" numeric>
+                    {t('today.ofTarget', { target: formatNumber(calorieTarget, i18n.language), unit: t('common.kcal') })}
                   </ThemedText>
-                  {canCopyFromPreviousDay ? (
-                    <Pressable
-                      onPress={handleCopyFromPreviousDay}
-                      disabled={isCopying}
-                      style={({ pressed }) => pressed && styles.pressed}>
-                      <ThemedView type="backgroundElement" style={styles.copyButton}>
-                        <ThemedText type="smallBold">{t('today.copyFromPreviousDay')}</ThemedText>
-                      </ThemedView>
-                    </Pressable>
+                ) : null}
+              </View>
+
+              {calorieSummary.state !== 'none' ? (
+                <>
+                  <ProgressTrack widthPercent={heroRatio.widthPercent} color={heroFillColor} thickness="regular" />
+                  <ThemedText type="caption" themeColor={calorieSummary.state === 'over' ? 'danger' : 'textSecondary'}>
+                    {calorieSummary.state === 'left'
+                      ? t('today.remaining', { value: formatNumber(calorieSummary.value, i18n.language), unit: t('common.kcal') })
+                      : t('today.overBy', { value: formatNumber(calorieSummary.value, i18n.language), unit: t('common.kcal') })}
+                  </ThemedText>
+                  {activitySettings.addBurnedToLimit && burnedCalories > 0 ? (
+                    <ThemedText type="caption" themeColor="textSecondary">
+                      {t('workouts.limitSummary', {
+                        target: profileQuery.data?.daily_calorie_target ?? 0,
+                        burned: Math.round(burnedCalories * activitySettings.limitShare),
+                        sharePercent: activitySettings.limitShare * 100,
+                      })}
+                    </ThemedText>
                   ) : null}
-                </View>
-              )}
+                </>
+              ) : null}
+
+              <View style={[styles.heroDivider, { backgroundColor: theme.border }]} />
+
+              <View style={styles.macroRow}>
+                {macros.map((macro) => (
+                  <View key={macro.key} style={styles.macroCol}>
+                    <ThemedText type="caption" style={styles.macroLabel}>
+                      {t(macro.labelKey)}
+                    </ThemedText>
+                    <ThemedText type="default" numeric style={styles.macroValue}>
+                      {macro.value}
+                      <ThemedText type="caption" themeColor="textSecondary">
+                        {' '}
+                        / {macro.target} {t('common.grams')}
+                      </ThemedText>
+                    </ThemedText>
+                    <ProgressBar
+                      label=""
+                      unit=""
+                      consumed={macro.value}
+                      target={macro.target}
+                      variant={macro.key}
+                      thickness="thin"
+                      showLabel={false}
+                      overTargetDanger={false}
+                    />
+                  </View>
+                ))}
+              </View>
+            </Card>
+
+            <View style={styles.compactRow}>
+              <WaterCard date={selectedDate} />
+              <ActivityCard date={selectedDate} />
             </View>
+
+            {!hasEntries && canCopyFromPreviousDay ? (
+              <Button variant="secondary" fullWidth disabled={isCopying} onPress={handleCopyFromPreviousDay}>
+                {t('today.copyFromPreviousDay')}
+              </Button>
+            ) : null}
+
+            {groupedMeals.map((section) => {
+              const label = mealTypeOptions.find((option) => option.value === section.meal)?.label ?? section.meal;
+              return (
+                <View key={section.meal} style={styles.mealSection}>
+                  <SectionHeader title={label} caption={section.entries.length > 0 ? `${section.calories} ${t('common.kcal')}` : undefined} />
+                  {section.entries.length > 0 ? (
+                    <Card padded={false}>
+                      {section.entries.map((entry, index) => (
+                        <FoodLogRow key={entry.id} entry={entry} divider={index < section.entries.length - 1} />
+                      ))}
+                    </Card>
+                  ) : (
+                    <DashedNote
+                      label={t('today.mealEmpty')}
+                      onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate, mealType: section.meal } })}
+                    />
+                  )}
+                </View>
+              );
+            })}
+
+            <WorkoutListSection date={selectedDate} />
           </ScrollView>
         )}
 
-        <Pressable
-          onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate } })}
-          style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView type="backgroundSelected" style={styles.addButton}>
-            <ThemedText type="smallBold">{t('modals.addFood')}</ThemedText>
-          </ThemedView>
-        </Pressable>
+        <View style={styles.bottomButtonWrap}>
+          <Button
+            variant="primary"
+            size="md"
+            fullWidth
+            onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate } })}>
+            {t('modals.addFood')}
+          </Button>
+        </View>
       </SafeAreaView>
     </ThemedView>
   );
@@ -236,63 +289,76 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     alignSelf: 'stretch',
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-    paddingBottom: BottomTabInset + Spacing.three,
+    paddingHorizontal: Layout.screenPadding,
     maxWidth: MaxContentWidth,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
     paddingTop: Spacing.three + TopTabInset,
+    paddingBottom: Layout.cardGap,
   },
-  title: {
-    fontSize: 32,
-    lineHeight: 40,
+  headerTitles: {
+    gap: Spacing.half,
   },
-  dateSwitcher: {
+  headerIcons: {
     flexDirection: 'row',
     alignItems: 'center',
+    gap: Spacing.one,
+  },
+  iconButton: {
+    width: Layout.minTouch,
+    height: Layout.minTouch,
+    alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.four,
+  },
+  statusText: {
+    paddingVertical: Spacing.four,
+    textAlign: 'center',
   },
   scroll: {
     flex: 1,
   },
   scrollContent: {
-    gap: Spacing.four,
-    paddingBottom: Spacing.three,
+    gap: Layout.cardGap,
+    paddingBottom: BottomTabInset + Spacing.four,
   },
-  progressCard: {
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
+  heroCard: {
     gap: Spacing.three,
   },
-  list: {
-    gap: Spacing.four,
+  heroBaselineRow: {
+    flexDirection: 'row',
+    alignItems: 'baseline',
+    gap: Spacing.two,
+  },
+  heroDivider: {
+    height: 1,
+  },
+  macroRow: {
+    flexDirection: 'row',
+    gap: Layout.cardGap,
+  },
+  macroCol: {
+    flex: 1,
+    gap: Spacing.half,
+  },
+  macroLabel: {
+    fontWeight: '600',
+  },
+  macroValue: {
+    fontWeight: '600',
+  },
+  compactRow: {
+    flexDirection: 'row',
+    gap: Layout.cardGap,
   },
   mealSection: {
     gap: Spacing.two,
   },
-  emptyState: {
-    gap: Spacing.three,
-    alignItems: 'center',
-    paddingVertical: Spacing.five,
-  },
-  emptyText: {
-    textAlign: 'center',
-  },
-  copyButton: {
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.three,
-    borderRadius: Spacing.three,
-  },
-  error: {
-    color: '#E5484D',
-  },
-  addButton: {
-    alignSelf: 'stretch',
-    paddingVertical: Spacing.three,
-    borderRadius: Spacing.three,
-    alignItems: 'center',
+  bottomButtonWrap: {
+    paddingTop: Spacing.two,
+    paddingBottom: BottomTabInset + Spacing.three,
   },
   pressed: {
     opacity: 0.7,

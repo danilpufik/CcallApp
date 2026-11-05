@@ -1,14 +1,14 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card } from '@/components/ui';
+import { Layout } from '@/constants/theme';
 import { isValidFoodName, parseCaloriesPer100g, parseMacroPer100g } from '@/features/saved-foods/custom-food-form';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
 import { useConfirmAction } from '@/hooks/use-confirm-action';
@@ -97,7 +97,10 @@ export default function CustomFoodScreen() {
       return;
     }
     setDeleting(true);
-    deleteSavedFood.mutate(editingId, isOnline ? { onSuccess: () => router.back() } : undefined);
+    deleteSavedFood.mutate(
+      editingId,
+      isOnline ? { onSuccess: () => router.back(), onError: () => setDeleting(false) } : undefined
+    );
     if (!isOnline) {
       router.back();
     }
@@ -122,41 +125,43 @@ export default function CustomFoodScreen() {
           error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
         />
 
-        <NumberField
-          label={t('savedFoods.caloriesPer100gLabel')}
-          value={caloriesText}
-          onChangeText={setCaloriesText}
-          placeholder="0"
-          suffix={t('common.kcal')}
-          error={caloriesText.length > 0 && calories === null ? t('savedFoods.caloriesError') : undefined}
-        />
-        <NumberField
-          label={t('savedFoods.proteinPer100gLabel')}
-          value={proteinText}
-          onChangeText={setProteinText}
-          placeholder="0"
-          suffix={t('common.grams')}
-          error={proteinText.length > 0 && protein === null ? t('savedFoods.macroError') : undefined}
-        />
-        <NumberField
-          label={t('savedFoods.carbsPer100gLabel')}
-          value={carbsText}
-          onChangeText={setCarbsText}
-          placeholder="0"
-          suffix={t('common.grams')}
-          error={carbsText.length > 0 && carbs === null ? t('savedFoods.macroError') : undefined}
-        />
-        <NumberField
-          label={t('savedFoods.fatPer100gLabel')}
-          value={fatText}
-          onChangeText={setFatText}
-          placeholder="0"
-          suffix={t('common.grams')}
-          error={fatText.length > 0 && fat === null ? t('savedFoods.macroError') : undefined}
-        />
+        <Card padded="large" style={styles.nutritionCard}>
+          <NumberField
+            label={t('savedFoods.caloriesPer100gLabel')}
+            value={caloriesText}
+            onChangeText={setCaloriesText}
+            placeholder="0"
+            suffix={t('common.kcal')}
+            error={caloriesText.length > 0 && calories === null ? t('savedFoods.caloriesError') : undefined}
+          />
+          <NumberField
+            label={t('savedFoods.proteinPer100gLabel')}
+            value={proteinText}
+            onChangeText={setProteinText}
+            placeholder="0"
+            suffix={t('common.grams')}
+            error={proteinText.length > 0 && protein === null ? t('savedFoods.macroError') : undefined}
+          />
+          <NumberField
+            label={t('savedFoods.carbsPer100gLabel')}
+            value={carbsText}
+            onChangeText={setCarbsText}
+            placeholder="0"
+            suffix={t('common.grams')}
+            error={carbsText.length > 0 && carbs === null ? t('savedFoods.macroError') : undefined}
+          />
+          <NumberField
+            label={t('savedFoods.fatPer100gLabel')}
+            value={fatText}
+            onChangeText={setFatText}
+            placeholder="0"
+            suffix={t('common.grams')}
+            error={fatText.length > 0 && fat === null ? t('savedFoods.macroError') : undefined}
+          />
+        </Card>
 
         {activeMutation.error ? (
-          <ThemedText type="small" style={styles.error}>
+          <ThemedText type="small" themeColor="danger">
             {activeMutation.error instanceof AppError
               ? t(activeMutation.error.i18nKey)
               : activeMutation.error instanceof Error
@@ -165,27 +170,14 @@ export default function CustomFoodScreen() {
           </ThemedText>
         ) : null}
 
-        <Pressable
-          onPress={handleSubmit}
-          disabled={!isValid || activeMutation.isPending}
-          style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView
-            type={isValid ? 'backgroundSelected' : 'backgroundElement'}
-            style={[styles.button, (!isValid || activeMutation.isPending) && styles.disabled]}>
-            <ThemedText type="smallBold">
-              {activeMutation.isPending ? '...' : isEditing ? t('settings.saveChanges') : t('addFoodLog.addButton')}
-            </ThemedText>
-          </ThemedView>
-        </Pressable>
+        <Button variant="primary" size="md" fullWidth disabled={!isValid} loading={activeMutation.isPending} onPress={handleSubmit}>
+          {isEditing ? t('settings.saveChanges') : t('addFoodLog.addButton')}
+        </Button>
 
         {isEditing ? (
-          <Pressable onPress={handleDeletePress} disabled={deleting} style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type="backgroundElement" style={[styles.button, deleting && styles.disabled]}>
-              <ThemedText type="smallBold" style={styles.deleteText}>
-                {deleting ? '...' : deleteArmed ? t('settings.confirm') : t('common.delete')}
-              </ThemedText>
-            </ThemedView>
-          </Pressable>
+          <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
+            {deleting ? '...' : deleteArmed ? t('settings.confirm') : t('common.delete')}
+          </Button>
         ) : null}
       </ScrollView>
     </SafeAreaView>
@@ -197,24 +189,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
   },
-  error: {
-    color: '#E5484D',
-  },
-  deleteText: {
-    color: '#E5484D',
-  },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.7,
+  nutritionCard: {
+    gap: Layout.cardGap,
   },
 });

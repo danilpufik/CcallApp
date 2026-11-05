@@ -1,6 +1,5 @@
 {
   "modals": {
-    "foodSearch": "Ürün bul",
     "barcodeScanner": "Tarama",
     "addFood": "Yemek ekle",
     "editFood": "Kaydı düzenle",
@@ -127,14 +126,16 @@
     "tabLabel": "Bugün",
     "yesterdayLabel": "Dün",
     "calories": "Kalori",
-    "emptyToday": "Bugün için kayıt yok.",
-    "emptyOtherDay": "Bu gün için kayıt yok.",
-    "addFoodHint": "«Yemek ekle»ye dokunun.",
-    "deleteEntryTitle": "Kayıt silinsin mi?",
     "proteinShort": "P",
     "carbsShort": "K",
     "fatShort": "Y",
-    "copyFromPreviousDay": "Önceki günden kopyala"
+    "copyFromPreviousDay": "Önceki günden kopyala",
+    "previousDay": "Önceki gün",
+    "nextDay": "Sonraki gün",
+    "ofTarget": "{{target}} {{unit}} üzerinden",
+    "remaining": "Kalan: {{value}} {{unit}}",
+    "overBy": "{{value}} {{unit}} aşıldı",
+    "mealEmpty": "Henüz kayıt yok. İlk yemeğini ekle."
   },
   "progress": {
     "title": "İlerleme",
@@ -164,12 +165,13 @@
     "productNameLabel": "Ürün adı",
     "productNamePlaceholder": "Örn. Süt",
     "scanBarcode": "Barkod tara",
-    "idleHint": "Bir ürün adı girin (en az 2 karakter).",
     "searching": "Aranıyor...",
     "searchFailed": "Arama yapılamadı. Bağlantınızı kontrol edin.",
     "empty": "Hiçbir şey bulunamadı.",
     "manualEntry": "Manuel olarak gir",
-    "caloriesPer100g": "{{value}} kcal/100g"
+    "caloriesPer100g": "{{value}} kcal/100g",
+    "tabSearch": "Ara",
+    "dataSource": "Veri: Open Food Facts"
   },
   "barcodeScanner": {
     "checkingPermissions": "İzinler kontrol ediliyor...",
@@ -268,7 +270,9 @@
     "unavailable": "Su kullanılamıyor",
     "dailyGoalLabel": "Günlük su hedefi",
     "autoGoalHint": "Otomatik hesaplama için boş bırakın",
-    "invalidAmount": "1 ile 5000 ml arasında bir miktar girin"
+    "invalidAmount": "1 ile 5000 ml arasında bir miktar girin",
+    "quickAdd": "+ {{value}} {{unit}}",
+    "openDetails": "Su ayrıntılarını aç"
   },
   "bmi": {
     "title": "BKİ",
@@ -426,9 +430,7 @@
   "workouts": {
     "title": "Aktivite",
     "addTitle": "Antrenman ekle",
-    "addButton": "+ Antrenman ekle",
     "unavailable": "Aktivite geçici olarak kullanılamıyor",
-    "emptyMessage": "Bu gün için henüz antrenman kaydedilmedi.",
     "burnedSummary": "Yakılan: {{value}} kcal",
     "estimateNote": "tahmini",
     "activityLabel": "Aktivite türü",
@@ -461,6 +463,10 @@
       "jump_rope": "İp atlama",
       "stretching": "Esneme",
       "other": "Diğer"
-    }
+    },
+    "addShort": "+ Antrenman",
+    "emptyShort": "Henüz antrenman yok",
+    "moreCount": "{{count}} daha",
+    "sectionTitle": "Antrenmanlar"
   }
 }

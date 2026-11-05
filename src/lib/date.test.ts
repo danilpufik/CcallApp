@@ -1,4 +1,4 @@
-import { addDays, formatDisplayDate, getLocalDateString } from './date';
+import { addDays, formatDisplayDate, formatLongDate, getLocalDateString } from './date';
 
 describe('getLocalDateString', () => {
   it('zero-pads single-digit months and days', () => {
@@ -67,5 +67,33 @@ describe('formatDisplayDate', () => {
     expect(formatDisplayDate('2026-06-10')).toBe('10.06.2026');
     const t = (key: string) => key;
     expect(formatDisplayDate('2026-06-10', t)).toBe('10.06.2026');
+  });
+});
+
+describe('formatLongDate', () => {
+  it('formats a weekday + month + day for English, capitalized', () => {
+    expect(formatLongDate('2026-10-05', 'en')).toBe('Monday, October 5');
+  });
+
+  it('capitalizes the weekday for a locale that lowercases it by default (uk)', () => {
+    expect(formatLongDate('2026-10-05', 'uk')).toBe('Понеділок, 5 жовтня');
+  });
+
+  it('does not depend on the machine local timezone', () => {
+    const originalTz = process.env.TZ;
+    try {
+      process.env.TZ = 'Pacific/Kiritimati'; // UTC+14
+      const plusFourteen = formatLongDate('2026-10-05', 'en');
+      process.env.TZ = 'Etc/GMT+12'; // UTC-12
+      const minusTwelve = formatLongDate('2026-10-05', 'en');
+      expect(plusFourteen).toBe('Monday, October 5');
+      expect(minusTwelve).toBe('Monday, October 5');
+    } finally {
+      process.env.TZ = originalTz;
+    }
+  });
+
+  it('falls back to a dd.mm.yyyy-shaped string instead of throwing for garbage input', () => {
+    expect(formatLongDate('hello world', 'en')).toBe('undefined.undefined.hello world');
   });
 });

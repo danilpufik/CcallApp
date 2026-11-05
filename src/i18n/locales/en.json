@@ -1,6 +1,5 @@
 {
   "modals": {
-    "foodSearch": "Find a product",
     "barcodeScanner": "Scan",
     "addFood": "Add food",
     "editFood": "Edit entry",
@@ -127,14 +126,16 @@
     "tabLabel": "Today",
     "yesterdayLabel": "Yesterday",
     "calories": "Calories",
-    "emptyToday": "No entries for today.",
-    "emptyOtherDay": "No entries for this day.",
-    "addFoodHint": "Tap “Add food”.",
-    "deleteEntryTitle": "Delete entry?",
     "proteinShort": "P",
     "carbsShort": "C",
     "fatShort": "F",
-    "copyFromPreviousDay": "Copy from previous day"
+    "copyFromPreviousDay": "Copy from previous day",
+    "previousDay": "Previous day",
+    "nextDay": "Next day",
+    "ofTarget": "of {{target}} {{unit}}",
+    "remaining": "Remaining: {{value}} {{unit}}",
+    "overBy": "Over by {{value}} {{unit}}",
+    "mealEmpty": "No entries yet. Add your first dish."
   },
   "progress": {
     "title": "Progress",
@@ -164,12 +165,13 @@
     "productNameLabel": "Product name",
     "productNamePlaceholder": "e.g. Milk",
     "scanBarcode": "Scan barcode",
-    "idleHint": "Enter a product name (minimum 2 characters).",
     "searching": "Searching...",
     "searchFailed": "Could not perform the search. Check your connection.",
     "empty": "Nothing found.",
     "manualEntry": "Enter manually",
-    "caloriesPer100g": "{{value}} kcal/100g"
+    "caloriesPer100g": "{{value}} kcal/100g",
+    "tabSearch": "Search",
+    "dataSource": "Data: Open Food Facts"
   },
   "barcodeScanner": {
     "checkingPermissions": "Checking permissions...",
@@ -268,7 +270,9 @@
     "unavailable": "Water is unavailable",
     "dailyGoalLabel": "Daily water goal",
     "autoGoalHint": "Leave empty for an automatic calculation",
-    "invalidAmount": "Enter an amount between 1 and 5000 ml"
+    "invalidAmount": "Enter an amount between 1 and 5000 ml",
+    "quickAdd": "+ {{value}} {{unit}}",
+    "openDetails": "Open water details"
   },
   "bmi": {
     "title": "BMI",
@@ -426,9 +430,7 @@
   "workouts": {
     "title": "Activity",
     "addTitle": "Add workout",
-    "addButton": "+ Add workout",
     "unavailable": "Activity is temporarily unavailable",
-    "emptyMessage": "No workouts logged for this day yet.",
     "burnedSummary": "Burned: {{value}} kcal",
     "estimateNote": "estimate",
     "activityLabel": "Activity type",
@@ -461,6 +463,10 @@
       "jump_rope": "Jump rope",
       "stretching": "Stretching",
       "other": "Other"
-    }
+    },
+    "addShort": "+ Workout",
+    "emptyShort": "No workouts yet",
+    "moreCount": "{{count}} more",
+    "sectionTitle": "Workouts"
   }
 }

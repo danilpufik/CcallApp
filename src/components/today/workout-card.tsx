@@ -1,61 +1,26 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, ListRow, SectionHeader } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
+import { summarizeWorkouts } from '@/features/workouts/workout-summary';
 import { useIsWorkoutLogSyncing } from '@/features/workouts/workout-mutations';
-import { totalBurned } from '@/features/workouts/workout-types';
 import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
 import { useConfirmAction } from '@/hooks/use-confirm-action';
 
-type WorkoutCardProps = {
+type ActivityCardProps = {
   date: string;
 };
 
-function WorkoutRow({
-  activityKey,
-  durationMin,
-  caloriesBurned,
-  onDelete,
-}: {
-  activityKey: string;
-  durationMin: number;
-  caloriesBurned: number;
-  onDelete: () => void;
-}) {
-  const { t } = useTranslation();
-  const { armed, press: pressRemove } = useConfirmAction(onDelete);
-
-  return (
-    <View style={styles.row}>
-      <View style={styles.rowInfo}>
-        {/* An activity_key no longer in the catalog (an old/removed entry)
-            falls back to showing the raw key rather than crashing — see
-            activities.ts's getActivityOrDefault for the matching calorie-
-            estimate-time fallback. */}
-        <ThemedText type="small">{t(`workouts.activity.${activityKey}`, { defaultValue: activityKey })}</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          {durationMin} {t('common.min')} · {caloriesBurned} {t('common.kcal')}
-        </ThemedText>
-      </View>
-      <Pressable onPress={pressRemove} hitSlop={8} style={({ pressed }) => pressed && styles.pressed}>
-        <ThemedText type="small" style={armed ? styles.confirmText : undefined}>
-          {armed ? t('settings.confirm') : t('common.delete')}
-        </ThemedText>
-      </Pressable>
-    </View>
-  );
-}
-
-export function WorkoutCard({ date }: WorkoutCardProps) {
+export function ActivityCard({ date }: ActivityCardProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const { session } = useAuth();
   const userId = session?.user.id ?? '';
-  const { data: logs, isLoading, error, fetchStatus, deleteWorkoutLog } = useWorkoutLogs(date);
+  const { data: logs, isLoading, error, fetchStatus } = useWorkoutLogs(date);
   const isSyncing = useIsWorkoutLogSyncing(userId, date);
 
   // A failure here (e.g. the migration hasn't been applied yet) must not
@@ -69,95 +34,119 @@ export function WorkoutCard({ date }: WorkoutCardProps) {
 
   if (isUnavailable) {
     return (
-      <ThemedView type="backgroundElement" style={styles.card}>
-        <ThemedText type="small" themeColor="textSecondary">
+      <Card style={styles.card}>
+        <ThemedText type="caption" themeColor="textSecondary">
           {t('workouts.unavailable')}
         </ThemedText>
-      </ThemedView>
+      </Card>
     );
   }
 
-  const entries = logs ?? [];
-  const burned = totalBurned(entries);
+  const { burned, first, extraCount } = summarizeWorkouts(logs ?? []);
 
   return (
-    <ThemedView type="backgroundElement" style={styles.card}>
-      <View style={styles.header}>
-        <ThemedText type="subtitle">{t('workouts.title')}</ThemedText>
-        {burned > 0 ? (
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('workouts.burnedSummary', { value: burned })} · {t('workouts.estimateNote')}
-          </ThemedText>
-        ) : null}
-        {isSyncing ? (
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('sync.notSynced')}
-          </ThemedText>
-        ) : null}
-      </View>
-
-      {entries.length === 0 ? (
-        <ThemedText type="small" themeColor="textSecondary">
-          {t('workouts.emptyMessage')}
+    <Card style={styles.card}>
+      <ThemedText type="caption" themeColor="textSecondary">
+        {t('workouts.title')}
+      </ThemedText>
+      <ThemedText type="subtitle" numeric>
+        {burned}
+        <ThemedText type="caption" themeColor="textSecondary"> {t('common.kcal')}</ThemedText>
+      </ThemedText>
+      <ThemedText type="caption" themeColor="textSecondary">
+        {first
+          ? `${t(`workouts.activity.${first.activityKey}`, { defaultValue: first.activityKey })} · ${first.durationMin} ${t('common.min')}${
+              extraCount > 0 ? ` · ${t('workouts.moreCount', { count: extraCount })}` : ''
+            } · ${t('workouts.estimateNote')}`
+          : t('workouts.emptyShort')}
+      </ThemedText>
+      {isSyncing ? (
+        <ThemedText type="caption" themeColor="textSecondary">
+          {t('sync.notSynced')}
         </ThemedText>
-      ) : (
-        <View style={styles.list}>
-          {entries.map((entry) => (
-            <WorkoutRow
-              key={entry.id}
-              activityKey={entry.activity_key}
-              durationMin={entry.duration_min}
-              caloriesBurned={entry.calories_burned}
-              onDelete={() => deleteWorkoutLog.mutate(entry.id)}
-            />
-          ))}
-        </View>
-      )}
+      ) : null}
+      <Button variant="soft" size="sm" fullWidth onPress={() => router.push({ pathname: '/workout-add', params: { date } })}>
+        {t('workouts.addShort')}
+      </Button>
+    </Card>
+  );
+}
 
-      <Pressable
-        onPress={() => router.push({ pathname: '/workout-add', params: { date } })}
-        style={({ pressed }) => pressed && styles.pressed}>
-        <ThemedView type="backgroundSelected" style={styles.addButton}>
-          <ThemedText type="smallBold">{t('workouts.addButton')}</ThemedText>
-        </ThemedView>
-      </Pressable>
-    </ThemedView>
+type WorkoutListSectionProps = {
+  date: string;
+};
+
+function WorkoutListRow({
+  activityKey,
+  durationMin,
+  caloriesBurned,
+  divider,
+  onDelete,
+}: {
+  activityKey: string;
+  durationMin: number;
+  caloriesBurned: number;
+  divider: boolean;
+  onDelete: () => void;
+}) {
+  const { t } = useTranslation();
+  const { armed, press: pressRemove } = useConfirmAction(onDelete);
+
+  return (
+    <ListRow
+      title={t(`workouts.activity.${activityKey}`, { defaultValue: activityKey })}
+      subtitle={`${durationMin} ${t('common.min')} · ${caloriesBurned} ${t('common.kcal')}`}
+      divider={divider}
+      style={styles.row}
+      right={
+        <Pressable onPress={pressRemove} hitSlop={12} accessibilityRole="button" accessibilityLabel={armed ? t('settings.confirm') : t('common.delete')}>
+          <ThemedText type="small" themeColor={armed ? 'danger' : 'textSecondary'}>
+            {armed ? t('settings.confirm') : t('common.delete')}
+          </ThemedText>
+        </Pressable>
+      }
+    />
+  );
+}
+
+/** Renders nothing at all when the day has no workouts — "Today" only shows
+ * this section once there's something to list. */
+export function WorkoutListSection({ date }: WorkoutListSectionProps) {
+  const { t } = useTranslation();
+  const { data: logs, deleteWorkoutLog } = useWorkoutLogs(date);
+  const entries = logs ?? [];
+
+  if (entries.length === 0) {
+    return null;
+  }
+
+  const { burned } = summarizeWorkouts(entries);
+
+  return (
+    <>
+      <SectionHeader title={t('workouts.sectionTitle')} caption={t('workouts.burnedSummary', { value: burned })} />
+      <Card padded={false}>
+        {entries.map((entry, index) => (
+          <WorkoutListRow
+            key={entry.id}
+            activityKey={entry.activity_key}
+            durationMin={entry.duration_min}
+            caloriesBurned={entry.calories_burned}
+            divider={index < entries.length - 1}
+            onDelete={() => deleteWorkoutLog.mutate(entry.id)}
+          />
+        ))}
+      </Card>
+    </>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
-    gap: Spacing.three,
-  },
-  header: {
-    gap: Spacing.half,
-  },
-  list: {
+    flex: 1,
     gap: Spacing.two,
   },
   row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
-    gap: Spacing.two,
-  },
-  rowInfo: {
-    gap: Spacing.half,
-  },
-  addButton: {
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  confirmText: {
-    color: '#E5484D',
-  },
-  pressed: {
-    opacity: 0.7,
+    paddingHorizontal: Layout.cardPadding,
   },
 });

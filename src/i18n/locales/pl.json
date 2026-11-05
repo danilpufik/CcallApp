@@ -1,6 +1,5 @@
 {
   "modals": {
-    "foodSearch": "Znajdź produkt",
     "barcodeScanner": "Skanowanie",
     "addFood": "Dodaj posiłek",
     "editFood": "Edytuj wpis",
@@ -127,14 +126,16 @@
     "tabLabel": "Dziś",
     "yesterdayLabel": "Wczoraj",
     "calories": "Kalorie",
-    "emptyToday": "Brak wpisów na dziś.",
-    "emptyOtherDay": "Brak wpisów na ten dzień.",
-    "addFoodHint": "Naciśnij «Dodaj posiłek».",
-    "deleteEntryTitle": "Usunąć wpis?",
     "proteinShort": "B",
     "carbsShort": "W",
     "fatShort": "T",
-    "copyFromPreviousDay": "Skopiuj z poprzedniego dnia"
+    "copyFromPreviousDay": "Skopiuj z poprzedniego dnia",
+    "previousDay": "Poprzedni dzień",
+    "nextDay": "Następny dzień",
+    "ofTarget": "z {{target}} {{unit}}",
+    "remaining": "Pozostało: {{value}} {{unit}}",
+    "overBy": "Przekroczono o {{value}} {{unit}}",
+    "mealEmpty": "Jeszcze nic nie dodano. Dodaj pierwsze danie."
   },
   "progress": {
     "title": "Postęp",
@@ -164,12 +165,13 @@
     "productNameLabel": "Nazwa produktu",
     "productNamePlaceholder": "Np. Mleko",
     "scanBarcode": "Skanuj kod kreskowy",
-    "idleHint": "Wpisz nazwę produktu (minimum 2 znaki).",
     "searching": "Szukanie...",
     "searchFailed": "Nie udało się wykonać wyszukiwania. Sprawdź połączenie.",
     "empty": "Nic nie znaleziono.",
     "manualEntry": "Wprowadź ręcznie",
-    "caloriesPer100g": "{{value}} kcal/100g"
+    "caloriesPer100g": "{{value}} kcal/100g",
+    "tabSearch": "Szukaj",
+    "dataSource": "Dane: Open Food Facts"
   },
   "barcodeScanner": {
     "checkingPermissions": "Sprawdzanie uprawnień...",
@@ -268,7 +270,9 @@
     "unavailable": "Woda jest niedostępna",
     "dailyGoalLabel": "Dzienny cel nawodnienia",
     "autoGoalHint": "Pozostaw puste dla automatycznego obliczenia",
-    "invalidAmount": "Podaj ilość od 1 do 5000 ml"
+    "invalidAmount": "Podaj ilość od 1 do 5000 ml",
+    "quickAdd": "+ {{value}} {{unit}}",
+    "openDetails": "Otwórz szczegóły wody"
   },
   "bmi": {
     "title": "BMI",
@@ -426,9 +430,7 @@
   "workouts": {
     "title": "Aktywność",
     "addTitle": "Dodaj trening",
-    "addButton": "+ Dodaj trening",
     "unavailable": "Aktywność jest tymczasowo niedostępna",
-    "emptyMessage": "Brak zarejestrowanych treningów tego dnia.",
     "burnedSummary": "Spalono: {{value}} kcal",
     "estimateNote": "szacunkowo",
     "activityLabel": "Typ aktywności",
@@ -461,6 +463,10 @@
       "jump_rope": "Skakanka",
       "stretching": "Rozciąganie",
       "other": "Inne"
-    }
+    },
+    "addShort": "+ Trening",
+    "emptyShort": "Jeszcze brak treningów",
+    "moreCount": "{{count}} więcej",
+    "sectionTitle": "Treningi"
   }
 }

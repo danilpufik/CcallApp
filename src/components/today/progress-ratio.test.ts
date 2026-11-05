@@ -1,4 +1,4 @@
-import { computeProgressRatio } from './progress-ratio';
+import { computeProgressRatio, resolveFillColorKey, type ProgressBarVariant } from './progress-ratio';
 
 describe('computeProgressRatio', () => {
   it('returns 0% and not over when target is 0 (no goal set)', () => {
@@ -23,5 +23,22 @@ describe('computeProgressRatio', () => {
 
   it('is not over for a negative target (treated the same as no target)', () => {
     expect(computeProgressRatio(100, -50)).toEqual({ widthPercent: 0, isOver: false });
+  });
+});
+
+describe('resolveFillColorKey', () => {
+  const variants: ProgressBarVariant[] = ['primary', 'protein', 'carbs', 'fat'];
+
+  it.each(variants)('returns the variant itself when not over, regardless of overTargetDanger (%s)', (variant) => {
+    expect(resolveFillColorKey(variant, false, true)).toBe(variant);
+    expect(resolveFillColorKey(variant, false, false)).toBe(variant);
+  });
+
+  it.each(variants)('returns "danger" when over target and overTargetDanger is true (%s)', (variant) => {
+    expect(resolveFillColorKey(variant, true, true)).toBe('danger');
+  });
+
+  it.each(variants)('keeps the variant color when over target but overTargetDanger is false (%s)', (variant) => {
+    expect(resolveFillColorKey(variant, true, false)).toBe(variant);
   });
 });

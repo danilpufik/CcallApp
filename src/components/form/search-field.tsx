@@ -1,0 +1,58 @@
+import { SymbolView } from 'expo-symbols';
+import { useState } from 'react';
+import { StyleSheet, TextInput, View } from 'react-native';
+
+import { Layout, Radius } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+
+type SearchFieldProps = {
+  value: string;
+  onChangeText: (value: string) => void;
+  placeholder?: string;
+  accessibilityLabel: string;
+  autoFocus?: boolean;
+};
+
+export function SearchField({ value, onChangeText, placeholder, accessibilityLabel, autoFocus }: SearchFieldProps) {
+  const theme = useTheme();
+  const [focused, setFocused] = useState(false);
+
+  return (
+    <View style={[styles.row, { backgroundColor: theme.backgroundElement, borderColor: focused ? theme.primary : theme.border }]}>
+      <SymbolView
+        name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }}
+        size={18}
+        tintColor={theme.textSecondary}
+      />
+      <TextInput
+        value={value}
+        onChangeText={onChangeText}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+        placeholder={placeholder}
+        placeholderTextColor={theme.textSecondary}
+        autoFocus={autoFocus}
+        accessibilityLabel={accessibilityLabel}
+        style={[styles.input, { color: theme.text }]}
+      />
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    height: Layout.controlHeight,
+    borderWidth: 1,
+    borderRadius: Radius.md,
+    paddingHorizontal: 14,
+  },
+  input: {
+    flex: 1,
+    fontSize: 16,
+    lineHeight: 24,
+    padding: 0,
+  },
+});

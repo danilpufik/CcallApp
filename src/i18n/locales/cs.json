@@ -1,6 +1,5 @@
 {
   "modals": {
-    "foodSearch": "Najít produkt",
     "barcodeScanner": "Skenování",
     "addFood": "Přidat jídlo",
     "editFood": "Upravit záznam",
@@ -127,14 +126,16 @@
     "tabLabel": "Dnes",
     "yesterdayLabel": "Včera",
     "calories": "Kalorie",
-    "emptyToday": "Žádné záznamy pro dnešek.",
-    "emptyOtherDay": "Žádné záznamy pro tento den.",
-    "addFoodHint": "Klepněte na „Přidat jídlo“.",
-    "deleteEntryTitle": "Smazat záznam?",
     "proteinShort": "B",
     "carbsShort": "S",
     "fatShort": "T",
-    "copyFromPreviousDay": "Zkopírovat z předchozího dne"
+    "copyFromPreviousDay": "Zkopírovat z předchozího dne",
+    "previousDay": "Předchozí den",
+    "nextDay": "Další den",
+    "ofTarget": "z {{target}} {{unit}}",
+    "remaining": "Zbývá: {{value}} {{unit}}",
+    "overBy": "Překročeno o {{value}} {{unit}}",
+    "mealEmpty": "Zatím žádné záznamy. Přidejte první jídlo."
   },
   "progress": {
     "title": "Pokrok",
@@ -164,12 +165,13 @@
     "productNameLabel": "Název produktu",
     "productNamePlaceholder": "Např. Mléko",
     "scanBarcode": "Skenovat čárový kód",
-    "idleHint": "Zadejte název produktu (minimálně 2 znaky).",
     "searching": "Hledání...",
     "searchFailed": "Vyhledávání se nezdařilo. Zkontrolujte připojení.",
     "empty": "Nic nenalezeno.",
     "manualEntry": "Zadat ručně",
-    "caloriesPer100g": "{{value}} kcal/100g"
+    "caloriesPer100g": "{{value}} kcal/100g",
+    "tabSearch": "Hledat",
+    "dataSource": "Data: Open Food Facts"
   },
   "barcodeScanner": {
     "checkingPermissions": "Kontrola oprávnění...",
@@ -268,7 +270,9 @@
     "unavailable": "Voda není dostupná",
     "dailyGoalLabel": "Denní cíl pro pití vody",
     "autoGoalHint": "Nechte prázdné pro automatický výpočet",
-    "invalidAmount": "Zadejte množství od 1 do 5000 ml"
+    "invalidAmount": "Zadejte množství od 1 do 5000 ml",
+    "quickAdd": "+ {{value}} {{unit}}",
+    "openDetails": "Otevřít podrobnosti o vodě"
   },
   "bmi": {
     "title": "BMI",
@@ -426,9 +430,7 @@
   "workouts": {
     "title": "Aktivita",
     "addTitle": "Přidat trénink",
-    "addButton": "+ Přidat trénink",
     "unavailable": "Aktivita je dočasně nedostupná",
-    "emptyMessage": "Pro tento den ještě nejsou zaznamenány žádné tréninky.",
     "burnedSummary": "Spáleno: {{value}} kcal",
     "estimateNote": "odhad",
     "activityLabel": "Typ aktivity",
@@ -461,6 +463,10 @@
       "jump_rope": "Skákání přes švihadlo",
       "stretching": "Strečing",
       "other": "Jiné"
-    }
+    },
+    "addShort": "+ Trénink",
+    "emptyShort": "Zatím žádný trénink",
+    "moreCount": "{{count}} další",
+    "sectionTitle": "Tréninky"
   }
 }

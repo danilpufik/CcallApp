@@ -1,6 +1,5 @@
 {
   "modals": {
-    "foodSearch": "Produkt suchen",
     "barcodeScanner": "Scannen",
     "addFood": "Essen hinzufügen",
     "editFood": "Eintrag bearbeiten",
@@ -127,14 +126,16 @@
     "tabLabel": "Heute",
     "yesterdayLabel": "Gestern",
     "calories": "Kalorien",
-    "emptyToday": "Keine Einträge für heute.",
-    "emptyOtherDay": "Keine Einträge für diesen Tag.",
-    "addFoodHint": "Tippe auf „Essen hinzufügen“.",
-    "deleteEntryTitle": "Eintrag löschen?",
     "proteinShort": "E",
     "carbsShort": "K",
     "fatShort": "F",
-    "copyFromPreviousDay": "Vom Vortag kopieren"
+    "copyFromPreviousDay": "Vom Vortag kopieren",
+    "previousDay": "Vorheriger Tag",
+    "nextDay": "Nächster Tag",
+    "ofTarget": "von {{target}} {{unit}}",
+    "remaining": "Verbleibend: {{value}} {{unit}}",
+    "overBy": "Überschritten um {{value}} {{unit}}",
+    "mealEmpty": "Noch keine Einträge. Füge dein erstes Gericht hinzu."
   },
   "progress": {
     "title": "Fortschritt",
@@ -164,12 +165,13 @@
     "productNameLabel": "Produktname",
     "productNamePlaceholder": "z. B. Milch",
     "scanBarcode": "Barcode scannen",
-    "idleHint": "Gib einen Produktnamen ein (mindestens 2 Zeichen).",
     "searching": "Suche läuft...",
     "searchFailed": "Die Suche konnte nicht durchgeführt werden. Überprüfe deine Verbindung.",
     "empty": "Nichts gefunden.",
     "manualEntry": "Manuell eingeben",
-    "caloriesPer100g": "{{value}} kcal/100g"
+    "caloriesPer100g": "{{value}} kcal/100g",
+    "tabSearch": "Suche",
+    "dataSource": "Daten: Open Food Facts"
   },
   "barcodeScanner": {
     "checkingPermissions": "Berechtigungen werden geprüft...",
@@ -268,7 +270,9 @@
     "unavailable": "Wasser ist nicht verfügbar",
     "dailyGoalLabel": "Tägliches Wasserziel",
     "autoGoalHint": "Leer lassen für eine automatische Berechnung",
-    "invalidAmount": "Gib eine Menge zwischen 1 und 5000 ml ein"
+    "invalidAmount": "Gib eine Menge zwischen 1 und 5000 ml ein",
+    "quickAdd": "+ {{value}} {{unit}}",
+    "openDetails": "Wasserdetails öffnen"
   },
   "bmi": {
     "title": "BMI",
@@ -426,9 +430,7 @@
   "workouts": {
     "title": "Aktivität",
     "addTitle": "Training hinzufügen",
-    "addButton": "+ Training hinzufügen",
     "unavailable": "Aktivität ist vorübergehend nicht verfügbar",
-    "emptyMessage": "Für diesen Tag sind noch keine Trainings erfasst.",
     "burnedSummary": "Verbrannt: {{value}} kcal",
     "estimateNote": "geschätzt",
     "activityLabel": "Aktivitätstyp",
@@ -461,6 +463,10 @@
       "jump_rope": "Seilspringen",
       "stretching": "Dehnen",
       "other": "Sonstiges"
-    }
+    },
+    "addShort": "+ Training",
+    "emptyShort": "Noch kein Training",
+    "moreCount": "{{count}} weitere",
+    "sectionTitle": "Trainings"
   }
 }

@@ -156,7 +156,7 @@ function RootNavigator() {
             <Stack.Screen name="(tabs)" />
             <Stack.Screen
               name="food-search"
-              options={{ presentation: 'modal', headerShown: true, title: t('modals.foodSearch') }}
+              options={{ presentation: 'modal', headerShown: true, title: t('modals.addFood') }}
             />
             <Stack.Screen
               name="barcode-scanner"
@@ -205,6 +205,10 @@ function RootNavigator() {
             <Stack.Screen
               name="workout-add"
               options={{ presentation: 'modal', headerShown: true, title: t('workouts.addTitle') }}
+            />
+            <Stack.Screen
+              name="water-add"
+              options={{ presentation: 'modal', headerShown: true, title: t('water.title') }}
             />
           </Stack.Protected>
         </Stack>

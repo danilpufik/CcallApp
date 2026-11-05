@@ -1,6 +1,5 @@
 {
   "modals": {
-    "foodSearch": "Procurar produto",
     "barcodeScanner": "Digitalizar",
     "addFood": "Adicionar alimento",
     "editFood": "Editar registo",
@@ -127,14 +126,16 @@
     "tabLabel": "Hoje",
     "yesterdayLabel": "Ontem",
     "calories": "Calorias",
-    "emptyToday": "Não há registos para hoje.",
-    "emptyOtherDay": "Não há registos para este dia.",
-    "addFoodHint": "Toque em «Adicionar alimento».",
-    "deleteEntryTitle": "Eliminar registo?",
     "proteinShort": "P",
     "carbsShort": "H",
     "fatShort": "G",
-    "copyFromPreviousDay": "Copiar do dia anterior"
+    "copyFromPreviousDay": "Copiar do dia anterior",
+    "previousDay": "Dia anterior",
+    "nextDay": "Dia seguinte",
+    "ofTarget": "de {{target}} {{unit}}",
+    "remaining": "Restante: {{value}} {{unit}}",
+    "overBy": "Excedido em {{value}} {{unit}}",
+    "mealEmpty": "Ainda não há registos. Adicione o seu primeiro prato."
   },
   "progress": {
     "title": "Progresso",
@@ -164,12 +165,13 @@
     "productNameLabel": "Nome do produto",
     "productNamePlaceholder": "Ex. Leite",
     "scanBarcode": "Digitalizar código de barras",
-    "idleHint": "Introduza o nome de um produto (mínimo 2 caracteres).",
     "searching": "A pesquisar...",
     "searchFailed": "Não foi possível realizar a pesquisa. Verifique a sua ligação.",
     "empty": "Nada encontrado.",
     "manualEntry": "Introduzir manualmente",
-    "caloriesPer100g": "{{value}} kcal/100g"
+    "caloriesPer100g": "{{value}} kcal/100g",
+    "tabSearch": "Pesquisar",
+    "dataSource": "Dados: Open Food Facts"
   },
   "barcodeScanner": {
     "checkingPermissions": "A verificar permissões...",
@@ -268,7 +270,9 @@
     "unavailable": "A água não está disponível",
     "dailyGoalLabel": "Meta diária de água",
     "autoGoalHint": "Deixe em branco para um cálculo automático",
-    "invalidAmount": "Indique uma quantidade entre 1 e 5000 ml"
+    "invalidAmount": "Indique uma quantidade entre 1 e 5000 ml",
+    "quickAdd": "+ {{value}} {{unit}}",
+    "openDetails": "Abrir detalhes da água"
   },
   "bmi": {
     "title": "IMC",
@@ -426,9 +430,7 @@
   "workouts": {
     "title": "Atividade",
     "addTitle": "Adicionar treino",
-    "addButton": "+ Adicionar treino",
     "unavailable": "A atividade está temporariamente indisponível",
-    "emptyMessage": "Ainda não há treinos registados neste dia.",
     "burnedSummary": "Queimado: {{value}} kcal",
     "estimateNote": "estimativa",
     "activityLabel": "Tipo de atividade",
@@ -461,6 +463,10 @@
       "jump_rope": "Corda de saltar",
       "stretching": "Alongamento",
       "other": "Outra"
-    }
+    },
+    "addShort": "+ Treino",
+    "emptyShort": "Ainda não há treinos",
+    "moreCount": "{{count}} mais",
+    "sectionTitle": "Treinos"
   }
 }

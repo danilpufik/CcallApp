@@ -1,6 +1,5 @@
 {
   "modals": {
-    "foodSearch": "Знайти продукт",
     "barcodeScanner": "Сканування",
     "addFood": "Додати їжу",
     "editFood": "Редагувати запис",
@@ -127,14 +126,16 @@
     "tabLabel": "Сьогодні",
     "yesterdayLabel": "Вчора",
     "calories": "Калорії",
-    "emptyToday": "Немає записів сьогодні.",
-    "emptyOtherDay": "Немає записів за цей день.",
-    "addFoodHint": "Натисніть «Додати їжу».",
-    "deleteEntryTitle": "Видалити запис?",
     "proteinShort": "Б",
     "carbsShort": "В",
     "fatShort": "Ж",
-    "copyFromPreviousDay": "Скопіювати з попереднього дня"
+    "copyFromPreviousDay": "Скопіювати з попереднього дня",
+    "previousDay": "Попередній день",
+    "nextDay": "Наступний день",
+    "ofTarget": "з {{target}} {{unit}}",
+    "remaining": "Залишилось {{value}} {{unit}}",
+    "overBy": "Перевищено на {{value}} {{unit}}",
+    "mealEmpty": "Ще немає записів. Додайте першу страву."
   },
   "progress": {
     "title": "Прогрес",
@@ -164,12 +165,13 @@
     "productNameLabel": "Назва продукту",
     "productNamePlaceholder": "Напр. Кефір",
     "scanBarcode": "Сканувати штрихкод",
-    "idleHint": "Введіть назву продукту (мінімум 2 символи).",
     "searching": "Пошук...",
     "searchFailed": "Не вдалося виконати пошук. Перевірте з'єднання.",
     "empty": "Нічого не знайдено.",
     "manualEntry": "Ввести вручну",
-    "caloriesPer100g": "{{value}} ккал/100г"
+    "caloriesPer100g": "{{value}} ккал/100г",
+    "tabSearch": "Пошук",
+    "dataSource": "Дані: Open Food Facts"
   },
   "barcodeScanner": {
     "checkingPermissions": "Перевірка дозволів...",
@@ -268,7 +270,9 @@
     "unavailable": "Вода недоступна",
     "dailyGoalLabel": "Денна ціль води",
     "autoGoalHint": "Залиште порожнім для автоматичного розрахунку",
-    "invalidAmount": "Вкажіть кількість від 1 до 5000 мл"
+    "invalidAmount": "Вкажіть кількість від 1 до 5000 мл",
+    "quickAdd": "+ {{value}} {{unit}}",
+    "openDetails": "Відкрити деталі води"
   },
   "bmi": {
     "title": "ІМТ",
@@ -426,9 +430,7 @@
   "workouts": {
     "title": "Активність",
     "addTitle": "Додати тренування",
-    "addButton": "+ Додати тренування",
     "unavailable": "Активність тимчасово недоступна",
-    "emptyMessage": "Ще немає тренувань за цей день.",
     "burnedSummary": "Спалено: {{value}} ккал",
     "estimateNote": "орієнтовно",
     "activityLabel": "Тип активності",
@@ -445,6 +447,10 @@
     "share100": "100%",
     "addBurnedHint": "Ваша ціль вже враховує звичну активність; додавайте спалене обережно.",
     "limitSummary": "Ліміт: {{target}} + {{burned}} ккал ({{sharePercent}}% від спаленого)",
+    "addShort": "+ Тренування",
+    "emptyShort": "Ще немає тренувань",
+    "moreCount": "ще {{count}}",
+    "sectionTitle": "Тренування",
     "activity": {
       "walking": "Прогулянка",
       "brisk_walking": "Швидка хода",

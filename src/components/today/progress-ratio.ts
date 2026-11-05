@@ -12,3 +12,20 @@ export function computeProgressRatio(consumed: number, target: number): Progress
   const isOver = target > 0 && consumed > target;
   return { widthPercent, isOver };
 }
+
+export type ProgressBarVariant = 'primary' | 'protein' | 'carbs' | 'fat';
+
+/**
+ * Which theme color key the fill should use. `overTargetDanger` is the
+ * per-call opt-out (default `true` at the component level) — when `false`,
+ * the bar keeps its `variant` color even over target (the width is still
+ * clamped to 100% by computeProgressRatio, so there's no visual overflow,
+ * just no red warning either).
+ */
+export function resolveFillColorKey(
+  variant: ProgressBarVariant,
+  isOver: boolean,
+  overTargetDanger: boolean
+): ProgressBarVariant | 'danger' {
+  return isOver && overTargetDanger ? 'danger' : variant;
+}

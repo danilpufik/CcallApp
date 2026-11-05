@@ -1,22 +1,19 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
-import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, Chip } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import { useFoodLogs, type MealType } from '@/features/food-log/use-today-food-logs';
 import { canSaveToMyFoods, findSavedFoodMatch, roundTo1, type Per100gValues } from '@/features/saved-foods/saved-food-match';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
 import { useConfirmAction } from '@/hooks/use-confirm-action';
-import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { useIsOnline } from '@/lib/network';
@@ -31,7 +28,6 @@ function textFor(value: number | null): string {
 export default function AddFoodLogScreen() {
   const { t } = useTranslation();
   const router = useRouter();
-  const theme = useTheme();
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
 
   function isMealType(value: string | undefined): value is MealType {
@@ -56,7 +52,7 @@ export default function AddFoodLogScreen() {
   }>();
 
   const date = asString(params.date) ?? getLocalDateString();
-  const { addFoodLog, updateFoodLog } = useFoodLogs(date);
+  const { addFoodLog, updateFoodLog, deleteFoodLog } = useFoodLogs(date);
   const { data: savedFoods, addSavedFood, deleteSavedFood } = useSavedFoods();
   const isOnline = useIsOnline();
   // Empty strings mean "absent" — saved_foods has a unique (user_id, barcode)
@@ -66,6 +62,7 @@ export default function AddFoodLogScreen() {
 
   const editingId = asString(params.id) ?? null;
   const isEditing = editingId !== null;
+  const [deleting, setDeleting] = useState(false);
 
   const per100g = useMemo<Per100g | null>(() => {
     const calories = parseParamNumber(params.caloriesPer100g);
@@ -194,98 +191,98 @@ export default function AddFoodLogScreen() {
     }
   }
 
+  function performDelete() {
+    if (!editingId) {
+      return;
+    }
+    setDeleting(true);
+    deleteFoodLog.mutate(
+      editingId,
+      isOnline ? { onSuccess: () => router.back(), onError: () => setDeleting(false) } : undefined
+    );
+    if (!isOnline) {
+      router.back();
+    }
+  }
+
+  // Same timed two-step confirm used everywhere else — Alert.alert is a
+  // no-op on web (see use-confirm-action.ts).
+  const { armed: deleteArmed, press: handleDeletePress } = useConfirmAction(performDelete);
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('modals.editFood') : t('modals.addFood') }} />
       <ScrollView contentContainerStyle={styles.content}>
-        <AuthField
-          label={t('addFoodLog.nameLabel')}
-          value={name}
-          onChangeText={setName}
-          placeholder={t('addFoodLog.namePlaceholder')}
-          autoCapitalize="sentences"
-          error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
+        <AuthFieldWithStar
+          name={name}
+          onChangeName={setName}
+          isNameValid={isNameValid}
+          canSaveAsFood={canSaveAsFood}
+          alreadySaved={alreadySaved}
+          removeArmed={removeArmed}
+          onStarPress={handleStarPress}
+          starPending={addSavedFood.isPending || deleteSavedFood.isPending}
         />
 
-        {canSaveAsFood ? (
-          <Pressable
-            onPress={handleStarPress}
-            disabled={addSavedFood.isPending || deleteSavedFood.isPending}
-            style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type={alreadySaved ? 'backgroundElement' : 'backgroundSelected'} style={styles.starRow}>
-              <SymbolView
-                name={{
-                  ios: alreadySaved ? 'star.fill' : 'star',
-                  android: alreadySaved ? 'star' : 'star_border',
-                  web: alreadySaved ? 'star' : 'star_border',
-                }}
-                size={16}
-                tintColor={theme.text}
-              />
-              <ThemedText type="small">
-                {alreadySaved
-                  ? removeArmed
-                    ? t('settings.confirm')
-                    : t('savedFoods.savedState')
-                  : t('savedFoods.addToMyFoods')}
-              </ThemedText>
-            </ThemedView>
-          </Pressable>
-        ) : null}
-
         <View style={styles.field}>
-          <ThemedText type="small" themeColor="textSecondary">
+          <ThemedText type="caption" themeColor="textSecondary">
             {t('addFoodLog.mealTypeLabel')}
           </ThemedText>
-          <SegmentedControl options={mealTypeOptions} value={mealType} onChange={setMealType} />
+          <View style={styles.chipRow}>
+            {mealTypeOptions.map((option) => (
+              <Chip key={option.value} label={option.label} tone="soft" selected={option.value === mealType} onPress={() => setMealType(option.value)} />
+            ))}
+          </View>
         </View>
 
-        {per100g ? (
+        <Card padded="large" style={styles.nutritionCard}>
+          {per100g ? (
+            <NumberField
+              label={t('addFoodLog.quantityLabel')}
+              value={quantityText}
+              onChangeText={handleQuantityChange}
+              placeholder="100"
+              suffix={t('common.grams')}
+              keyboardType="number-pad"
+            />
+          ) : null}
+
           <NumberField
-            label={t('addFoodLog.quantityLabel')}
-            value={quantityText}
-            onChangeText={handleQuantityChange}
-            placeholder="100"
+            label={t('today.calories')}
+            value={caloriesText}
+            onChangeText={setCaloriesText}
+            placeholder="0"
+            suffix={t('common.kcal')}
+            keyboardType="number-pad"
+          />
+          <NumberField
+            label={t('settings.protein')}
+            value={proteinText}
+            onChangeText={setProteinText}
+            placeholder="0"
             suffix={t('common.grams')}
             keyboardType="number-pad"
           />
-        ) : null}
-
-        <NumberField
-          label={t('today.calories')}
-          value={caloriesText}
-          onChangeText={setCaloriesText}
-          placeholder="0"
-          suffix={t('common.kcal')}
-          keyboardType="number-pad"
-        />
-        <NumberField
-          label={t('settings.protein')}
-          value={proteinText}
-          onChangeText={setProteinText}
-          placeholder="0"
-          suffix={t('common.grams')}
-          keyboardType="number-pad"
-        />
-        <NumberField
-          label={t('settings.carbs')}
-          value={carbsText}
-          onChangeText={setCarbsText}
-          placeholder="0"
-          suffix={t('common.grams')}
-          keyboardType="number-pad"
-        />
-        <NumberField
-          label={t('settings.fat')}
-          value={fatText}
-          onChangeText={setFatText}
-          placeholder="0"
-          suffix={t('common.grams')}
-          keyboardType="number-pad"
-        />
+          <NumberField
+            label={t('settings.carbs')}
+            value={carbsText}
+            onChangeText={setCarbsText}
+            placeholder="0"
+            suffix={t('common.grams')}
+            keyboardType="number-pad"
+          />
+          <NumberField
+            label={t('settings.fat')}
+            value={fatText}
+            onChangeText={setFatText}
+            placeholder="0"
+            suffix={t('common.grams')}
+            keyboardType="number-pad"
+          />
+        </Card>
 
         {activeMutation.error ? (
-          <ThemedText type="small" style={styles.error}>
+          <ThemedText type="small" themeColor="danger">
             {activeMutation.error instanceof AppError
               ? t(activeMutation.error.i18nKey)
               : activeMutation.error instanceof Error
@@ -294,20 +291,68 @@ export default function AddFoodLogScreen() {
           </ThemedText>
         ) : null}
 
-        <Pressable
-          onPress={handleSubmit}
-          disabled={!isValid || activeMutation.isPending}
-          style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView
-            type={isValid ? 'backgroundSelected' : 'backgroundElement'}
-            style={[styles.button, (!isValid || activeMutation.isPending) && styles.disabled]}>
-            <ThemedText type="smallBold">
-              {activeMutation.isPending ? '...' : isEditing ? t('settings.saveChanges') : t('addFoodLog.addButton')}
-            </ThemedText>
-          </ThemedView>
-        </Pressable>
+        <Button
+          variant="primary"
+          size="md"
+          fullWidth
+          disabled={!isValid}
+          loading={activeMutation.isPending}
+          onPress={handleSubmit}>
+          {isEditing ? t('settings.saveChanges') : t('addFoodLog.addButton')}
+        </Button>
+
+        {isEditing ? (
+          <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
+            {deleting ? '...' : deleteArmed ? t('settings.confirm') : t('common.delete')}
+          </Button>
+        ) : null}
       </ScrollView>
     </SafeAreaView>
+  );
+}
+
+type AuthFieldWithStarProps = {
+  name: string;
+  onChangeName: (value: string) => void;
+  isNameValid: boolean;
+  canSaveAsFood: boolean;
+  alreadySaved: boolean;
+  removeArmed: boolean;
+  onStarPress: () => void;
+  starPending: boolean;
+};
+
+/** The name field plus the inline "save to my foods" toggle right under it
+ * — kept as one small local component just to avoid repeating the error
+ * logic inline in the main render. */
+function AuthFieldWithStar({
+  name,
+  onChangeName,
+  isNameValid,
+  canSaveAsFood,
+  alreadySaved,
+  removeArmed,
+  onStarPress,
+  starPending,
+}: AuthFieldWithStarProps) {
+  const { t } = useTranslation();
+
+  return (
+    <View style={styles.field}>
+      <AuthField
+        label={t('addFoodLog.nameLabel')}
+        value={name}
+        onChangeText={onChangeName}
+        placeholder={t('addFoodLog.namePlaceholder')}
+        autoCapitalize="sentences"
+        error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
+      />
+      {canSaveAsFood ? (
+        <Button variant={alreadySaved ? 'secondary' : 'soft'} size="sm" disabled={starPending} onPress={onStarPress}>
+          {alreadySaved ? (removeArmed ? t('settings.confirm') : t('savedFoods.savedState')) : t('savedFoods.addToMyFoods')}
+        </Button>
+      ) : null}
+    </View>
   );
 }
 
@@ -316,33 +361,18 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
   },
   field: {
     gap: Spacing.two,
   },
-  starRow: {
+  chipRow: {
     flexDirection: 'row',
-    alignItems: 'center',
+    flexWrap: 'wrap',
     gap: Spacing.two,
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
-    alignSelf: 'flex-start',
   },
-  error: {
-    color: '#E5484D',
-  },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.7,
+  nutritionCard: {
+    gap: Spacing.three,
   },
 });

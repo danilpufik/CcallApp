@@ -15,3 +15,13 @@ export function getMealTypeOptions(t: TFunction): MealTypeOption[] {
     { value: 'snack', label: t('foodLog.mealTypes.snack') },
   ];
 }
+
+const MEAL_TYPE_VALUES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
+
+/** A route param is always `string | string[] | undefined` (never
+ * necessarily one of the 4 real meal types) — this is the one place that
+ * narrows it, falling back to `fallback` for anything else (missing, an
+ * array, or garbage text). */
+export function parseMealTypeParam(value: string | string[] | undefined, fallback: MealType): MealType {
+  return typeof value === 'string' && MEAL_TYPE_VALUES.includes(value as MealType) ? (value as MealType) : fallback;
+}

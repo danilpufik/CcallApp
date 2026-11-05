@@ -4,10 +4,28 @@ import { ThemedText } from '@/components/themed-text';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
-import { computeProgressRatio } from './progress-ratio';
+import { computeProgressRatio, resolveFillColorKey, type ProgressBarVariant } from './progress-ratio';
 
-type ProgressBarVariant = 'primary' | 'protein' | 'carbs' | 'fat';
 type ProgressBarThickness = 'regular' | 'thin';
+
+const THICKNESS_PX: Record<ProgressBarThickness, number> = { regular: 8, thin: 6 };
+
+type ProgressTrackProps = {
+  widthPercent: number;
+  color: string;
+  thickness?: ProgressBarThickness;
+};
+
+/** The bare track + fill, no label — used where a caller builds its own
+ * label layout around it (e.g. the "Today" hero card). */
+export function ProgressTrack({ widthPercent, color, thickness = 'regular' }: ProgressTrackProps) {
+  const theme = useTheme();
+  return (
+    <View style={[styles.track, { backgroundColor: theme.muted, height: THICKNESS_PX[thickness] }]}>
+      <View style={[styles.fill, { width: `${widthPercent}%`, backgroundColor: color }]} />
+    </View>
+  );
+}
 
 type ProgressBarProps = {
   label: string;
@@ -19,28 +37,41 @@ type ProgressBarProps = {
   variant?: ProgressBarVariant;
   /** 8px (default) or 6px track height. */
   thickness?: ProgressBarThickness;
+  /** `false` turns off the automatic red fill when consumed > target — the
+   * bar keeps its `variant` color instead (still clamped to 100% width). */
+  overTargetDanger?: boolean;
+  /** `false` hides the label row above the track, leaving just the track
+   * itself (the label text is still built, just not rendered). */
+  showLabel?: boolean;
 };
 
-const THICKNESS_PX: Record<ProgressBarThickness, number> = { regular: 8, thin: 6 };
-
-export function ProgressBar({ label, consumed, target, unit, variant = 'primary', thickness = 'regular' }: ProgressBarProps) {
+export function ProgressBar({
+  label,
+  consumed,
+  target,
+  unit,
+  variant = 'primary',
+  thickness = 'regular',
+  overTargetDanger = true,
+  showLabel = true,
+}: ProgressBarProps) {
   const theme = useTheme();
   const { widthPercent, isOver } = computeProgressRatio(consumed, target);
-  const fillColor = isOver ? theme.danger : theme[variant];
+  const fillColor = theme[resolveFillColorKey(variant, isOver, overTargetDanger)];
 
   return (
     <View style={styles.container}>
-      <View style={styles.labelRow}>
-        <ThemedText type="caption" style={styles.labelText}>
-          {label}
-        </ThemedText>
-        <ThemedText type="caption" themeColor="textSecondary" numeric>
-          {consumed} / {target} {unit}
-        </ThemedText>
-      </View>
-      <View style={[styles.track, { backgroundColor: theme.muted, height: THICKNESS_PX[thickness] }]}>
-        <View style={[styles.fill, { width: `${widthPercent}%`, backgroundColor: fillColor }]} />
-      </View>
+      {showLabel ? (
+        <View style={styles.labelRow}>
+          <ThemedText type="caption" style={styles.labelText}>
+            {label}
+          </ThemedText>
+          <ThemedText type="caption" themeColor="textSecondary" numeric>
+            {consumed} / {target} {unit}
+          </ThemedText>
+        </View>
+      ) : null}
+      <ProgressTrack widthPercent={widthPercent} color={fillColor} thickness={thickness} />
     </View>
   );
 }
