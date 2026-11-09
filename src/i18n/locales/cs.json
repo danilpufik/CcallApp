@@ -157,9 +157,18 @@
     "analyticsUnavailable": "Analýza není dostupná",
     "noDataInPeriod": "Žádná data za toto období",
     "averageCaloriesLabel": "Průměr ve dnech se záznamy",
-    "daysWithRecordsLabel": "Dny se záznamy: {{days}} z {{total}}",
     "daysOnTargetLabel": "Dny v normě (±10 %)",
-    "weightChangeLabel": "Změna váhy za období"
+    "goalLegend": "Cíl {{value}} {{unit}}",
+    "goalReached": "Cíl dosažen",
+    "changeShort": "Změna: {{value}}",
+    "caloriesByDay": "Kalorie podle dnů",
+    "targetLabel": "cíl {{value}} {{unit}}",
+    "daysWithRecords": "Dny se záznamy",
+    "outOf": "{{days}} z {{total}}",
+    "macroAverageTitle": "Denní průměr",
+    "weightChartLabel": "Graf váhy od {{from}} do {{to}}, v {{unit}}",
+    "caloriesChartLabel": "Graf kalorií podle dnů od {{from}} do {{to}}",
+    "macroChartLabel": "Graf bílkovin, sacharidů a tuků od {{from}} do {{to}}"
   },
   "foodSearch": {
     "productNameLabel": "Název produktu",

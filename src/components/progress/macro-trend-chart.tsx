@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
-import { Polyline, Svg } from 'react-native-svg';
+import { Line, Polyline, Svg } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 export type MacroTrendSeries = {
@@ -15,10 +15,11 @@ export type MacroTrendSeries = {
 
 type MacroTrendChartProps = {
   points: MacroTrendSeries[];
+  accessibilityLabel: string;
 };
 
-const VIEW_WIDTH = 300;
-const VIEW_HEIGHT = 80;
+const VIEW_WIDTH = 320;
+const VIEW_HEIGHT = 110;
 const PADDING = 8;
 
 function toPolyline(values: number[], min: number, range: number): string {
@@ -33,8 +34,9 @@ function toPolyline(values: number[], min: number, range: number): string {
 
 // A small, shared-axis trend line per macro (protein/carbs/fat) — deliberately
 // simpler than CaloriesBarChart/WeightChart (no axis labels), since its job
-// here is just "is this trending up or down", not precise readback.
-export function MacroTrendChart({ points }: MacroTrendChartProps) {
+// here is just "is this trending up or down", not precise readback. Axis
+// logic (min = min(all, 0), max = max(all, 1)) is unchanged from before D3.
+export function MacroTrendChart({ points, accessibilityLabel }: MacroTrendChartProps) {
   const theme = useTheme();
 
   if (points.length < 2) {
@@ -49,29 +51,59 @@ export function MacroTrendChart({ points }: MacroTrendChartProps) {
   const max = Math.max(...all, 1);
   const range = max - min || 1;
 
+  const plotTop = PADDING;
+  const plotBottom = VIEW_HEIGHT - PADDING;
+  const gridYs = [0.25, 0.5, 0.75].map((fraction) => plotTop + fraction * (plotBottom - plotTop));
+
   return (
     <View>
-      <Svg width="100%" height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}>
-        <Polyline points={toPolyline(protein, min, range)} fill="none" stroke={theme.chart1} strokeWidth={2} />
-        <Polyline points={toPolyline(carbs, min, range)} fill="none" stroke={theme.chart2} strokeWidth={2} />
-        <Polyline points={toPolyline(fat, min, range)} fill="none" stroke={theme.chart3} strokeWidth={2} />
-      </Svg>
+      <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
+        <Svg width="100%" height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}>
+          {gridYs.map((y) => (
+            <Line key={y} x1={PADDING} y1={y} x2={VIEW_WIDTH - PADDING} y2={y} stroke={theme.border} strokeWidth={1} />
+          ))}
+          <Polyline
+            points={toPolyline(protein, min, range)}
+            fill="none"
+            stroke={theme.protein}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <Polyline
+            points={toPolyline(carbs, min, range)}
+            fill="none"
+            stroke={theme.carbs}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <Polyline
+            points={toPolyline(fat, min, range)}
+            fill="none"
+            stroke={theme.fat}
+            strokeWidth={2.5}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </Svg>
+      </View>
       <View style={styles.legendRow}>
-        <LegendItem color={theme.chart1} label="progress.macroProtein" />
-        <LegendItem color={theme.chart2} label="progress.macroCarbs" />
-        <LegendItem color={theme.chart3} label="progress.macroFat" />
+        <LegendItem color={theme.protein} labelKey="settings.protein" />
+        <LegendItem color={theme.carbs} labelKey="settings.carbs" />
+        <LegendItem color={theme.fat} labelKey="settings.fat" />
       </View>
     </View>
   );
 }
 
-function LegendItem({ color, label }: { color: string; label: string }) {
+function LegendItem({ color, labelKey }: { color: string; labelKey: string }) {
   const { t } = useTranslation();
   return (
     <View style={styles.legendItem}>
       <View style={[styles.legendDot, { backgroundColor: color }]} />
-      <ThemedText type="small" themeColor="textSecondary">
-        {t(label)}
+      <ThemedText type="caption" themeColor="textSecondary">
+        {t(labelKey)}
       </ThemedText>
     </View>
   );
@@ -90,8 +122,8 @@ const styles = StyleSheet.create({
     gap: Spacing.one,
   },
   legendDot: {
-    width: Spacing.two,
-    height: Spacing.two,
-    borderRadius: Spacing.two,
+    width: 8,
+    height: 8,
+    borderRadius: Radius.pill,
   },
 });

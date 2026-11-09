@@ -157,9 +157,18 @@
     "analyticsUnavailable": "Analytics unavailable",
     "noDataInPeriod": "No data for this period",
     "averageCaloriesLabel": "Average on days with records",
-    "daysWithRecordsLabel": "Days with records: {{days}} of {{total}}",
     "daysOnTargetLabel": "Days on target (±10%)",
-    "weightChangeLabel": "Weight change over period"
+    "goalLegend": "Goal {{value}} {{unit}}",
+    "goalReached": "Goal reached",
+    "changeShort": "Change: {{value}}",
+    "caloriesByDay": "Calories by day",
+    "targetLabel": "target {{value}} {{unit}}",
+    "daysWithRecords": "Days with records",
+    "outOf": "{{days}} of {{total}}",
+    "macroAverageTitle": "Daily average",
+    "weightChartLabel": "Weight chart from {{from}} to {{to}}, in {{unit}}",
+    "caloriesChartLabel": "Calories chart by day from {{from}} to {{to}}",
+    "macroChartLabel": "Protein, carbs, and fat chart from {{from}} to {{to}}"
   },
   "foodSearch": {
     "productNameLabel": "Product name",

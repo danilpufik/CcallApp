@@ -1,26 +1,31 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CaloriesBarChart } from '@/components/progress/calories-bar-chart';
 import { MacroTrendChart } from '@/components/progress/macro-trend-chart';
 import { WeightChart } from '@/components/progress/weight-chart';
-import { NumberField } from '@/components/form/number-field';
+import { WeightEntryCard } from '@/components/progress/weight-entry-card';
+import { WeightHeroCard } from '@/components/progress/weight-hero-card';
+import { ProgressBar } from '@/components/today/progress-bar';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { BottomTabInset, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
-import { useTheme } from '@/hooks/use-theme';
+import { Badge, Button, Card, Chip, DashedNote, ListRow, SectionHeader } from '@/components/ui';
+import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
 import { bucketSeries } from '@/features/food-log/bucket-series';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
 import { averageCalories, averageMacro, bucketMacroTrend, daysOnTargetCount } from '@/features/food-log/nutrition-stats';
 import { computeStreak } from '@/features/food-log/streak';
 import { useProfile } from '@/features/profile/use-profile';
+import { getGoalProgress } from '@/features/weight-log/goal-progress';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { calculateBmi, getBmiCategory } from '@/lib/bmi';
+import { formatChartLabel } from '@/lib/chart-label';
 import { getLocalDateString } from '@/lib/date';
+import { formatSignedDecimal } from '@/lib/format-number';
 import { parseWeightKg } from '@/lib/parsers';
 import { kgToLb, lbToKg } from '@/lib/units';
 
@@ -30,12 +35,12 @@ type Tab = 'weight' | 'calories' | 'macros';
 const STREAK_LOOKBACK_DAYS = 365;
 const ON_TARGET_TOLERANCE_PERCENT = 10;
 
-function formatWeight(kg: number, isImperial: boolean): string {
+function formatWeightText(kg: number, isImperial: boolean): string {
   return (isImperial ? kgToLb(kg) : kg).toFixed(1);
 }
 
 export default function ProgressScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const profileQuery = useProfile();
 
@@ -74,10 +79,13 @@ export default function ProgressScreen() {
   const streakTotalsQuery = useDailyTotals(STREAK_LOOKBACK_DAYS);
   const streak =
     streakTotalsQuery.data !== undefined
-      ? computeStreak(streakTotalsQuery.data.map((t) => t.date), getLocalDateString())
+      ? computeStreak(streakTotalsQuery.data.map((entry) => entry.date), getLocalDateString())
       : null;
 
   const isImperial = profileQuery.data?.units_preference === 'imperial';
+  const unit = isImperial ? 'lb' : t('common.kg');
+  const toDisplay = (kg: number) => (isImperial ? kgToLb(kg) : kg);
+
   const today = getLocalDateString();
   const todayEntry = weightLogs?.find((log) => log.date === today) ?? null;
   const isLoading = profileQuery.isLoading || logsLoading;
@@ -100,7 +108,7 @@ export default function ProgressScreen() {
   if (!isLoading && !hasSyncedInitialWeight) {
     setHasSyncedInitialWeight(true);
     if (todayEntry) {
-      setWeightText(formatWeight(todayEntry.weight_kg, isImperial));
+      setWeightText(formatWeightText(todayEntry.weight_kg, isImperial));
     }
   }
 
@@ -120,7 +128,9 @@ export default function ProgressScreen() {
   const latestEntry = weightLogs && weightLogs.length > 0 ? weightLogs[weightLogs.length - 1] : null;
   const currentWeightKg = latestEntry?.weight_kg ?? profileQuery.data?.weight_kg ?? null;
   const goalWeightKg = profileQuery.data?.goal_weight_kg ?? null;
-  const remainingKg = currentWeightKg !== null && goalWeightKg !== null ? currentWeightKg - goalWeightKg : null;
+  const goalProgress = getGoalProgress(currentWeightKg, goalWeightKg);
+  const goalDisplay = goalWeightKg !== null ? toDisplay(goalWeightKg) : null;
+  const remainingDisplay = goalProgress.state === 'remaining' ? toDisplay(goalProgress.valueKg) : null;
 
   const heightCm = profileQuery.data?.height_cm ?? null;
   const bmi = currentWeightKg !== null && heightCm !== null ? calculateBmi(currentWeightKg, heightCm) : null;
@@ -130,13 +140,27 @@ export default function ProgressScreen() {
 
   // Weight tab: bucketed to keep 90-day/1-year charts readable (see
   // bucket-series.ts) — days without an entry are gaps, never zero-filled.
+  // Converted to the display unit here, once, so WeightChart never has to
+  // know about units at all.
   const weightBuckets = bucketSeries(
     (weightLogs ?? []).map((log) => ({ date: log.date, value: log.weight_kg })),
     periodDays
   );
-  const weightChartEntries = weightBuckets.map((bucket) => ({ date: bucket.key, weightKg: bucket.value }));
+  const weightChartEntries = weightBuckets.map((bucket) => ({ date: bucket.key, value: toDisplay(bucket.value) }));
   const weightChangeKg =
     weightBuckets.length >= 2 ? weightBuckets[weightBuckets.length - 1].value - weightBuckets[0].value : null;
+  const changeLabel =
+    weightChangeKg !== null
+      ? t('progress.changeShort', { value: `${formatSignedDecimal(toDisplay(weightChangeKg), i18n.language)} ${unit}` })
+      : null;
+  const weightChartLabel =
+    weightChartEntries.length >= 2
+      ? t('progress.weightChartLabel', {
+          from: formatChartLabel(weightChartEntries[0].date),
+          to: formatChartLabel(weightChartEntries[weightChartEntries.length - 1].date),
+          unit,
+        })
+      : '';
 
   // Calories/macros tabs: both driven by the same dailyTotalsQuery.
   const dailyTotals = dailyTotalsQuery.data ?? [];
@@ -146,180 +170,162 @@ export default function ProgressScreen() {
   const hasTotalsForPeriod = dailyTotals.length > 0;
 
   const caloriesBuckets = bucketSeries(
-    dailyTotals.map((t) => ({ date: t.date, value: t.calories })),
+    dailyTotals.map((entry) => ({ date: entry.date, value: entry.calories })),
     periodDays
   );
   const calorieTarget = profileQuery.data?.daily_calorie_target ?? 0;
   const averageCaloriesValue = averageCalories(dailyTotals);
   const daysOnTarget = daysOnTargetCount(dailyTotals, calorieTarget, ON_TARGET_TOLERANCE_PERCENT);
+  const caloriesChartLabel =
+    caloriesBuckets.length > 0
+      ? t('progress.caloriesChartLabel', {
+          from: formatChartLabel(caloriesBuckets[0].key),
+          to: formatChartLabel(caloriesBuckets[caloriesBuckets.length - 1].key),
+        })
+      : '';
 
   const macroTrendPoints = bucketMacroTrend(dailyTotals, periodDays);
   const averageProtein = averageMacro(dailyTotals, 'protein_g');
   const averageCarbs = averageMacro(dailyTotals, 'carbs_g');
   const averageFat = averageMacro(dailyTotals, 'fat_g');
+  const macroChartLabel =
+    macroTrendPoints.length > 0
+      ? t('progress.macroChartLabel', {
+          from: formatChartLabel(macroTrendPoints[0].key),
+          to: formatChartLabel(macroTrendPoints[macroTrendPoints.length - 1].key),
+        })
+      : '';
+
+  const showTotalsStates = tab === 'calories' || tab === 'macros';
 
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
-          <ThemedText type="title" style={styles.title}>
-            {t('progress.title')}
-          </ThemedText>
+          <View style={styles.header}>
+            <ThemedText type="title">{t('progress.title')}</ThemedText>
+            {streak !== null && streak > 0 ? <Badge label={t('progress.streakLabel', { count: streak })} /> : null}
+          </View>
 
           {isLoading ? (
-            <ThemedText type="small" themeColor="textSecondary">
+            <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
               {t('common.loading')}
             </ThemedText>
           ) : loadError ? (
-            <ThemedText type="small" style={styles.error}>
+            <ThemedText type="small" themeColor="danger" style={styles.statusText}>
               {t('common.loadError')}
             </ThemedText>
           ) : isPausedWithoutData ? (
-            <ThemedText type="small" themeColor="textSecondary">
+            <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
               {t('offline.noCachedData')}
             </ThemedText>
           ) : (
             <>
-              <NumberField
-                label={t('progress.weightToday')}
-                value={weightText}
-                onChangeText={setWeightText}
-                placeholder={isImperial ? '154.0' : '70.0'}
-                suffix={isImperial ? 'lb' : t('common.kg')}
-                keyboardType="decimal-pad"
+              <WeightHeroCard
+                displayWeight={currentWeightKg !== null ? toDisplay(currentWeightKg) : null}
+                unit={unit}
+                language={i18n.language}
+                goalState={goalProgress.state}
+                goalDisplay={goalDisplay}
+                remainingDisplay={remainingDisplay}
               />
 
-              <Pressable
-                onPress={handleSave}
-                disabled={!isValid || addOrUpdateWeightLog.isPending}
-                style={({ pressed }) => pressed && styles.pressed}>
-                <ThemedView
-                  type={isValid ? 'backgroundSelected' : 'backgroundElement'}
-                  style={[styles.button, (!isValid || addOrUpdateWeightLog.isPending) && styles.disabled]}>
-                  <ThemedText type="smallBold">{addOrUpdateWeightLog.isPending ? '...' : t('common.save')}</ThemedText>
-                </ThemedView>
-              </Pressable>
-
-              {addOrUpdateWeightLog.error ? (
-                <ThemedText type="small" style={styles.error}>
-                  {t('progress.saveError')}
-                </ThemedText>
-              ) : null}
-
-              {bmi !== null ? (
-                <ThemedView type="backgroundElement" style={styles.summaryCard}>
-                  <ThemedText type="subtitle">{t('bmi.title')}</ThemedText>
-                  <ThemedText type="smallBold">
-                    {showBmiCategory ? `${bmi.toFixed(1)} · ${t(`bmi.${getBmiCategory(bmi)}`)}` : bmi.toFixed(1)}
-                  </ThemedText>
-                  <ThemedText type="small" themeColor="textSecondary">
-                    {t('bmi.note')}
-                  </ThemedText>
-                </ThemedView>
-              ) : null}
-
-              {streak !== null ? (
-                <ThemedText type="smallBold" style={styles.streak}>
-                  {t('progress.streakLabel', { count: streak })}
-                </ThemedText>
-              ) : null}
-
-              <SegmentedControl options={PERIOD_OPTIONS} value={period} onChange={setPeriod} />
               <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
+              <View style={styles.chipRow}>
+                {PERIOD_OPTIONS.map((option) => (
+                  <Chip key={option.value} label={option.label} selected={option.value === period} onPress={() => setPeriod(option.value)} />
+                ))}
+              </View>
 
               {tab === 'weight' ? (
                 <>
-                  <ThemedView type="backgroundElement" style={styles.chartCard}>
-                    <WeightChart entries={weightChartEntries} />
-                  </ThemedView>
+                  <Card style={styles.chartCard}>
+                    <WeightChart entries={weightChartEntries} goal={goalDisplay} unit={unit} language={i18n.language} accessibilityLabel={weightChartLabel} changeLabel={changeLabel} />
+                  </Card>
 
-                  <ThemedView type="backgroundElement" style={styles.summaryCard}>
-                    {weightChangeKg !== null ? (
-                      <SummaryRow
-                        label={t('progress.weightChangeLabel')}
-                        value={`${weightChangeKg >= 0 ? '+' : ''}${formatWeight(weightChangeKg, isImperial)} ${isImperial ? 'lb' : t('common.kg')}`}
+                  <WeightEntryCard
+                    value={weightText}
+                    onChangeText={setWeightText}
+                    placeholder={isImperial ? '154.0' : '70.0'}
+                    suffix={unit}
+                    isValid={isValid}
+                    isPending={addOrUpdateWeightLog.isPending}
+                    hasError={!!addOrUpdateWeightLog.error}
+                    onSave={handleSave}
+                  />
+
+                  {bmi !== null ? (
+                    <Card padded={false}>
+                      <ListRow
+                        title={t('bmi.title')}
+                        subtitle={t('bmi.note')}
+                        value={showBmiCategory ? `${bmi.toFixed(1)} · ${t(`bmi.${getBmiCategory(bmi)}`)}` : bmi.toFixed(1)}
                       />
-                    ) : null}
-                    {currentWeightKg !== null && goalWeightKg !== null && remainingKg !== null ? (
-                      <>
-                        <SummaryRow
-                          label={t('progress.currentWeight')}
-                          value={`${formatWeight(currentWeightKg, isImperial)} ${isImperial ? 'lb' : t('common.kg')}`}
-                        />
-                        <SummaryRow
-                          label={t('progress.goal')}
-                          value={`${formatWeight(goalWeightKg, isImperial)} ${isImperial ? 'lb' : t('common.kg')}`}
-                        />
-                        <SummaryRow
-                          label={t('progress.remaining')}
-                          value={`${formatWeight(Math.abs(remainingKg), isImperial)} ${isImperial ? 'lb' : t('common.kg')}`}
-                        />
-                      </>
-                    ) : null}
-                  </ThemedView>
+                    </Card>
+                  ) : null}
                 </>
               ) : null}
 
-              {tab === 'calories' || tab === 'macros' ? (
+              {showTotalsStates ? (
                 totalsLoading ? (
-                  <ThemedText type="small" themeColor="textSecondary">
+                  <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
                     {t('common.loading')}
                   </ThemedText>
                 ) : totalsUnavailable ? (
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
+                  <ThemedText type="small" themeColor="danger" style={styles.statusText}>
                     {t('progress.analyticsUnavailable')}
                   </ThemedText>
                 ) : totalsPausedWithoutData ? (
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-                    {t('offline.noCachedData')}
-                  </ThemedText>
+                  <DashedNote label={t('offline.noCachedData')} />
                 ) : !hasTotalsForPeriod ? (
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-                    {t('progress.noDataInPeriod')}
-                  </ThemedText>
+                  <DashedNote label={t('progress.noDataInPeriod')} />
                 ) : tab === 'calories' ? (
                   <>
-                    <ThemedView type="backgroundElement" style={styles.chartCard}>
-                      <CaloriesBarChart points={caloriesBuckets} target={calorieTarget} />
-                    </ThemedView>
-                    <ThemedView type="backgroundElement" style={styles.summaryCard}>
-                      <SummaryRow
-                        label={t('progress.averageCaloriesLabel')}
-                        value={`${Math.round(averageCaloriesValue)} ${t('common.kcal')}`}
-                      />
-                      <SummaryRow
-                        label={t('progress.daysWithRecordsLabel', { days: dailyTotals.length, total: periodDays })}
-                        value=""
-                      />
-                      <SummaryRow label={t('progress.daysOnTargetLabel')} value={String(daysOnTarget)} />
-                    </ThemedView>
+                    <Card style={styles.chartCard}>
+                      <CaloriesBarChart points={caloriesBuckets} target={calorieTarget} language={i18n.language} accessibilityLabel={caloriesChartLabel} />
+                    </Card>
+                    <Card padded={false}>
+                      <ListRow title={t('progress.averageCaloriesLabel')} value={`${Math.round(averageCaloriesValue)} ${t('common.kcal')}`} divider />
+                      <ListRow title={t('progress.daysWithRecords')} value={t('progress.outOf', { days: dailyTotals.length, total: periodDays })} divider />
+                      <ListRow title={t('progress.daysOnTargetLabel')} value={String(daysOnTarget)} />
+                    </Card>
                   </>
                 ) : (
                   <>
-                    <ThemedView type="backgroundElement" style={styles.summaryCard}>
-                      <ProfileMacroRow
+                    <Card padded="large" style={styles.macroCard}>
+                      <SectionHeader title={t('progress.macroAverageTitle')} />
+                      <ProgressBar
                         label={t('settings.protein')}
-                        average={averageProtein}
-        colorKey="chart1"
+                        consumed={Math.round(averageProtein)}
                         target={profileQuery.data?.daily_protein_g ?? 0}
+                        unit={t('common.grams')}
+                        variant="protein"
+                        thickness="thin"
+                        overTargetDanger={false}
                       />
-                      <ProfileMacroRow
+                      <ProgressBar
                         label={t('settings.carbs')}
-                        average={averageCarbs}
-        colorKey="chart2"
+                        consumed={Math.round(averageCarbs)}
                         target={profileQuery.data?.daily_carbs_g ?? 0}
+                        unit={t('common.grams')}
+                        variant="carbs"
+                        thickness="thin"
+                        overTargetDanger={false}
                       />
-                      <ProfileMacroRow
+                      <ProgressBar
                         label={t('settings.fat')}
-                        average={averageFat}
-        colorKey="chart3"
+                        consumed={Math.round(averageFat)}
                         target={profileQuery.data?.daily_fat_g ?? 0}
+                        unit={t('common.grams')}
+                        variant="fat"
+                        thickness="thin"
+                        overTargetDanger={false}
                       />
-                    </ThemedView>
+                    </Card>
                     {macroTrendPoints.length >= 2 ? (
-                      <ThemedView type="backgroundElement" style={styles.chartCard}>
-                        <MacroTrendChart points={macroTrendPoints} />
-                      </ThemedView>
+                      <Card style={styles.chartCard}>
+                        <MacroTrendChart points={macroTrendPoints} accessibilityLabel={macroChartLabel} />
+                      </Card>
                     ) : null}
                   </>
                 )
@@ -327,59 +333,12 @@ export default function ProgressScreen() {
             </>
           )}
 
-          <Pressable
-            onPress={() => router.push('/settings')}
-            style={({ pressed }) => [styles.settingsButtonWrapper, pressed && styles.pressed]}>
-            <ThemedView type="backgroundSelected" style={styles.settingsButton}>
-              <ThemedText type="linkPrimary">{t('modals.settings')}</ThemedText>
-            </ThemedView>
-          </Pressable>
+          <Button variant="secondary" fullWidth onPress={() => router.push('/settings')}>
+            {t('modals.settings')}
+          </Button>
         </ScrollView>
       </SafeAreaView>
     </ThemedView>
-  );
-}
-
-function SummaryRow({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={styles.summaryRow}>
-      <ThemedText type="small" themeColor="textSecondary">
-        {label}
-      </ThemedText>
-      {value ? <ThemedText type="smallBold">{value}</ThemedText> : null}
-    </View>
-  );
-}
-
-function ProfileMacroRow({
-  label,
-  average,
-  target,
-  colorKey,
-}: {
-  label: string;
-  average: number;
-  target: number;
-  colorKey: 'chart1' | 'chart2' | 'chart3';
-}) {
-  const theme = useTheme();
-  const { t } = useTranslation();
-  const ratio = target > 0 ? average / target : 0;
-  const widthPercent = Math.max(0, Math.min(100, ratio * 100));
-  return (
-    <View style={styles.macroRow}>
-      <View style={styles.summaryRow}>
-        <ThemedText type="small" themeColor="textSecondary">
-          {label}
-        </ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
-          {Math.round(average)} / {target} {t('common.grams')}
-        </ThemedText>
-      </View>
-      <ThemedView type="backgroundSelected" style={styles.macroTrack}>
-        <View style={[styles.macroFill, { width: `${widthPercent}%`, backgroundColor: theme[colorKey] }]} />
-      </ThemedView>
-    </View>
   );
 }
 
@@ -393,70 +352,32 @@ const styles = StyleSheet.create({
     alignSelf: 'stretch',
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
-    paddingTop: Spacing.four + TopTabInset,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
+    paddingTop: Layout.screenPadding + TopTabInset,
     paddingBottom: BottomTabInset + Spacing.three,
     alignSelf: 'center',
     width: '100%',
     maxWidth: MaxContentWidth,
   },
-  title: {
-    fontSize: 32,
-    lineHeight: 40,
-  },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  chartCard: {
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
-  },
-  summaryCard: {
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
-    gap: Spacing.two,
-  },
-  summaryRow: {
+  header: {
     flexDirection: 'row',
+    alignItems: 'center',
     justifyContent: 'space-between',
   },
-  macroRow: {
-    gap: Spacing.one,
-  },
-  macroTrack: {
-    height: Spacing.two,
-    borderRadius: Spacing.one,
-    overflow: 'hidden',
-  },
-  macroFill: {
-    height: '100%',
-    borderRadius: Spacing.one,
-  },
-  streak: {
+  statusText: {
+    paddingVertical: Spacing.four,
     textAlign: 'center',
   },
-  centerText: {
-    textAlign: 'center',
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
   },
-  error: {
-    color: '#E5484D',
+  chartCard: {
+    gap: Spacing.two,
   },
-  settingsButtonWrapper: {
-    paddingTop: Spacing.three,
-  },
-  settingsButton: {
-    alignSelf: 'stretch',
-    paddingVertical: Spacing.three,
-    borderRadius: Spacing.three,
-    alignItems: 'center',
-  },
-  pressed: {
-    opacity: 0.7,
+  macroCard: {
+    gap: Spacing.three,
   },
 });

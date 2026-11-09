@@ -157,9 +157,18 @@
     "analyticsUnavailable": "Аналітика недоступна",
     "noDataInPeriod": "Немає даних за цей період",
     "averageCaloriesLabel": "Середнє за дні з записами",
-    "daysWithRecordsLabel": "Дні з записами: {{days}} з {{total}}",
     "daysOnTargetLabel": "Дні в нормі (±10%)",
-    "weightChangeLabel": "Зміна ваги за період"
+    "goalLegend": "Ціль {{value}} {{unit}}",
+    "goalReached": "Ціль досягнуто",
+    "changeShort": "Зміна: {{value}}",
+    "caloriesByDay": "Калорії по днях",
+    "targetLabel": "ціль {{value}} {{unit}}",
+    "daysWithRecords": "Дні з записами",
+    "outOf": "{{days}} з {{total}}",
+    "macroAverageTitle": "Середнє за день",
+    "weightChartLabel": "Графік ваги з {{from}} до {{to}}, у {{unit}}",
+    "caloriesChartLabel": "Графік калорій по днях з {{from}} до {{to}}",
+    "macroChartLabel": "Графік білків, вуглеводів і жирів з {{from}} до {{to}}"
   },
   "foodSearch": {
     "productNameLabel": "Назва продукту",

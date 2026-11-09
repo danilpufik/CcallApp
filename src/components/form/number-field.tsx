@@ -6,7 +6,9 @@ import { Layout, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type NumberFieldProps = {
-  label: string;
+  /** Omit (or pass `undefined`) to skip the caption row entirely — for a
+   * field whose label is already shown by a surrounding card/header. */
+  label?: string;
   value: string;
   onChangeText: (value: string) => void;
   placeholder?: string;
@@ -33,9 +35,11 @@ export function NumberField({
 
   return (
     <View style={[styles.container, style]}>
-      <ThemedText type="caption" themeColor="textSecondary">
-        {label}
-      </ThemedText>
+      {label ? (
+        <ThemedText type="caption" themeColor="textSecondary">
+          {label}
+        </ThemedText>
+      ) : null}
       <View style={[styles.inputRow, { backgroundColor: theme.background, borderColor }]}>
         <TextInput
           value={value}

@@ -157,9 +157,18 @@
     "analyticsUnavailable": "Analiz kullanılamıyor",
     "noDataInPeriod": "Bu dönem için veri yok",
     "averageCaloriesLabel": "Kayıt olan günlerdeki ortalama",
-    "daysWithRecordsLabel": "Kayıtlı gün: {{days}} / {{total}}",
     "daysOnTargetLabel": "Hedefte olan günler (±%10)",
-    "weightChangeLabel": "Dönem içindeki kilo değişimi"
+    "goalLegend": "Hedef {{value}} {{unit}}",
+    "goalReached": "Hedefe ulaşıldı",
+    "changeShort": "Değişim: {{value}}",
+    "caloriesByDay": "Güne göre kalori",
+    "targetLabel": "hedef {{value}} {{unit}}",
+    "daysWithRecords": "Kayıtlı günler",
+    "outOf": "{{days}} / {{total}}",
+    "macroAverageTitle": "Günlük ortalama",
+    "weightChartLabel": "{{from}} - {{to}} arası kilo grafiği, {{unit}}",
+    "caloriesChartLabel": "{{from}} - {{to}} arası güne göre kalori grafiği",
+    "macroChartLabel": "{{from}} - {{to}} arası protein, karbonhidrat ve yağ grafiği"
   },
   "foodSearch": {
     "productNameLabel": "Ürün adı",

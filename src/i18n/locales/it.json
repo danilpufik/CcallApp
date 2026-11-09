@@ -157,9 +157,18 @@
     "analyticsUnavailable": "Analisi non disponibile",
     "noDataInPeriod": "Nessun dato per questo periodo",
     "averageCaloriesLabel": "Media nei giorni con voci",
-    "daysWithRecordsLabel": "Giorni con voci: {{days}} su {{total}}",
     "daysOnTargetLabel": "Giorni in linea con l'obiettivo (±10%)",
-    "weightChangeLabel": "Variazione di peso nel periodo"
+    "goalLegend": "Obiettivo {{value}} {{unit}}",
+    "goalReached": "Obiettivo raggiunto",
+    "changeShort": "Variazione: {{value}}",
+    "caloriesByDay": "Calorie per giorno",
+    "targetLabel": "obiettivo {{value}} {{unit}}",
+    "daysWithRecords": "Giorni con voci",
+    "outOf": "{{days}} su {{total}}",
+    "macroAverageTitle": "Media giornaliera",
+    "weightChartLabel": "Grafico del peso da {{from}} a {{to}}, in {{unit}}",
+    "caloriesChartLabel": "Grafico delle calorie per giorno da {{from}} a {{to}}",
+    "macroChartLabel": "Grafico di proteine, carboidrati e grassi da {{from}} a {{to}}"
   },
   "foodSearch": {
     "productNameLabel": "Nome del prodotto",

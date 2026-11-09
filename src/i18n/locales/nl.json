@@ -157,9 +157,18 @@
     "analyticsUnavailable": "Analyse niet beschikbaar",
     "noDataInPeriod": "Geen gegevens voor deze periode",
     "averageCaloriesLabel": "Gemiddelde op dagen met registraties",
-    "daysWithRecordsLabel": "Dagen met registraties: {{days}} van {{total}}",
     "daysOnTargetLabel": "Dagen binnen doel (±10%)",
-    "weightChangeLabel": "Gewichtsverandering over de periode"
+    "goalLegend": "Doel {{value}} {{unit}}",
+    "goalReached": "Doel bereikt",
+    "changeShort": "Verandering: {{value}}",
+    "caloriesByDay": "Calorieën per dag",
+    "targetLabel": "doel {{value}} {{unit}}",
+    "daysWithRecords": "Dagen met items",
+    "outOf": "{{days}} van {{total}}",
+    "macroAverageTitle": "Dagelijks gemiddelde",
+    "weightChartLabel": "Gewichtsgrafiek van {{from}} tot {{to}}, in {{unit}}",
+    "caloriesChartLabel": "Caloriegrafiek per dag van {{from}} tot {{to}}",
+    "macroChartLabel": "Grafiek van eiwitten, koolhydraten en vetten van {{from}} tot {{to}}"
   },
   "foodSearch": {
     "productNameLabel": "Productnaam",
