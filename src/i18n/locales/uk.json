@@ -65,7 +65,9 @@
     "back": "Назад",
     "next": "Далі",
     "stepProgress": "Крок {{step}} з {{totalSteps}}",
-    "loadError": "Не вдалося завантажити дані."
+    "loadError": "Не вдалося завантажити дані.",
+    "decrease": "Зменшити",
+    "increase": "Збільшити"
   },
   "activityLevels": {
     "sedentary": {
@@ -421,7 +423,10 @@
     "pickRecipeTitle": "Оберіть рецепт",
     "addToPlanButton": "Додати в план",
     "recipeUnavailable": "Рецепт недоступний",
-    "servingsShort": "порц."
+    "servingsShort": "порц.",
+    "prevWeek": "Попередній тиждень",
+    "nextWeek": "Наступний тиждень",
+    "emptyDay": "Порожньо"
   },
   "shoppingList": {
     "title": "Список покупок",

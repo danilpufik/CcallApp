@@ -65,7 +65,9 @@
     "back": "Terug",
     "next": "Volgende",
     "stepProgress": "Stap {{step}} van {{totalSteps}}",
-    "loadError": "Gegevens konden niet worden geladen."
+    "loadError": "Gegevens konden niet worden geladen.",
+    "decrease": "Verlagen",
+    "increase": "Verhogen"
   },
   "activityLevels": {
     "sedentary": {
@@ -421,7 +423,10 @@
     "pickRecipeTitle": "Kies een recept",
     "addToPlanButton": "Toevoegen aan plan",
     "recipeUnavailable": "Recept niet beschikbaar",
-    "servingsShort": "port."
+    "servingsShort": "port.",
+    "prevWeek": "Vorige week",
+    "nextWeek": "Volgende week",
+    "emptyDay": "Leeg"
   },
   "shoppingList": {
     "title": "Boodschappenlijst",

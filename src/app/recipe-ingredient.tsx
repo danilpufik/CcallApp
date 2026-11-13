@@ -1,15 +1,15 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { addIngredient } from '@/features/recipes/recipe-draft-store';
 import {
   buildIngredientFromPer100g,
@@ -122,7 +122,7 @@ export default function RecipeIngredientScreen() {
             error={name.length > 0 && !isNameValid ? t('recipes.ingredientNameError') : undefined}
           />
         ) : (
-          <ThemedText type="subtitle">{name}</ThemedText>
+          <ThemedText type="headline">{name}</ThemedText>
         )}
 
         {isRecent ? (
@@ -130,7 +130,7 @@ export default function RecipeIngredientScreen() {
             {t('recipes.recentPortionLabel')}: {params.calories} {t('common.kcal')}
           </ThemedText>
         ) : (
-          <>
+          <Card padded="large" style={styles.card}>
             {isManual ? (
               <>
                 <NumberField
@@ -172,12 +172,7 @@ export default function RecipeIngredientScreen() {
               </ThemedText>
             )}
 
-            <View style={styles.field}>
-              <ThemedText type="small" themeColor="textSecondary">
-                {t('recipes.unitLabel')}
-              </ThemedText>
-              <SegmentedControl options={UNIT_OPTIONS} value={unit} onChange={setUnit} />
-            </View>
+            <SegmentedControl options={UNIT_OPTIONS} value={unit} onChange={setUnit} />
 
             {unit === 'g' ? (
               <NumberField
@@ -207,14 +202,12 @@ export default function RecipeIngredientScreen() {
                 />
               </>
             )}
-          </>
+          </Card>
         )}
 
-        <Pressable onPress={handleSave} disabled={!isValid} style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView type={isValid ? 'backgroundSelected' : 'backgroundElement'} style={[styles.button, !isValid && styles.disabled]}>
-            <ThemedText type="smallBold">{t('recipes.saveIngredientButton')}</ThemedText>
-          </ThemedView>
-        </Pressable>
+        <Button variant="primary" size="md" fullWidth disabled={!isValid} onPress={handleSave}>
+          {t('recipes.saveIngredientButton')}
+        </Button>
       </ScrollView>
     </SafeAreaView>
   );
@@ -225,21 +218,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
   },
-  field: {
-    gap: Spacing.two,
-  },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.7,
+  card: {
+    gap: Spacing.three,
   },
 });

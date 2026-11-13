@@ -1,20 +1,19 @@
 import { Stack } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Linking, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { TimeStepper } from '@/components/reminders/time-stepper';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, Chip, SectionHeader, Toggle } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { ensureNotificationPermission } from '@/features/reminders/reminder-permissions';
 import { useReminderSettings, setReminderSettings } from '@/features/reminders/reminder-store';
 import type { ReminderWeekday } from '@/features/reminders/reminder-settings';
 import { syncReminders } from '@/features/reminders/reminder-scheduler';
-
-type OnOff = 'on' | 'off';
+import { useTheme } from '@/hooks/use-theme';
 
 const WEEKDAYS: ReminderWeekday[] = [1, 2, 3, 4, 5, 6, 7];
 const MEAL_KEYS = ['breakfast', 'lunch', 'dinner'] as const;
@@ -25,16 +24,13 @@ function toMinutes(time: { hour: number; minute: number }): number {
 
 export default function RemindersScreen() {
   const { t } = useTranslation();
+  const theme = useTheme();
   const settings = useReminderSettings();
   const [syncError, setSyncError] = useState<string | null>(null);
   const [permissionDenied, setPermissionDenied] = useState(false);
 
   const isWebUnavailable = Platform.OS === 'web';
 
-  const ON_OFF_OPTIONS: { value: OnOff; label: string }[] = [
-    { value: 'on', label: t('reminders.enabledLabel') },
-    { value: 'off', label: t('reminders.disabledLabel') },
-  ];
   const INTERVAL_OPTIONS: { value: '2' | '3'; label: string }[] = [
     { value: '2', label: t('reminders.every2Hours') },
     { value: '3', label: t('reminders.every3Hours') },
@@ -53,10 +49,9 @@ export default function RemindersScreen() {
     }
   }
 
-  // Shared by every section's on/off toggle: turning a reminder ON requires
+  // Shared by every section's toggle: turning a reminder ON requires
   // permission first; turning one OFF never does.
-  async function handleEnabledChange(nextOn: OnOff, buildNext: (enabled: boolean) => typeof settings) {
-    const enabled = nextOn === 'on';
+  async function handleEnabledChange(enabled: boolean, buildNext: (enabled: boolean) => typeof settings) {
     if (enabled) {
       const result = await ensureNotificationPermission();
       if (result !== 'granted') {
@@ -70,20 +65,16 @@ export default function RemindersScreen() {
     await applyChange(buildNext(enabled));
   }
 
-  function toOnOff(enabled: boolean): OnOff {
-    return enabled ? 'on' : 'off';
-  }
-
   if (isWebUnavailable) {
     return (
       <SafeAreaView style={styles.safeArea}>
         <Stack.Screen options={{ title: t('reminders.title') }} />
         <View style={styles.content}>
-          <ThemedView type="backgroundElement" style={styles.card}>
+          <Card>
             <ThemedText type="small" themeColor="textSecondary">
               {t('reminders.webUnavailable')}
             </ThemedText>
-          </ThemedView>
+          </Card>
         </View>
       </SafeAreaView>
     );
@@ -94,178 +85,183 @@ export default function RemindersScreen() {
       <Stack.Screen options={{ title: t('reminders.title') }} />
       <ScrollView contentContainerStyle={styles.content}>
         {permissionDenied ? (
-          <ThemedView type="backgroundSelected" style={styles.card}>
+          <Card style={styles.cardGap}>
             <ThemedText type="small">{t('reminders.permissionDeniedMessage')}</ThemedText>
-            <Pressable onPress={() => Linking.openSettings()} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundElement" style={styles.button}>
-                <ThemedText type="smallBold">{t('reminders.openSettingsButton')}</ThemedText>
-              </ThemedView>
-            </Pressable>
-          </ThemedView>
+            <Button variant="secondary" size="sm" onPress={() => Linking.openSettings()}>
+              {t('reminders.openSettingsButton')}
+            </Button>
+          </Card>
         ) : null}
 
         {syncError ? (
-          <ThemedText type="small" style={styles.error}>
+          <ThemedText type="small" themeColor="danger">
             {syncError}
           </ThemedText>
         ) : null}
 
         <View style={styles.section}>
-          <ThemedText type="subtitle">{t('reminders.mealSectionTitle')}</ThemedText>
-          {MEAL_KEYS.map((meal) => {
-            const mealSetting = settings.meals[meal];
-            return (
-              <View key={meal} style={styles.row}>
-                <ThemedText type="smallBold">{t(`foodLog.mealTypes.${meal}`)}</ThemedText>
-                <SegmentedControl
-                  options={ON_OFF_OPTIONS}
-                  value={toOnOff(mealSetting.enabled)}
-                  onChange={(next) =>
-                    handleEnabledChange(next, (enabled) => ({
-                      ...settings,
-                      meals: { ...settings.meals, [meal]: { ...settings.meals[meal], enabled } },
-                    }))
-                  }
-                />
-                <TimeStepper
-                  time={mealSetting.time}
-                  disabled={!mealSetting.enabled}
-                  onChange={(time) =>
-                    applyChange({ ...settings, meals: { ...settings.meals, [meal]: { ...settings.meals[meal], time } } })
-                  }
-                />
-              </View>
-            );
-          })}
-        </View>
-
-        <View style={styles.section}>
-          <ThemedText type="subtitle">{t('water.title')}</ThemedText>
-          <View style={styles.row}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('reminders.enabledLabel')}
-            </ThemedText>
-            <SegmentedControl
-              options={ON_OFF_OPTIONS}
-              value={toOnOff(settings.water.enabled)}
-              onChange={(next) =>
-                handleEnabledChange(next, (enabled) => ({ ...settings, water: { ...settings.water, enabled } }))
-              }
-            />
-          </View>
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('reminders.intervalLabel')}
-          </ThemedText>
-          <SegmentedControl
-            options={INTERVAL_OPTIONS}
-            value={String(settings.water.intervalHours) as '2' | '3'}
-            onChange={(value) =>
-              applyChange({ ...settings, water: { ...settings.water, intervalHours: Number(value) as 2 | 3 } })
-            }
-          />
-          <View style={styles.row}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('reminders.windowFromLabel')}
-            </ThemedText>
-            <TimeStepper
-              time={settings.water.windowStart}
-              disabled={!settings.water.enabled}
-              onChange={(time) => {
-                // start must stay before end (invalid pairs are reset on reload)
-                if (toMinutes(time) < toMinutes(settings.water.windowEnd)) {
-                  applyChange({ ...settings, water: { ...settings.water, windowStart: time } });
-                }
-              }}
-            />
-          </View>
-          <View style={styles.row}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('reminders.windowToLabel')}
-            </ThemedText>
-            <TimeStepper
-              time={settings.water.windowEnd}
-              disabled={!settings.water.enabled}
-              onChange={(time) => {
-                if (toMinutes(time) > toMinutes(settings.water.windowStart)) {
-                  applyChange({ ...settings, water: { ...settings.water, windowEnd: time } });
-                }
-              }}
-            />
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <ThemedText type="subtitle">{t('reminders.weighInSectionTitle')}</ThemedText>
-          <View style={styles.row}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('reminders.enabledLabel')}
-            </ThemedText>
-            <SegmentedControl
-              options={ON_OFF_OPTIONS}
-              value={toOnOff(settings.weighIn.enabled)}
-              onChange={(next) =>
-                handleEnabledChange(next, (enabled) => ({ ...settings, weighIn: { ...settings.weighIn, enabled } }))
-              }
-            />
-          </View>
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('reminders.weekdaysLabel')}
-          </ThemedText>
-          <View style={styles.weekdayRow}>
-            {WEEKDAYS.map((weekday) => {
-              const selected = settings.weighIn.weekdays.includes(weekday);
+          <SectionHeader title={t('reminders.mealSectionTitle')} />
+          <Card padded={false}>
+            {MEAL_KEYS.map((meal, index) => {
+              const mealSetting = settings.meals[meal];
+              const mealLabel = t(`foodLog.mealTypes.${meal}`);
               return (
-                <Pressable
-                  key={weekday}
-                  onPress={() => {
-                    // Keep at least one day: an empty list is treated as
-                    // invalid when settings are read back (it would silently
-                    // reset to Monday after a restart).
-                    if (selected && settings.weighIn.weekdays.length === 1) {
-                      return;
-                    }
-                    const weekdays = selected
-                      ? settings.weighIn.weekdays.filter((w) => w !== weekday)
-                      : [...settings.weighIn.weekdays, weekday].sort((a, b) => a - b);
-                    applyChange({ ...settings, weighIn: { ...settings.weighIn, weekdays } });
-                  }}
-                  style={({ pressed }) => pressed && styles.pressed}>
-                  <ThemedView type={selected ? 'backgroundSelected' : 'backgroundElement'} style={styles.weekdayChip}>
-                    <ThemedText type={selected ? 'smallBold' : 'small'}>{t(`reminders.weekday${weekday}`)}</ThemedText>
-                  </ThemedView>
-                </Pressable>
+                <View
+                  key={meal}
+                  style={[styles.mealRow, index < MEAL_KEYS.length - 1 ? { borderBottomWidth: 1, borderBottomColor: theme.border } : null]}>
+                  <View style={styles.mealRowTop}>
+                    <ThemedText type="default" style={styles.mealName} numberOfLines={1}>
+                      {mealLabel}
+                    </ThemedText>
+                    <Toggle
+                      value={mealSetting.enabled}
+                      accessibilityLabel={mealLabel}
+                      onValueChange={(enabled) =>
+                        handleEnabledChange(enabled, (en) => ({
+                          ...settings,
+                          meals: { ...settings.meals, [meal]: { ...settings.meals[meal], enabled: en } },
+                        }))
+                      }
+                    />
+                  </View>
+                  <TimeStepper
+                    time={mealSetting.time}
+                    disabled={!mealSetting.enabled}
+                    onChange={(time) => applyChange({ ...settings, meals: { ...settings.meals, [meal]: { ...settings.meals[meal], time } } })}
+                  />
+                </View>
               );
             })}
-          </View>
-          <TimeStepper
-            time={settings.weighIn.time}
-            disabled={!settings.weighIn.enabled}
-            onChange={(time) => applyChange({ ...settings, weighIn: { ...settings.weighIn, time } })}
-          />
+          </Card>
         </View>
 
         <View style={styles.section}>
-          <ThemedText type="subtitle">{t('reminders.weeklySummarySectionTitle')}</ThemedText>
-          <View style={styles.row}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('reminders.enabledLabel')}
-            </ThemedText>
-            <SegmentedControl
-              options={ON_OFF_OPTIONS}
-              value={toOnOff(settings.weeklySummary.enabled)}
-              onChange={(next) =>
-                handleEnabledChange(next, (enabled) => ({
-                  ...settings,
-                  weeklySummary: { ...settings.weeklySummary, enabled },
-                }))
-              }
+          <SectionHeader title={t('water.title')} />
+          <Card style={styles.cardGap}>
+            <View style={styles.row}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('reminders.enabledLabel')}
+              </ThemedText>
+              <Toggle
+                value={settings.water.enabled}
+                accessibilityLabel={t('water.title')}
+                onValueChange={(enabled) => handleEnabledChange(enabled, (en) => ({ ...settings, water: { ...settings.water, enabled: en } }))}
+              />
+            </View>
+            <View style={styles.field}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('reminders.intervalLabel')}
+              </ThemedText>
+              <SegmentedControl
+                options={INTERVAL_OPTIONS}
+                value={String(settings.water.intervalHours) as '2' | '3'}
+                onChange={(value) => applyChange({ ...settings, water: { ...settings.water, intervalHours: Number(value) as 2 | 3 } })}
+              />
+            </View>
+            <View style={styles.row}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('reminders.windowFromLabel')}
+              </ThemedText>
+              <TimeStepper
+                time={settings.water.windowStart}
+                disabled={!settings.water.enabled}
+                onChange={(time) => {
+                  // start must stay before end (invalid pairs are reset on reload)
+                  if (toMinutes(time) < toMinutes(settings.water.windowEnd)) {
+                    applyChange({ ...settings, water: { ...settings.water, windowStart: time } });
+                  }
+                }}
+              />
+            </View>
+            <View style={styles.row}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('reminders.windowToLabel')}
+              </ThemedText>
+              <TimeStepper
+                time={settings.water.windowEnd}
+                disabled={!settings.water.enabled}
+                onChange={(time) => {
+                  if (toMinutes(time) > toMinutes(settings.water.windowStart)) {
+                    applyChange({ ...settings, water: { ...settings.water, windowEnd: time } });
+                  }
+                }}
+              />
+            </View>
+          </Card>
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeader title={t('reminders.weighInSectionTitle')} />
+          <Card style={styles.cardGap}>
+            <View style={styles.row}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('reminders.enabledLabel')}
+              </ThemedText>
+              <Toggle
+                value={settings.weighIn.enabled}
+                accessibilityLabel={t('reminders.weighInSectionTitle')}
+                onValueChange={(enabled) => handleEnabledChange(enabled, (en) => ({ ...settings, weighIn: { ...settings.weighIn, enabled: en } }))}
+              />
+            </View>
+            <View style={styles.field}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('reminders.weekdaysLabel')}
+              </ThemedText>
+              <View style={styles.weekdayRow}>
+                {WEEKDAYS.map((weekday) => {
+                  const selected = settings.weighIn.weekdays.includes(weekday);
+                  return (
+                    <Chip
+                      key={weekday}
+                      label={t(`reminders.weekday${weekday}`)}
+                      selected={selected}
+                      style={styles.weekdayChip}
+                      onPress={() => {
+                        // Keep at least one day: an empty list is treated as
+                        // invalid when settings are read back (it would silently
+                        // reset to Monday after a restart).
+                        if (selected && settings.weighIn.weekdays.length === 1) {
+                          return;
+                        }
+                        const weekdays = selected
+                          ? settings.weighIn.weekdays.filter((w) => w !== weekday)
+                          : [...settings.weighIn.weekdays, weekday].sort((a, b) => a - b);
+                        applyChange({ ...settings, weighIn: { ...settings.weighIn, weekdays } });
+                      }}
+                    />
+                  );
+                })}
+              </View>
+            </View>
+            <TimeStepper
+              time={settings.weighIn.time}
+              disabled={!settings.weighIn.enabled}
+              onChange={(time) => applyChange({ ...settings, weighIn: { ...settings.weighIn, time } })}
             />
-          </View>
-          <TimeStepper
-            time={settings.weeklySummary.time}
-            disabled={!settings.weeklySummary.enabled}
-            onChange={(time) => applyChange({ ...settings, weeklySummary: { ...settings.weeklySummary, time } })}
-          />
+          </Card>
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeader title={t('reminders.weeklySummarySectionTitle')} />
+          <Card style={styles.cardGap}>
+            <View style={styles.row}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('reminders.enabledLabel')}
+              </ThemedText>
+              <Toggle
+                value={settings.weeklySummary.enabled}
+                accessibilityLabel={t('reminders.weeklySummarySectionTitle')}
+                onValueChange={(enabled) =>
+                  handleEnabledChange(enabled, (en) => ({ ...settings, weeklySummary: { ...settings.weeklySummary, enabled: en } }))
+                }
+              />
+            </View>
+            <TimeStepper
+              time={settings.weeklySummary.time}
+              disabled={!settings.weeklySummary.enabled}
+              onChange={(time) => applyChange({ ...settings, weeklySummary: { ...settings.weeklySummary, time } })}
+            />
+          </Card>
         </View>
       </ScrollView>
     </SafeAreaView>
@@ -277,16 +273,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.five,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap + Spacing.two,
   },
-  card: {
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
+  cardGap: {
     gap: Spacing.three,
   },
   section: {
-    gap: Spacing.three,
+    gap: Spacing.two,
   },
   row: {
     flexDirection: 'row',
@@ -294,26 +288,29 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: Spacing.three,
   },
+  field: {
+    gap: Spacing.two,
+  },
+  mealRow: {
+    paddingHorizontal: Layout.cardPadding,
+    paddingVertical: Spacing.three,
+    gap: Spacing.two,
+  },
+  mealRowTop: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.three,
+  },
+  mealName: {
+    flex: 1,
+  },
   weekdayRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.two,
   },
   weekdayChip: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
-    borderRadius: Spacing.two,
-  },
-  button: {
-    alignSelf: 'flex-start',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
-    borderRadius: Spacing.two,
-  },
-  error: {
-    color: '#E5484D',
-  },
-  pressed: {
-    opacity: 0.7,
+    minWidth: 44,
   },
 });

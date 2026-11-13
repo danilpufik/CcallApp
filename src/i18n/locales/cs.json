@@ -65,7 +65,9 @@
     "back": "Zpět",
     "next": "Další",
     "stepProgress": "Krok {{step}} z {{totalSteps}}",
-    "loadError": "Data se nepodařilo načíst."
+    "loadError": "Data se nepodařilo načíst.",
+    "decrease": "Snížit",
+    "increase": "Zvýšit"
   },
   "activityLevels": {
     "sedentary": {
@@ -421,7 +423,10 @@
     "pickRecipeTitle": "Vyberte recept",
     "addToPlanButton": "Přidat do plánu",
     "recipeUnavailable": "Recept není k dispozici",
-    "servingsShort": "porc."
+    "servingsShort": "porc.",
+    "prevWeek": "Předchozí týden",
+    "nextWeek": "Další týden",
+    "emptyDay": "Prázdné"
   },
   "shoppingList": {
     "title": "Nákupní seznam",

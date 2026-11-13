@@ -1,14 +1,19 @@
 import { Stack, useRouter } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ProgressTrack } from '@/components/today/progress-bar';
+import { computeProgressRatio, resolveFillColorKey } from '@/components/today/progress-ratio';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, Stepper } from '@/components/ui';
+import { Layout, Radius, Spacing } from '@/constants/theme';
 import type { MealType } from '@/features/food-log/use-today-food-logs';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
+import { isDayCollapsedByDefault } from '@/features/meal-plan/day-collapse';
+import { PLAN_SERVINGS_LIMITS } from '@/features/meal-plan/plan-form';
 import { formatRangeLabel, getWeekStart, shiftWeek, weekDates } from '@/features/meal-plan/week';
 import { dayTotals } from '@/features/meal-plan/plan-nutrition';
 import type { MealPlanEntry } from '@/features/meal-plan/plan-types';
@@ -18,17 +23,13 @@ import type { Recipe } from '@/features/recipes/recipe-types';
 import { useRecipes } from '@/features/recipes/use-recipes';
 import { useProfile } from '@/features/profile/use-profile';
 import { useConfirmAction } from '@/hooks/use-confirm-action';
+import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
+import { formatCompactDecimal } from '@/lib/format-number';
+import { stepValue } from '@/lib/step-value';
 
-const MIN_SERVINGS = 0.5;
-const MAX_SERVINGS = 10;
-const SERVINGS_STEP = 0.5;
 const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
-
-function roundServings(value: number): number {
-  return Math.round(value * 10) / 10;
-}
 
 // Reuses reminders.weekday1..7 (1=Mon..7=Sun, same convention as this
 // feature's week.ts) rather than introducing a second set of weekday labels.
@@ -53,22 +54,27 @@ function PlanEntryRow({
   onAddToLog: () => void;
   onRemove: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const theme = useTheme();
   const [expanded, setExpanded] = useState(false);
   const { armed, press: pressRemove } = useConfirmAction(onRemove);
 
   if (!recipe) {
     return (
-      <ThemedView type="backgroundElement" style={styles.entryRow}>
+      <View style={[styles.entryRow, { backgroundColor: theme.background }]}>
         <ThemedText type="small" themeColor="textSecondary">
           {t('mealPlan.recipeUnavailable')}
         </ThemedText>
-        <Pressable onPress={pressRemove} hitSlop={8}>
-          <ThemedText type="small" style={armed ? styles.confirmText : undefined}>
+        <Pressable
+          onPress={pressRemove}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={armed ? t('settings.confirm') : t('common.delete')}>
+          <ThemedText type="small" themeColor={armed ? 'danger' : 'textSecondary'}>
             {armed ? t('settings.confirm') : t('common.delete')}
           </ThemedText>
         </Pressable>
-      </ThemedView>
+      </View>
     );
   }
 
@@ -77,43 +83,36 @@ function PlanEntryRow({
   return (
     <View style={styles.entryWrapper}>
       <Pressable onPress={() => setExpanded((prev) => !prev)} style={({ pressed }) => pressed && styles.pressed}>
-        <ThemedView type="backgroundElement" style={styles.entryRow}>
+        <View style={[styles.entryRow, { backgroundColor: theme.background }]}>
           <View style={styles.entryInfo}>
             <ThemedText type="smallBold">{recipe.name}</ThemedText>
-            <ThemedText type="small" themeColor="textSecondary">
-              {entry.servings} {t('mealPlan.servingsShort')} · {calories} {t('common.kcal')}
+            <ThemedText type="caption" themeColor="textSecondary">
+              {formatCompactDecimal(entry.servings, i18n.language)} {t('mealPlan.servingsShort')}
             </ThemedText>
           </View>
-        </ThemedView>
+          <ThemedText type="smallBold" numeric>
+            {calories}
+          </ThemedText>
+        </View>
       </Pressable>
       {expanded ? (
         <View style={styles.entryActions}>
-          <View style={styles.stepperRow}>
-            <Pressable
-              onPress={() => onChangeServings(Math.max(MIN_SERVINGS, roundServings(entry.servings - SERVINGS_STEP)))}
-              style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundSelected" style={styles.stepperButton}>
-                <ThemedText type="smallBold">−</ThemedText>
-              </ThemedView>
-            </Pressable>
-            <ThemedText type="smallBold" style={styles.stepperValue}>
-              {entry.servings}
-            </ThemedText>
-            <Pressable
-              onPress={() => onChangeServings(Math.min(MAX_SERVINGS, roundServings(entry.servings + SERVINGS_STEP)))}
-              style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundSelected" style={styles.stepperButton}>
-                <ThemedText type="smallBold">+</ThemedText>
-              </ThemedView>
-            </Pressable>
-          </View>
-          <Pressable onPress={onAddToLog} style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type="backgroundElement" style={styles.smallButton}>
-              <ThemedText type="small">{t('recipes.addToLogButton')}</ThemedText>
-            </ThemedView>
-          </Pressable>
-          <Pressable onPress={pressRemove} hitSlop={8}>
-            <ThemedText type="small" style={armed ? styles.confirmText : undefined}>
+          <Stepper
+            display={formatCompactDecimal(entry.servings, i18n.language)}
+            onDecrement={() => onChangeServings(stepValue(entry.servings, -PLAN_SERVINGS_LIMITS.STEP, PLAN_SERVINGS_LIMITS.MIN, PLAN_SERVINGS_LIMITS.MAX))}
+            onIncrement={() => onChangeServings(stepValue(entry.servings, PLAN_SERVINGS_LIMITS.STEP, PLAN_SERVINGS_LIMITS.MIN, PLAN_SERVINGS_LIMITS.MAX))}
+            decrementLabel={t('common.decrease')}
+            incrementLabel={t('common.increase')}
+          />
+          <Button variant="soft" size="sm" onPress={onAddToLog}>
+            {t('recipes.addToLogButton')}
+          </Button>
+          <Pressable
+            onPress={pressRemove}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={armed ? t('settings.confirm') : t('common.delete')}>
+            <ThemedText type="small" themeColor={armed ? 'danger' : 'textSecondary'}>
               {armed ? t('settings.confirm') : t('common.delete')}
             </ThemedText>
           </Pressable>
@@ -126,8 +125,10 @@ function PlanEntryRow({
 export default function MealPlanScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
   const [weekStart, setWeekStart] = useState(() => getWeekStart(getLocalDateString()));
+  const [expandedDates, setExpandedDates] = useState<Set<string>>(new Set());
   const dates = useMemo(() => weekDates(weekStart), [weekStart]);
   const weekEnd = dates[6]!;
 
@@ -142,6 +143,10 @@ export default function MealPlanScreen() {
 
   function goToPickRecipe(date: string, mealType: MealType) {
     router.push({ pathname: '/plan-pick-recipe', params: { date, mealType } });
+  }
+
+  function expandDay(date: string) {
+    setExpandedDates((prev) => new Set(prev).add(date));
   }
 
   function handleAddToLog(entry: MealPlanEntry, recipe: Recipe) {
@@ -164,34 +169,45 @@ export default function MealPlanScreen() {
     (recipesQuery.isPending && recipesQuery.fetchStatus === 'paused') || (planQuery.isPending && planQuery.fetchStatus === 'paused');
   const isLoading = recipesQuery.isPending || planQuery.isPending;
   const loadError = recipesQuery.error ?? planQuery.error;
+  const calorieTarget = profileQuery.data?.daily_calorie_target ?? null;
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('mealPlan.title') }} />
       <View style={styles.header}>
-        <Pressable onPress={() => setWeekStart((prev) => shiftWeek(prev, -1))} hitSlop={8}>
-          <ThemedText type="subtitle">‹</ThemedText>
+        <Pressable
+          onPress={() => setWeekStart((prev) => shiftWeek(prev, -1))}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={t('mealPlan.prevWeek')}
+          style={styles.weekIconButton}>
+          <SymbolView name={{ ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }} size={22} tintColor={theme.textSecondary} />
         </Pressable>
         <Pressable onPress={() => setWeekStart(getWeekStart(getLocalDateString()))} style={({ pressed }) => pressed && styles.pressed}>
           <View style={styles.weekLabel}>
-            <ThemedText type="smallBold">{formatRangeLabel(weekStart, weekEnd)}</ThemedText>
-            <ThemedText type="small" themeColor="textSecondary">
+            <ThemedText type="default" style={styles.weekRangeText} numeric>
+              {formatRangeLabel(weekStart, weekEnd)}
+            </ThemedText>
+            <ThemedText type="caption" themeColor="primary" style={styles.thisWeekText}>
               {t('mealPlan.thisWeekButton')}
             </ThemedText>
           </View>
         </Pressable>
-        <Pressable onPress={() => setWeekStart((prev) => shiftWeek(prev, 1))} hitSlop={8}>
-          <ThemedText type="subtitle">›</ThemedText>
+        <Pressable
+          onPress={() => setWeekStart((prev) => shiftWeek(prev, 1))}
+          hitSlop={8}
+          accessibilityRole="button"
+          accessibilityLabel={t('mealPlan.nextWeek')}
+          style={styles.weekIconButton}>
+          <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={22} tintColor={theme.textSecondary} />
         </Pressable>
       </View>
 
-      <Pressable
-        onPress={() => router.push({ pathname: '/shopping-list', params: { weekStart } })}
-        style={({ pressed }) => [styles.shoppingListButtonWrapper, pressed && styles.pressed]}>
-        <ThemedView type="backgroundElement" style={styles.shoppingListButton}>
-          <ThemedText type="smallBold">{t('shoppingList.title')}</ThemedText>
-        </ThemedView>
-      </Pressable>
+      <View style={styles.shoppingListButtonWrap}>
+        <Button variant="soft" fullWidth onPress={() => router.push({ pathname: '/shopping-list', params: { weekStart } })}>
+          {t('shoppingList.title')}
+        </Button>
+      </View>
 
       {isPausedNoCache ? (
         <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
@@ -202,7 +218,7 @@ export default function MealPlanScreen() {
           {t('common.loading')}
         </ThemedText>
       ) : loadError ? (
-        <ThemedText type="small" style={styles.error}>
+        <ThemedText type="small" themeColor="danger" style={styles.centerText}>
           {loadError instanceof AppError ? t(loadError.i18nKey) : t('common.loadError')}
         </ThemedText>
       ) : (
@@ -210,17 +226,46 @@ export default function MealPlanScreen() {
           {dates.map((date) => {
             const dayEntries = (planQuery.data ?? []).filter((entry) => entry.date === date);
             const totals = dayTotals(dayEntries, recipesById);
-            const target = profileQuery.data?.daily_calorie_target ?? null;
             const isToday = date === getLocalDateString();
+            const collapsed = !expandedDates.has(date) && isDayCollapsedByDefault(dayEntries.length, isToday);
+            const hasTarget = calorieTarget !== null && calorieTarget > 0;
+            const ratio = hasTarget ? computeProgressRatio(totals.calories, calorieTarget) : null;
+            const trackColor = ratio ? theme[resolveFillColorKey('primary', ratio.isOver, true)] : theme.primary;
+
+            if (collapsed) {
+              return (
+                <Pressable key={date} onPress={() => expandDay(date)} style={({ pressed }) => pressed && styles.pressed}>
+                  <Card style={styles.collapsedDayCard}>
+                    <ThemedText type="smallBold">{dayCardHeader(date, t)}</ThemedText>
+                    <ThemedText type="caption" themeColor="textSecondary">
+                      {t('mealPlan.emptyDay')} · {t('mealPlan.addEntryButton')}
+                    </ThemedText>
+                  </Card>
+                </Pressable>
+              );
+            }
 
             return (
-              <ThemedView key={date} type={isToday ? 'backgroundSelected' : 'backgroundElement'} style={styles.dayCard}>
-                <ThemedText type="smallBold">{dayCardHeader(date, t)}</ThemedText>
-                <ThemedText type="small" themeColor="textSecondary">
-                  {target !== null
-                    ? t('mealPlan.dayCaloriesSummary', { planned: Math.round(totals.calories), target })
-                    : t('mealPlan.dayCaloriesSummaryNoTarget', { planned: Math.round(totals.calories) })}
-                </ThemedText>
+              <Card key={date} selected={isToday} style={styles.dayCard}>
+                <View style={styles.dayCardHeaderRow}>
+                  <View style={styles.dayCardTitleRow}>
+                    <ThemedText type="headline">{dayCardHeader(date, t)}</ThemedText>
+                    {isToday ? (
+                      <View style={[styles.todayPill, { backgroundColor: theme.primary }]}>
+                        <ThemedText type="caption" themeColor="onPrimary" style={styles.todayPillText}>
+                          {t('today.tabLabel')}
+                        </ThemedText>
+                      </View>
+                    ) : null}
+                  </View>
+                  <ThemedText type="caption" themeColor="textSecondary" numeric style={styles.dayCaloriesText}>
+                    {hasTarget
+                      ? t('mealPlan.dayCaloriesSummary', { planned: Math.round(totals.calories), target: calorieTarget })
+                      : t('mealPlan.dayCaloriesSummaryNoTarget', { planned: Math.round(totals.calories) })}
+                  </ThemedText>
+                </View>
+
+                {ratio ? <ProgressTrack widthPercent={ratio.widthPercent} color={trackColor} thickness="thin" /> : null}
 
                 {MEAL_TYPES.map((mealType) => {
                   const mealEntries = dayEntries.filter((entry) => entry.meal_type === mealType);
@@ -228,11 +273,16 @@ export default function MealPlanScreen() {
                   return (
                     <View key={mealType} style={styles.mealSection}>
                       <View style={styles.mealSectionHeader}>
-                        <ThemedText type="small" themeColor="textSecondary">
+                        <ThemedText type="label" themeColor="textSecondary" style={styles.mealLabel}>
                           {mealLabel}
                         </ThemedText>
-                        <Pressable onPress={() => goToPickRecipe(date, mealType)} style={({ pressed }) => pressed && styles.pressed}>
-                          <ThemedText type="linkPrimary">{t('mealPlan.addEntryButton')}</ThemedText>
+                        <Pressable
+                          onPress={() => goToPickRecipe(date, mealType)}
+                          hitSlop={6}
+                          style={({ pressed }) => [styles.addEntryButton, pressed && styles.pressed]}>
+                          <ThemedText type="default" themeColor="primary" style={styles.addEntryText}>
+                            {t('mealPlan.addEntryButton')}
+                          </ThemedText>
                         </Pressable>
                       </View>
                       {mealEntries.map((entry) => {
@@ -251,7 +301,7 @@ export default function MealPlanScreen() {
                     </View>
                   );
                 })}
-              </ThemedView>
+              </Card>
             );
           })}
         </ScrollView>
@@ -268,28 +318,66 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: Spacing.four,
-    paddingVertical: Spacing.three,
+    paddingHorizontal: Layout.screenPadding,
+    paddingVertical: Spacing.two,
+  },
+  weekIconButton: {
+    width: Layout.minTouch,
+    height: Layout.minTouch,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   weekLabel: {
     alignItems: 'center',
   },
-  shoppingListButtonWrapper: {
-    paddingHorizontal: Spacing.four,
+  weekRangeText: {
+    fontWeight: '600',
   },
-  shoppingListButton: {
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.two,
-    alignItems: 'center',
+  thisWeekText: {
+    fontWeight: '600',
+  },
+  shoppingListButtonWrap: {
+    paddingHorizontal: Layout.screenPadding,
+    paddingBottom: Spacing.two,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.three,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
+  },
+  collapsedDayCard: {
+    minHeight: 52,
+    gap: Spacing.half,
+    justifyContent: 'center',
   },
   dayCard: {
-    borderRadius: Spacing.three,
-    padding: Spacing.three,
     gap: Spacing.two,
+  },
+  dayCardHeaderRow: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    gap: Spacing.two,
+  },
+  dayCardTitleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  todayPill: {
+    height: 22,
+    borderRadius: Radius.pill,
+    paddingHorizontal: 8,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  todayPillText: {
+    fontSize: 11,
+    lineHeight: 14,
+    fontWeight: '600',
+  },
+  dayCaloriesText: {
+    textAlign: 'right',
+    flexShrink: 1,
   },
   mealSection: {
     gap: Spacing.one,
@@ -299,6 +387,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
+  mealLabel: {
+    textTransform: 'uppercase',
+  },
+  addEntryButton: {
+    minHeight: 32,
+    justifyContent: 'center',
+  },
+  addEntryText: {
+    fontSize: 14,
+    lineHeight: 18,
+    fontWeight: '600',
+  },
   entryWrapper: {
     gap: Spacing.one,
   },
@@ -306,9 +406,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
+    borderRadius: Radius.md,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
     gap: Spacing.two,
   },
   entryInfo: {
@@ -321,35 +421,9 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     paddingHorizontal: Spacing.three,
   },
-  stepperRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
-  },
-  stepperButton: {
-    paddingHorizontal: Spacing.two,
-    paddingVertical: Spacing.half,
-    borderRadius: Spacing.two,
-    minWidth: Spacing.five,
-    alignItems: 'center',
-  },
-  stepperValue: {
-    minWidth: Spacing.five,
-    textAlign: 'center',
-  },
-  smallButton: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.one,
-    borderRadius: Spacing.two,
-  },
   centerText: {
     textAlign: 'center',
-  },
-  error: {
-    color: '#E5484D',
-  },
-  confirmText: {
-    color: '#E5484D',
+    paddingVertical: Spacing.four,
   },
   pressed: {
     opacity: 0.7,

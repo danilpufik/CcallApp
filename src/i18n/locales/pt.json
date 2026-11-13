@@ -65,7 +65,9 @@
     "back": "Voltar",
     "next": "Seguinte",
     "stepProgress": "Passo {{step}} de {{totalSteps}}",
-    "loadError": "Não foi possível carregar os dados."
+    "loadError": "Não foi possível carregar os dados.",
+    "decrease": "Diminuir",
+    "increase": "Aumentar"
   },
   "activityLevels": {
     "sedentary": {
@@ -421,7 +423,10 @@
     "pickRecipeTitle": "Escolhe uma receita",
     "addToPlanButton": "Adicionar ao plano",
     "recipeUnavailable": "Receita não disponível",
-    "servingsShort": "porç."
+    "servingsShort": "porç.",
+    "prevWeek": "Semana anterior",
+    "nextWeek": "Semana seguinte",
+    "emptyDay": "Vazio"
   },
   "shoppingList": {
     "title": "Lista de compras",

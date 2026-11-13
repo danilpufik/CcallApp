@@ -65,7 +65,9 @@
     "back": "Geri",
     "next": "İleri",
     "stepProgress": "Adım {{step}} / {{totalSteps}}",
-    "loadError": "Veriler yüklenemedi."
+    "loadError": "Veriler yüklenemedi.",
+    "decrease": "Azalt",
+    "increase": "Artır"
   },
   "activityLevels": {
     "sedentary": {
@@ -421,7 +423,10 @@
     "pickRecipeTitle": "Bir tarif seçin",
     "addToPlanButton": "Plana ekle",
     "recipeUnavailable": "Tarif kullanılamıyor",
-    "servingsShort": "porsiyon"
+    "servingsShort": "porsiyon",
+    "prevWeek": "Önceki hafta",
+    "nextWeek": "Sonraki hafta",
+    "emptyDay": "Boş"
   },
   "shoppingList": {
     "title": "Alışveriş listesi",

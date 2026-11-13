@@ -1,4 +1,4 @@
-import { formatDecimal, formatNumber, formatSignedDecimal } from './format-number';
+import { formatCompactDecimal, formatDecimal, formatNumber, formatSignedDecimal } from './format-number';
 
 describe('formatNumber', () => {
   it('adds thousands separators for English', () => {
@@ -59,5 +59,14 @@ describe('formatSignedDecimal', () => {
     expect(formatSignedDecimal(1.6, '!!!not-a-locale!!!')).toBe('+1.6');
     expect(formatSignedDecimal(-1.6, '!!!not-a-locale!!!')).toBe('−1.6');
     expect(formatSignedDecimal(0, '!!!not-a-locale!!!')).toBe('0.0');
+  });
+});
+
+describe('formatCompactDecimal', () => {
+  it('drops the fraction for whole numbers and localizes the separator', () => {
+    expect(formatCompactDecimal(1, 'en')).toBe('1');
+    expect(formatCompactDecimal(1.5, 'en')).toBe('1.5');
+    expect(formatCompactDecimal(1.5, 'uk')).toBe('1,5');
+    expect(formatCompactDecimal(0.5, 'en')).toBe('0.5');
   });
 });

@@ -2,12 +2,12 @@ import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'ex
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { useIsOnline } from '@/lib/network';
@@ -87,14 +87,12 @@ export default function BarcodeScannerScreen() {
           <ThemedText type="small" style={styles.centerText}>
             {t('barcodeScanner.permissionRequired')}
           </ThemedText>
-          <Pressable onPress={requestPermission} style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type="backgroundSelected" style={styles.button}>
-              <ThemedText type="smallBold">{t('barcodeScanner.grantPermission')}</ThemedText>
-            </ThemedView>
-          </Pressable>
-          <Pressable onPress={goToManualEntry} style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedText type="linkPrimary">{t('foodSearch.manualEntry')}</ThemedText>
-          </Pressable>
+          <Button variant="primary" fullWidth onPress={requestPermission}>
+            {t('barcodeScanner.grantPermission')}
+          </Button>
+          <Button variant="ghost" onPress={goToManualEntry}>
+            {t('foodSearch.manualEntry')}
+          </Button>
         </View>
       </SafeAreaView>
     );
@@ -113,27 +111,25 @@ export default function BarcodeScannerScreen() {
 
       {status === 'looking-up' ? (
         <View style={styles.overlay}>
-          <ThemedView type="backgroundElement" style={styles.overlayCard}>
+          <Card padded="large" style={styles.overlayCard}>
             <ThemedText type="small">{t('barcodeScanner.lookingUp')}</ThemedText>
-          </ThemedView>
+          </Card>
         </View>
       ) : null}
 
       {status === 'not-found' || status === 'error' ? (
         <View style={styles.overlay}>
-          <ThemedView type="backgroundElement" style={styles.overlayCard}>
+          <Card padded="large" style={styles.overlayCard}>
             <ThemedText type="small" style={styles.centerText}>
               {status === 'not-found' ? t('barcodeScanner.notFound') : (errorMessage ?? t('barcodeScanner.genericError'))}
             </ThemedText>
-            <Pressable onPress={handleScanAgain} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundSelected" style={styles.button}>
-                <ThemedText type="smallBold">{t('barcodeScanner.scanAgain')}</ThemedText>
-              </ThemedView>
-            </Pressable>
-            <Pressable onPress={goToManualEntry} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedText type="linkPrimary">{t('foodSearch.manualEntry')}</ThemedText>
-            </Pressable>
-          </ThemedView>
+            <Button variant="primary" fullWidth onPress={handleScanAgain}>
+              {t('barcodeScanner.scanAgain')}
+            </Button>
+            <Button variant="ghost" onPress={goToManualEntry}>
+              {t('foodSearch.manualEntry')}
+            </Button>
+          </Card>
         </View>
       ) : null}
     </View>
@@ -146,13 +142,14 @@ const styles = StyleSheet.create({
   },
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    // Camera backdrop — intentionally not themed.
+    backgroundColor: 'black',
   },
   centerContent: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: Spacing.four,
+    padding: Layout.screenPadding,
     gap: Spacing.three,
   },
   centerText: {
@@ -162,22 +159,11 @@ const styles = StyleSheet.create({
     ...StyleSheet.absoluteFill,
     justifyContent: 'center',
     alignItems: 'center',
-    padding: Spacing.four,
+    padding: Layout.screenPadding,
   },
   overlayCard: {
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
     gap: Spacing.three,
     alignItems: 'center',
     alignSelf: 'stretch',
-  },
-  button: {
-    alignSelf: 'stretch',
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  pressed: {
-    opacity: 0.7,
   },
 });

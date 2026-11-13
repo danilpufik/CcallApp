@@ -1,0 +1,72 @@
+import { Pressable, StyleSheet, View } from 'react-native';
+
+import { ThemedText } from '@/components/themed-text';
+import { Layout, Radius } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
+
+const BOX_SIZE = 22;
+const HIT_SLOP = Math.ceil((Layout.minTouch - BOX_SIZE) / 2);
+
+type CheckboxProps = {
+  checked: boolean;
+  /** Omit when a surrounding row already owns the tap (e.g. a `ListRow`
+   * whose `onPress` toggles this same item) — the box then renders as a
+   * plain, non-interactive visual. */
+  onToggle?: () => void;
+  label?: string;
+};
+
+export function Checkbox({ checked, onToggle, label }: CheckboxProps) {
+  const theme = useTheme();
+
+  const box = (
+    <View
+      style={[
+        styles.box,
+        {
+          borderColor: checked ? theme.primary : theme.border,
+          backgroundColor: checked ? theme.primary : 'transparent',
+        },
+      ]}>
+      {checked ? (
+        <ThemedText type="label" themeColor="onPrimary">
+          ✓
+        </ThemedText>
+      ) : null}
+    </View>
+  );
+
+  if (!onToggle) {
+    return (
+      <View accessibilityRole="checkbox" accessibilityState={{ checked }} accessibilityLabel={label}>
+        {box}
+      </View>
+    );
+  }
+
+  return (
+    <Pressable
+      onPress={onToggle}
+      hitSlop={HIT_SLOP}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      accessibilityLabel={label}
+      style={({ pressed }) => pressed && styles.pressed}>
+      {box}
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  box: {
+    width: BOX_SIZE,
+    height: BOX_SIZE,
+    borderRadius: Radius.sm,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+});

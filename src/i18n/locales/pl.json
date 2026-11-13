@@ -65,7 +65,9 @@
     "back": "Wstecz",
     "next": "Dalej",
     "stepProgress": "Krok {{step}} z {{totalSteps}}",
-    "loadError": "Nie udało się załadować danych."
+    "loadError": "Nie udało się załadować danych.",
+    "decrease": "Zmniejsz",
+    "increase": "Zwiększ"
   },
   "activityLevels": {
     "sedentary": {
@@ -421,7 +423,10 @@
     "pickRecipeTitle": "Wybierz przepis",
     "addToPlanButton": "Dodaj do planu",
     "recipeUnavailable": "Przepis niedostępny",
-    "servingsShort": "porcj."
+    "servingsShort": "porcj.",
+    "prevWeek": "Poprzedni tydzień",
+    "nextWeek": "Następny tydzień",
+    "emptyDay": "Pusto"
   },
   "shoppingList": {
     "title": "Lista zakupów",

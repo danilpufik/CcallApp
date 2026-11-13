@@ -65,7 +65,9 @@
     "back": "Back",
     "next": "Next",
     "stepProgress": "Step {{step}} of {{totalSteps}}",
-    "loadError": "Could not load data."
+    "loadError": "Could not load data.",
+    "decrease": "Decrease",
+    "increase": "Increase"
   },
   "activityLevels": {
     "sedentary": {
@@ -421,7 +423,10 @@
     "pickRecipeTitle": "Choose a recipe",
     "addToPlanButton": "Add to plan",
     "recipeUnavailable": "Recipe unavailable",
-    "servingsShort": "srv"
+    "servingsShort": "srv",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "emptyDay": "Empty"
   },
   "shoppingList": {
     "title": "Shopping list",

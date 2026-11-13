@@ -65,7 +65,9 @@
     "back": "Indietro",
     "next": "Avanti",
     "stepProgress": "Passaggio {{step}} di {{totalSteps}}",
-    "loadError": "Impossibile caricare i dati."
+    "loadError": "Impossibile caricare i dati.",
+    "decrease": "Diminuisci",
+    "increase": "Aumenta"
   },
   "activityLevels": {
     "sedentary": {
@@ -421,7 +423,10 @@
     "pickRecipeTitle": "Scegli una ricetta",
     "addToPlanButton": "Aggiungi al piano",
     "recipeUnavailable": "Ricetta non disponibile",
-    "servingsShort": "porz."
+    "servingsShort": "porz.",
+    "prevWeek": "Settimana precedente",
+    "nextWeek": "Settimana successiva",
+    "emptyDay": "Vuoto"
   },
   "shoppingList": {
     "title": "Lista della spesa",

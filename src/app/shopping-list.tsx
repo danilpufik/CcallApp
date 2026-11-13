@@ -2,12 +2,14 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import type { TFunction } from 'i18next';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, Share, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { ProgressTrack } from '@/components/today/progress-bar';
+import { computeProgressRatio } from '@/components/today/progress-ratio';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, Checkbox, Chip, DashedNote } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
 import { formatRangeLabel, getWeekStart, weekDates } from '@/features/meal-plan/week';
@@ -18,6 +20,7 @@ import { loadChecked, saveChecked } from '@/features/shopping-list/checked-store
 import { formatAmount } from '@/features/shopping-list/format-amount';
 import { buildShareText } from '@/features/shopping-list/share-text';
 import { useConfirmAction } from '@/hooks/use-confirm-action';
+import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { asString } from '@/lib/parsers';
@@ -30,18 +33,41 @@ function weekdayOf(dateString: string): number {
   return jsWeekday === 0 ? 7 : jsWeekday; // 1=Mon..7=Sun, matches week.ts
 }
 
-function ShoppingItemRow({ item, checked, onToggle, t }: { item: ShoppingItem; checked: boolean; onToggle: () => void; t: TFunction }) {
+function ShoppingItemRow({
+  item,
+  checked,
+  onToggle,
+  divider,
+  t,
+}: {
+  item: ShoppingItem;
+  checked: boolean;
+  onToggle: () => void;
+  divider: boolean;
+  t: TFunction;
+}) {
+  const theme = useTheme();
+
   return (
-    <Pressable onPress={onToggle} style={({ pressed }) => pressed && styles.pressed}>
-      <ThemedView type="backgroundElement" style={styles.itemRow}>
-        <View style={[styles.checkbox, checked && styles.checkboxChecked]}>{checked ? <ThemedText type="small">✓</ThemedText> : null}</View>
-        <ThemedText type={checked ? 'small' : 'smallBold'} themeColor={checked ? 'textSecondary' : 'text'} style={[styles.itemName, checked && styles.itemNameChecked]}>
+    <Pressable
+      onPress={onToggle}
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked }}
+      accessibilityLabel={item.name}
+      style={({ pressed }) => pressed && styles.pressed}>
+      <View style={[styles.itemRow, divider ? { borderBottomWidth: 1, borderBottomColor: theme.border } : null]}>
+        <Checkbox checked={checked} />
+        <ThemedText
+          type="default"
+          themeColor={checked ? 'textSecondary' : 'text'}
+          style={[styles.itemName, checked && styles.itemNameChecked]}
+          numberOfLines={1}>
           {item.name}
         </ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
+        <ThemedText type="caption" themeColor="textSecondary" numeric>
           {formatAmount(item, t)}
         </ThemedText>
-      </ThemedView>
+      </View>
     </Pressable>
   );
 }
@@ -49,6 +75,7 @@ function ShoppingItemRow({ item, checked, onToggle, t }: { item: ShoppingItem; c
 export default function ShoppingListScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const { session } = useAuth();
   const userId = session?.user.id ?? '';
   const params = useLocalSearchParams<{ weekStart?: string }>();
@@ -103,6 +130,7 @@ export default function ShoppingListScreen() {
   const uncheckedItems = items.filter((item) => !checkedSet.has(item.key));
   const checkedItems = items.filter((item) => checkedSet.has(item.key));
   const orderedItems = [...uncheckedItems, ...checkedItems];
+  const checkedRatio = computeProgressRatio(checkedItems.length, items.length);
 
   function toggleItem(key: string) {
     const next = new Set(checkedSet);
@@ -177,20 +205,11 @@ export default function ShoppingListScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('shoppingList.title') }} />
       <View style={styles.header}>
-        <ThemedText type="smallBold">{formatRangeLabel(weekStart, weekEnd)}</ThemedText>
+        <ThemedText type="headline">{formatRangeLabel(weekStart, weekEnd)}</ThemedText>
         <View style={styles.dayChipsRow}>
-          {dates.map((date) => {
-            const selected = selectedDates.has(date);
-            return (
-              <Pressable key={date} onPress={() => toggleDate(date)} hitSlop={4} style={({ pressed }) => pressed && styles.pressed}>
-                <ThemedView type={selected ? 'backgroundSelected' : 'backgroundElement'} style={[styles.dayChip, !selected && styles.dayChipOff]}>
-                  <ThemedText type={selected ? 'smallBold' : 'small'} themeColor={selected ? 'text' : 'textSecondary'}>
-                    {t(`reminders.weekday${weekdayOf(date)}`)}
-                  </ThemedText>
-                </ThemedView>
-              </Pressable>
-            );
-          })}
+          {dates.map((date) => (
+            <Chip key={date} label={t(`reminders.weekday${weekdayOf(date)}`)} selected={selectedDates.has(date)} onPress={() => toggleDate(date)} style={styles.dayChip} />
+          ))}
         </View>
       </View>
 
@@ -203,62 +222,63 @@ export default function ShoppingListScreen() {
           {t('common.loading')}
         </ThemedText>
       ) : loadError ? (
-        <ThemedText type="small" style={styles.error}>
+        <ThemedText type="small" themeColor="danger" style={styles.centerText}>
           {loadError instanceof AppError ? t(loadError.i18nKey) : t('common.loadError')}
         </ThemedText>
       ) : selectedDates.size === 0 ? (
-        <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-          {t('shoppingList.noDaysSelectedMessage')}
-        </ThemedText>
+        <View style={styles.emptyState}>
+          <DashedNote label={t('shoppingList.noDaysSelectedMessage')} />
+        </View>
       ) : items.length === 0 ? (
         <View style={styles.emptyState}>
-          <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-            {t('shoppingList.emptyPlanMessage')}
-          </ThemedText>
-          <Pressable onPress={() => router.back()} style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type="backgroundElement" style={styles.button}>
-              <ThemedText type="smallBold">{t('shoppingList.backToPlanButton')}</ThemedText>
-            </ThemedView>
-          </Pressable>
+          <DashedNote label={t('shoppingList.emptyPlanMessage')} />
+          <Button variant="secondary" fullWidth onPress={() => router.back()}>
+            {t('shoppingList.backToPlanButton')}
+          </Button>
         </View>
       ) : (
         <>
-          <View style={styles.summaryRow}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('shoppingList.checkedCountLabel', { checked: checkedItems.length, total: items.length })}
-            </ThemedText>
-            {skippedEntries ? (
-              <ThemedText type="small" themeColor="textSecondary">
-                {t('shoppingList.skippedEntriesNotice')}
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.listContent}>
+            <View style={styles.summaryRow}>
+              <ThemedText type="caption" themeColor="textSecondary" numeric>
+                {t('shoppingList.checkedCountLabel', { checked: checkedItems.length, total: items.length })}
               </ThemedText>
-            ) : null}
-          </View>
+              {skippedEntries ? (
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {t('shoppingList.skippedEntriesNotice')}
+                </ThemedText>
+              ) : null}
+            </View>
+            <ProgressTrack widthPercent={checkedRatio.widthPercent} color={theme.primary} thickness="thin" />
 
-          <FlatList
-            data={orderedItems}
-            keyExtractor={(item) => item.key}
-            contentContainerStyle={styles.list}
-            renderItem={({ item }) => <ShoppingItemRow item={item} checked={checkedSet.has(item.key)} onToggle={() => toggleItem(item.key)} t={t} />}
-          />
+            <Card padded={false}>
+              {orderedItems.map((item, index) => (
+                <ShoppingItemRow
+                  key={item.key}
+                  item={item}
+                  checked={checkedSet.has(item.key)}
+                  onToggle={() => toggleItem(item.key)}
+                  divider={index < orderedItems.length - 1}
+                  t={t}
+                />
+              ))}
+            </Card>
+          </ScrollView>
 
           <View style={styles.footer}>
             {copiedVisible ? (
-              <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
+              <ThemedText type="caption" themeColor="textSecondary" style={styles.centerText}>
                 {t('shoppingList.copiedMessage')}
               </ThemedText>
             ) : null}
-            <Pressable onPress={handleShare} disabled={!shareText} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type={shareText ? 'backgroundSelected' : 'backgroundElement'} style={[styles.button, !shareText && styles.disabled]}>
-                <ThemedText type="smallBold">{t('shoppingList.shareButton')}</ThemedText>
-              </ThemedView>
-            </Pressable>
-            <Pressable onPress={pressReset} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundElement" style={styles.button}>
-                <ThemedText type="smallBold" style={resetArmed ? styles.confirmText : undefined}>
-                  {resetArmed ? t('settings.confirm') : t('shoppingList.resetButton')}
-                </ThemedText>
-              </ThemedView>
-            </Pressable>
+            <View style={styles.footerButtons}>
+              <Button variant="primary" disabled={!shareText} onPress={handleShare} style={styles.footerButton}>
+                {t('shoppingList.shareButton')}
+              </Button>
+              <Button variant="secondary" onPress={pressReset} style={styles.footerButton}>
+                {resetArmed ? t('settings.confirm') : t('shoppingList.resetButton')}
+              </Button>
+            </View>
           </View>
         </>
       )}
@@ -271,52 +291,36 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   header: {
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: Layout.screenPadding,
     paddingVertical: Spacing.three,
     gap: Spacing.two,
   },
   dayChipsRow: {
     flexDirection: 'row',
-    gap: Spacing.one,
+    gap: 6,
   },
   dayChip: {
-    paddingHorizontal: Spacing.two,
-    paddingVertical: Spacing.one,
-    borderRadius: Spacing.two,
-    minWidth: Spacing.six,
-    alignItems: 'center',
+    flex: 1,
+    paddingHorizontal: 0,
   },
-  dayChipOff: {
-    opacity: 0.5,
+  scroll: {
+    flex: 1,
+  },
+  listContent: {
+    padding: Layout.screenPadding,
+    gap: Spacing.two,
   },
   summaryRow: {
-    paddingHorizontal: Spacing.four,
-    paddingBottom: Spacing.two,
-    gap: Spacing.half,
-  },
-  list: {
-    paddingHorizontal: Spacing.four,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
     gap: Spacing.two,
   },
   itemRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
+    paddingHorizontal: Layout.cardPadding,
     paddingVertical: Spacing.three,
-  },
-  checkbox: {
-    width: 20,
-    height: 20,
-    borderRadius: Spacing.one,
-    borderWidth: 1.5,
-    borderColor: '#888888',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  checkboxChecked: {
-    borderColor: '#208AEF',
   },
   itemName: {
     flex: 1,
@@ -326,34 +330,23 @@ const styles = StyleSheet.create({
   },
   emptyState: {
     flex: 1,
-    alignItems: 'center',
     justifyContent: 'center',
     gap: Spacing.three,
-    padding: Spacing.four,
+    padding: Layout.screenPadding,
   },
   footer: {
+    padding: Layout.screenPadding,
+    gap: Spacing.two,
+  },
+  footerButtons: {
     flexDirection: 'row',
     gap: Spacing.three,
-    padding: Spacing.four,
-    alignItems: 'center',
   },
-  button: {
+  footerButton: {
     flex: 1,
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
   },
   centerText: {
     textAlign: 'center',
-  },
-  error: {
-    color: '#E5484D',
-  },
-  confirmText: {
-    color: '#E5484D',
   },
   pressed: {
     opacity: 0.7,

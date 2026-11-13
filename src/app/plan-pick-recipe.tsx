@@ -1,30 +1,30 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { SymbolView } from 'expo-symbols';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, DashedNote, ListRow, Stepper } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import type { MealType } from '@/features/food-log/use-today-food-logs';
 import { isValidPlanDate, isValidPlanMealType, isValidPlanServings, PLAN_SERVINGS_LIMITS } from '@/features/meal-plan/plan-form';
 import { useMealPlan } from '@/features/meal-plan/use-meal-plan';
 import { getWeekStart } from '@/features/meal-plan/week';
 import { perServing, recipeTotals } from '@/features/recipes/recipe-nutrition';
 import { startDraft } from '@/features/recipes/recipe-draft-store';
-import type { Recipe } from '@/features/recipes/recipe-types';
 import { useRecipes } from '@/features/recipes/use-recipes';
+import { useTheme } from '@/hooks/use-theme';
 import { getLocalDateString } from '@/lib/date';
 import { asString } from '@/lib/parsers';
-
-function roundServings(value: number): number {
-  return Math.round(value * 10) / 10;
-}
+import { formatCompactDecimal } from '@/lib/format-number';
+import { stepValue } from '@/lib/step-value';
 
 export default function PlanPickRecipeScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const params = useLocalSearchParams<{ date?: string; mealType?: string }>();
   const rawDate = asString(params.date) ?? '';
   const rawMealType = asString(params.mealType) ?? 'breakfast';
@@ -52,6 +52,7 @@ export default function PlanPickRecipeScreen() {
     : null;
 
   const isValid = selectedRecipe !== null && date !== '' && isValidPlanServings(servings);
+  const recipes = recipesQuery.data ?? [];
 
   function goToCreateRecipe() {
     startDraft(null);
@@ -69,87 +70,65 @@ export default function PlanPickRecipeScreen() {
     router.back();
   }
 
-  function renderRecipeOption(recipe: Recipe) {
-    const selected = recipe.id === selectedId;
-    const kcal = Math.round(perServing(recipeTotals(recipe.ingredients), recipe.servings).calories);
-    return (
-      <Pressable
-        onPress={() => {
-          setSelectedId(recipe.id);
-          setServings(1);
-        }}
-        style={({ pressed }) => pressed && styles.pressed}>
-        <ThemedView type={selected ? 'backgroundSelected' : 'backgroundElement'} style={styles.row}>
-          <ThemedText type="smallBold">{recipe.name}</ThemedText>
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('recipes.caloriesPerServing', { value: kcal })}
-          </ThemedText>
-        </ThemedView>
-      </Pressable>
-    );
-  }
-
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('mealPlan.pickRecipeTitle') }} />
-      <View style={styles.content}>
-        {(recipesQuery.data ?? []).length === 0 && !recipesQuery.isPending ? (
-          <Pressable onPress={goToCreateRecipe} style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type="backgroundSelected" style={styles.createButton}>
-              <ThemedText type="smallBold">{t('recipes.createButton')}</ThemedText>
-            </ThemedView>
-          </Pressable>
-        ) : null}
-
-        <FlatList
-          data={recipesQuery.data ?? []}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.list}
-          ListEmptyComponent={
-            !recipesQuery.isPending ? (
-              <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-                {t('recipes.emptyList')}
-              </ThemedText>
-            ) : null
-          }
-          renderItem={({ item }) => renderRecipeOption(item)}
-        />
+      <ScrollView contentContainerStyle={styles.content}>
+        {recipes.length === 0 && !recipesQuery.isPending ? (
+          <>
+            <DashedNote label={t('recipes.emptyList')} />
+            <Button variant="soft" fullWidth onPress={goToCreateRecipe}>
+              {t('recipes.createButton')}
+            </Button>
+          </>
+        ) : (
+          <Card padded={false}>
+            {recipes.map((recipe, index) => {
+              const selected = recipe.id === selectedId;
+              const kcal = Math.round(perServing(recipeTotals(recipe.ingredients), recipe.servings).calories);
+              return (
+                <ListRow
+                  key={recipe.id}
+                  title={recipe.name}
+                  subtitle={t('recipes.caloriesPerServing', { value: kcal })}
+                  divider={index < recipes.length - 1}
+                  style={[styles.row, selected ? { backgroundColor: theme.primarySoft } : null]}
+                  onPress={() => {
+                    setSelectedId(recipe.id);
+                    setServings(1);
+                  }}
+                  right={
+                    selected ? (
+                      <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={18} tintColor={theme.primary} />
+                    ) : undefined
+                  }
+                />
+              );
+            })}
+          </Card>
+        )}
 
         {selectedRecipe ? (
-          <View style={styles.summary}>
-            <View style={styles.stepperRow}>
-              <Pressable
-                onPress={() => setServings((prev) => Math.max(PLAN_SERVINGS_LIMITS.MIN, roundServings(prev - PLAN_SERVINGS_LIMITS.STEP)))}
-                style={({ pressed }) => pressed && styles.pressed}>
-                <ThemedView type="backgroundSelected" style={styles.stepperButton}>
-                  <ThemedText type="smallBold">−</ThemedText>
-                </ThemedView>
-              </Pressable>
-              <ThemedText type="smallBold" style={styles.stepperValue}>
-                {servings}
-              </ThemedText>
-              <Pressable
-                onPress={() => setServings((prev) => Math.min(PLAN_SERVINGS_LIMITS.MAX, roundServings(prev + PLAN_SERVINGS_LIMITS.STEP)))}
-                style={({ pressed }) => pressed && styles.pressed}>
-                <ThemedView type="backgroundSelected" style={styles.stepperButton}>
-                  <ThemedText type="smallBold">+</ThemedText>
-                </ThemedView>
-              </Pressable>
-            </View>
+          <Card padded="large" style={styles.summary}>
+            <Stepper
+              display={formatCompactDecimal(servings, i18n.language)}
+              onDecrement={() => setServings((prev) => stepValue(prev, -PLAN_SERVINGS_LIMITS.STEP, PLAN_SERVINGS_LIMITS.MIN, PLAN_SERVINGS_LIMITS.MAX))}
+              onIncrement={() => setServings((prev) => stepValue(prev, PLAN_SERVINGS_LIMITS.STEP, PLAN_SERVINGS_LIMITS.MIN, PLAN_SERVINGS_LIMITS.MAX))}
+              decrementLabel={t('common.decrease')}
+              incrementLabel={t('common.increase')}
+            />
             {caloriesPerServing !== null ? (
-              <ThemedText type="small" themeColor="textSecondary">
+              <ThemedText type="caption" themeColor="textSecondary" numeric>
                 {Math.round(caloriesPerServing * servings)} {t('common.kcal')}
               </ThemedText>
             ) : null}
 
-            <Pressable onPress={handleAdd} disabled={!isValid} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type={isValid ? 'backgroundSelected' : 'backgroundElement'} style={[styles.button, !isValid && styles.disabled]}>
-                <ThemedText type="smallBold">{t('mealPlan.addToPlanButton')}</ThemedText>
-              </ThemedView>
-            </Pressable>
-          </View>
+            <Button variant="primary" fullWidth disabled={!isValid} onPress={handleAdd}>
+              {t('mealPlan.addToPlanButton')}
+            </Button>
+          </Card>
         ) : null}
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -159,57 +138,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    flex: 1,
-    padding: Spacing.four,
-    gap: Spacing.three,
-  },
-  createButton: {
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  list: {
-    gap: Spacing.two,
-    flexGrow: 1,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
   },
   row: {
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.three,
-    gap: Spacing.half,
+    paddingHorizontal: Layout.cardPadding,
   },
   summary: {
-    gap: Spacing.three,
-  },
-  stepperRow: {
-    flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
-    justifyContent: 'center',
-  },
-  stepperButton: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.one,
-    borderRadius: Spacing.two,
-    minWidth: Spacing.six,
-    alignItems: 'center',
-  },
-  stepperValue: {
-    minWidth: Spacing.six,
-    textAlign: 'center',
-  },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  centerText: {
-    textAlign: 'center',
-  },
-  pressed: {
-    opacity: 0.7,
   },
 });

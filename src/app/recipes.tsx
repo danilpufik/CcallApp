@@ -1,12 +1,12 @@
 import { Stack, useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Pressable, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { RecipeRow } from '@/components/food-search/recipe-row';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, DashedNote } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { startDraft } from '@/features/recipes/recipe-draft-store';
 import type { Recipe } from '@/features/recipes/recipe-types';
 import { useRecipes } from '@/features/recipes/use-recipes';
@@ -27,23 +27,19 @@ export default function RecipesScreen() {
     router.push('/recipe-edit');
   }
 
+  const recipeList = recipes ?? [];
+
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('recipes.title') }} />
-      <View style={styles.content}>
+      <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.headerButtons}>
-          <Pressable onPress={goToCreate} style={({ pressed }) => [styles.headerButton, pressed && styles.pressed]}>
-            <ThemedView type="backgroundSelected" style={styles.createButton}>
-              <ThemedText type="smallBold">{t('recipes.createButton')}</ThemedText>
-            </ThemedView>
-          </Pressable>
-          <Pressable
-            onPress={() => router.push('/meal-plan')}
-            style={({ pressed }) => [styles.headerButton, pressed && styles.pressed]}>
-            <ThemedView type="backgroundElement" style={styles.createButton}>
-              <ThemedText type="smallBold">{t('mealPlan.weekPlanButton')}</ThemedText>
-            </ThemedView>
-          </Pressable>
+          <Button variant="soft" onPress={goToCreate} style={styles.headerButton}>
+            {t('recipes.createButton')}
+          </Button>
+          <Button variant="secondary" onPress={() => router.push('/meal-plan')} style={styles.headerButton}>
+            {t('mealPlan.weekPlanButton')}
+          </Button>
         </View>
 
         {isPending && fetchStatus === 'paused' ? (
@@ -57,23 +53,19 @@ export default function RecipesScreen() {
             {t('common.loading')}
           </ThemedText>
         ) : error ? (
-          <ThemedText type="small" style={styles.error}>
+          <ThemedText type="small" themeColor="danger" style={styles.centerText}>
             {error instanceof AppError ? t(error.i18nKey) : t('common.loadError')}
           </ThemedText>
+        ) : recipeList.length === 0 ? (
+          <DashedNote label={t('recipes.emptyList')} />
         ) : (
-          <FlatList
-            data={recipes ?? []}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={styles.list}
-            ListEmptyComponent={
-              <ThemedText type="small" themeColor="textSecondary" style={styles.centerText}>
-                {t('recipes.emptyList')}
-              </ThemedText>
-            }
-            renderItem={({ item }) => <RecipeRow recipe={item} onPress={goToEdit} />}
-          />
+          <Card padded={false}>
+            {recipeList.map((recipe, index) => (
+              <RecipeRow key={recipe.id} recipe={recipe} onPress={goToEdit} divider={index < recipeList.length - 1} />
+            ))}
+          </Card>
         )}
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -83,9 +75,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    flex: 1,
-    padding: Spacing.four,
-    gap: Spacing.three,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
   },
   headerButtons: {
     flexDirection: 'row',
@@ -94,23 +85,7 @@ const styles = StyleSheet.create({
   headerButton: {
     flex: 1,
   },
-  createButton: {
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  list: {
-    gap: Spacing.two,
-    flexGrow: 1,
-  },
   centerText: {
     textAlign: 'center',
-  },
-  error: {
-    color: '#E5484D',
-    textAlign: 'center',
-  },
-  pressed: {
-    opacity: 0.7,
   },
 });

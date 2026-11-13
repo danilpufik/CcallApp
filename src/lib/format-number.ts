@@ -50,3 +50,13 @@ export function formatSignedDecimal(value: number, language: string, fractionDig
     return fixed;
   }
 }
+
+/** Up to 1 fraction digit, none for whole numbers (1 -> "1", 1.5 -> "1.5" in
+ * 'en', "1,5" in 'uk') — for stepper values like portions. */
+export function formatCompactDecimal(value: number, language: string): string {
+  try {
+    return new Intl.NumberFormat(language, { minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(value);
+  } catch {
+    return String(value);
+  }
+}

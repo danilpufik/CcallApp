@@ -7,8 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, DashedNote, ListRow, SectionHeader, Stepper } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { buildRecipePayload, isValidNotes, isValidRecipeForm, isValidRecipeName } from '@/features/recipes/recipe-form';
 import { ingredientNutrition, perServing, portionForLog, recipeTotals } from '@/features/recipes/recipe-nutrition';
 import {
@@ -25,7 +25,10 @@ import { useConfirmAction } from '@/hooks/use-confirm-action';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { useIsOnline } from '@/lib/network';
+import { stepValue } from '@/lib/step-value';
 
+const MIN_SERVINGS = 1;
+const MAX_SERVINGS = 50;
 const MIN_PORTIONS = 0.5;
 const MAX_PORTIONS = 10;
 const PORTIONS_STEP = 0.5;
@@ -34,7 +37,7 @@ function roundForDisplay(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-function IngredientRow({ ingredient, onRemove }: { ingredient: RecipeIngredient; onRemove: () => void }) {
+function IngredientRow({ ingredient, onRemove, divider }: { ingredient: RecipeIngredient; onRemove: () => void; divider: boolean }) {
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [quantityText, setQuantityText] = useState(String(ingredient.unit === 'g' ? ingredient.grams : ingredient.pieces));
@@ -54,30 +57,34 @@ function IngredientRow({ ingredient, onRemove }: { ingredient: RecipeIngredient;
   }
 
   return (
-    <View style={styles.ingredientWrapper}>
-      <Pressable onPress={() => setEditing((prev) => !prev)} style={({ pressed }) => pressed && styles.pressed}>
-        <ThemedView type="backgroundElement" style={styles.ingredientRow}>
-          <View style={styles.ingredientInfo}>
-            <ThemedText type="smallBold">{ingredient.name}</ThemedText>
-            <ThemedText type="small" themeColor="textSecondary">
-              {quantityLabel}
-            </ThemedText>
-          </View>
-          <Pressable onPress={pressRemove} hitSlop={8} accessibilityLabel={t('recipes.removeIngredientAction')}>
-            <ThemedText type="small" style={armed ? styles.confirmText : undefined}>
+    <View>
+      <ListRow
+        title={ingredient.name}
+        subtitle={quantityLabel}
+        onPress={() => setEditing((prev) => !prev)}
+        divider={divider}
+        style={styles.ingredientRow}
+        right={
+          <Pressable
+            onPress={pressRemove}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={armed ? t('settings.confirm') : t('recipes.removeIngredientAction')}>
+            <ThemedText type="small" themeColor={armed ? 'danger' : 'textSecondary'}>
               {armed ? t('settings.confirm') : t('common.delete')}
             </ThemedText>
           </Pressable>
-        </ThemedView>
-      </Pressable>
+        }
+      />
       {editing ? (
-        <NumberField
-          label={ingredient.unit === 'g' ? t('recipes.gramsLabel') : t('recipes.piecesLabel')}
-          value={quantityText}
-          onChangeText={commitQuantity}
-          suffix={ingredient.unit === 'g' ? t('common.grams') : undefined}
-          style={styles.ingredientQuantityField}
-        />
+        <View style={styles.ingredientQuantityField}>
+          <NumberField
+            label={ingredient.unit === 'g' ? t('recipes.gramsLabel') : t('recipes.piecesLabel')}
+            value={quantityText}
+            onChangeText={commitQuantity}
+            suffix={ingredient.unit === 'g' ? t('common.grams') : undefined}
+          />
+        </View>
       ) : null}
     </View>
   );
@@ -111,6 +118,7 @@ export default function RecipeEditScreen() {
 
   const totals = recipeTotals(ingredients);
   const perServingValues = perServing(totals, Math.max(1, servings));
+  const totalCalories = ingredients.reduce((sum, ingredient) => sum + ingredientNutrition(ingredient).calories, 0);
 
   const activeMutation = isEditing ? updateRecipe : addRecipe;
 
@@ -140,7 +148,18 @@ export default function RecipeEditScreen() {
       return;
     }
     setDeleting(true);
-    deleteRecipe.mutate(draft.editingId, isOnline ? { onSuccess: () => { clearDraft(); router.back(); } } : undefined);
+    deleteRecipe.mutate(
+      draft.editingId,
+      isOnline
+        ? {
+            onSuccess: () => {
+              clearDraft();
+              router.back();
+            },
+            onError: () => setDeleting(false),
+          }
+        : undefined
+    );
     if (!isOnline) {
       clearDraft();
       router.back();
@@ -171,10 +190,6 @@ export default function RecipeEditScreen() {
     });
   }
 
-  function adjustPortions(delta: number) {
-    setPortions((prev) => Math.min(MAX_PORTIONS, Math.max(MIN_PORTIONS, roundForDisplay(prev + delta))));
-  }
-
   if (!draft) {
     return (
       <SafeAreaView style={styles.safeArea}>
@@ -196,30 +211,18 @@ export default function RecipeEditScreen() {
           error={name.length > 0 && !isNameValid ? t('recipes.nameError') : undefined}
         />
 
-        <View style={styles.field}>
-          <ThemedText type="small" themeColor="textSecondary">
+        <Card style={styles.row}>
+          <ThemedText type="default" style={styles.rowLabel}>
             {t('recipes.servingsLabel')}
           </ThemedText>
-          <View style={styles.stepperRow}>
-            <Pressable
-              onPress={() => updateDraft({ servings: Math.max(1, servings - 1) })}
-              style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundSelected" style={styles.stepperButton}>
-                <ThemedText type="smallBold">−</ThemedText>
-              </ThemedView>
-            </Pressable>
-            <ThemedText type="smallBold" style={styles.stepperValue}>
-              {servings}
-            </ThemedText>
-            <Pressable
-              onPress={() => updateDraft({ servings: Math.min(50, servings + 1) })}
-              style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundSelected" style={styles.stepperButton}>
-                <ThemedText type="smallBold">+</ThemedText>
-              </ThemedView>
-            </Pressable>
-          </View>
-        </View>
+          <Stepper
+            display={String(servings)}
+            onDecrement={() => updateDraft({ servings: stepValue(servings, -1, MIN_SERVINGS, MAX_SERVINGS) })}
+            onIncrement={() => updateDraft({ servings: stepValue(servings, 1, MIN_SERVINGS, MAX_SERVINGS) })}
+            decrementLabel={t('common.decrease')}
+            incrementLabel={t('common.increase')}
+          />
+        </Card>
 
         <AuthField
           label={t('recipes.notesLabel')}
@@ -232,99 +235,94 @@ export default function RecipeEditScreen() {
         />
 
         <View style={styles.field}>
-          <ThemedText type="subtitle">{t('recipes.ingredientsTitle')}</ThemedText>
-          {ingredients.map((ingredient) => (
-            <IngredientRow key={ingredient.id} ingredient={ingredient} onRemove={() => removeIngredient(ingredient.id)} />
-          ))}
-          {ingredients.length === 0 ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('recipes.emptyIngredients')}
-            </ThemedText>
-          ) : null}
+          <SectionHeader title={t('recipes.ingredientsTitle')} />
+          {ingredients.length > 0 ? (
+            <Card padded={false}>
+              {ingredients.map((ingredient, index) => (
+                <IngredientRow
+                  key={ingredient.id}
+                  ingredient={ingredient}
+                  onRemove={() => removeIngredient(ingredient.id)}
+                  divider={index < ingredients.length - 1}
+                />
+              ))}
+            </Card>
+          ) : (
+            <DashedNote label={t('recipes.emptyIngredients')} />
+          )}
           {ingredients.length >= 50 ? (
-            <ThemedText type="small" themeColor="textSecondary">
+            <ThemedText type="caption" themeColor="textSecondary">
               {t('recipes.ingredientsLimitReached')}
             </ThemedText>
           ) : (
-            <Pressable onPress={goToAddIngredient} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundElement" style={styles.addIngredientButton}>
-                <ThemedText type="smallBold">{t('recipes.addIngredientButton')}</ThemedText>
-              </ThemedView>
-            </Pressable>
+            <Button variant="soft" fullWidth onPress={goToAddIngredient}>
+              {t('recipes.addIngredientButton')}
+            </Button>
           )}
         </View>
 
         {ingredients.length > 0 ? (
-          <View style={styles.summary}>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('recipes.totalLabel')}: {Math.round(ingredientsTotalCalories(ingredients))} {t('common.kcal')} ·{' '}
-              {roundForDisplay(totals.protein)} {t('common.grams')} {t('today.proteinShort')} ·{' '}
-              {roundForDisplay(totals.carbs)} {t('common.grams')} {t('today.carbsShort')} ·{' '}
-              {roundForDisplay(totals.fat)} {t('common.grams')} {t('today.fatShort')}
-            </ThemedText>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('recipes.perServingLabel')}: {Math.round(perServingValues.calories)} {t('common.kcal')} ·{' '}
-              {roundForDisplay(perServingValues.protein)} {t('common.grams')} {t('today.proteinShort')} ·{' '}
-              {roundForDisplay(perServingValues.carbs)} {t('common.grams')} {t('today.carbsShort')} ·{' '}
-              {roundForDisplay(perServingValues.fat)} {t('common.grams')} {t('today.fatShort')}
-            </ThemedText>
-          </View>
+          <Card padded="large" style={styles.summary}>
+            <View style={styles.summaryBlock}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('recipes.totalLabel')}
+              </ThemedText>
+              <ThemedText type="headline" numeric>
+                {Math.round(totalCalories)} {t('common.kcal')}
+              </ThemedText>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {roundForDisplay(totals.protein)} {t('common.grams')} {t('today.proteinShort')} ·{' '}
+                {roundForDisplay(totals.carbs)} {t('common.grams')} {t('today.carbsShort')} ·{' '}
+                {roundForDisplay(totals.fat)} {t('common.grams')} {t('today.fatShort')}
+              </ThemedText>
+            </View>
+            <View style={styles.summaryBlock}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('recipes.perServingLabel')}
+              </ThemedText>
+              <ThemedText type="headline" numeric>
+                {Math.round(perServingValues.calories)} {t('common.kcal')}
+              </ThemedText>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {roundForDisplay(perServingValues.protein)} {t('common.grams')} {t('today.proteinShort')} ·{' '}
+                {roundForDisplay(perServingValues.carbs)} {t('common.grams')} {t('today.carbsShort')} ·{' '}
+                {roundForDisplay(perServingValues.fat)} {t('common.grams')} {t('today.fatShort')}
+              </ThemedText>
+            </View>
+          </Card>
         ) : null}
 
         {activeMutation.error ? (
-          <ThemedText type="small" style={styles.error}>
+          <ThemedText type="small" themeColor="danger">
             {activeMutation.error instanceof AppError ? t(activeMutation.error.i18nKey) : t('common.genericError')}
           </ThemedText>
         ) : null}
 
-        <Pressable
-          onPress={handleSubmit}
-          disabled={!isValid || activeMutation.isPending}
-          style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView
-            type={isValid ? 'backgroundSelected' : 'backgroundElement'}
-            style={[styles.button, (!isValid || activeMutation.isPending) && styles.disabled]}>
-            <ThemedText type="smallBold">
-              {activeMutation.isPending ? '...' : isEditing ? t('settings.saveChanges') : t('common.save')}
-            </ThemedText>
-          </ThemedView>
-        </Pressable>
+        <Button variant="primary" size="md" fullWidth disabled={!isValid} loading={activeMutation.isPending} onPress={handleSubmit}>
+          {isEditing ? t('settings.saveChanges') : t('common.save')}
+        </Button>
 
         {isEditing ? (
           <>
-            <View style={styles.field}>
-              <ThemedText type="small" themeColor="textSecondary">
+            <Card style={styles.row}>
+              <ThemedText type="default" style={styles.rowLabel}>
                 {t('recipes.portionsLabel')}
               </ThemedText>
-              <View style={styles.stepperRow}>
-                <Pressable onPress={() => adjustPortions(-PORTIONS_STEP)} style={({ pressed }) => pressed && styles.pressed}>
-                  <ThemedView type="backgroundSelected" style={styles.stepperButton}>
-                    <ThemedText type="smallBold">−</ThemedText>
-                  </ThemedView>
-                </Pressable>
-                <ThemedText type="smallBold" style={styles.stepperValue}>
-                  {portions}
-                </ThemedText>
-                <Pressable onPress={() => adjustPortions(PORTIONS_STEP)} style={({ pressed }) => pressed && styles.pressed}>
-                  <ThemedView type="backgroundSelected" style={styles.stepperButton}>
-                    <ThemedText type="smallBold">+</ThemedText>
-                  </ThemedView>
-                </Pressable>
-              </View>
-            </View>
-            <Pressable onPress={handleAddToLog} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundElement" style={styles.button}>
-                <ThemedText type="smallBold">{t('recipes.addToLogButton')}</ThemedText>
-              </ThemedView>
-            </Pressable>
+              <Stepper
+                display={String(portions)}
+                onDecrement={() => setPortions((prev) => stepValue(prev, -PORTIONS_STEP, MIN_PORTIONS, MAX_PORTIONS))}
+                onIncrement={() => setPortions((prev) => stepValue(prev, PORTIONS_STEP, MIN_PORTIONS, MAX_PORTIONS))}
+                decrementLabel={t('common.decrease')}
+                incrementLabel={t('common.increase')}
+              />
+            </Card>
+            <Button variant="soft" fullWidth onPress={handleAddToLog}>
+              {t('recipes.addToLogButton')}
+            </Button>
 
-            <Pressable onPress={handleDeletePress} disabled={deleting} style={({ pressed }) => pressed && styles.pressed}>
-              <ThemedView type="backgroundElement" style={[styles.button, deleting && styles.disabled]}>
-                <ThemedText type="smallBold" style={styles.deleteText}>
-                  {deleting ? '...' : deleteArmed ? t('settings.confirm') : t('recipes.deleteRecipeButton')}
-                </ThemedText>
-              </ThemedView>
-            </Pressable>
+            <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
+              {deleting ? '...' : deleteArmed ? t('settings.confirm') : t('recipes.deleteRecipeButton')}
+            </Button>
           </>
         ) : null}
       </ScrollView>
@@ -332,82 +330,38 @@ export default function RecipeEditScreen() {
   );
 }
 
-function ingredientsTotalCalories(ingredients: RecipeIngredient[]): number {
-  return ingredients.reduce((sum, ingredient) => sum + ingredientNutrition(ingredient).calories, 0);
-}
-
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
   },
   field: {
     gap: Spacing.two,
   },
-  stepperRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.three,
-  },
-  stepperButton: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.one,
-    borderRadius: Spacing.two,
-    minWidth: Spacing.six,
-    alignItems: 'center',
-  },
-  stepperValue: {
-    minWidth: Spacing.six,
-    textAlign: 'center',
-  },
-  ingredientWrapper: {
-    gap: Spacing.one,
-  },
-  ingredientRow: {
+  row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    borderRadius: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.three,
-    gap: Spacing.two,
   },
-  ingredientInfo: {
-    flex: 1,
-    gap: Spacing.half,
+  rowLabel: {
+    fontWeight: '600',
+  },
+  ingredientRow: {
+    paddingHorizontal: Layout.cardPadding,
   },
   ingredientQuantityField: {
-    marginLeft: Spacing.three,
-  },
-  addIngredientButton: {
-    borderRadius: Spacing.two,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
+    paddingHorizontal: Layout.cardPadding,
+    paddingBottom: Spacing.three,
   },
   summary: {
-    gap: Spacing.one,
+    flexDirection: 'row',
+    gap: Layout.cardGap,
   },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  error: {
-    color: '#E5484D',
-  },
-  deleteText: {
-    color: '#E5484D',
-  },
-  confirmText: {
-    color: '#E5484D',
+  summaryBlock: {
+    flex: 1,
+    gap: Spacing.half,
   },
 });

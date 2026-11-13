@@ -1,19 +1,20 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button, Card, Chip } from '@/components/ui';
+import { Layout, Radius, Spacing } from '@/constants/theme';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
 import { useProfile } from '@/features/profile/use-profile';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { ACTIVITIES } from '@/features/workouts/activities';
 import { estimateCalories, isValidCalories, isValidDuration } from '@/features/workouts/workout-calories';
 import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
+import { useTheme } from '@/hooks/use-theme';
 import { asString } from '@/lib/parsers';
 import { getLocalDateString } from '@/lib/date';
 
@@ -22,6 +23,7 @@ const QUICK_DURATIONS = [15, 30, 45, 60];
 export default function WorkoutAddScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const params = useLocalSearchParams<{ date?: string }>();
   const rawDate = asString(params.date);
   const date = rawDate && isValidPlanDate(rawDate) ? rawDate : getLocalDateString();
@@ -82,24 +84,23 @@ export default function WorkoutAddScreen() {
       <Stack.Screen options={{ title: t('workouts.addTitle') }} />
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.field}>
-          <ThemedText type="small" themeColor="textSecondary">
+          <ThemedText type="caption" themeColor="textSecondary">
             {t('workouts.activityLabel')}
           </ThemedText>
-          <View style={styles.activityGrid}>
-            {ACTIVITIES.map((activity) => {
-              const selected = activity.key === activityKey;
-              return (
-                <Pressable key={activity.key} onPress={() => setActivityKey(activity.key)} style={({ pressed }) => pressed && styles.pressed}>
-                  <ThemedView type={selected ? 'backgroundSelected' : 'backgroundElement'} style={styles.activityChip}>
-                    <ThemedText type={selected ? 'smallBold' : 'small'}>{t(`workouts.activity.${activity.key}`)}</ThemedText>
-                  </ThemedView>
-                </Pressable>
-              );
-            })}
+          <View style={styles.chipGrid}>
+            {ACTIVITIES.map((activity) => (
+              <Chip
+                key={activity.key}
+                label={t(`workouts.activity.${activity.key}`)}
+                tone="soft"
+                selected={activity.key === activityKey}
+                onPress={() => setActivityKey(activity.key)}
+              />
+            ))}
           </View>
         </View>
 
-        <View style={styles.field}>
+        <Card padded="large" style={styles.field}>
           <NumberField
             label={t('workouts.durationLabel')}
             value={durationText}
@@ -109,46 +110,47 @@ export default function WorkoutAddScreen() {
             keyboardType="number-pad"
             error={durationText.length > 0 && !durationValid ? t('workouts.durationError') : undefined}
           />
-          <View style={styles.quickRow}>
+          <View style={styles.chipGrid}>
             {QUICK_DURATIONS.map((minutes) => (
-              <Pressable key={minutes} onPress={() => setDurationText(String(minutes))} style={({ pressed }) => pressed && styles.pressed}>
-                <ThemedView type="backgroundSelected" style={styles.quickButton}>
-                  <ThemedText type="small">
-                    {minutes} {t('common.min')}
-                  </ThemedText>
-                </ThemedView>
-              </Pressable>
+              <Chip
+                key={minutes}
+                label={`${minutes} ${t('common.min')}`}
+                selected={String(minutes) === durationText}
+                onPress={() => setDurationText(String(minutes))}
+              />
             ))}
           </View>
-        </View>
+        </Card>
 
         {estimatedCalories !== null ? (
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('workouts.estimatedCaloriesText', { value: estimatedCalories })}
-          </ThemedText>
+          <View style={[styles.estimateBlock, { backgroundColor: theme.primarySoft }]}>
+            <ThemedText type="headline" themeColor="onPrimarySoft" numeric>
+              {t('workouts.estimatedCaloriesText', { value: estimatedCalories })}
+            </ThemedText>
+          </View>
         ) : null}
 
-        <Pressable onPress={() => setManualOverride((prev) => !prev)} style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedText type="linkPrimary">{manualOverride ? t('workouts.useEstimateButton') : t('workouts.manualCaloriesButton')}</ThemedText>
-        </Pressable>
+        <Button variant="ghost" size="sm" onPress={() => setManualOverride((prev) => !prev)}>
+          {manualOverride ? t('workouts.useEstimateButton') : t('workouts.manualCaloriesButton')}
+        </Button>
 
         {manualOverride ? (
-          <NumberField
-            label={t('workouts.caloriesLabel')}
-            value={manualCaloriesText}
-            onChangeText={setManualCaloriesText}
-            placeholder="0"
-            suffix={t('common.kcal')}
-            keyboardType="number-pad"
-            error={manualCaloriesText.length > 0 && !manualCaloriesValid ? t('workouts.caloriesError') : undefined}
-          />
+          <Card padded="large">
+            <NumberField
+              label={t('workouts.caloriesLabel')}
+              value={manualCaloriesText}
+              onChangeText={setManualCaloriesText}
+              placeholder="0"
+              suffix={t('common.kcal')}
+              keyboardType="number-pad"
+              error={manualCaloriesText.length > 0 && !manualCaloriesValid ? t('workouts.caloriesError') : undefined}
+            />
+          </Card>
         ) : null}
 
-        <Pressable onPress={handleSave} disabled={!isValid} style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView type={isValid ? 'backgroundSelected' : 'backgroundElement'} style={[styles.button, !isValid && styles.disabled]}>
-            <ThemedText type="smallBold">{t('common.save')}</ThemedText>
-          </ThemedView>
-        </Pressable>
+        <Button variant="primary" size="md" fullWidth disabled={!isValid} onPress={handleSave}>
+          {t('common.save')}
+        </Button>
       </ScrollView>
     </SafeAreaView>
   );
@@ -159,40 +161,20 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
   },
   field: {
     gap: Spacing.two,
   },
-  activityGrid: {
+  chipGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.two,
   },
-  activityChip: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.two,
-    borderRadius: Spacing.two,
-  },
-  quickRow: {
-    flexDirection: 'row',
-    gap: Spacing.two,
-  },
-  quickButton: {
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.one,
-    borderRadius: Spacing.two,
-  },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
+  estimateBlock: {
+    borderRadius: Radius.lg,
+    padding: 16,
     alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.7,
   },
 });
