@@ -8,7 +8,8 @@ import { NumberField } from '@/components/form/number-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Card } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';
 import type { Sex } from '@/lib/calorieMath';
 import { cmToFeetInches, feetInchesToCm, kgToLb, lbToKg, type UnitsPreference } from '@/lib/units';
@@ -125,84 +126,81 @@ export default function OnboardingStep1() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">{t('onboarding.step1.title')}</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
+        <ThemedText type="title">{t('onboarding.step1.title')}</ThemedText>
+        <ThemedText type="default" themeColor="textSecondary">
           {t('onboarding.step1.subtitle')}
         </ThemedText>
 
-        <View style={styles.field}>
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('settings.unitsLabel')}
-          </ThemedText>
-          <SegmentedControl options={UNITS_OPTIONS} value={unitsPreference} onChange={handleUnitsChange} />
-        </View>
+        <SegmentedControl options={UNITS_OPTIONS} value={unitsPreference} onChange={handleUnitsChange} />
 
-        <NumberField
-          label={t('onboarding.step1.ageLabel')}
-          value={ageText}
-          onChangeText={handleAgeChange}
-          placeholder="25"
-          suffix={t('onboarding.step1.ageSuffix')}
-          keyboardType="number-pad"
-          error={
-            ageText.length > 0 && !isAgeValid
-              ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE })
-              : undefined
-          }
-        />
-
-        <View style={styles.field}>
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('onboarding.step1.sexLabel')}
-          </ThemedText>
-          <SegmentedControl options={SEX_OPTIONS} value={sex} onChange={setSex} />
-        </View>
-
-        {unitsPreference === 'metric' ? (
+        <Card padded="large" style={styles.card}>
           <NumberField
-            label={t('onboarding.step1.heightLabel')}
-            value={heightCmText}
-            onChangeText={handleHeightCmChange}
-            placeholder="170"
-            suffix={t('onboarding.step1.heightSuffix')}
-            error={heightCmText.length > 0 && !isHeightValid ? t('onboarding.step1.heightError') : undefined}
+            label={t('onboarding.step1.ageLabel')}
+            value={ageText}
+            onChangeText={handleAgeChange}
+            placeholder="25"
+            suffix={t('onboarding.step1.ageSuffix')}
+            keyboardType="number-pad"
+            error={
+              ageText.length > 0 && !isAgeValid
+                ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE })
+                : undefined
+            }
           />
-        ) : (
-          <View style={styles.row}>
-            <NumberField
-              label={t('onboarding.step1.heightFeetLabel')}
-              value={heightFeetText}
-              onChangeText={handleFeetChange}
-              placeholder="5"
-              suffix="ft"
-              keyboardType="number-pad"
-              style={styles.rowField}
-            />
-            <NumberField
-              label={t('onboarding.step1.heightInchesLabel')}
-              value={heightInchesText}
-              onChangeText={handleInchesChange}
-              placeholder="7"
-              suffix="in"
-              keyboardType="number-pad"
-              style={styles.rowField}
-            />
-          </View>
-        )}
-        {unitsPreference === 'imperial' && heightFeetText.length > 0 && !isHeightValid ? (
-          <ThemedText type="small" style={styles.error}>
-            {t('onboarding.step1.heightError')}
-          </ThemedText>
-        ) : null}
 
-        <NumberField
-          label={t('onboarding.step1.currentWeightLabel')}
-          value={weightText}
-          onChangeText={handleWeightChange}
-          placeholder={unitsPreference === 'metric' ? '70' : '154'}
-          suffix={unitsPreference === 'metric' ? t('common.kg') : 'lb'}
-          error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
-        />
+          <View style={styles.field}>
+            <ThemedText type="caption" themeColor="textSecondary">
+              {t('onboarding.step1.sexLabel')}
+            </ThemedText>
+            <SegmentedControl options={SEX_OPTIONS} value={sex} onChange={setSex} />
+          </View>
+
+          {unitsPreference === 'metric' ? (
+            <NumberField
+              label={t('onboarding.step1.heightLabel')}
+              value={heightCmText}
+              onChangeText={handleHeightCmChange}
+              placeholder="170"
+              suffix={t('onboarding.step1.heightSuffix')}
+              error={heightCmText.length > 0 && !isHeightValid ? t('onboarding.step1.heightError') : undefined}
+            />
+          ) : (
+            <View style={styles.row}>
+              <NumberField
+                label={t('onboarding.step1.heightFeetLabel')}
+                value={heightFeetText}
+                onChangeText={handleFeetChange}
+                placeholder="5"
+                suffix="ft"
+                keyboardType="number-pad"
+                style={styles.rowField}
+              />
+              <NumberField
+                label={t('onboarding.step1.heightInchesLabel')}
+                value={heightInchesText}
+                onChangeText={handleInchesChange}
+                placeholder="7"
+                suffix="in"
+                keyboardType="number-pad"
+                style={styles.rowField}
+              />
+            </View>
+          )}
+          {unitsPreference === 'imperial' && heightFeetText.length > 0 && !isHeightValid ? (
+            <ThemedText type="small" themeColor="danger">
+              {t('onboarding.step1.heightError')}
+            </ThemedText>
+          ) : null}
+
+          <NumberField
+            label={t('onboarding.step1.currentWeightLabel')}
+            value={weightText}
+            onChangeText={handleWeightChange}
+            placeholder={unitsPreference === 'metric' ? '70' : '154'}
+            suffix={unitsPreference === 'metric' ? t('common.kg') : 'lb'}
+            error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
+          />
+        </Card>
       </ScrollView>
 
       <View style={styles.footer}>
@@ -217,7 +215,10 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
+  },
+  card: {
     gap: Spacing.four,
   },
   field: {
@@ -230,11 +231,8 @@ const styles = StyleSheet.create({
   rowField: {
     flex: 1,
   },
-  error: {
-    color: '#E5484D',
-  },
   footer: {
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: Layout.screenPadding,
     paddingBottom: Spacing.three,
   },
 });

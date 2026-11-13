@@ -5,16 +5,16 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
+import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { useOnboarding, type ProfileInsert } from '@/features/onboarding/onboarding-context';
 import { calculateCalorieTargets } from '@/lib/calorieMath';
 import { supabase } from '@/lib/supabase';
 
 export default function OnboardingStep4() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const { session } = useAuth();
   const { state } = useOnboarding();
@@ -95,32 +95,12 @@ export default function OnboardingStep4() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">{t('settings.planTitle')}</ThemedText>
+        <ThemedText type="title">{t('settings.planTitle')}</ThemedText>
 
-        <ThemedView type="backgroundElement" style={styles.summaryCard}>
-          <SummaryRow label={t('settings.dailyCalorieTarget')} value={`${result.dailyCalorieTarget} ${t('common.kcal')}`} />
-          <SummaryRow label={t('settings.protein')} value={`${result.dailyProteinG} ${t('common.grams')}`} />
-          <SummaryRow label={t('settings.carbs')} value={`${result.dailyCarbsG} ${t('common.grams')}`} />
-          <SummaryRow label={t('settings.fat')} value={`${result.dailyFatG} ${t('common.grams')}`} />
-          <SummaryRow
-            label={t('settings.expectedPace')}
-            value={`${result.paceKgPerWeek.toFixed(2)} ${t('settings.kgPerWeek')}`}
-          />
-        </ThemedView>
-
-        {result.warnings.length > 0 ? (
-          <ThemedView type="backgroundSelected" style={styles.warningsCard}>
-            <ThemedText type="smallBold">{t('settings.attentionTitle')}</ThemedText>
-            {result.warnings.map((warning) => (
-              <ThemedText key={warning.key} type="small">
-                {t(warning.key, warning.params)}
-              </ThemedText>
-            ))}
-          </ThemedView>
-        ) : null}
+        <PlanSummary result={result} language={i18n.language} />
 
         {error ? (
-          <ThemedText type="small" style={styles.error}>
+          <ThemedText type="small" themeColor="danger">
             {error}
           </ThemedText>
         ) : null}
@@ -140,44 +120,16 @@ export default function OnboardingStep4() {
   );
 }
 
-function SummaryRow({ label, value }: { label: string; value: string }) {
-  return (
-    <View style={styles.summaryRow}>
-      <ThemedText type="small" themeColor="textSecondary">
-        {label}
-      </ThemedText>
-      <ThemedText type="smallBold">{value}</ThemedText>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
-  },
-  summaryCard: {
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
-    gap: Spacing.two,
-  },
-  summaryRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-  },
-  warningsCard: {
-    borderRadius: Spacing.three,
-    padding: Spacing.four,
-    gap: Spacing.one,
-  },
-  error: {
-    color: '#E5484D',
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
   },
   footer: {
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: Layout.screenPadding,
     paddingBottom: Spacing.three,
   },
 });

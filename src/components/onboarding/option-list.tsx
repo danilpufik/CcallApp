@@ -1,8 +1,8 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Layout, Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 type OptionListProps<T extends string> = {
   options: { value: T; label: string; description: string }[];
@@ -11,21 +11,39 @@ type OptionListProps<T extends string> = {
 };
 
 export function OptionList<T extends string>({ options, value, onChange }: OptionListProps<T>) {
+  const theme = useTheme();
+
   return (
-    <View style={styles.container}>
+    <View style={styles.container} accessibilityRole="radiogroup">
       {options.map((option) => {
         const selected = option.value === value;
         return (
           <Pressable
             key={option.value}
             onPress={() => onChange(option.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ selected }}
             style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type={selected ? 'backgroundSelected' : 'backgroundElement'} style={styles.row}>
-              <ThemedText type="smallBold">{option.label}</ThemedText>
-              <ThemedText type="small" themeColor="textSecondary">
-                {option.description}
-              </ThemedText>
-            </ThemedView>
+            <View
+              style={[
+                styles.row,
+                {
+                  backgroundColor: selected ? theme.primarySoft : theme.backgroundElement,
+                  borderColor: selected ? theme.primary : theme.border,
+                },
+              ]}>
+              <View style={styles.textCol}>
+                <ThemedText type="default" style={styles.title}>
+                  {option.label}
+                </ThemedText>
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {option.description}
+                </ThemedText>
+              </View>
+              <View style={[styles.radio, { borderColor: selected ? theme.primary : theme.border }]}>
+                {selected ? <View style={[styles.radioDot, { backgroundColor: theme.primary }]} /> : null}
+              </View>
+            </View>
           </Pressable>
         );
       })}
@@ -38,10 +56,34 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   row: {
-    borderRadius: Spacing.three,
-    paddingHorizontal: Spacing.three,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.three,
+    borderWidth: 1.5,
+    borderRadius: Radius.lg,
+    paddingHorizontal: Layout.cardPadding,
     paddingVertical: Spacing.three,
+  },
+  textCol: {
+    flex: 1,
     gap: Spacing.half,
+  },
+  title: {
+    fontWeight: '600',
+  },
+  radio: {
+    width: 22,
+    height: 22,
+    borderRadius: 11,
+    borderWidth: 1.5,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  radioDot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
   },
   pressed: {
     opacity: 0.7,

@@ -8,7 +8,7 @@ const CONFIRM_TIMEOUT_MS = 3000;
 // destructive action gated only by Alert.alert silently has NO confirmation
 // at all on web. This is a timed two-step "press to arm, press again to
 // confirm" gate that works identically on every platform instead.
-export function useConfirmAction(action: () => void): { armed: boolean; press: () => void } {
+export function useConfirmAction(action: () => void, timeoutMs: number = CONFIRM_TIMEOUT_MS): { armed: boolean; press: () => void } {
   const [armed, setArmed] = useState(false);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
@@ -30,7 +30,7 @@ export function useConfirmAction(action: () => void): { armed: boolean; press: (
       return;
     }
     setArmed(true);
-    timeoutRef.current = setTimeout(() => setArmed(false), CONFIRM_TIMEOUT_MS);
+    timeoutRef.current = setTimeout(() => setArmed(false), timeoutMs);
   }
 
   return { armed, press };

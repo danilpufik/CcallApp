@@ -7,7 +7,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { NumberField } from '@/components/form/number-field';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { ThemedText } from '@/components/themed-text';
-import { Spacing } from '@/constants/theme';
+import { Card } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';
 import { kgToLb, lbToKg } from '@/lib/units';
 
@@ -64,33 +65,35 @@ export default function OnboardingStep2() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">{t('onboarding.step2.title')}</ThemedText>
-        <ThemedText type="small" themeColor="textSecondary">
+        <ThemedText type="title">{t('onboarding.step2.title')}</ThemedText>
+        <ThemedText type="default" themeColor="textSecondary">
           {t('onboarding.step2.subtitle')}
         </ThemedText>
 
-        <NumberField
-          label={t('settings.goalWeightLabel')}
-          value={goalWeightText}
-          onChangeText={handleGoalWeightChange}
-          placeholder={isImperial ? '154' : '70'}
-          suffix={isImperial ? 'lb' : t('common.kg')}
-          error={goalWeightText.length > 0 && !isGoalWeightValid ? t('settings.invalidWeight') : undefined}
-        />
+        <Card padded="large" style={styles.card}>
+          <NumberField
+            label={t('settings.goalWeightLabel')}
+            value={goalWeightText}
+            onChangeText={handleGoalWeightChange}
+            placeholder={isImperial ? '154' : '70'}
+            suffix={isImperial ? 'lb' : t('common.kg')}
+            error={goalWeightText.length > 0 && !isGoalWeightValid ? t('settings.invalidWeight') : undefined}
+          />
 
-        <NumberField
-          label={t('settings.timeframeLabel')}
-          value={timeframeText}
-          onChangeText={setTimeframeText}
-          placeholder="12"
-          suffix={t('settings.weeksSuffix')}
-          keyboardType="number-pad"
-          error={
-            timeframeText.length > 0 && !isTimeframeValid
-              ? t('settings.invalidTimeframe', { min: MIN_TIMEFRAME_WEEKS, max: MAX_TIMEFRAME_WEEKS })
-              : undefined
-          }
-        />
+          <NumberField
+            label={t('settings.timeframeLabel')}
+            value={timeframeText}
+            onChangeText={setTimeframeText}
+            placeholder="12"
+            suffix={t('settings.weeksSuffix')}
+            keyboardType="number-pad"
+            error={
+              timeframeText.length > 0 && !isTimeframeValid
+                ? t('settings.invalidTimeframe', { min: MIN_TIMEFRAME_WEEKS, max: MAX_TIMEFRAME_WEEKS })
+                : undefined
+            }
+          />
+        </Card>
       </ScrollView>
 
       <View style={styles.footer}>
@@ -105,11 +108,14 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
+    padding: Layout.screenPadding,
+    gap: Layout.cardGap,
+  },
+  card: {
     gap: Spacing.four,
   },
   footer: {
-    paddingHorizontal: Spacing.four,
+    paddingHorizontal: Layout.screenPadding,
     paddingBottom: Spacing.three,
   },
 });

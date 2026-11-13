@@ -1,9 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { ProgressTrack } from '@/components/today/progress-bar';
+import { computeProgressRatio } from '@/components/today/progress-ratio';
+import { Button } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 type OnboardingFooterProps = {
   step: number;
@@ -25,32 +27,25 @@ export function OnboardingFooter({
   nextLoading = false,
 }: OnboardingFooterProps) {
   const { t } = useTranslation();
+  const theme = useTheme();
+  const { widthPercent } = computeProgressRatio(step, totalSteps);
 
   return (
     <View style={styles.container}>
-      <ThemedText type="small" themeColor="textSecondary" style={styles.progress}>
-        {t('common.stepProgress', { step, totalSteps })}
-      </ThemedText>
+      <View accessible accessibilityRole="progressbar" accessibilityLabel={t('common.stepProgress', { step, totalSteps })}>
+        <ProgressTrack widthPercent={widthPercent} color={theme.primary} thickness="thin" />
+      </View>
       <View style={styles.buttonRow}>
         {onBack ? (
-          <Pressable onPress={onBack} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-            <ThemedView type="backgroundElement" style={styles.buttonInner}>
-              <ThemedText type="smallBold">{t('common.back')}</ThemedText>
-            </ThemedView>
-          </Pressable>
+          <Button variant="secondary" onPress={onBack} style={styles.button}>
+            {t('common.back')}
+          </Button>
         ) : (
           <View style={styles.button} />
         )}
-        <Pressable
-          onPress={onNext}
-          disabled={nextDisabled || nextLoading}
-          style={({ pressed }) => [styles.button, pressed && !nextDisabled && styles.pressed]}>
-          <ThemedView
-            type={nextDisabled ? 'backgroundElement' : 'backgroundSelected'}
-            style={[styles.buttonInner, (nextDisabled || nextLoading) && styles.disabled]}>
-            <ThemedText type="smallBold">{nextLoading ? '...' : (nextLabel ?? t('common.next'))}</ThemedText>
-          </ThemedView>
-        </Pressable>
+        <Button variant="primary" onPress={onNext} disabled={nextDisabled} loading={nextLoading} style={styles.button}>
+          {nextLabel ?? t('common.next')}
+        </Button>
       </View>
     </View>
   );
@@ -58,10 +53,7 @@ export function OnboardingFooter({
 
 const styles = StyleSheet.create({
   container: {
-    gap: Spacing.two,
-  },
-  progress: {
-    textAlign: 'center',
+    gap: Spacing.three,
   },
   buttonRow: {
     flexDirection: 'row',
@@ -69,16 +61,5 @@ const styles = StyleSheet.create({
   },
   button: {
     flex: 1,
-  },
-  buttonInner: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
-    alignItems: 'center',
-  },
-  disabled: {
-    opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.7,
   },
 });

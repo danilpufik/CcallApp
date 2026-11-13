@@ -1,8 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { SymbolView } from 'expo-symbols';
+import { StyleSheet } from 'react-native';
 
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Card, ListRow } from '@/components/ui';
+import { Layout } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import { SUPPORTED_LANGUAGES, type LanguageCode } from '@/i18n/languages';
 
 type LanguagePickerProps = {
@@ -11,35 +12,29 @@ type LanguagePickerProps = {
 };
 
 export function LanguagePicker({ value, onChange }: LanguagePickerProps) {
+  const theme = useTheme();
+
   return (
-    <View style={styles.container}>
-      {SUPPORTED_LANGUAGES.map((language) => {
+    <Card padded={false}>
+      {SUPPORTED_LANGUAGES.map((language, index) => {
         const selected = language.code === value;
         return (
-          <Pressable
+          <ListRow
             key={language.code}
+            title={language.nativeLabel}
             onPress={() => onChange(language.code)}
-            style={({ pressed }) => pressed && styles.pressed}>
-            <ThemedView type={selected ? 'backgroundSelected' : 'backgroundElement'} style={styles.row}>
-              <ThemedText type="smallBold">{language.nativeLabel}</ThemedText>
-            </ThemedView>
-          </Pressable>
+            divider={index < SUPPORTED_LANGUAGES.length - 1}
+            style={[styles.row, selected ? { backgroundColor: theme.primarySoft } : null]}
+            right={selected ? <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={18} tintColor={theme.primary} /> : undefined}
+          />
         );
       })}
-    </View>
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    gap: Spacing.two,
-  },
   row: {
-    borderRadius: Spacing.three,
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.three,
-  },
-  pressed: {
-    opacity: 0.7,
+    paddingHorizontal: Layout.cardPadding,
   },
 });

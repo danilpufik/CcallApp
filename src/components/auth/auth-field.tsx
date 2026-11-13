@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import { StyleSheet, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Layout, Radius, Spacing } from '@/constants/theme';
@@ -15,6 +15,8 @@ type AuthFieldProps = {
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
   keyboardType?: KeyboardTypeOptions;
   multiline?: boolean;
+  /** Lets password managers and (on a code field) OS code autofill work. */
+  autoComplete?: TextInputProps['autoComplete'];
 };
 
 export function AuthField({
@@ -27,6 +29,7 @@ export function AuthField({
   autoCapitalize = 'none',
   keyboardType = 'default',
   multiline = false,
+  autoComplete,
 }: AuthFieldProps) {
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
@@ -49,6 +52,7 @@ export function AuthField({
           secureTextEntry={secureTextEntry}
           autoCapitalize={autoCapitalize}
           autoCorrect={false}
+          autoComplete={autoComplete}
           keyboardType={keyboardType}
           multiline={multiline}
           style={[styles.input, { color: theme.text }, multiline && styles.multilineInput]}

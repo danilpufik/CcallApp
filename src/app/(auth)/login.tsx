@@ -1,13 +1,13 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button } from '@/components/ui';
+import { Layout, MaxContentWidth, Spacing } from '@/constants/theme';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { supabase } from '@/lib/supabase';
 
@@ -47,42 +47,40 @@ export default function LoginScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">{t('auth.loginTitle')}</ThemedText>
+        <View style={styles.centerWrap}>
+          <AuthField
+            label={t('settings.emailLabel')}
+            value={email}
+            onChangeText={setEmail}
+            placeholder={t('settings.emailPlaceholder')}
+            keyboardType="email-address"
+            autoComplete="email"
+            error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
+          />
 
-        <AuthField
-          label={t('settings.emailLabel')}
-          value={email}
-          onChangeText={setEmail}
-          placeholder={t('settings.emailPlaceholder')}
-          keyboardType="email-address"
-          error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
-        />
+          <AuthField
+            label={t('settings.passwordLabel')}
+            value={password}
+            onChangeText={setPassword}
+            placeholder={t('settings.passwordPlaceholder')}
+            secureTextEntry
+            autoComplete="current-password"
+          />
 
-        <AuthField
-          label={t('settings.passwordLabel')}
-          value={password}
-          onChangeText={setPassword}
-          placeholder={t('settings.passwordPlaceholder')}
-          secureTextEntry
-        />
+          {error ? (
+            <ThemedText type="caption" themeColor="danger">
+              {error}
+            </ThemedText>
+          ) : null}
 
-        {error ? (
-          <ThemedText type="small" style={styles.error}>
-            {error}
-          </ThemedText>
-        ) : null}
+          <Button variant="primary" fullWidth loading={submitting} disabled={!isValid} onPress={handleSubmit}>
+            {t('auth.signIn')}
+          </Button>
 
-        <Pressable onPress={handleSubmit} disabled={!isValid || submitting} style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView type={isValid ? 'backgroundSelected' : 'backgroundElement'} style={[styles.button, (!isValid || submitting) && styles.disabled]}>
-            <ThemedText type="smallBold">{submitting ? '...' : t('auth.signIn')}</ThemedText>
-          </ThemedView>
-        </Pressable>
-
-        <Pressable onPress={() => router.push('/(auth)/forgot-password')} style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedText type="linkPrimary" style={styles.forgotPassword}>
+          <Button variant="ghost" onPress={() => router.push('/(auth)/forgot-password')}>
             {t('auth.forgotPassword')}
-          </ThemedText>
-        </Pressable>
+          </Button>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -93,24 +91,15 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
-  },
-  error: {
-    color: '#E5484D',
-  },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
+    flexGrow: 1,
+    justifyContent: 'center',
     alignItems: 'center',
+    padding: Layout.screenPadding,
   },
-  disabled: {
-    opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.7,
-  },
-  forgotPassword: {
-    textAlign: 'center',
+  centerWrap: {
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+    gap: Spacing.three,
   },
 });

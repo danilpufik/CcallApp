@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Button } from '@/components/ui';
+import { Layout, MaxContentWidth, Spacing } from '@/constants/theme';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { supabase } from '@/lib/supabase';
 
@@ -81,63 +81,59 @@ export default function ForgotPasswordScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="subtitle">{t('auth.forgotPasswordTitle')}</ThemedText>
+        <View style={styles.centerWrap}>
+          {phase === 'email' ? (
+            <>
+              <ThemedText type="default" themeColor="textSecondary">
+                {t('auth.forgotPasswordIntro')}
+              </ThemedText>
+              <AuthField
+                label={t('settings.emailLabel')}
+                value={email}
+                onChangeText={setEmail}
+                placeholder={t('settings.emailPlaceholder')}
+                keyboardType="email-address"
+                autoComplete="email"
+                error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
+              />
+            </>
+          ) : (
+            <>
+              <ThemedText type="small">{t('auth.codeSentWithNewPassword', { email })}</ThemedText>
+              <AuthField
+                label={t('settings.codeLabel')}
+                value={code}
+                onChangeText={setCode}
+                placeholder={t('settings.codePlaceholder')}
+                keyboardType="number-pad"
+                autoComplete="one-time-code"
+              />
+              <AuthField
+                label={t('auth.newPasswordLabel')}
+                value={newPassword}
+                onChangeText={setNewPassword}
+                placeholder={t('settings.passwordPlaceholder')}
+                secureTextEntry
+                autoComplete="new-password"
+                error={
+                  newPassword.length > 0 && !isPasswordValid
+                    ? t('settings.minPasswordLength', { min: MIN_PASSWORD_LENGTH })
+                    : undefined
+                }
+              />
+            </>
+          )}
 
-        {phase === 'email' ? (
-          <>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('auth.forgotPasswordIntro')}
+          {error ? (
+            <ThemedText type="caption" themeColor="danger">
+              {error}
             </ThemedText>
-            <AuthField
-              label={t('settings.emailLabel')}
-              value={email}
-              onChangeText={setEmail}
-              placeholder={t('settings.emailPlaceholder')}
-              keyboardType="email-address"
-              error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
-            />
-          </>
-        ) : (
-          <>
-            <ThemedText type="small">{t('auth.codeSentWithNewPassword', { email })}</ThemedText>
-            <AuthField
-              label={t('settings.codeLabel')}
-              value={code}
-              onChangeText={setCode}
-              placeholder={t('settings.codePlaceholder')}
-              keyboardType="number-pad"
-            />
-            <AuthField
-              label={t('auth.newPasswordLabel')}
-              value={newPassword}
-              onChangeText={setNewPassword}
-              placeholder={t('settings.passwordPlaceholder')}
-              secureTextEntry
-              error={
-                newPassword.length > 0 && !isPasswordValid
-                  ? t('settings.minPasswordLength', { min: MIN_PASSWORD_LENGTH })
-                  : undefined
-              }
-            />
-          </>
-        )}
+          ) : null}
 
-        {error ? (
-          <ThemedText type="small" style={styles.error}>
-            {error}
-          </ThemedText>
-        ) : null}
-
-        <Pressable
-          onPress={phase === 'email' ? handleSendCode : handleSetPassword}
-          disabled={primaryDisabled}
-          style={({ pressed }) => pressed && styles.pressed}>
-          <ThemedView type="backgroundSelected" style={[styles.button, primaryDisabled && styles.disabled]}>
-            <ThemedText type="smallBold">
-              {submitting ? '...' : phase === 'email' ? t('settings.sendCode') : t('auth.setPassword')}
-            </ThemedText>
-          </ThemedView>
-        </Pressable>
+          <Button variant="primary" fullWidth loading={submitting} disabled={primaryDisabled} onPress={phase === 'email' ? handleSendCode : handleSetPassword}>
+            {phase === 'email' ? t('settings.sendCode') : t('auth.setPassword')}
+          </Button>
+        </View>
       </ScrollView>
     </SafeAreaView>
   );
@@ -148,21 +144,15 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   content: {
-    padding: Spacing.four,
-    gap: Spacing.four,
-  },
-  error: {
-    color: '#E5484D',
-  },
-  button: {
-    borderRadius: Spacing.three,
-    paddingVertical: Spacing.three,
+    flexGrow: 1,
+    justifyContent: 'center',
     alignItems: 'center',
+    padding: Layout.screenPadding,
   },
-  disabled: {
-    opacity: 0.5,
-  },
-  pressed: {
-    opacity: 0.7,
+  centerWrap: {
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+    gap: Spacing.three,
   },
 });
