@@ -3,13 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, ListRow, SectionHeader } from '@/components/ui';
+import { Button, Card, ListRow, SectionHeader, useConfirmDialog } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { summarizeWorkouts } from '@/features/workouts/workout-summary';
 import { useIsWorkoutLogSyncing } from '@/features/workouts/workout-mutations';
 import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
-import { useConfirmAction } from '@/hooks/use-confirm-action';
 
 type ActivityCardProps = {
   date: string;
@@ -90,18 +89,28 @@ function WorkoutListRow({
   onDelete: () => void;
 }) {
   const { t } = useTranslation();
-  const { armed, press: pressRemove } = useConfirmAction(onDelete);
+  const { confirm } = useConfirmDialog();
+  const activityLabel = t(`workouts.activity.${activityKey}`, { defaultValue: activityKey });
+
+  function pressRemove() {
+    confirm({
+      title: t('confirm.deleteTitle', { name: activityLabel }),
+      message: t('confirm.deleteMessage'),
+      confirmLabel: t('common.delete'),
+      onConfirm: onDelete,
+    });
+  }
 
   return (
     <ListRow
-      title={t(`workouts.activity.${activityKey}`, { defaultValue: activityKey })}
+      title={activityLabel}
       subtitle={`${durationMin} ${t('common.min')} · ${caloriesBurned} ${t('common.kcal')}`}
       divider={divider}
       style={styles.row}
       right={
-        <Pressable onPress={pressRemove} hitSlop={12} accessibilityRole="button" accessibilityLabel={armed ? t('settings.confirm') : t('common.delete')}>
-          <ThemedText type="small" themeColor={armed ? 'danger' : 'textSecondary'}>
-            {armed ? t('settings.confirm') : t('common.delete')}
+        <Pressable onPress={pressRemove} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.delete')}>
+          <ThemedText type="small" themeColor="textSecondary">
+            {t('common.delete')}
           </ThemedText>
         </Pressable>
       }

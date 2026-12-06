@@ -3,12 +3,14 @@ import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProgressTrack } from '@/components/today/progress-bar';
 import { computeProgressRatio, resolveFillColorKey } from '@/components/today/progress-ratio';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, Stepper } from '@/components/ui';
+import { Button, Card, CenteredColumn, Stepper, useConfirmDialog } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import type { MealType } from '@/features/food-log/use-today-food-logs';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
@@ -22,7 +24,7 @@ import { portionForLog, perServing, recipeTotals } from '@/features/recipes/reci
 import type { Recipe } from '@/features/recipes/recipe-types';
 import { useRecipes } from '@/features/recipes/use-recipes';
 import { useProfile } from '@/features/profile/use-profile';
-import { useConfirmAction } from '@/hooks/use-confirm-action';
+import { useAfterFirstPaint } from '@/hooks/use-after-first-paint';
 import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
@@ -57,7 +59,16 @@ function PlanEntryRow({
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const [expanded, setExpanded] = useState(false);
-  const { armed, press: pressRemove } = useConfirmAction(onRemove);
+  const { confirm } = useConfirmDialog();
+
+  function pressRemove() {
+    confirm({
+      title: t('confirm.deleteTitle', { name: recipe?.name ?? t('mealPlan.recipeUnavailable') }),
+      message: t('confirm.deleteMessage'),
+      confirmLabel: t('common.delete'),
+      onConfirm: onRemove,
+    });
+  }
 
   if (!recipe) {
     return (
@@ -65,13 +76,9 @@ function PlanEntryRow({
         <ThemedText type="small" themeColor="textSecondary">
           {t('mealPlan.recipeUnavailable')}
         </ThemedText>
-        <Pressable
-          onPress={pressRemove}
-          hitSlop={8}
-          accessibilityRole="button"
-          accessibilityLabel={armed ? t('settings.confirm') : t('common.delete')}>
-          <ThemedText type="small" themeColor={armed ? 'danger' : 'textSecondary'}>
-            {armed ? t('settings.confirm') : t('common.delete')}
+        <Pressable onPress={pressRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('common.delete')}>
+          <ThemedText type="small" themeColor="textSecondary">
+            {t('common.delete')}
           </ThemedText>
         </Pressable>
       </View>
@@ -81,7 +88,7 @@ function PlanEntryRow({
   const calories = Math.round(perServing(recipeTotals(recipe.ingredients), recipe.servings).calories * entry.servings);
 
   return (
-    <View style={styles.entryWrapper}>
+    <Animated.View style={styles.entryWrapper} layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
       <Pressable onPress={() => setExpanded((prev) => !prev)} style={({ pressed }) => pressed && styles.pressed}>
         <View style={[styles.entryRow, { backgroundColor: theme.background }]}>
           <View style={styles.entryInfo}>
@@ -96,7 +103,10 @@ function PlanEntryRow({
         </View>
       </Pressable>
       {expanded ? (
-        <View style={styles.entryActions}>
+        <Animated.View
+          style={styles.entryActions}
+          entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+          exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
           <Stepper
             display={formatCompactDecimal(entry.servings, i18n.language)}
             onDecrement={() => onChangeServings(stepValue(entry.servings, -PLAN_SERVINGS_LIMITS.STEP, PLAN_SERVINGS_LIMITS.MIN, PLAN_SERVINGS_LIMITS.MAX))}
@@ -107,18 +117,14 @@ function PlanEntryRow({
           <Button variant="soft" size="sm" onPress={onAddToLog}>
             {t('recipes.addToLogButton')}
           </Button>
-          <Pressable
-            onPress={pressRemove}
-            hitSlop={8}
-            accessibilityRole="button"
-            accessibilityLabel={armed ? t('settings.confirm') : t('common.delete')}>
-            <ThemedText type="small" themeColor={armed ? 'danger' : 'textSecondary'}>
-              {armed ? t('settings.confirm') : t('common.delete')}
+          <Pressable onPress={pressRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('common.delete')}>
+            <ThemedText type="small" themeColor="textSecondary">
+              {t('common.delete')}
             </ThemedText>
           </Pressable>
-        </View>
+        </Animated.View>
       ) : null}
-    </View>
+    </Animated.View>
   );
 }
 
@@ -126,6 +132,7 @@ export default function MealPlanScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
+  const ready = useAfterFirstPaint();
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
   const [weekStart, setWeekStart] = useState(() => getWeekStart(getLocalDateString()));
   const [expandedDates, setExpandedDates] = useState<Set<string>>(new Set());
@@ -174,6 +181,7 @@ export default function MealPlanScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('mealPlan.title') }} />
+      <CenteredColumn>
       <View style={styles.header}>
         <Pressable
           onPress={() => setWeekStart((prev) => shiftWeek(prev, -1))}
@@ -234,19 +242,28 @@ export default function MealPlanScreen() {
 
             if (collapsed) {
               return (
-                <Pressable key={date} onPress={() => expandDay(date)} style={({ pressed }) => pressed && styles.pressed}>
-                  <Card style={styles.collapsedDayCard}>
-                    <ThemedText type="smallBold">{dayCardHeader(date, t)}</ThemedText>
-                    <ThemedText type="caption" themeColor="textSecondary">
-                      {t('mealPlan.emptyDay')} · {t('mealPlan.addEntryButton')}
-                    </ThemedText>
-                  </Card>
-                </Pressable>
+                <Animated.View
+                  key={date}
+                  entering={ready ? FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System) : undefined}
+                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                  <Pressable onPress={() => expandDay(date)} style={({ pressed }) => pressed && styles.pressed}>
+                    <Card style={styles.collapsedDayCard}>
+                      <ThemedText type="smallBold">{dayCardHeader(date, t)}</ThemedText>
+                      <ThemedText type="caption" themeColor="textSecondary">
+                        {t('mealPlan.emptyDay')} · {t('mealPlan.addEntryButton')}
+                      </ThemedText>
+                    </Card>
+                  </Pressable>
+                </Animated.View>
               );
             }
 
             return (
-              <Card key={date} selected={isToday} style={styles.dayCard}>
+              <Animated.View
+                key={date}
+                entering={ready ? FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System) : undefined}
+                exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                <Card selected={isToday} style={styles.dayCard}>
                 <View style={styles.dayCardHeaderRow}>
                   <View style={styles.dayCardTitleRow}>
                     <ThemedText type="headline">{dayCardHeader(date, t)}</ThemedText>
@@ -288,24 +305,31 @@ export default function MealPlanScreen() {
                       {mealEntries.map((entry) => {
                         const recipe = recipesById.get(entry.recipe_id);
                         return (
-                          <PlanEntryRow
+                          <Animated.View
                             key={entry.id}
-                            entry={entry}
-                            recipe={recipe}
-                            onChangeServings={(servings) => planQuery.updateEntry.mutate({ id: entry.id, servings, meal_type: entry.meal_type })}
-                            onAddToLog={() => recipe && handleAddToLog(entry, recipe)}
-                            onRemove={() => planQuery.deleteEntry.mutate(entry.id)}
-                          />
+                            entering={ready ? FadeInDown.duration(Duration.base).reduceMotion(ReduceMotion.System) : undefined}
+                            exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                            layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
+                            <PlanEntryRow
+                              entry={entry}
+                              recipe={recipe}
+                              onChangeServings={(servings) => planQuery.updateEntry.mutate({ id: entry.id, servings, meal_type: entry.meal_type })}
+                              onAddToLog={() => recipe && handleAddToLog(entry, recipe)}
+                              onRemove={() => planQuery.deleteEntry.mutate(entry.id)}
+                            />
+                          </Animated.View>
                         );
                       })}
                     </View>
                   );
                 })}
-              </Card>
+                </Card>
+              </Animated.View>
             );
           })}
         </ScrollView>
       )}
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

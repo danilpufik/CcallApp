@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { TimeStepper } from '@/components/reminders/time-stepper';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, Chip, SectionHeader, Toggle } from '@/components/ui';
+import { Button, Card, CenteredColumn, Chip, SectionHeader, Toggle } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { ensureNotificationPermission } from '@/features/reminders/reminder-permissions';
 import { useReminderSettings, setReminderSettings } from '@/features/reminders/reminder-store';
@@ -69,13 +69,15 @@ export default function RemindersScreen() {
     return (
       <SafeAreaView style={styles.safeArea}>
         <Stack.Screen options={{ title: t('reminders.title') }} />
-        <View style={styles.content}>
-          <Card>
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('reminders.webUnavailable')}
-            </ThemedText>
-          </Card>
-        </View>
+        <CenteredColumn>
+          <View style={styles.content}>
+            <Card>
+              <ThemedText type="small" themeColor="textSecondary">
+                {t('reminders.webUnavailable')}
+              </ThemedText>
+            </Card>
+          </View>
+        </CenteredColumn>
       </SafeAreaView>
     );
   }
@@ -83,6 +85,7 @@ export default function RemindersScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('reminders.title') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         {permissionDenied ? (
           <Card style={styles.cardGap}>
@@ -264,6 +267,7 @@ export default function RemindersScreen() {
           </Card>
         </View>
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

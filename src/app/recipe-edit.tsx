@@ -2,12 +2,14 @@ import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, DashedNote, ListRow, SectionHeader, Stepper } from '@/components/ui';
+import { Button, Card, CenteredColumn, DashedNote, ListRow, SectionHeader, Stepper, useConfirmDialog } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { Layout, Spacing } from '@/constants/theme';
 import { buildRecipePayload, isValidNotes, isValidRecipeForm, isValidRecipeName } from '@/features/recipes/recipe-form';
 import { ingredientNutrition, perServing, portionForLog, recipeTotals } from '@/features/recipes/recipe-nutrition';
@@ -21,7 +23,7 @@ import {
 import type { RecipeIngredient } from '@/features/recipes/recipe-types';
 import { useRecipes } from '@/features/recipes/use-recipes';
 import { isValidGrams, isValidPieces } from '@/features/recipes/ingredient-form';
-import { useConfirmAction } from '@/hooks/use-confirm-action';
+import { useAfterFirstPaint } from '@/hooks/use-after-first-paint';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { useIsOnline } from '@/lib/network';
@@ -41,7 +43,7 @@ function IngredientRow({ ingredient, onRemove, divider }: { ingredient: RecipeIn
   const { t } = useTranslation();
   const [editing, setEditing] = useState(false);
   const [quantityText, setQuantityText] = useState(String(ingredient.unit === 'g' ? ingredient.grams : ingredient.pieces));
-  const { armed, press: pressRemove } = useConfirmAction(onRemove);
+  const { confirm } = useConfirmDialog();
 
   const quantityLabel =
     ingredient.unit === 'g' ? `${ingredient.grams} ${t('common.grams')}` : `${ingredient.pieces} ${t('recipes.unitPieces').toLowerCase()}`;
@@ -56,6 +58,15 @@ function IngredientRow({ ingredient, onRemove, divider }: { ingredient: RecipeIn
     }
   }
 
+  function pressRemove() {
+    confirm({
+      title: t('confirm.deleteTitle', { name: ingredient.name }),
+      message: t('confirm.deleteMessage'),
+      confirmLabel: t('common.delete'),
+      onConfirm: onRemove,
+    });
+  }
+
   return (
     <View>
       <ListRow
@@ -65,13 +76,9 @@ function IngredientRow({ ingredient, onRemove, divider }: { ingredient: RecipeIn
         divider={divider}
         style={styles.ingredientRow}
         right={
-          <Pressable
-            onPress={pressRemove}
-            hitSlop={8}
-            accessibilityRole="button"
-            accessibilityLabel={armed ? t('settings.confirm') : t('recipes.removeIngredientAction')}>
-            <ThemedText type="small" themeColor={armed ? 'danger' : 'textSecondary'}>
-              {armed ? t('settings.confirm') : t('common.delete')}
+          <Pressable onPress={pressRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('recipes.removeIngredientAction')}>
+            <ThemedText type="small" themeColor="textSecondary">
+              {t('common.delete')}
             </ThemedText>
           </Pressable>
         }
@@ -94,8 +101,10 @@ export default function RecipeEditScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const isOnline = useIsOnline();
+  const ready = useAfterFirstPaint();
   const draft = useRecipeDraft();
   const { addRecipe, updateRecipe, deleteRecipe } = useRecipes();
+  const { confirm } = useConfirmDialog();
   const [portions, setPortions] = useState(1);
   const [deleting, setDeleting] = useState(false);
 
@@ -166,7 +175,14 @@ export default function RecipeEditScreen() {
     }
   }
 
-  const { armed: deleteArmed, press: handleDeletePress } = useConfirmAction(performDelete);
+  function handleDeletePress() {
+    confirm({
+      title: t('confirm.deleteTitle', { name }),
+      message: t('confirm.deleteMessage'),
+      confirmLabel: t('common.delete'),
+      onConfirm: performDelete,
+    });
+  }
 
   function goToAddIngredient() {
     router.push({ pathname: '/food-search', params: { pick: 'ingredient' } });
@@ -201,12 +217,12 @@ export default function RecipeEditScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('recipes.editTitle') : t('recipes.createTitle') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         <AuthField
           label={t('recipes.nameLabel')}
           value={name}
           onChangeText={(value) => updateDraft({ name: value })}
-          placeholder={t('recipes.namePlaceholder')}
           autoCapitalize="sentences"
           error={name.length > 0 && !isNameValid ? t('recipes.nameError') : undefined}
         />
@@ -228,7 +244,6 @@ export default function RecipeEditScreen() {
           label={t('recipes.notesLabel')}
           value={notes}
           onChangeText={(value) => updateDraft({ notes: value })}
-          placeholder={t('recipes.notesPlaceholder')}
           autoCapitalize="sentences"
           multiline
           error={!isNotesValid ? t('recipes.notesError') : undefined}
@@ -239,12 +254,17 @@ export default function RecipeEditScreen() {
           {ingredients.length > 0 ? (
             <Card padded={false}>
               {ingredients.map((ingredient, index) => (
-                <IngredientRow
+                <Animated.View
                   key={ingredient.id}
-                  ingredient={ingredient}
-                  onRemove={() => removeIngredient(ingredient.id)}
-                  divider={index < ingredients.length - 1}
-                />
+                  entering={ready ? FadeInDown.duration(Duration.base).reduceMotion(ReduceMotion.System) : undefined}
+                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                  layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
+                  <IngredientRow
+                    ingredient={ingredient}
+                    onRemove={() => removeIngredient(ingredient.id)}
+                    divider={index < ingredients.length - 1}
+                  />
+                </Animated.View>
               ))}
             </Card>
           ) : (
@@ -321,11 +341,12 @@ export default function RecipeEditScreen() {
             </Button>
 
             <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
-              {deleting ? '...' : deleteArmed ? t('settings.confirm') : t('recipes.deleteRecipeButton')}
+              {deleting ? '...' : t('recipes.deleteRecipeButton')}
             </Button>
           </>
         ) : null}
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

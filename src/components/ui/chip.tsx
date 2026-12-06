@@ -1,8 +1,11 @@
-import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Layout, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { haptic } from '@/lib/haptics';
+
+import { PressableScale } from './pressable-scale';
 
 const CHIP_HEIGHT = 36;
 // Pads the real touch target up to Layout.minTouch without growing the
@@ -25,8 +28,11 @@ export function Chip({ label, selected = false, onPress, tone = 'solid', style }
   const selectedText = tone === 'soft' ? theme.onPrimarySoft : theme.onPrimary;
 
   return (
-    <Pressable
-      onPress={onPress}
+    <PressableScale
+      onPress={() => {
+        haptic.selection();
+        onPress?.();
+      }}
       hitSlop={CHIP_HIT_SLOP}
       accessibilityRole="button"
       accessibilityState={{ selected }}
@@ -40,10 +46,10 @@ export function Chip({ label, selected = false, onPress, tone = 'solid', style }
         pressed && styles.pressed,
         style,
       ]}>
-      <ThemedText type="small" style={{ color: selected ? selectedText : theme.text }}>
+      <ThemedText type="small" style={[styles.text, { color: selected ? selectedText : theme.text }]}>
         {label}
       </ThemedText>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -57,5 +63,8 @@ const styles = StyleSheet.create({
   },
   pressed: {
     opacity: 0.7,
+  },
+  text: {
+    textAlign: 'center',
   },
 });

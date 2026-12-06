@@ -2,11 +2,13 @@ import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LanguagePicker } from '@/components/form/language-picker';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { Layout, MaxContentWidth, Spacing } from '@/constants/theme';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { changeAppLanguage } from '@/i18n';
@@ -55,9 +57,13 @@ export default function AuthWelcome() {
           </ThemedText>
 
           {error ? (
-            <ThemedText type="caption" themeColor="danger" style={styles.centerText}>
-              {error}
-            </ThemedText>
+            <Animated.View
+              entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+              exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+              <ThemedText type="caption" themeColor="danger" style={styles.centerText}>
+                {error}
+              </ThemedText>
+            </Animated.View>
           ) : null}
 
           <View style={styles.buttons}>
@@ -78,9 +84,12 @@ export default function AuthWelcome() {
               {currentLanguage?.nativeLabel ?? ''}
             </Button>
             {languagePickerOpen ? (
-              <View style={styles.languagePickerWrapper}>
+              <Animated.View
+                style={styles.languagePickerWrapper}
+                entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
                 <LanguagePicker value={i18n.language as LanguageCode} onChange={handleLanguageChange} />
-              </View>
+              </Animated.View>
             ) : null}
           </View>
         </View>

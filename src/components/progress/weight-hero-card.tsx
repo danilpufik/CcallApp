@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Card } from '@/components/ui';
+import { AnimatedNumber, Card } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDecimal } from '@/lib/format-number';
@@ -30,9 +30,13 @@ export function WeightHeroCard({ displayWeight, unit, language, goalState, goalD
         {t('progress.currentWeight')}
       </ThemedText>
       <View style={styles.baselineRow}>
-        <ThemedText type="display" numeric>
-          {displayWeight !== null ? formatDecimal(displayWeight, language) : '—'}
-        </ThemedText>
+        {displayWeight !== null ? (
+          <AnimatedNumber type="display" value={displayWeight} format={(n) => formatDecimal(n, language)} />
+        ) : (
+          <ThemedText type="display" numeric>
+            —
+          </ThemedText>
+        )}
         <ThemedText type="default" themeColor="textSecondary">
           {unit}
         </ThemedText>

@@ -25,6 +25,7 @@ import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { calculateBmi, getBmiCategory } from '@/lib/bmi';
 import { formatChartLabel } from '@/lib/chart-label';
 import { getLocalDateString } from '@/lib/date';
+import { haptic } from '@/lib/haptics';
 import { formatSignedDecimal } from '@/lib/format-number';
 import { parseWeightKg } from '@/lib/parsers';
 import { kgToLb, lbToKg } from '@/lib/units';
@@ -120,6 +121,7 @@ export default function ProgressScreen() {
       return;
     }
     const weightKg = isImperial ? lbToKg(parsedWeight) : parsedWeight;
+    haptic.success();
     addOrUpdateWeightLog.mutate(weightKg);
   }
 
@@ -246,7 +248,6 @@ export default function ProgressScreen() {
                   <WeightEntryCard
                     value={weightText}
                     onChangeText={setWeightText}
-                    placeholder={isImperial ? '154.0' : '70.0'}
                     suffix={unit}
                     isValid={isValid}
                     isPending={addOrUpdateWeightLog.isPending}
@@ -260,6 +261,7 @@ export default function ProgressScreen() {
                         title={t('bmi.title')}
                         subtitle={t('bmi.note')}
                         value={showBmiCategory ? `${bmi.toFixed(1)} · ${t(`bmi.${getBmiCategory(bmi)}`)}` : bmi.toFixed(1)}
+                        style={styles.listRow}
                       />
                     </Card>
                   ) : null}
@@ -285,9 +287,9 @@ export default function ProgressScreen() {
                       <CaloriesBarChart points={caloriesBuckets} target={calorieTarget} language={i18n.language} accessibilityLabel={caloriesChartLabel} />
                     </Card>
                     <Card padded={false}>
-                      <ListRow title={t('progress.averageCaloriesLabel')} value={`${Math.round(averageCaloriesValue)} ${t('common.kcal')}`} divider />
-                      <ListRow title={t('progress.daysWithRecords')} value={t('progress.outOf', { days: dailyTotals.length, total: periodDays })} divider />
-                      <ListRow title={t('progress.daysOnTargetLabel')} value={String(daysOnTarget)} />
+                      <ListRow title={t('progress.averageCaloriesLabel')} value={`${Math.round(averageCaloriesValue)} ${t('common.kcal')}`} divider style={styles.listRow} />
+                      <ListRow title={t('progress.daysWithRecords')} value={t('progress.outOf', { days: dailyTotals.length, total: periodDays })} divider style={styles.listRow} />
+                      <ListRow title={t('progress.daysOnTargetLabel')} value={String(daysOnTarget)} style={styles.listRow} />
                     </Card>
                   </>
                 ) : (
@@ -343,6 +345,12 @@ export default function ProgressScreen() {
 }
 
 const styles = StyleSheet.create({
+  // ListRow has no horizontal padding of its own (it also lives inside padded
+  // cards) — rows in a `padded={false}` Card must add it, or text sits flush
+  // against the card border.
+  listRow: {
+    paddingHorizontal: Layout.cardPadding,
+  },
   container: {
     flex: 1,
     alignItems: 'center',

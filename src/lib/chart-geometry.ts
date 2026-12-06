@@ -112,6 +112,20 @@ export function computeBarChart(values: number[], target: number, box: ChartBox)
   return { bars, targetY, maxValue };
 }
 
+/** Total length of the polyline through `points` — the sum of each
+ * consecutive segment's length. Used to size an SVG `strokeDasharray` so a
+ * line can "draw" itself from `strokeDashoffset: length` down to `0`.
+ * Fewer than 2 points has no segments to sum, so it's 0. */
+export function polylineLength(points: LineChartPoint[]): number {
+  let length = 0;
+  for (let i = 1; i < points.length; i++) {
+    const dx = points[i].x - points[i - 1].x;
+    const dy = points[i].y - points[i - 1].y;
+    length += Math.sqrt(dx * dx + dy * dy);
+  }
+  return length;
+}
+
 /** Short localized weekday ("Mon") for a daily bucket key ('YYYY-MM-DD'),
  * capitalized. Returns null for a non-daily key (e.g. 'YYYY-MM') or
  * anything Intl can't format, rather than throwing — the caller falls back

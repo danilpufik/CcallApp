@@ -1,14 +1,21 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { Circle, Line, Polyline, Svg } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
 import { DashedNote } from '@/components/ui';
+import { Duration, resolveDuration } from '@/constants/motion';
 import { Spacing } from '@/constants/theme';
-import { computeLineChart } from '@/lib/chart-geometry';
+import { computeLineChart, polylineLength } from '@/lib/chart-geometry';
 import { formatChartLabel } from '@/lib/chart-label';
 import { formatDecimal } from '@/lib/format-number';
 import { useTheme } from '@/hooks/use-theme';
+
+const AnimatedPolyline = Animated.createAnimatedComponent(Polyline);
+const AnimatedCircle = Animated.createAnimatedComponent(Circle);
+const AnimatedLine = Animated.createAnimatedComponent(Line);
 
 type WeightChartEntry = {
   date: string;
@@ -39,6 +46,38 @@ const LAST_POINT_HALO_RADIUS = 9;
 export function WeightChart({ entries, goal = null, unit, language, accessibilityLabel, changeLabel = null }: WeightChartProps) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const reduceMotion = useReducedMotion();
+  const drawProgress = useSharedValue(0);
+  const revealOpacity = useSharedValue(0);
+
+  const hasChart = entries.length >= 2;
+  const values = hasChart ? entries.map((entry) => entry.value) : [];
+  const { points, goalY, gridYs } = hasChart
+    ? computeLineChart(values, goal, { width: VIEW_WIDTH, height: VIEW_HEIGHT, padX: PAD_X, padY: PAD_Y })
+    : { points: [], goalY: null, gridYs: [] };
+  const polylinePoints = points.map((point) => `${point.x},${point.y}`).join(' ');
+  const length = polylineLength(points);
+
+  useEffect(() => {
+    const drawMs = resolveDuration(Duration.chart, reduceMotion);
+    const revealMs = resolveDuration(Duration.fast, reduceMotion);
+    if (drawMs <= 0) {
+      drawProgress.set(1);
+      revealOpacity.set(1);
+      return;
+    }
+    drawProgress.set(0);
+    revealOpacity.set(0);
+    drawProgress.set(withTiming(1, { duration: drawMs, easing: Easing.out(Easing.cubic) }));
+    revealOpacity.set(withDelay(drawMs, withTiming(1, { duration: revealMs, easing: Easing.out(Easing.cubic) })));
+  }, [polylinePoints, length, reduceMotion, drawProgress, revealOpacity]);
+
+  const lineAnimatedProps = useAnimatedProps(() => ({
+    strokeDashoffset: length * (1 - drawProgress.get()),
+  }));
+  const revealAnimatedProps = useAnimatedProps(() => ({
+    opacity: revealOpacity.get(),
+  }));
 
   if (entries.length === 0) {
     return <DashedNote label={t('progress.noWeightEntries')} />;
@@ -48,15 +87,7 @@ export function WeightChart({ entries, goal = null, unit, language, accessibilit
     return <DashedNote label={t('progress.needMoreEntries')} />;
   }
 
-  const values = entries.map((entry) => entry.value);
   const maxValue = Math.max(...values);
-  const { points, goalY, gridYs } = computeLineChart(values, goal, {
-    width: VIEW_WIDTH,
-    height: VIEW_HEIGHT,
-    padX: PAD_X,
-    padY: PAD_Y,
-  });
-  const polylinePoints = points.map((point) => `${point.x},${point.y}`).join(' ');
   const lastPoint = points[points.length - 1];
 
   return (
@@ -77,7 +108,7 @@ export function WeightChart({ entries, goal = null, unit, language, accessibilit
             <Line key={y} x1={PAD_X} y1={y} x2={VIEW_WIDTH - PAD_X} y2={y} stroke={theme.border} strokeWidth={1} />
           ))}
           {goalY !== null ? (
-            <Line
+            <AnimatedLine
               x1={PAD_X}
               y1={goalY}
               x2={VIEW_WIDTH - PAD_X}
@@ -85,18 +116,21 @@ export function WeightChart({ entries, goal = null, unit, language, accessibilit
               stroke={theme.chartTarget}
               strokeWidth={1.5}
               strokeDasharray="4 4"
+              animatedProps={revealAnimatedProps}
             />
           ) : null}
-          <Polyline
+          <AnimatedPolyline
             points={polylinePoints}
             fill="none"
             stroke={theme.primary}
             strokeWidth={2.5}
             strokeLinecap="round"
             strokeLinejoin="round"
+            strokeDasharray={`${length} ${length}`}
+            animatedProps={lineAnimatedProps}
           />
-          <Circle cx={lastPoint.x} cy={lastPoint.y} r={LAST_POINT_HALO_RADIUS} fill={theme.primary} fillOpacity={0.18} />
-          <Circle cx={lastPoint.x} cy={lastPoint.y} r={LAST_POINT_RADIUS} fill={theme.primary} />
+          <AnimatedCircle cx={lastPoint.x} cy={lastPoint.y} r={LAST_POINT_HALO_RADIUS} fill={theme.primary} fillOpacity={0.18} animatedProps={revealAnimatedProps} />
+          <AnimatedCircle cx={lastPoint.x} cy={lastPoint.y} r={LAST_POINT_RADIUS} fill={theme.primary} animatedProps={revealAnimatedProps} />
         </Svg>
       </View>
       <View style={styles.labelRow}>

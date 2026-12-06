@@ -8,7 +8,7 @@ import { NumberField } from '@/components/form/number-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { ThemedText } from '@/components/themed-text';
-import { Card } from '@/components/ui';
+import { Card, CenteredColumn } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';
 import type { Sex } from '@/lib/calorieMath';
@@ -125,6 +125,7 @@ export default function OnboardingStep1() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         <ThemedText type="title">{t('onboarding.step1.title')}</ThemedText>
         <ThemedText type="default" themeColor="textSecondary">
@@ -138,7 +139,6 @@ export default function OnboardingStep1() {
             label={t('onboarding.step1.ageLabel')}
             value={ageText}
             onChangeText={handleAgeChange}
-            placeholder="25"
             suffix={t('onboarding.step1.ageSuffix')}
             keyboardType="number-pad"
             error={
@@ -160,7 +160,6 @@ export default function OnboardingStep1() {
               label={t('onboarding.step1.heightLabel')}
               value={heightCmText}
               onChangeText={handleHeightCmChange}
-              placeholder="170"
               suffix={t('onboarding.step1.heightSuffix')}
               error={heightCmText.length > 0 && !isHeightValid ? t('onboarding.step1.heightError') : undefined}
             />
@@ -170,7 +169,6 @@ export default function OnboardingStep1() {
                 label={t('onboarding.step1.heightFeetLabel')}
                 value={heightFeetText}
                 onChangeText={handleFeetChange}
-                placeholder="5"
                 suffix="ft"
                 keyboardType="number-pad"
                 style={styles.rowField}
@@ -179,7 +177,6 @@ export default function OnboardingStep1() {
                 label={t('onboarding.step1.heightInchesLabel')}
                 value={heightInchesText}
                 onChangeText={handleInchesChange}
-                placeholder="7"
                 suffix="in"
                 keyboardType="number-pad"
                 style={styles.rowField}
@@ -196,7 +193,6 @@ export default function OnboardingStep1() {
             label={t('onboarding.step1.currentWeightLabel')}
             value={weightText}
             onChangeText={handleWeightChange}
-            placeholder={unitsPreference === 'metric' ? '70' : '154'}
             suffix={unitsPreference === 'metric' ? t('common.kg') : 'lb'}
             error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
           />
@@ -206,6 +202,7 @@ export default function OnboardingStep1() {
       <View style={styles.footer}>
         <OnboardingFooter step={1} totalSteps={4} onNext={handleNext} nextDisabled={!isValid} />
       </View>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

@@ -91,7 +91,6 @@ export default function ForgotPasswordScreen() {
                 label={t('settings.emailLabel')}
                 value={email}
                 onChangeText={setEmail}
-                placeholder={t('settings.emailPlaceholder')}
                 keyboardType="email-address"
                 autoComplete="email"
                 error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
@@ -104,7 +103,6 @@ export default function ForgotPasswordScreen() {
                 label={t('settings.codeLabel')}
                 value={code}
                 onChangeText={setCode}
-                placeholder={t('settings.codePlaceholder')}
                 keyboardType="number-pad"
                 autoComplete="one-time-code"
               />
@@ -112,7 +110,6 @@ export default function ForgotPasswordScreen() {
                 label={t('auth.newPasswordLabel')}
                 value={newPassword}
                 onChangeText={setNewPassword}
-                placeholder={t('settings.passwordPlaceholder')}
                 secureTextEntry
                 autoComplete="new-password"
                 error={

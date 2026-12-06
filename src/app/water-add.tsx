@@ -6,13 +6,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProgressBar } from '@/components/today/progress-bar';
 import { NumberField } from '@/components/form/number-field';
-import { Button, Card, Chip } from '@/components/ui';
+import { Button, Card, CenteredColumn, Chip } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
 import { useProfile } from '@/features/profile/use-profile';
 import { buildWaterView } from '@/features/water-log/water-view';
 import { useWaterLogs } from '@/features/water-log/use-water-logs';
 import { getLocalDateString } from '@/lib/date';
+import { haptic } from '@/lib/haptics';
 import { asString, parseNonNegativeInt } from '@/lib/parsers';
 import { flOzToMl } from '@/lib/units';
 
@@ -47,6 +48,7 @@ export default function WaterAddScreen() {
       return;
     }
     setCustomError(null);
+    haptic.success();
     addWaterLog.mutate(amountMl);
     setCustomText('');
   }
@@ -54,6 +56,7 @@ export default function WaterAddScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('water.title') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         <Card padded="large" style={styles.card}>
           <ProgressBar
@@ -73,6 +76,7 @@ export default function WaterAddScreen() {
               label={t('water.quickAdd', { value: amount.displayValue, unit: unitLabel })}
               onPress={() => {
                 setCustomError(null);
+                haptic.success();
                 addWaterLog.mutate(amount.amountMl);
               }}
             />
@@ -88,7 +92,6 @@ export default function WaterAddScreen() {
                 setCustomText(text);
                 setCustomError(null);
               }}
-              placeholder="0"
               suffix={unitLabel}
               keyboardType="number-pad"
               error={customError ?? undefined}
@@ -110,6 +113,7 @@ export default function WaterAddScreen() {
           {t('water.undoLast')}
         </Button>
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

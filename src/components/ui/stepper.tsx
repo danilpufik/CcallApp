@@ -1,8 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Layout, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { haptic } from '@/lib/haptics';
+
+import { PressableScale } from './pressable-scale';
 
 const BUTTON_SIZE = 36;
 // Pads the real touch target up to Layout.minTouch without growing the
@@ -37,10 +40,20 @@ export function Stepper({
   const isDecDisabled = disabled || decrementDisabled;
   const isIncDisabled = disabled || incrementDisabled;
 
+  function handleDecrement() {
+    haptic.selection();
+    onDecrement();
+  }
+
+  function handleIncrement() {
+    haptic.selection();
+    onIncrement();
+  }
+
   return (
     <View style={styles.row}>
-      <Pressable
-        onPress={onDecrement}
+      <PressableScale
+        onPress={handleDecrement}
         disabled={isDecDisabled}
         hitSlop={HIT_SLOP}
         accessibilityRole="button"
@@ -53,12 +66,12 @@ export function Stepper({
           pressed && !isDecDisabled && styles.pressed,
         ]}>
         <ThemedText type="smallBold">−</ThemedText>
-      </Pressable>
+      </PressableScale>
       <ThemedText type="smallBold" numeric style={styles.value}>
         {display}
       </ThemedText>
-      <Pressable
-        onPress={onIncrement}
+      <PressableScale
+        onPress={handleIncrement}
         disabled={isIncDisabled}
         hitSlop={HIT_SLOP}
         accessibilityRole="button"
@@ -71,7 +84,7 @@ export function Stepper({
           pressed && !isIncDisabled && styles.pressed,
         ]}>
         <ThemedText type="smallBold">+</ThemedText>
-      </Pressable>
+      </PressableScale>
     </View>
   );
 }

@@ -9,7 +9,6 @@ import { Spacing } from '@/constants/theme';
 type WeightEntryCardProps = {
   value: string;
   onChangeText: (value: string) => void;
-  placeholder: string;
   suffix: string;
   isValid: boolean;
   isPending: boolean;
@@ -17,7 +16,7 @@ type WeightEntryCardProps = {
   onSave: () => void;
 };
 
-export function WeightEntryCard({ value, onChangeText, placeholder, suffix, isValid, isPending, hasError, onSave }: WeightEntryCardProps) {
+export function WeightEntryCard({ value, onChangeText, suffix, isValid, isPending, hasError, onSave }: WeightEntryCardProps) {
   const { t } = useTranslation();
 
   return (
@@ -27,7 +26,7 @@ export function WeightEntryCard({ value, onChangeText, placeholder, suffix, isVa
       </ThemedText>
       <View style={styles.row}>
         <View style={styles.field}>
-          <NumberField value={value} onChangeText={onChangeText} placeholder={placeholder} suffix={suffix} keyboardType="decimal-pad" />
+          <NumberField value={value} onChangeText={onChangeText} suffix={suffix} keyboardType="decimal-pad" />
         </View>
         <Button variant="primary" disabled={!isValid} loading={isPending} onPress={onSave}>
           {t('common.save')}

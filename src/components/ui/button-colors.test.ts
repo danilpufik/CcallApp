@@ -45,8 +45,17 @@ describe('getButtonColors', () => {
     });
   });
 
+  it('destructive: solid danger background, onPrimary text, no border — distinct from the outline "danger" variant', () => {
+    expect(getButtonColors('destructive', false, theme)).toEqual({
+      background: theme.danger,
+      text: theme.onPrimary,
+      borderColor: null,
+    });
+    expect(getButtonColors('destructive', false, theme).background).not.toBe(getButtonColors('danger', false, theme).background);
+  });
+
   it('disabled does not change the color selection for any variant (opacity handles the dimming instead)', () => {
-    const variants = ['primary', 'secondary', 'soft', 'ghost', 'danger'] as const;
+    const variants = ['primary', 'secondary', 'soft', 'ghost', 'danger', 'destructive'] as const;
     for (const variant of variants) {
       expect(getButtonColors(variant, true, theme)).toEqual(getButtonColors(variant, false, theme));
     }

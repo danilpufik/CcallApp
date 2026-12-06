@@ -11,14 +11,11 @@
     "linkedTitle": "Account linked!",
     "linkedSubtitle": "You can now sign in with this email on any device.",
     "emailLabel": "Email",
-    "emailPlaceholder": "you@example.com",
     "passwordLabel": "Password",
-    "passwordPlaceholder": "••••••••",
     "invalidEmail": "Invalid email format",
     "minPasswordLength": "At least {{min}} characters",
     "codeSentMessage": "We sent a code to {{email}}. Enter it below.",
     "codeLabel": "Verification code",
-    "codePlaceholder": "123456",
     "sendCode": "Send code",
     "confirm": "Confirm",
     "accountTitle": "Account",
@@ -47,11 +44,13 @@
     "deleteAccountTitle": "Delete account",
     "deleteAccountDescription": "Permanently deletes your account and all data — profile, food history, weight history, water history, and My foods. This action cannot be undone.",
     "deleteAccountConfirmMessage": "This action cannot be undone. All your data — profile, food history, weight history, water history, and My foods — will be permanently deleted.",
-    "language": "Language"
+    "language": "Language",
+    "hapticsLabel": "Haptic feedback"
   },
   "common": {
     "save": "Save",
     "delete": "Delete",
+    "cancel": "Cancel",
     "loading": "Loading...",
     "genericError": "Something went wrong. Please try again.",
     "kcal": "kcal",
@@ -65,6 +64,10 @@
     "loadError": "Could not load data.",
     "decrease": "Decrease",
     "increase": "Increase"
+  },
+  "confirm": {
+    "deleteTitle": "Delete \"{{name}}\"?",
+    "deleteMessage": "This action cannot be undone."
   },
   "activityLevels": {
     "sedentary": {
@@ -171,7 +174,6 @@
   },
   "foodSearch": {
     "productNameLabel": "Product name",
-    "productNamePlaceholder": "e.g. Milk",
     "scanBarcode": "Scan barcode",
     "searching": "Searching...",
     "searchFailed": "Could not perform the search. Check your connection.",
@@ -193,7 +195,6 @@
   },
   "addFoodLog": {
     "nameLabel": "Name",
-    "namePlaceholder": "e.g. Oatmeal with banana",
     "nameError": "Enter a name",
     "mealTypeLabel": "Meal",
     "quantityLabel": "Quantity",
@@ -280,7 +281,8 @@
     "autoGoalHint": "Leave empty for an automatic calculation",
     "invalidAmount": "Enter an amount between 1 and 5000 ml",
     "quickAdd": "+ {{value}} {{unit}}",
-    "openDetails": "Open water details"
+    "openDetails": "Open water details",
+    "autoGoalHintValue": "Leave empty for an automatic calculation ({{value}} {{unit}})"
   },
   "bmi": {
     "title": "BMI",
@@ -370,11 +372,9 @@
     "createTitle": "New recipe",
     "editTitle": "Edit recipe",
     "nameLabel": "Recipe name",
-    "namePlaceholder": "E.g. Vegetable salad",
     "nameError": "Enter a name from 1 to 80 characters",
     "servingsLabel": "Number of servings",
     "notesLabel": "Notes",
-    "notesPlaceholder": "Optional",
     "notesError": "Notes are too long (2000 characters max)",
     "ingredientsTitle": "Ingredients",
     "addIngredientButton": "Add ingredient",
@@ -429,6 +429,7 @@
     "shareTitle": "Shopping list ({{range}})",
     "shareButton": "Share",
     "resetButton": "Reset checks",
+    "resetConfirmMessage": "All checked items will be cleared.",
     "copiedMessage": "Copied",
     "emptyPlanMessage": "Add recipes to the plan",
     "backToPlanButton": "Back to plan",

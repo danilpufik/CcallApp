@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Card } from '@/components/ui';
+import { AnimatedNumber, Card } from '@/components/ui';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import type { CalorieMathResult } from '@/lib/calorieMath';
 import { formatDecimal, formatNumber } from '@/lib/format-number';
@@ -33,9 +33,7 @@ export function PlanSummary({ result, language }: PlanSummaryProps) {
           {t('settings.dailyCalorieTarget')}
         </ThemedText>
         <View style={styles.baselineRow}>
-          <ThemedText type="display" numeric>
-            {formatNumber(result.dailyCalorieTarget, language)}
-          </ThemedText>
+          <AnimatedNumber type="display" value={result.dailyCalorieTarget} format={(n) => formatNumber(n, language)} />
           <ThemedText type="small" themeColor="textSecondary">
             {t('common.kcal')}
           </ThemedText>

@@ -3,7 +3,8 @@ import { useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LinkAccountForm } from '@/components/auth/link-account-form';
@@ -13,7 +14,8 @@ import { SegmentedControl } from '@/components/form/segmented-control';
 import { OptionList } from '@/components/onboarding/option-list';
 import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, DashedNote, ListRow, SectionHeader, Toggle } from '@/components/ui';
+import { Button, Card, CenteredColumn, DashedNote, ListRow, SectionHeader, Toggle, useConfirmDialog } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { deleteAccountConfirm, signOutConfirm } from '@/features/auth/confirm-messages';
@@ -23,13 +25,14 @@ import { useIsProfileSyncPending } from '@/features/profile/profile-mutations';
 import { useProfile, useUpdateProfile } from '@/features/profile/use-profile';
 import type { CalorieLimitShare } from '@/features/workouts/activity-settings';
 import { setActivitySettings, useActivitySettings } from '@/features/workouts/activity-settings-store';
-import { useConfirmAction } from '@/hooks/use-confirm-action';
 import { useTheme } from '@/hooks/use-theme';
 import { changeAppLanguage } from '@/i18n';
 import { SUPPORTED_LANGUAGES, type LanguageCode } from '@/i18n/languages';
 import { AppError } from '@/lib/app-error';
 import { calculateCalorieTargets, type ActivityLevel } from '@/lib/calorieMath';
 import { getEdgeFunctionErrorMessage } from '@/lib/edge-function-error';
+import { haptic } from '@/lib/haptics';
+import { setHapticsEnabled, useHapticsEnabled } from '@/lib/haptics-store';
 import { useIsOnline } from '@/lib/network';
 import { parseNonNegativeInt } from '@/lib/parsers';
 import { supabase } from '@/lib/supabase';
@@ -38,7 +41,6 @@ import { setThemePreference, useThemePreference } from '@/lib/theme-store';
 import { flOzToMl, kgToLb, lbToKg, mlToFlOz, type UnitsPreference } from '@/lib/units';
 import { getDefaultWaterGoalMl } from '@/lib/water';
 
-const CONFIRM_TIMEOUT_MS = 8000;
 const MIN_WEIGHT_KG = 30;
 const MAX_WEIGHT_KG = 300;
 const MIN_TIMEFRAME_WEEKS = 1;
@@ -71,6 +73,7 @@ export default function SettingsScreen() {
   const [planSaved, setPlanSaved] = useState(false);
 
   const themePreference = useThemePreference();
+  const hapticsEnabled = useHapticsEnabled();
   const THEME_OPTIONS: { value: ThemePreference; label: string }[] = [
     { value: 'system', label: t('theme.system') },
     { value: 'light', label: t('theme.light') },
@@ -97,7 +100,7 @@ export default function SettingsScreen() {
   }
 
   const defaultWaterGoalMl = profile ? getDefaultWaterGoalMl(profile.weight_kg) : null;
-  const waterGoalPlaceholder =
+  const defaultWaterGoalText =
     defaultWaterGoalMl !== null
       ? isWaterImperial
         ? String(Math.round(mlToFlOz(defaultWaterGoalMl)))
@@ -121,11 +124,13 @@ export default function SettingsScreen() {
     setWaterGoalError(null);
     if (!isOnline) {
       updateProfile.mutate({ water_goal_ml: waterGoalMl });
+      haptic.success();
       setWaterGoalSaved(true);
       return;
     }
     try {
       await updateProfile.mutateAsync({ water_goal_ml: waterGoalMl });
+      haptic.success();
       setWaterGoalSaved(true);
     } catch (e) {
       setWaterGoalError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
@@ -233,11 +238,13 @@ export default function SettingsScreen() {
       // landed, and there's no server round-trip to wait for right now —
       // the "pending sync" badge below covers the rest.
       updateProfile.mutate(patch);
+      haptic.success();
       setPlanSaved(true);
       return;
     }
     try {
       await updateProfile.mutateAsync(patch);
+      haptic.success();
       setPlanSaved(true);
     } catch (e) {
       setPlanError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
@@ -270,20 +277,7 @@ export default function SettingsScreen() {
 
   const signOutResult = signOutConfirm({ isAnonymous, pendingCount: pendingMutationCount });
   const deleteResult = deleteAccountConfirm({ pendingCount: pendingMutationCount });
-
-  const { armed: signOutArmed, press: pressSignOut } = useConfirmAction(doSignOut, CONFIRM_TIMEOUT_MS);
-  const { armed: deleteArmed, press: pressDeleteAccount } = useConfirmAction(performDeleteAccount, CONFIRM_TIMEOUT_MS);
-
-  function handleSignOutPress() {
-    // Clearing the cache on SIGNED_OUT (see auth-context.tsx) would also
-    // drop any not-yet-synced change, so a signed-in user who normally
-    // signs out without confirmation still gets asked when that's at stake.
-    if (!signOutResult.needsConfirm) {
-      doSignOut();
-      return;
-    }
-    pressSignOut();
-  }
+  const { confirm } = useConfirmDialog();
 
   function confirmMessageText(baseKey: string | null, showUnsynced: boolean): string {
     const parts: string[] = [];
@@ -296,12 +290,38 @@ export default function SettingsScreen() {
     return parts.join(' ');
   }
 
+  function handleSignOutPress() {
+    // Clearing the cache on SIGNED_OUT (see auth-context.tsx) would also
+    // drop any not-yet-synced change, so a signed-in user who normally
+    // signs out without confirmation still gets asked when that's at stake.
+    if (!signOutResult.needsConfirm) {
+      doSignOut();
+      return;
+    }
+    confirm({
+      title: t('settings.signOut'),
+      message: confirmMessageText(signOutResult.baseKey, signOutResult.showUnsynced),
+      confirmLabel: t('settings.signOut'),
+      onConfirm: doSignOut,
+    });
+  }
+
+  function handleDeleteAccountPress() {
+    confirm({
+      title: t('settings.deleteAccountTitle'),
+      message: confirmMessageText(deleteResult.baseKey, deleteResult.showUnsynced),
+      confirmLabel: t('settings.deleteAccountTitle'),
+      onConfirm: performDeleteAccount,
+    });
+  }
+
   if (!session) {
     return null;
   }
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         {isAnonymous ? (
           linkedSuccessfully ? (
@@ -360,13 +380,29 @@ export default function SettingsScreen() {
             }
           />
           {languageOpen ? (
-            <LanguagePicker
-              value={i18n.language as LanguageCode}
-              onChange={(code) => {
-                changeAppLanguage(code);
-                setLanguageOpen(false);
-              }}
-            />
+            <Animated.View
+              entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+              exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+              <LanguagePicker
+                value={i18n.language as LanguageCode}
+                onChange={(code) => {
+                  changeAppLanguage(code);
+                  setLanguageOpen(false);
+                }}
+              />
+            </Animated.View>
+          ) : null}
+
+          {Platform.OS !== 'web' ? (
+            <>
+              <View style={[styles.divider, { backgroundColor: theme.border }]} />
+              <View style={styles.row}>
+                <ThemedText type="default" style={styles.rowLabel}>
+                  {t('settings.hapticsLabel')}
+                </ThemedText>
+                <Toggle value={hapticsEnabled} onValueChange={setHapticsEnabled} accessibilityLabel={t('settings.hapticsLabel')} />
+              </View>
+            </>
           ) : null}
         </Card>
 
@@ -393,7 +429,6 @@ export default function SettingsScreen() {
                   label={t('settings.goalWeightLabel')}
                   value={goalWeightText}
                   onChangeText={handleGoalWeightChange}
-                  placeholder={planUnitsPreference === 'imperial' ? '154' : '70'}
                   suffix={planUnitsPreference === 'imperial' ? 'lb' : t('common.kg')}
                   error={goalWeightText.length > 0 && !isGoalWeightValid ? t('settings.invalidWeight') : undefined}
                 />
@@ -402,7 +437,6 @@ export default function SettingsScreen() {
                   label={t('settings.timeframeLabel')}
                   value={timeframeText}
                   onChangeText={handleTimeframeChange}
-                  placeholder="12"
                   suffix={t('settings.weeksSuffix')}
                   keyboardType="number-pad"
                   error={
@@ -423,16 +457,24 @@ export default function SettingsScreen() {
               {planPreview ? <PlanSummary result={planPreview} language={i18n.language} /> : null}
 
               {planError ? (
-                <ThemedText type="small" themeColor="danger">
-                  {planError}
-                </ThemedText>
+                <Animated.View
+                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                  <ThemedText type="small" themeColor="danger">
+                    {planError}
+                  </ThemedText>
+                </Animated.View>
               ) : null}
 
               {planSaved ? (
-                <ThemedText type="small" themeColor="primary">
-                  {t('settings.saved')}
-                  {isProfileSyncPending ? ` · ${t('sync.pendingBadge')}` : ''}
-                </ThemedText>
+                <Animated.View
+                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                  <ThemedText type="small" themeColor="primary">
+                    {t('settings.saved')}
+                    {isProfileSyncPending ? ` · ${t('sync.pendingBadge')}` : ''}
+                  </ThemedText>
+                </Animated.View>
               ) : null}
 
               <Button variant="primary" fullWidth loading={updateProfile.isPending} disabled={!isPlanFormValid} onPress={handleSavePlan}>
@@ -453,20 +495,25 @@ export default function SettingsScreen() {
                   setWaterGoalSaved(false);
                   setWaterGoalText(text);
                 }}
-                placeholder={waterGoalPlaceholder}
                 suffix={isWaterImperial ? 'fl oz' : t('common.ml')}
                 keyboardType="number-pad"
                 error={waterGoalError ?? undefined}
               />
               <ThemedText type="caption" themeColor="textSecondary">
-                {t('water.autoGoalHint')}
+                {defaultWaterGoalText !== undefined
+                  ? t('water.autoGoalHintValue', { value: defaultWaterGoalText, unit: isWaterImperial ? 'fl oz' : t('common.ml') })
+                  : t('water.autoGoalHint')}
               </ThemedText>
 
               {waterGoalSaved ? (
-                <ThemedText type="small" themeColor="primary">
-                  {t('settings.saved')}
-                  {isProfileSyncPending ? ` · ${t('sync.pendingBadge')}` : ''}
-                </ThemedText>
+                <Animated.View
+                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                  <ThemedText type="small" themeColor="primary">
+                    {t('settings.saved')}
+                    {isProfileSyncPending ? ` · ${t('sync.pendingBadge')}` : ''}
+                  </ThemedText>
+                </Animated.View>
               ) : null}
 
               <Button variant="primary" fullWidth loading={updateProfile.isPending} onPress={handleSaveWaterGoal}>
@@ -516,13 +563,8 @@ export default function SettingsScreen() {
         </Card>
 
         <View style={styles.signOutSection}>
-          {signOutArmed ? (
-            <ThemedText type="caption" themeColor="danger">
-              {confirmMessageText(signOutResult.baseKey, signOutResult.showUnsynced)}
-            </ThemedText>
-          ) : null}
           <Button variant="secondary" fullWidth onPress={handleSignOutPress}>
-            {signOutArmed ? t('settings.confirm') : t('settings.signOut')}
+            {t('settings.signOut')}
           </Button>
         </View>
 
@@ -533,22 +575,21 @@ export default function SettingsScreen() {
           </ThemedText>
 
           {deleteError ? (
-            <ThemedText type="small" themeColor="danger">
-              {deleteError}
-            </ThemedText>
+            <Animated.View
+              entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+              exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+              <ThemedText type="small" themeColor="danger">
+                {deleteError}
+              </ThemedText>
+            </Animated.View>
           ) : null}
 
-          {deleteArmed ? (
-            <ThemedText type="caption" themeColor="danger">
-              {confirmMessageText(deleteResult.baseKey, deleteResult.showUnsynced)}
-            </ThemedText>
-          ) : null}
-
-          <Button variant="danger" fullWidth loading={deleting} onPress={pressDeleteAccount}>
-            {deleteArmed ? t('settings.confirm') : t('settings.deleteAccountTitle')}
+          <Button variant="danger" fullWidth loading={deleting} onPress={handleDeleteAccountPress}>
+            {t('settings.deleteAccountTitle')}
           </Button>
         </Card>
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

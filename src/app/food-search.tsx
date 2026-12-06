@@ -12,7 +12,7 @@ import { SavedFoodRow } from '@/components/food-search/saved-food-row';
 import { SearchField } from '@/components/form/search-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, Chip, DashedNote, SectionHeader } from '@/components/ui';
+import { Button, Card, CenteredColumn, Chip, DashedNote, SectionHeader } from '@/components/ui';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { defaultMealTypeForHour } from '@/features/food-log/default-meal';
 import { getMealTypeOptions, parseMealTypeParam } from '@/features/food-log/meal-types';
@@ -238,6 +238,7 @@ export default function FoodSearchScreen() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         {!isPickingIngredient ? (
           <View style={styles.chipRow}>
@@ -262,7 +263,7 @@ export default function FoodSearchScreen() {
                 <SearchField
                   value={query}
                   onChangeText={setQuery}
-                  placeholder={t('foodSearch.productNamePlaceholder')}
+                  placeholder={t('foodSearch.productNameLabel')}
                   accessibilityLabel={t('foodSearch.productNameLabel')}
                 />
               </View>
@@ -381,6 +382,7 @@ export default function FoodSearchScreen() {
           {t('foodSearch.manualEntry')}
         </Button>
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

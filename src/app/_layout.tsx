@@ -13,6 +13,7 @@ import { ConnectionRequired } from '@/components/connection-required';
 import { ErrorFallback } from '@/components/error-fallback';
 import { OfflineBanner } from '@/components/offline-banner';
 import { SyncNoticeBanner } from '@/components/sync-notice-banner';
+import { ConfirmDialogProvider } from '@/components/ui';
 import { Colors } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/features/auth/auth-context';
 import { getReminderSettings, loadReminderSettings } from '@/features/reminders/reminder-store';
@@ -21,6 +22,7 @@ import { loadActivitySettings } from '@/features/workouts/activity-settings-stor
 import { useEffectiveColorScheme } from '@/hooks/use-effective-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
 import i18nInstance, { initI18n } from '@/i18n';
+import { loadHapticsPreference } from '@/lib/haptics-store';
 import { initNetworkMonitoring } from '@/lib/network';
 import { loadThemePreference } from '@/lib/theme-store';
 import {
@@ -241,7 +243,7 @@ export default function RootLayout() {
     initNetworkMonitoring();
     // Both must resolve before the first render, so the app never flashes
     // the wrong language or the wrong theme and then corrects itself.
-    Promise.all([initI18n(), loadThemePreference(), loadReminderSettings(), loadActivitySettings()]).then(() => {
+    Promise.all([initI18n(), loadThemePreference(), loadReminderSettings(), loadActivitySettings(), loadHapticsPreference()]).then(() => {
       setStartupReady(true);
       syncRemindersIfSupported();
     });
@@ -278,7 +280,9 @@ export default function RootLayout() {
       <ThemeProvider value={colorScheme === 'dark' ? DarkNavigationTheme : LightNavigationTheme}>
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
         <AuthProvider>
-          <RootNavigator />
+          <ConfirmDialogProvider>
+            <RootNavigator />
+          </ConfirmDialogProvider>
         </AuthProvider>
       </ThemeProvider>
     </PersistQueryClientProvider>

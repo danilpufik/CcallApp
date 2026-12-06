@@ -11,14 +11,11 @@
     "linkedTitle": "Compte associé !",
     "linkedSubtitle": "Vous pouvez désormais vous connecter avec cet email sur n'importe quel appareil.",
     "emailLabel": "Email",
-    "emailPlaceholder": "you@example.com",
     "passwordLabel": "Mot de passe",
-    "passwordPlaceholder": "••••••••",
     "invalidEmail": "Format d'email incorrect",
     "minPasswordLength": "Minimum {{min}} caractères",
     "codeSentMessage": "Nous avons envoyé un code à {{email}}. Saisissez-le ci-dessous.",
     "codeLabel": "Code de vérification",
-    "codePlaceholder": "123456",
     "sendCode": "Envoyer le code",
     "confirm": "Confirmer",
     "accountTitle": "Compte",
@@ -47,11 +44,13 @@
     "deleteAccountTitle": "Supprimer le compte",
     "deleteAccountDescription": "Supprime définitivement votre compte et toutes les données — profil, historique alimentaire, historique de poids, historique d'eau et Mes aliments. Cette action est irréversible.",
     "deleteAccountConfirmMessage": "Cette action est irréversible. Toutes vos données — profil, historique alimentaire, historique de poids, historique d'eau et Mes aliments — seront définitivement supprimées.",
-    "language": "Langue"
+    "language": "Langue",
+    "hapticsLabel": "Retour haptique"
   },
   "common": {
     "save": "Enregistrer",
     "delete": "Supprimer",
+    "cancel": "Annuler",
     "loading": "Chargement...",
     "genericError": "Une erreur est survenue. Veuillez réessayer.",
     "kcal": "kcal",
@@ -65,6 +64,10 @@
     "loadError": "Impossible de charger les données.",
     "decrease": "Diminuer",
     "increase": "Augmenter"
+  },
+  "confirm": {
+    "deleteTitle": "Supprimer « {{name}} » ?",
+    "deleteMessage": "Cette action est irréversible."
   },
   "activityLevels": {
     "sedentary": {
@@ -171,7 +174,6 @@
   },
   "foodSearch": {
     "productNameLabel": "Nom du produit",
-    "productNamePlaceholder": "Ex. Lait",
     "scanBarcode": "Scanner un code-barres",
     "searching": "Recherche...",
     "searchFailed": "Impossible d’effectuer la recherche. Vérifiez votre connexion.",
@@ -193,7 +195,6 @@
   },
   "addFoodLog": {
     "nameLabel": "Nom",
-    "namePlaceholder": "Ex. Flocons d'avoine à la banane",
     "nameError": "Indiquez un nom",
     "mealTypeLabel": "Repas",
     "quantityLabel": "Quantité",
@@ -280,7 +281,8 @@
     "autoGoalHint": "Laissez vide pour un calcul automatique",
     "invalidAmount": "Indiquez une quantité entre 1 et 5000 ml",
     "quickAdd": "+ {{value}} {{unit}}",
-    "openDetails": "Ouvrir les détails de l'eau"
+    "openDetails": "Ouvrir les détails de l'eau",
+    "autoGoalHintValue": "Laissez vide pour un calcul automatique ({{value}} {{unit}})"
   },
   "bmi": {
     "title": "IMC",
@@ -370,11 +372,9 @@
     "createTitle": "Nouvelle recette",
     "editTitle": "Modifier la recette",
     "nameLabel": "Nom de la recette",
-    "namePlaceholder": "Ex. Salade de légumes",
     "nameError": "Indiquez un nom de 1 à 80 caractères",
     "servingsLabel": "Nombre de portions",
     "notesLabel": "Notes",
-    "notesPlaceholder": "Facultatif",
     "notesError": "Les notes sont trop longues (2000 caractères maximum)",
     "ingredientsTitle": "Ingrédients",
     "addIngredientButton": "Ajouter un ingrédient",
@@ -429,6 +429,7 @@
     "shareTitle": "Liste de courses ({{range}})",
     "shareButton": "Partager",
     "resetButton": "Réinitialiser les coches",
+    "resetConfirmMessage": "Toutes les cases cochées seront réinitialisées.",
     "copiedMessage": "Copié",
     "emptyPlanMessage": "Ajoutez des recettes au plan",
     "backToPlanButton": "Retour au plan",

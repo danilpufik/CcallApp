@@ -5,7 +5,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { RecipeRow } from '@/components/food-search/recipe-row';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, DashedNote } from '@/components/ui';
+import { Button, Card, CenteredColumn, DashedNote } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { startDraft } from '@/features/recipes/recipe-draft-store';
 import type { Recipe } from '@/features/recipes/recipe-types';
@@ -32,6 +32,7 @@ export default function RecipesScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('recipes.title') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.headerButtons}>
           <Button variant="soft" onPress={goToCreate} style={styles.headerButton}>
@@ -66,6 +67,7 @@ export default function RecipesScreen() {
           </Card>
         )}
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

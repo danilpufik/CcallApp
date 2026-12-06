@@ -11,14 +11,11 @@
     "linkedTitle": "Акаунт прив'язано!",
     "linkedSubtitle": "Тепер ви можете увійти з цим email на будь-якому пристрої.",
     "emailLabel": "Email",
-    "emailPlaceholder": "you@example.com",
     "passwordLabel": "Пароль",
-    "passwordPlaceholder": "••••••••",
     "invalidEmail": "Некоректний формат email",
     "minPasswordLength": "Мінімум {{min}} символів",
     "codeSentMessage": "Ми надіслали код на {{email}}. Введіть його нижче.",
     "codeLabel": "Код підтвердження",
-    "codePlaceholder": "123456",
     "sendCode": "Надіслати код",
     "confirm": "Підтвердити",
     "accountTitle": "Акаунт",
@@ -47,11 +44,13 @@
     "deleteAccountTitle": "Видалити акаунт",
     "deleteAccountDescription": "Назавжди видаляє акаунт і всі дані — профіль, історію харчування, ваги, води та Моїх продуктів. Цю дію неможливо скасувати.",
     "deleteAccountConfirmMessage": "Цю дію неможливо скасувати. Усі ваші дані — профіль, історія харчування, ваги, води та Моїх продуктів — будуть видалені назавжди.",
-    "language": "Мова"
+    "language": "Мова",
+    "hapticsLabel": "Вібровідгук"
   },
   "common": {
     "save": "Зберегти",
     "delete": "Видалити",
+    "cancel": "Скасувати",
     "loading": "Завантаження...",
     "genericError": "Сталася помилка. Спробуйте ще раз.",
     "kcal": "ккал",
@@ -65,6 +64,10 @@
     "loadError": "Не вдалося завантажити дані.",
     "decrease": "Зменшити",
     "increase": "Збільшити"
+  },
+  "confirm": {
+    "deleteTitle": "Видалити «{{name}}»?",
+    "deleteMessage": "Цю дію неможливо скасувати."
   },
   "activityLevels": {
     "sedentary": {
@@ -171,7 +174,6 @@
   },
   "foodSearch": {
     "productNameLabel": "Назва продукту",
-    "productNamePlaceholder": "Напр. Кефір",
     "scanBarcode": "Сканувати штрихкод",
     "searching": "Пошук...",
     "searchFailed": "Не вдалося виконати пошук. Перевірте з'єднання.",
@@ -193,7 +195,6 @@
   },
   "addFoodLog": {
     "nameLabel": "Назва",
-    "namePlaceholder": "Напр. Вівсянка з бананом",
     "nameError": "Вкажіть назву",
     "mealTypeLabel": "Прийом їжі",
     "quantityLabel": "Кількість",
@@ -280,7 +281,8 @@
     "autoGoalHint": "Залиште порожнім для автоматичного розрахунку",
     "invalidAmount": "Вкажіть кількість від 1 до 5000 мл",
     "quickAdd": "+ {{value}} {{unit}}",
-    "openDetails": "Відкрити деталі води"
+    "openDetails": "Відкрити деталі води",
+    "autoGoalHintValue": "Залиште порожнім для автоматичного розрахунку ({{value}} {{unit}})"
   },
   "bmi": {
     "title": "ІМТ",
@@ -370,11 +372,9 @@
     "createTitle": "Новий рецепт",
     "editTitle": "Редагувати рецепт",
     "nameLabel": "Назва рецепта",
-    "namePlaceholder": "Напр. Овочевий салат",
     "nameError": "Вкажіть назву від 1 до 80 символів",
     "servingsLabel": "Кількість порцій",
     "notesLabel": "Нотатки",
-    "notesPlaceholder": "Необов'язково",
     "notesError": "Нотатки занадто довгі (максимум 2000 символів)",
     "ingredientsTitle": "Інгредієнти",
     "addIngredientButton": "Додати інгредієнт",
@@ -429,6 +429,7 @@
     "shareTitle": "Список покупок ({{range}})",
     "shareButton": "Поділитися",
     "resetButton": "Скинути позначки",
+    "resetConfirmMessage": "Усі позначки буде скинуто.",
     "copiedMessage": "Скопійовано",
     "emptyPlanMessage": "Додайте рецепти в план",
     "backToPlanButton": "До плану",

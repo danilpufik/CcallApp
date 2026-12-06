@@ -7,11 +7,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card } from '@/components/ui';
+import { Button, Card, CenteredColumn, useConfirmDialog } from '@/components/ui';
 import { Layout } from '@/constants/theme';
 import { isValidFoodName, parseCaloriesPer100g, parseMacroPer100g } from '@/features/saved-foods/custom-food-form';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
-import { useConfirmAction } from '@/hooks/use-confirm-action';
 import { AppError } from '@/lib/app-error';
 import { useIsOnline } from '@/lib/network';
 import { asString, parseParamNumber } from '@/lib/parsers';
@@ -25,6 +24,7 @@ export default function CustomFoodScreen() {
   const router = useRouter();
   const isOnline = useIsOnline();
   const { addSavedFood, updateSavedFood, deleteSavedFood } = useSavedFoods();
+  const { confirm } = useConfirmDialog();
 
   const params = useLocalSearchParams<{
     id?: string;
@@ -106,21 +106,24 @@ export default function CustomFoodScreen() {
     }
   }
 
-  // Alert.alert is a no-op on web (confirmed in react-native-web's source —
-  // see use-confirm-action.ts) and this screen needs to work on web too, so
-  // deletion is confirmed with the same timed two-step tap used elsewhere
-  // instead of a native-only dialog.
-  const { armed: deleteArmed, press: handleDeletePress } = useConfirmAction(performDelete);
+  function handleDeletePress() {
+    confirm({
+      title: t('confirm.deleteTitle', { name: name.trim() }),
+      message: t('confirm.deleteMessage'),
+      confirmLabel: t('common.delete'),
+      onConfirm: performDelete,
+    });
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('savedFoods.editTitle') : t('savedFoods.createTitle') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         <AuthField
           label={t('addFoodLog.nameLabel')}
           value={name}
           onChangeText={setName}
-          placeholder={t('addFoodLog.namePlaceholder')}
           autoCapitalize="sentences"
           error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
         />
@@ -130,7 +133,6 @@ export default function CustomFoodScreen() {
             label={t('savedFoods.caloriesPer100gLabel')}
             value={caloriesText}
             onChangeText={setCaloriesText}
-            placeholder="0"
             suffix={t('common.kcal')}
             error={caloriesText.length > 0 && calories === null ? t('savedFoods.caloriesError') : undefined}
           />
@@ -138,7 +140,6 @@ export default function CustomFoodScreen() {
             label={t('savedFoods.proteinPer100gLabel')}
             value={proteinText}
             onChangeText={setProteinText}
-            placeholder="0"
             suffix={t('common.grams')}
             error={proteinText.length > 0 && protein === null ? t('savedFoods.macroError') : undefined}
           />
@@ -146,7 +147,6 @@ export default function CustomFoodScreen() {
             label={t('savedFoods.carbsPer100gLabel')}
             value={carbsText}
             onChangeText={setCarbsText}
-            placeholder="0"
             suffix={t('common.grams')}
             error={carbsText.length > 0 && carbs === null ? t('savedFoods.macroError') : undefined}
           />
@@ -154,7 +154,6 @@ export default function CustomFoodScreen() {
             label={t('savedFoods.fatPer100gLabel')}
             value={fatText}
             onChangeText={setFatText}
-            placeholder="0"
             suffix={t('common.grams')}
             error={fatText.length > 0 && fat === null ? t('savedFoods.macroError') : undefined}
           />
@@ -176,10 +175,11 @@ export default function CustomFoodScreen() {
 
         {isEditing ? (
           <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
-            {deleting ? '...' : deleteArmed ? t('settings.confirm') : t('common.delete')}
+            {deleting ? '...' : t('common.delete')}
           </Button>
         ) : null}
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

@@ -2,11 +2,9 @@ import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
 
-import { ListRow } from '@/components/ui';
-import { ThemedText } from '@/components/themed-text';
+import { ListRow, useConfirmDialog } from '@/components/ui';
 import { Layout } from '@/constants/theme';
 import type { SavedFood } from '@/features/saved-foods/use-saved-foods';
-import { useConfirmAction } from '@/hooks/use-confirm-action';
 import { useTheme } from '@/hooks/use-theme';
 
 type SavedFoodRowProps = {
@@ -20,7 +18,16 @@ type SavedFoodRowProps = {
 export function SavedFoodRow({ food, onPress, onEdit, onRemove, divider = false }: SavedFoodRowProps) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const { armed, press: pressRemove } = useConfirmAction(() => onRemove(food));
+  const { confirm } = useConfirmDialog();
+
+  function pressRemove() {
+    confirm({
+      title: t('confirm.deleteTitle', { name: food.name }),
+      message: t('confirm.deleteMessage'),
+      confirmLabel: t('common.delete'),
+      onConfirm: () => onRemove(food),
+    });
+  }
 
   const subtitle = [food.brand, t('foodSearch.caloriesPer100g', { value: Math.round(food.calories_per_100g) })]
     .filter(Boolean)
@@ -44,23 +51,13 @@ export function SavedFoodRow({ food, onPress, onEdit, onRemove, divider = false 
             <SymbolView name={{ ios: 'pencil', android: 'edit', web: 'edit' }} size={18} tintColor={theme.textSecondary} />
           </Pressable>
         ) : (
-          // Alert.alert is a no-op on web (see use-confirm-action.ts), so
-          // removal is confirmed with a timed two-step tap instead: the
-          // first tap arms it (icon + label switch to "confirm"), the
-          // second tap within the timeout actually removes it.
           <Pressable
             onPress={pressRemove}
             hitSlop={13}
             accessibilityRole="button"
-            accessibilityLabel={armed ? t('settings.confirm') : t('savedFoods.removeFromMyFoods')}
+            accessibilityLabel={t('savedFoods.removeFromMyFoods')}
             style={({ pressed }) => pressed && styles.pressed}>
-            {armed ? (
-              <ThemedText type="small" themeColor="danger">
-                {t('settings.confirm')}
-              </ThemedText>
-            ) : (
-              <SymbolView name={{ ios: 'trash', android: 'delete', web: 'delete' }} size={18} tintColor={theme.textSecondary} />
-            )}
+            <SymbolView name={{ ios: 'trash', android: 'delete', web: 'delete' }} size={18} tintColor={theme.textSecondary} />
           </Pressable>
         )
       }

@@ -5,6 +5,7 @@ import { Card, ListRow } from '@/components/ui';
 import { Layout } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { SUPPORTED_LANGUAGES, type LanguageCode } from '@/i18n/languages';
+import { haptic } from '@/lib/haptics';
 
 type LanguagePickerProps = {
   value: LanguageCode;
@@ -22,7 +23,10 @@ export function LanguagePicker({ value, onChange }: LanguagePickerProps) {
           <ListRow
             key={language.code}
             title={language.nativeLabel}
-            onPress={() => onChange(language.code)}
+            onPress={() => {
+              haptic.selection();
+              onChange(language.code);
+            }}
             divider={index < SUPPORTED_LANGUAGES.length - 1}
             style={[styles.row, selected ? { backgroundColor: theme.primarySoft } : null]}
             right={selected ? <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={18} tintColor={theme.primary} /> : undefined}

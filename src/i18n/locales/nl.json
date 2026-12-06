@@ -11,14 +11,11 @@
     "linkedTitle": "Account gekoppeld!",
     "linkedSubtitle": "Je kunt nu met dit e-mailadres op elk apparaat inloggen.",
     "emailLabel": "E-mail",
-    "emailPlaceholder": "you@example.com",
     "passwordLabel": "Wachtwoord",
-    "passwordPlaceholder": "••••••••",
     "invalidEmail": "Ongeldig e-mailformaat",
     "minPasswordLength": "Minimaal {{min}} tekens",
     "codeSentMessage": "We hebben een code gestuurd naar {{email}}. Voer deze hieronder in.",
     "codeLabel": "Verificatiecode",
-    "codePlaceholder": "123456",
     "sendCode": "Code versturen",
     "confirm": "Bevestigen",
     "accountTitle": "Account",
@@ -47,11 +44,13 @@
     "deleteAccountTitle": "Account verwijderen",
     "deleteAccountDescription": "Verwijdert je account en alle gegevens permanent — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis en Mijn voeding. Deze actie kan niet ongedaan worden gemaakt.",
     "deleteAccountConfirmMessage": "Deze actie kan niet ongedaan worden gemaakt. Al je gegevens — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis en Mijn voeding — worden permanent verwijderd.",
-    "language": "Taal"
+    "language": "Taal",
+    "hapticsLabel": "Haptische feedback"
   },
   "common": {
     "save": "Opslaan",
     "delete": "Verwijderen",
+    "cancel": "Annuleren",
     "loading": "Bezig met laden...",
     "genericError": "Er is iets misgegaan. Probeer het opnieuw.",
     "kcal": "kcal",
@@ -65,6 +64,10 @@
     "loadError": "Gegevens konden niet worden geladen.",
     "decrease": "Verlagen",
     "increase": "Verhogen"
+  },
+  "confirm": {
+    "deleteTitle": "\"{{name}}\" verwijderen?",
+    "deleteMessage": "Deze actie kan niet ongedaan worden gemaakt."
   },
   "activityLevels": {
     "sedentary": {
@@ -171,7 +174,6 @@
   },
   "foodSearch": {
     "productNameLabel": "Productnaam",
-    "productNamePlaceholder": "Bijv. Melk",
     "scanBarcode": "Streepjescode scannen",
     "searching": "Zoeken...",
     "searchFailed": "De zoekopdracht kon niet worden uitgevoerd. Controleer je verbinding.",
@@ -193,7 +195,6 @@
   },
   "addFoodLog": {
     "nameLabel": "Naam",
-    "namePlaceholder": "Bijv. Havermout met banaan",
     "nameError": "Voer een naam in",
     "mealTypeLabel": "Maaltijd",
     "quantityLabel": "Hoeveelheid",
@@ -280,7 +281,8 @@
     "autoGoalHint": "Laat leeg voor een automatische berekening",
     "invalidAmount": "Voer een hoeveelheid tussen 1 en 5000 ml in",
     "quickAdd": "+ {{value}} {{unit}}",
-    "openDetails": "Waterdetails openen"
+    "openDetails": "Waterdetails openen",
+    "autoGoalHintValue": "Laat leeg voor een automatische berekening ({{value}} {{unit}})"
   },
   "bmi": {
     "title": "BMI",
@@ -370,11 +372,9 @@
     "createTitle": "Nieuw recept",
     "editTitle": "Recept bewerken",
     "nameLabel": "Receptnaam",
-    "namePlaceholder": "Bijv. Groentesalade",
     "nameError": "Voer een naam van 1 tot 80 tekens in",
     "servingsLabel": "Aantal porties",
     "notesLabel": "Notities",
-    "notesPlaceholder": "Optioneel",
     "notesError": "De notities zijn te lang (maximaal 2000 tekens)",
     "ingredientsTitle": "Ingrediënten",
     "addIngredientButton": "Ingrediënt toevoegen",
@@ -429,6 +429,7 @@
     "shareTitle": "Boodschappenlijst ({{range}})",
     "shareButton": "Delen",
     "resetButton": "Vinkjes resetten",
+    "resetConfirmMessage": "Alle aangevinkte items worden gewist.",
     "copiedMessage": "Gekopieerd",
     "emptyPlanMessage": "Voeg recepten toe aan het plan",
     "backToPlanButton": "Terug naar plan",

@@ -9,7 +9,6 @@ type AuthFieldProps = {
   label: string;
   value: string;
   onChangeText: (value: string) => void;
-  placeholder?: string;
   error?: string;
   secureTextEntry?: boolean;
   autoCapitalize?: 'none' | 'sentences' | 'words' | 'characters';
@@ -23,7 +22,6 @@ export function AuthField({
   label,
   value,
   onChangeText,
-  placeholder,
   error,
   secureTextEntry = false,
   autoCapitalize = 'none',
@@ -47,8 +45,6 @@ export function AuthField({
           onChangeText={onChangeText}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholder={placeholder}
-          placeholderTextColor={theme.textSecondary}
           secureTextEntry={secureTextEntry}
           autoCapitalize={autoCapitalize}
           autoCorrect={false}

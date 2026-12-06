@@ -3,12 +3,14 @@ import type { TFunction } from 'i18next';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProgressTrack } from '@/components/today/progress-bar';
 import { computeProgressRatio } from '@/components/today/progress-ratio';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, Checkbox, Chip, DashedNote } from '@/components/ui';
+import { Button, Card, CenteredColumn, Checkbox, Chip, DashedNote, useConfirmDialog } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
@@ -19,7 +21,6 @@ import { buildShoppingList, type ShoppingItem } from '@/features/shopping-list/a
 import { loadChecked, saveChecked } from '@/features/shopping-list/checked-store';
 import { formatAmount } from '@/features/shopping-list/format-amount';
 import { buildShareText } from '@/features/shopping-list/share-text';
-import { useConfirmAction } from '@/hooks/use-confirm-action';
 import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
@@ -79,6 +80,7 @@ export default function ShoppingListScreen() {
   const { session } = useAuth();
   const userId = session?.user.id ?? '';
   const params = useLocalSearchParams<{ weekStart?: string }>();
+  const { confirm } = useConfirmDialog();
 
   // The param is never trusted as-is: an invalid/missing value falls back
   // to the current week, and any valid-but-not-a-Monday date is normalized
@@ -148,7 +150,14 @@ export default function ShoppingListScreen() {
     saveChecked(userId, weekStart, []);
   }
 
-  const { armed: resetArmed, press: pressReset } = useConfirmAction(performReset);
+  function pressReset() {
+    confirm({
+      title: t('shoppingList.resetButton'),
+      message: t('shoppingList.resetConfirmMessage'),
+      confirmLabel: t('shoppingList.resetButton'),
+      onConfirm: performReset,
+    });
+  }
 
   function toggleDate(date: string) {
     setSelectedDates((prev) => {
@@ -204,6 +213,7 @@ export default function ShoppingListScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('shoppingList.title') }} />
+      <CenteredColumn>
       <View style={styles.header}>
         <ThemedText type="headline">{formatRangeLabel(weekStart, weekEnd)}</ThemedText>
         <View style={styles.dayChipsRow}>
@@ -253,35 +263,41 @@ export default function ShoppingListScreen() {
 
             <Card padded={false}>
               {orderedItems.map((item, index) => (
-                <ShoppingItemRow
-                  key={item.key}
-                  item={item}
-                  checked={checkedSet.has(item.key)}
-                  onToggle={() => toggleItem(item.key)}
-                  divider={index < orderedItems.length - 1}
-                  t={t}
-                />
+                <Animated.View key={item.key} layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
+                  <ShoppingItemRow
+                    item={item}
+                    checked={checkedSet.has(item.key)}
+                    onToggle={() => toggleItem(item.key)}
+                    divider={index < orderedItems.length - 1}
+                    t={t}
+                  />
+                </Animated.View>
               ))}
             </Card>
           </ScrollView>
 
           <View style={styles.footer}>
             {copiedVisible ? (
-              <ThemedText type="caption" themeColor="textSecondary" style={styles.centerText}>
-                {t('shoppingList.copiedMessage')}
-              </ThemedText>
+              <Animated.View
+                entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                <ThemedText type="caption" themeColor="textSecondary" style={styles.centerText}>
+                  {t('shoppingList.copiedMessage')}
+                </ThemedText>
+              </Animated.View>
             ) : null}
             <View style={styles.footerButtons}>
               <Button variant="primary" disabled={!shareText} onPress={handleShare} style={styles.footerButton}>
                 {t('shoppingList.shareButton')}
               </Button>
               <Button variant="secondary" onPress={pressReset} style={styles.footerButton}>
-                {resetArmed ? t('settings.confirm') : t('shoppingList.resetButton')}
+                {t('shoppingList.resetButton')}
               </Button>
             </View>
           </View>
         </>
       )}
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

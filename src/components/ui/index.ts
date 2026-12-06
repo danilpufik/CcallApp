@@ -1,11 +1,15 @@
+export { AnimatedNumber } from './animated-number';
 export { Badge } from './badge';
 export { Card } from './card';
+export { CenteredColumn } from './centered-column';
 export { Button } from './button';
 export { getButtonColors, type ButtonVariant, type ButtonColors } from './button-colors';
 export { Checkbox } from './checkbox';
 export { Chip } from './chip';
+export { ConfirmDialogProvider, useConfirmDialog } from './confirm-dialog';
 export { DashedNote } from './dashed-note';
 export { ListRow } from './list-row';
+export { PressableScale } from './pressable-scale';
 export { SectionHeader } from './section-header';
 export { Stepper } from './stepper';
 export { Toggle } from './toggle';

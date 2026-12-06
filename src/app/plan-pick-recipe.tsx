@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { SymbolView } from 'expo-symbols';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, DashedNote, ListRow, Stepper } from '@/components/ui';
+import { Button, Card, CenteredColumn, DashedNote, ListRow, Stepper } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import type { MealType } from '@/features/food-log/use-today-food-logs';
 import { isValidPlanDate, isValidPlanMealType, isValidPlanServings, PLAN_SERVINGS_LIMITS } from '@/features/meal-plan/plan-form';
@@ -73,6 +73,7 @@ export default function PlanPickRecipeScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('mealPlan.pickRecipeTitle') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         {recipes.length === 0 && !recipesQuery.isPending ? (
           <>
@@ -129,6 +130,7 @@ export default function PlanPickRecipeScreen() {
           </Card>
         ) : null}
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

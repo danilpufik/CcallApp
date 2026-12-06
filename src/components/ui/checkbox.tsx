@@ -1,8 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Layout, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { haptic } from '@/lib/haptics';
+
+import { PressableScale } from './pressable-scale';
 
 const BOX_SIZE = 22;
 const HIT_SLOP = Math.ceil((Layout.minTouch - BOX_SIZE) / 2);
@@ -45,15 +48,18 @@ export function Checkbox({ checked, onToggle, label }: CheckboxProps) {
   }
 
   return (
-    <Pressable
-      onPress={onToggle}
+    <PressableScale
+      onPress={() => {
+        haptic.selection();
+        onToggle();
+      }}
       hitSlop={HIT_SLOP}
       accessibilityRole="checkbox"
       accessibilityState={{ checked }}
       accessibilityLabel={label}
       style={({ pressed }) => pressed && styles.pressed}>
       {box}
-    </Pressable>
+    </PressableScale>
   );
 }
 

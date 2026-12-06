@@ -29,6 +29,12 @@ const light = {
   fat: '#C0674F',
   danger: '#C4423A',
   chartTarget: '#8A958E',
+  /** Modal backdrop — a darkened dim, same value in both themes (a scrim
+   * dims whatever's behind it regardless of the app's own light/dark mode).
+   * Opaque here — the component applies the actual dimming via `opacity`,
+   * not an alpha channel baked into the color (every theme color is a
+   * plain 6-digit hex — see theme.test.ts). */
+  scrim: '#0E1512',
 };
 
 const dark = {
@@ -48,6 +54,7 @@ const dark = {
   fat: '#E08A72',
   danger: '#F07A72',
   chartTarget: '#7E8C84',
+  scrim: '#0E1512',
 };
 
 export const Colors = {

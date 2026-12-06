@@ -1,6 +1,6 @@
 import type { Colors } from '@/constants/theme';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'danger';
+export type ButtonVariant = 'primary' | 'secondary' | 'soft' | 'ghost' | 'danger' | 'destructive';
 
 export interface ButtonColors {
   background: string;
@@ -13,7 +13,7 @@ type Theme = typeof Colors.light;
 
 /**
  * Pure color lookup for each Button variant — kept separate from the
- * component so the 5-variant matrix can be unit tested without rendering
+ * component so the variant matrix can be unit tested without rendering
  * anything. `disabled` doesn't change which tokens are picked (greying out
  * is handled by the component's opacity, not a color swap) — it's still a
  * parameter so the function's contract matches what the component actually
@@ -32,5 +32,7 @@ export function getButtonColors(variant: ButtonVariant, _disabled: boolean, them
       return { background: 'transparent', text: theme.primary, borderColor: null };
     case 'danger':
       return { background: 'transparent', text: theme.danger, borderColor: null };
+    case 'destructive':
+      return { background: theme.danger, text: theme.onPrimary, borderColor: null };
   }
 }

@@ -52,7 +52,6 @@ export default function LoginScreen() {
             label={t('settings.emailLabel')}
             value={email}
             onChangeText={setEmail}
-            placeholder={t('settings.emailPlaceholder')}
             keyboardType="email-address"
             autoComplete="email"
             error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
@@ -62,7 +61,6 @@ export default function LoginScreen() {
             label={t('settings.passwordLabel')}
             value={password}
             onChangeText={setPassword}
-            placeholder={t('settings.passwordPlaceholder')}
             secureTextEntry
             autoComplete="current-password"
           />

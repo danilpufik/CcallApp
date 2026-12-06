@@ -11,14 +11,11 @@
     "linkedTitle": "Conta vinculada!",
     "linkedSubtitle": "Agora pode iniciar sessão com este email em qualquer dispositivo.",
     "emailLabel": "Email",
-    "emailPlaceholder": "you@example.com",
     "passwordLabel": "Palavra-passe",
-    "passwordPlaceholder": "••••••••",
     "invalidEmail": "Formato de email inválido",
     "minPasswordLength": "Mínimo {{min}} caracteres",
     "codeSentMessage": "Enviámos um código para {{email}}. Introduza-o abaixo.",
     "codeLabel": "Código de verificação",
-    "codePlaceholder": "123456",
     "sendCode": "Enviar código",
     "confirm": "Confirmar",
     "accountTitle": "Conta",
@@ -47,11 +44,13 @@
     "deleteAccountTitle": "Eliminar conta",
     "deleteAccountDescription": "Elimina permanentemente a sua conta e todos os dados — perfil, histórico de alimentação, histórico de peso, histórico de água e Os meus alimentos. Esta ação não pode ser revertida.",
     "deleteAccountConfirmMessage": "Esta ação não pode ser revertida. Todos os seus dados — perfil, histórico de alimentação, histórico de peso, histórico de água e Os meus alimentos — serão eliminados permanentemente.",
-    "language": "Idioma"
+    "language": "Idioma",
+    "hapticsLabel": "Resposta háptica"
   },
   "common": {
     "save": "Guardar",
     "delete": "Eliminar",
+    "cancel": "Cancelar",
     "loading": "A carregar...",
     "genericError": "Ocorreu um erro. Tente novamente.",
     "kcal": "kcal",
@@ -65,6 +64,10 @@
     "loadError": "Não foi possível carregar os dados.",
     "decrease": "Diminuir",
     "increase": "Aumentar"
+  },
+  "confirm": {
+    "deleteTitle": "Excluir \"{{name}}\"?",
+    "deleteMessage": "Esta ação não pode ser desfeita."
   },
   "activityLevels": {
     "sedentary": {
@@ -171,7 +174,6 @@
   },
   "foodSearch": {
     "productNameLabel": "Nome do produto",
-    "productNamePlaceholder": "Ex. Leite",
     "scanBarcode": "Digitalizar código de barras",
     "searching": "A pesquisar...",
     "searchFailed": "Não foi possível realizar a pesquisa. Verifique a sua ligação.",
@@ -193,7 +195,6 @@
   },
   "addFoodLog": {
     "nameLabel": "Nome",
-    "namePlaceholder": "Ex. Aveia com banana",
     "nameError": "Indique um nome",
     "mealTypeLabel": "Refeição",
     "quantityLabel": "Quantidade",
@@ -280,7 +281,8 @@
     "autoGoalHint": "Deixe em branco para um cálculo automático",
     "invalidAmount": "Indique uma quantidade entre 1 e 5000 ml",
     "quickAdd": "+ {{value}} {{unit}}",
-    "openDetails": "Abrir detalhes da água"
+    "openDetails": "Abrir detalhes da água",
+    "autoGoalHintValue": "Deixe em branco para um cálculo automático ({{value}} {{unit}})"
   },
   "bmi": {
     "title": "IMC",
@@ -370,11 +372,9 @@
     "createTitle": "Nova receita",
     "editTitle": "Editar receita",
     "nameLabel": "Nome da receita",
-    "namePlaceholder": "Ex. Salada de vegetais",
     "nameError": "Indica um nome de 1 a 80 caracteres",
     "servingsLabel": "Número de porções",
     "notesLabel": "Notas",
-    "notesPlaceholder": "Opcional",
     "notesError": "As notas são demasiado longas (máximo de 2000 caracteres)",
     "ingredientsTitle": "Ingredientes",
     "addIngredientButton": "Adicionar ingrediente",
@@ -429,6 +429,7 @@
     "shareTitle": "Lista de compras ({{range}})",
     "shareButton": "Partilhar",
     "resetButton": "Repor marcações",
+    "resetConfirmMessage": "Todos os itens marcados serão desmarcados.",
     "copiedMessage": "Copiado",
     "emptyPlanMessage": "Adiciona receitas ao plano",
     "backToPlanButton": "Voltar ao plano",

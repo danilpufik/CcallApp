@@ -7,15 +7,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, Chip } from '@/components/ui';
+import { Button, Card, CenteredColumn, Chip, useConfirmDialog } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import { useFoodLogs, type MealType } from '@/features/food-log/use-today-food-logs';
 import { canSaveToMyFoods, findSavedFoodMatch, roundTo1, type Per100gValues } from '@/features/saved-foods/saved-food-match';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
-import { useConfirmAction } from '@/hooks/use-confirm-action';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
+import { haptic } from '@/lib/haptics';
 import { useIsOnline } from '@/lib/network';
 import { asString, parseNonNegativeInt, parseParamNumber } from '@/lib/parsers';
 
@@ -28,6 +28,7 @@ function textFor(value: number | null): string {
 export default function AddFoodLogScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { confirm } = useConfirmDialog();
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
 
   function isMealType(value: string | undefined): value is MealType {
@@ -152,15 +153,14 @@ export default function AddFoodLogScreen() {
     }
   }
 
-  // The star becomes a toggle: tapping it again while saved removes the
-  // record instead. Alert.alert is a no-op on web (see use-confirm-action.ts),
-  // so the second tap is gated by the same timed confirm as everywhere else,
-  // rather than a native-only dialog.
-  const { armed: removeArmed, press: pressStar } = useConfirmAction(handleRemoveFromMyFoods);
-
   function handleStarPress() {
     if (alreadySaved) {
-      pressStar();
+      confirm({
+        title: t('confirm.deleteTitle', { name: name.trim() }),
+        message: t('confirm.deleteMessage'),
+        confirmLabel: t('common.delete'),
+        onConfirm: handleRemoveFromMyFoods,
+      });
     } else {
       handleSaveToMyFoods();
     }
@@ -178,6 +178,7 @@ export default function AddFoodLogScreen() {
       carbs_g: carbs,
       fat_g: fat,
     };
+    haptic.success();
     if (isEditing && editingId) {
       updateFoodLog.mutate({ id: editingId, ...entry }, isOnline ? { onSuccess: () => router.back() } : undefined);
     } else {
@@ -205,13 +206,19 @@ export default function AddFoodLogScreen() {
     }
   }
 
-  // Same timed two-step confirm used everywhere else — Alert.alert is a
-  // no-op on web (see use-confirm-action.ts).
-  const { armed: deleteArmed, press: handleDeletePress } = useConfirmAction(performDelete);
+  function handleDeletePress() {
+    confirm({
+      title: t('confirm.deleteTitle', { name: name.trim() }),
+      message: t('confirm.deleteMessage'),
+      confirmLabel: t('common.delete'),
+      onConfirm: performDelete,
+    });
+  }
 
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('modals.editFood') : t('modals.addFood') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         <AuthFieldWithStar
           name={name}
@@ -219,7 +226,6 @@ export default function AddFoodLogScreen() {
           isNameValid={isNameValid}
           canSaveAsFood={canSaveAsFood}
           alreadySaved={alreadySaved}
-          removeArmed={removeArmed}
           onStarPress={handleStarPress}
           starPending={addSavedFood.isPending || deleteSavedFood.isPending}
         />
@@ -241,7 +247,6 @@ export default function AddFoodLogScreen() {
               label={t('addFoodLog.quantityLabel')}
               value={quantityText}
               onChangeText={handleQuantityChange}
-              placeholder="100"
               suffix={t('common.grams')}
               keyboardType="number-pad"
             />
@@ -251,7 +256,6 @@ export default function AddFoodLogScreen() {
             label={t('today.calories')}
             value={caloriesText}
             onChangeText={setCaloriesText}
-            placeholder="0"
             suffix={t('common.kcal')}
             keyboardType="number-pad"
           />
@@ -259,7 +263,6 @@ export default function AddFoodLogScreen() {
             label={t('settings.protein')}
             value={proteinText}
             onChangeText={setProteinText}
-            placeholder="0"
             suffix={t('common.grams')}
             keyboardType="number-pad"
           />
@@ -267,7 +270,6 @@ export default function AddFoodLogScreen() {
             label={t('settings.carbs')}
             value={carbsText}
             onChangeText={setCarbsText}
-            placeholder="0"
             suffix={t('common.grams')}
             keyboardType="number-pad"
           />
@@ -275,7 +277,6 @@ export default function AddFoodLogScreen() {
             label={t('settings.fat')}
             value={fatText}
             onChangeText={setFatText}
-            placeholder="0"
             suffix={t('common.grams')}
             keyboardType="number-pad"
           />
@@ -303,10 +304,11 @@ export default function AddFoodLogScreen() {
 
         {isEditing ? (
           <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
-            {deleting ? '...' : deleteArmed ? t('settings.confirm') : t('common.delete')}
+            {deleting ? '...' : t('common.delete')}
           </Button>
         ) : null}
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }
@@ -317,7 +319,6 @@ type AuthFieldWithStarProps = {
   isNameValid: boolean;
   canSaveAsFood: boolean;
   alreadySaved: boolean;
-  removeArmed: boolean;
   onStarPress: () => void;
   starPending: boolean;
 };
@@ -331,7 +332,6 @@ function AuthFieldWithStar({
   isNameValid,
   canSaveAsFood,
   alreadySaved,
-  removeArmed,
   onStarPress,
   starPending,
 }: AuthFieldWithStarProps) {
@@ -343,13 +343,12 @@ function AuthFieldWithStar({
         label={t('addFoodLog.nameLabel')}
         value={name}
         onChangeText={onChangeName}
-        placeholder={t('addFoodLog.namePlaceholder')}
         autoCapitalize="sentences"
         error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
       />
       {canSaveAsFood ? (
         <Button variant={alreadySaved ? 'secondary' : 'soft'} size="sm" disabled={starPending} onPress={onStarPress}>
-          {alreadySaved ? (removeArmed ? t('settings.confirm') : t('savedFoods.savedState')) : t('savedFoods.addToMyFoods')}
+          {alreadySaved ? t('savedFoods.savedState') : t('savedFoods.addToMyFoods')}
         </Button>
       ) : null}
     </View>

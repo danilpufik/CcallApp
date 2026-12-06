@@ -48,13 +48,16 @@ export function WaterCard({ date }: WaterCardProps) {
   const unitLabel = view.unitLabel === 'ml' ? t('common.ml') : view.unitLabel;
   const firstQuickAmount = view.quickAmounts[0];
 
+  // The details Pressable wraps only the info block; the quick-add Button is
+  // its SIBLING inside the Card. Nesting a Button (a <button> on web) inside
+  // a Pressable (also a <button>) is invalid DOM and made React warn.
   return (
-    <Pressable
-      onPress={() => router.push({ pathname: '/water-add', params: { date } })}
-      accessibilityRole="button"
-      accessibilityLabel={t('water.openDetails')}
-      style={({ pressed }) => [styles.pressable, pressed && styles.pressed]}>
-      <Card style={styles.card}>
+    <Card style={styles.card}>
+      <Pressable
+        onPress={() => router.push({ pathname: '/water-add', params: { date } })}
+        accessibilityRole="button"
+        accessibilityLabel={t('water.openDetails')}
+        style={({ pressed }) => [styles.details, pressed && styles.pressed]}>
         <ThemedText type="caption" themeColor="textSecondary">
           {t('water.title')}
         </ThemedText>
@@ -77,24 +80,22 @@ export function WaterCard({ date }: WaterCardProps) {
             {t('sync.notSynced')}
           </ThemedText>
         ) : null}
-        {firstQuickAmount ? (
-          <Button variant="soft" size="sm" fullWidth onPress={() => addWaterLog.mutate(firstQuickAmount.amountMl)}>
-            {t('water.quickAdd', { value: firstQuickAmount.displayValue, unit: unitLabel })}
-          </Button>
-        ) : null}
-      </Card>
-    </Pressable>
+      </Pressable>
+      {firstQuickAmount ? (
+        <Button variant="soft" size="sm" fullWidth onPress={() => addWaterLog.mutate(firstQuickAmount.amountMl)}>
+          {t('water.quickAdd', { value: firstQuickAmount.displayValue, unit: unitLabel })}
+        </Button>
+      ) : null}
+    </Card>
   );
 }
 
 const styles = StyleSheet.create({
-  // The Pressable (not the Card) is the direct child of the Today row, so it
-  // is what needs flex: 1 to split the row evenly with ActivityCard.
-  pressable: {
-    flex: 1,
-  },
   card: {
     flex: 1,
+    gap: Spacing.two,
+  },
+  details: {
     gap: Spacing.two,
   },
   pressed: {

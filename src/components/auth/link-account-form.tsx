@@ -8,6 +8,7 @@ import { Button } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
+import { haptic } from '@/lib/haptics';
 import { supabase } from '@/lib/supabase';
 
 import { AuthField } from './auth-field';
@@ -89,6 +90,7 @@ export function LinkAccountForm({ onLinked, footer }: LinkAccountFormProps) {
       }
 
       await refreshProfile();
+      haptic.success();
       onLinked?.();
     } catch (e) {
       setError(e instanceof Error ? getAuthErrorMessage(e.message, t) : t('common.genericError'));
@@ -105,7 +107,6 @@ export function LinkAccountForm({ onLinked, footer }: LinkAccountFormProps) {
             label={t('settings.emailLabel')}
             value={email}
             onChangeText={setEmail}
-            placeholder={t('settings.emailPlaceholder')}
             keyboardType="email-address"
             autoComplete="email"
             error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
@@ -114,7 +115,6 @@ export function LinkAccountForm({ onLinked, footer }: LinkAccountFormProps) {
             label={t('settings.passwordLabel')}
             value={password}
             onChangeText={setPassword}
-            placeholder={t('settings.passwordPlaceholder')}
             secureTextEntry
             autoComplete="new-password"
             error={
@@ -131,7 +131,6 @@ export function LinkAccountForm({ onLinked, footer }: LinkAccountFormProps) {
             label={t('settings.codeLabel')}
             value={code}
             onChangeText={setCode}
-            placeholder={t('settings.codePlaceholder')}
             keyboardType="number-pad"
             autoComplete="one-time-code"
           />

@@ -11,14 +11,11 @@
     "linkedTitle": "Účet propojen!",
     "linkedSubtitle": "Nyní se můžete přihlásit pomocí tohoto e-mailu na jakémkoli zařízení.",
     "emailLabel": "E-mail",
-    "emailPlaceholder": "you@example.com",
     "passwordLabel": "Heslo",
-    "passwordPlaceholder": "••••••••",
     "invalidEmail": "Neplatný formát e-mailu",
     "minPasswordLength": "Minimálně {{min}} znaků",
     "codeSentMessage": "Odeslali jsme kód na {{email}}. Zadejte ho níže.",
     "codeLabel": "Ověřovací kód",
-    "codePlaceholder": "123456",
     "sendCode": "Odeslat kód",
     "confirm": "Potvrdit",
     "accountTitle": "Účet",
@@ -47,11 +44,13 @@
     "deleteAccountTitle": "Smazat účet",
     "deleteAccountDescription": "Trvale smaže váš účet a všechna data — profil, historii jídel, historii váhy, historii pití vody a Moje potraviny. Tuto akci nelze vrátit zpět.",
     "deleteAccountConfirmMessage": "Tuto akci nelze vrátit zpět. Všechna vaše data — profil, historie jídel, historie váhy, historie pití vody a Moje potraviny — budou trvale smazána.",
-    "language": "Jazyk"
+    "language": "Jazyk",
+    "hapticsLabel": "Haptická odezva"
   },
   "common": {
     "save": "Uložit",
     "delete": "Smazat",
+    "cancel": "Zrušit",
     "loading": "Načítání...",
     "genericError": "Něco se pokazilo. Zkuste to znovu.",
     "kcal": "kcal",
@@ -65,6 +64,10 @@
     "loadError": "Data se nepodařilo načíst.",
     "decrease": "Snížit",
     "increase": "Zvýšit"
+  },
+  "confirm": {
+    "deleteTitle": "Smazat „{{name}}“?",
+    "deleteMessage": "Tuto akci nelze vrátit zpět."
   },
   "activityLevels": {
     "sedentary": {
@@ -171,7 +174,6 @@
   },
   "foodSearch": {
     "productNameLabel": "Název produktu",
-    "productNamePlaceholder": "Např. Mléko",
     "scanBarcode": "Skenovat čárový kód",
     "searching": "Hledání...",
     "searchFailed": "Vyhledávání se nezdařilo. Zkontrolujte připojení.",
@@ -193,7 +195,6 @@
   },
   "addFoodLog": {
     "nameLabel": "Název",
-    "namePlaceholder": "Např. Ovesná kaše s banánem",
     "nameError": "Zadejte název",
     "mealTypeLabel": "Jídlo",
     "quantityLabel": "Množství",
@@ -280,7 +281,8 @@
     "autoGoalHint": "Nechte prázdné pro automatický výpočet",
     "invalidAmount": "Zadejte množství od 1 do 5000 ml",
     "quickAdd": "+ {{value}} {{unit}}",
-    "openDetails": "Otevřít podrobnosti o vodě"
+    "openDetails": "Otevřít podrobnosti o vodě",
+    "autoGoalHintValue": "Nechte prázdné pro automatický výpočet ({{value}} {{unit}})"
   },
   "bmi": {
     "title": "BMI",
@@ -370,11 +372,9 @@
     "createTitle": "Nový recept",
     "editTitle": "Upravit recept",
     "nameLabel": "Název receptu",
-    "namePlaceholder": "Např. Zeleninový salát",
     "nameError": "Zadejte název o délce 1 až 80 znaků",
     "servingsLabel": "Počet porcí",
     "notesLabel": "Poznámky",
-    "notesPlaceholder": "Nepovinné",
     "notesError": "Poznámky jsou příliš dlouhé (maximálně 2000 znaků)",
     "ingredientsTitle": "Ingredience",
     "addIngredientButton": "Přidat ingredienci",
@@ -429,6 +429,7 @@
     "shareTitle": "Nákupní seznam ({{range}})",
     "shareButton": "Sdílet",
     "resetButton": "Resetovat zaškrtnutí",
+    "resetConfirmMessage": "Všechny zaškrtnuté položky budou vymazány.",
     "copiedMessage": "Zkopírováno",
     "emptyPlanMessage": "Přidejte recepty do plánu",
     "backToPlanButton": "Zpět na plán",

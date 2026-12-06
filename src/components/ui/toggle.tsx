@@ -1,6 +1,7 @@
 import { Switch } from 'react-native';
 
 import { useTheme } from '@/hooks/use-theme';
+import { haptic } from '@/lib/haptics';
 
 type ToggleProps = {
   value: boolean;
@@ -18,7 +19,10 @@ export function Toggle({ value, onValueChange, accessibilityLabel, disabled }: T
   return (
     <Switch
       value={value}
-      onValueChange={onValueChange}
+      onValueChange={(next) => {
+        haptic.selection();
+        onValueChange(next);
+      }}
       disabled={disabled}
       accessibilityRole="switch"
       accessibilityLabel={accessibilityLabel}

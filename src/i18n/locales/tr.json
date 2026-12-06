@@ -11,14 +11,11 @@
     "linkedTitle": "Hesap bağlandı!",
     "linkedSubtitle": "Artık bu e-posta ile herhangi bir cihazda oturum açabilirsiniz.",
     "emailLabel": "E-posta",
-    "emailPlaceholder": "you@example.com",
     "passwordLabel": "Şifre",
-    "passwordPlaceholder": "••••••••",
     "invalidEmail": "Geçersiz e-posta biçimi",
     "minPasswordLength": "En az {{min}} karakter",
     "codeSentMessage": "{{email}} adresine bir kod gönderdik. Aşağıya girin.",
     "codeLabel": "Doğrulama kodu",
-    "codePlaceholder": "123456",
     "sendCode": "Kodu gönder",
     "confirm": "Onayla",
     "accountTitle": "Hesap",
@@ -47,11 +44,13 @@
     "deleteAccountTitle": "Hesabı sil",
     "deleteAccountDescription": "Hesabınızı ve tüm verilerinizi — profil, yemek geçmişi, kilo geçmişi, su geçmişi ve Yiyeceklerim — kalıcı olarak siler. Bu işlem geri alınamaz.",
     "deleteAccountConfirmMessage": "Bu işlem geri alınamaz. Tüm verileriniz — profil, yemek geçmişi, kilo geçmişi, su geçmişi ve Yiyeceklerim — kalıcı olarak silinecek.",
-    "language": "Dil"
+    "language": "Dil",
+    "hapticsLabel": "Dokunsal geri bildirim"
   },
   "common": {
     "save": "Kaydet",
     "delete": "Sil",
+    "cancel": "Vazgeç",
     "loading": "Yükleniyor...",
     "genericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "kcal": "kcal",
@@ -65,6 +64,10 @@
     "loadError": "Veriler yüklenemedi.",
     "decrease": "Azalt",
     "increase": "Artır"
+  },
+  "confirm": {
+    "deleteTitle": "\"{{name}}\" silinsin mi?",
+    "deleteMessage": "Bu işlem geri alınamaz."
   },
   "activityLevels": {
     "sedentary": {
@@ -171,7 +174,6 @@
   },
   "foodSearch": {
     "productNameLabel": "Ürün adı",
-    "productNamePlaceholder": "Örn. Süt",
     "scanBarcode": "Barkod tara",
     "searching": "Aranıyor...",
     "searchFailed": "Arama yapılamadı. Bağlantınızı kontrol edin.",
@@ -193,7 +195,6 @@
   },
   "addFoodLog": {
     "nameLabel": "Ad",
-    "namePlaceholder": "Örn. Muzlu yulaf",
     "nameError": "Bir ad girin",
     "mealTypeLabel": "Öğün",
     "quantityLabel": "Miktar",
@@ -280,7 +281,8 @@
     "autoGoalHint": "Otomatik hesaplama için boş bırakın",
     "invalidAmount": "1 ile 5000 ml arasında bir miktar girin",
     "quickAdd": "+ {{value}} {{unit}}",
-    "openDetails": "Su ayrıntılarını aç"
+    "openDetails": "Su ayrıntılarını aç",
+    "autoGoalHintValue": "Otomatik hesaplama için boş bırakın ({{value}} {{unit}})"
   },
   "bmi": {
     "title": "BKİ",
@@ -370,11 +372,9 @@
     "createTitle": "Yeni tarif",
     "editTitle": "Tarifi düzenle",
     "nameLabel": "Tarif adı",
-    "namePlaceholder": "Örn. Sebze salatası",
     "nameError": "1 ile 80 karakter arasında bir ad girin",
     "servingsLabel": "Porsiyon sayısı",
     "notesLabel": "Notlar",
-    "notesPlaceholder": "İsteğe bağlı",
     "notesError": "Notlar çok uzun (en fazla 2000 karakter)",
     "ingredientsTitle": "Malzemeler",
     "addIngredientButton": "Malzeme ekle",
@@ -429,6 +429,7 @@
     "shareTitle": "Alışveriş listesi ({{range}})",
     "shareButton": "Paylaş",
     "resetButton": "İşaretleri sıfırla",
+    "resetConfirmMessage": "Tüm işaretli öğeler temizlenecek.",
     "copiedMessage": "Kopyalandı",
     "emptyPlanMessage": "Plana tarif ekleyin",
     "backToPlanButton": "Plana dön",

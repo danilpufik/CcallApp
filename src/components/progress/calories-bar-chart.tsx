@@ -1,13 +1,50 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { Line, Rect, Svg } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
 import { DashedNote } from '@/components/ui';
-import { computeBarChart, weekdayShort } from '@/lib/chart-geometry';
+import { Duration, resolveDuration, staggerDelay } from '@/constants/motion';
+import { computeBarChart, weekdayShort, type BarChartBar } from '@/lib/chart-geometry';
 import { formatChartLabel } from '@/lib/chart-label';
 import { formatNumber } from '@/lib/format-number';
 import { useTheme } from '@/hooks/use-theme';
+
+const AnimatedRect = Animated.createAnimatedComponent(Rect);
+const AnimatedLine = Animated.createAnimatedComponent(Line);
+
+type AnimatedBarProps = {
+  bar: BarChartBar;
+  fill: string;
+  delayMs: number;
+  reduceMotion: boolean;
+};
+
+/** Grows a single bar from its baseline (height 0) up to its full height,
+ * starting `delayMs` after mount/dataset-change — staggered per bar so a
+ * row of bars fills in left-to-right rather than popping in at once. */
+function AnimatedBar({ bar, fill, delayMs, reduceMotion }: AnimatedBarProps) {
+  const progress = useSharedValue(0);
+
+  useEffect(() => {
+    const ms = resolveDuration(Duration.chart, reduceMotion);
+    if (ms <= 0) {
+      progress.set(1);
+      return;
+    }
+    progress.set(0);
+    progress.set(withDelay(delayMs, withTiming(1, { duration: ms, easing: Easing.out(Easing.cubic) })));
+  }, [bar.height, bar.y, delayMs, reduceMotion, progress]);
+
+  const animatedProps = useAnimatedProps(() => {
+    const height = bar.height * progress.get();
+    return { height, y: bar.y + bar.height - height };
+  });
+
+  return <AnimatedRect x={bar.x} width={bar.width} fill={fill} rx={Math.min(6, bar.width / 2)} animatedProps={animatedProps} />;
+}
 
 type CaloriesBarChartPoint = {
   key: string;
@@ -30,12 +67,32 @@ const WEEKDAY_LABEL_MAX_POINTS = 7;
 export function CaloriesBarChart({ points, target, language, accessibilityLabel }: CaloriesBarChartProps) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const reduceMotion = useReducedMotion();
+  const revealOpacity = useSharedValue(0);
+
+  const values = points.map((point) => point.value);
+  const valuesKey = values.join(',');
+
+  useEffect(() => {
+    const drawMs = resolveDuration(Duration.chart, reduceMotion);
+    const revealMs = resolveDuration(Duration.fast, reduceMotion);
+    if (drawMs <= 0) {
+      revealOpacity.set(1);
+      return;
+    }
+    const lastBarDelay = staggerDelay(values.length - 1, reduceMotion);
+    revealOpacity.set(0);
+    revealOpacity.set(withDelay(lastBarDelay + drawMs, withTiming(1, { duration: revealMs, easing: Easing.out(Easing.cubic) })));
+  }, [valuesKey, values.length, target, reduceMotion, revealOpacity]);
+
+  const revealAnimatedProps = useAnimatedProps(() => ({
+    opacity: revealOpacity.get(),
+  }));
 
   if (points.length === 0) {
     return <DashedNote label={t('progress.noDataInPeriod')} />;
   }
 
-  const values = points.map((point) => point.value);
   const { bars, targetY } = computeBarChart(values, target, { width: VIEW_WIDTH, height: VIEW_HEIGHT, padX: PAD_X, padY: PAD_Y });
 
   const weekdayLabels = points.length <= WEEKDAY_LABEL_MAX_POINTS ? points.map((point) => weekdayShort(point.key, language)) : null;
@@ -56,18 +113,25 @@ export function CaloriesBarChart({ points, target, language, accessibilityLabel 
       <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
         <Svg width="100%" height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}>
           {bars.map((bar, index) => (
-            <Rect
+            <AnimatedBar
               key={points[index].key}
-              x={bar.x}
-              y={bar.y}
-              width={bar.width}
-              height={bar.height}
+              bar={bar}
               fill={bar.isOver ? theme.danger : theme.primary}
-              rx={Math.min(6, bar.width / 2)}
+              delayMs={staggerDelay(index, reduceMotion)}
+              reduceMotion={reduceMotion}
             />
           ))}
           {targetY !== null ? (
-            <Line x1={PAD_X} y1={targetY} x2={VIEW_WIDTH - PAD_X} y2={targetY} stroke={theme.chartTarget} strokeWidth={1.5} strokeDasharray="4 4" />
+            <AnimatedLine
+              x1={PAD_X}
+              y1={targetY}
+              x2={VIEW_WIDTH - PAD_X}
+              y2={targetY}
+              stroke={theme.chartTarget}
+              strokeWidth={1.5}
+              strokeDasharray="4 4"
+              animatedProps={revealAnimatedProps}
+            />
           ) : null}
         </Svg>
       </View>

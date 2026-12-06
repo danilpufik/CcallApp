@@ -11,14 +11,11 @@
     "linkedTitle": "Konto verknüpft!",
     "linkedSubtitle": "Du kannst dich jetzt mit dieser E-Mail-Adresse auf jedem Gerät anmelden.",
     "emailLabel": "E-Mail",
-    "emailPlaceholder": "you@example.com",
     "passwordLabel": "Passwort",
-    "passwordPlaceholder": "••••••••",
     "invalidEmail": "Ungültiges E-Mail-Format",
     "minPasswordLength": "Mindestens {{min}} Zeichen",
     "codeSentMessage": "Wir haben einen Code an {{email}} gesendet. Gib ihn unten ein.",
     "codeLabel": "Bestätigungscode",
-    "codePlaceholder": "123456",
     "sendCode": "Code senden",
     "confirm": "Bestätigen",
     "accountTitle": "Konto",
@@ -47,11 +44,13 @@
     "deleteAccountTitle": "Konto löschen",
     "deleteAccountDescription": "Löscht dein Konto und alle Daten dauerhaft — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf und Meine Lebensmittel. Diese Aktion kann nicht rückgängig gemacht werden.",
     "deleteAccountConfirmMessage": "Diese Aktion kann nicht rückgängig gemacht werden. Alle deine Daten — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf und Meine Lebensmittel — werden dauerhaft gelöscht.",
-    "language": "Sprache"
+    "language": "Sprache",
+    "hapticsLabel": "Haptisches Feedback"
   },
   "common": {
     "save": "Speichern",
     "delete": "Löschen",
+    "cancel": "Abbrechen",
     "loading": "Wird geladen...",
     "genericError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "kcal": "kcal",
@@ -65,6 +64,10 @@
     "loadError": "Daten konnten nicht geladen werden.",
     "decrease": "Verringern",
     "increase": "Erhöhen"
+  },
+  "confirm": {
+    "deleteTitle": "„{{name}}“ löschen?",
+    "deleteMessage": "Diese Aktion kann nicht widerrufen werden."
   },
   "activityLevels": {
     "sedentary": {
@@ -171,7 +174,6 @@
   },
   "foodSearch": {
     "productNameLabel": "Produktname",
-    "productNamePlaceholder": "z. B. Milch",
     "scanBarcode": "Barcode scannen",
     "searching": "Suche läuft...",
     "searchFailed": "Die Suche konnte nicht durchgeführt werden. Überprüfe deine Verbindung.",
@@ -193,7 +195,6 @@
   },
   "addFoodLog": {
     "nameLabel": "Name",
-    "namePlaceholder": "z. B. Haferflocken mit Banane",
     "nameError": "Gib einen Namen ein",
     "mealTypeLabel": "Mahlzeit",
     "quantityLabel": "Menge",
@@ -280,7 +281,8 @@
     "autoGoalHint": "Leer lassen für eine automatische Berechnung",
     "invalidAmount": "Gib eine Menge zwischen 1 und 5000 ml ein",
     "quickAdd": "+ {{value}} {{unit}}",
-    "openDetails": "Wasserdetails öffnen"
+    "openDetails": "Wasserdetails öffnen",
+    "autoGoalHintValue": "Leer lassen für eine automatische Berechnung ({{value}} {{unit}})"
   },
   "bmi": {
     "title": "BMI",
@@ -370,11 +372,9 @@
     "createTitle": "Neues Rezept",
     "editTitle": "Rezept bearbeiten",
     "nameLabel": "Rezeptname",
-    "namePlaceholder": "Z. B. Gemüsesalat",
     "nameError": "Gib einen Namen mit 1 bis 80 Zeichen ein",
     "servingsLabel": "Anzahl der Portionen",
     "notesLabel": "Notizen",
-    "notesPlaceholder": "Optional",
     "notesError": "Die Notizen sind zu lang (maximal 2000 Zeichen)",
     "ingredientsTitle": "Zutaten",
     "addIngredientButton": "Zutat hinzufügen",
@@ -429,6 +429,7 @@
     "shareTitle": "Einkaufsliste ({{range}})",
     "shareButton": "Teilen",
     "resetButton": "Markierungen zurücksetzen",
+    "resetConfirmMessage": "Alle markierten Artikel werden zurückgesetzt.",
     "copiedMessage": "Kopiert",
     "emptyPlanMessage": "Füge Rezepte zum Plan hinzu",
     "backToPlanButton": "Zurück zum Plan",

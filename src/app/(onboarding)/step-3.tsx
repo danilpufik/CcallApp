@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { OptionList } from '@/components/onboarding/option-list';
 import { ThemedText } from '@/components/themed-text';
+import { CenteredColumn } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';
@@ -29,24 +30,26 @@ export default function OnboardingStep3() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="title">{t('settings.activityLevelLabel')}</ThemedText>
-        <ThemedText type="default" themeColor="textSecondary">
-          {t('onboarding.step3.subtitle')}
-        </ThemedText>
+      <CenteredColumn>
+        <ScrollView contentContainerStyle={styles.content}>
+          <ThemedText type="title">{t('settings.activityLevelLabel')}</ThemedText>
+          <ThemedText type="default" themeColor="textSecondary">
+            {t('onboarding.step3.subtitle')}
+          </ThemedText>
 
-        <OptionList options={activityLevelOptions} value={activityLevel} onChange={setActivityLevel} />
-      </ScrollView>
+          <OptionList options={activityLevelOptions} value={activityLevel} onChange={setActivityLevel} />
+        </ScrollView>
 
-      <View style={styles.footer}>
-        <OnboardingFooter
-          step={3}
-          totalSteps={4}
-          onBack={() => router.back()}
-          onNext={handleNext}
-          nextDisabled={activityLevel === null}
-        />
-      </View>
+        <View style={styles.footer}>
+          <OnboardingFooter
+            step={3}
+            totalSteps={4}
+            onBack={() => router.back()}
+            onNext={handleNext}
+            nextDisabled={activityLevel === null}
+          />
+        </View>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

@@ -11,7 +11,6 @@ type NumberFieldProps = {
   label?: string;
   value: string;
   onChangeText: (value: string) => void;
-  placeholder?: string;
   suffix?: string;
   error?: string;
   keyboardType?: KeyboardTypeOptions;
@@ -22,7 +21,6 @@ export function NumberField({
   label,
   value,
   onChangeText,
-  placeholder,
   suffix,
   error,
   keyboardType = 'decimal-pad',
@@ -46,8 +44,6 @@ export function NumberField({
           onChangeText={onChangeText}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          placeholder={placeholder}
-          placeholderTextColor={theme.textSecondary}
           keyboardType={keyboardType}
           style={[styles.input, { color: theme.text }]}
         />
@@ -85,5 +81,8 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     fontWeight: '500',
     padding: 0,
+    // Web: the browser's own focus outline would draw a second ring inside
+    // the row, whose border already turns primary on focus.
+    outlineWidth: 0,
   },
 });

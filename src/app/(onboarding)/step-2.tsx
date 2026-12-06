@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { NumberField } from '@/components/form/number-field';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { ThemedText } from '@/components/themed-text';
-import { Card } from '@/components/ui';
+import { Card, CenteredColumn } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';
 import { kgToLb, lbToKg } from '@/lib/units';
@@ -64,6 +64,7 @@ export default function OnboardingStep2() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         <ThemedText type="title">{t('onboarding.step2.title')}</ThemedText>
         <ThemedText type="default" themeColor="textSecondary">
@@ -75,7 +76,6 @@ export default function OnboardingStep2() {
             label={t('settings.goalWeightLabel')}
             value={goalWeightText}
             onChangeText={handleGoalWeightChange}
-            placeholder={isImperial ? '154' : '70'}
             suffix={isImperial ? 'lb' : t('common.kg')}
             error={goalWeightText.length > 0 && !isGoalWeightValid ? t('settings.invalidWeight') : undefined}
           />
@@ -84,7 +84,6 @@ export default function OnboardingStep2() {
             label={t('settings.timeframeLabel')}
             value={timeframeText}
             onChangeText={setTimeframeText}
-            placeholder="12"
             suffix={t('settings.weeksSuffix')}
             keyboardType="number-pad"
             error={
@@ -99,6 +98,7 @@ export default function OnboardingStep2() {
       <View style={styles.footer}>
         <OnboardingFooter step={2} totalSteps={4} onBack={() => router.back()} onNext={handleNext} nextDisabled={!isValid} />
       </View>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

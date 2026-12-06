@@ -1,10 +1,16 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
+import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { Line, Polyline, Svg } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
+import { Duration, resolveDuration, staggerDelay } from '@/constants/motion';
 import { Radius, Spacing } from '@/constants/theme';
+import { polylineLength } from '@/lib/chart-geometry';
 import { useTheme } from '@/hooks/use-theme';
+
+const AnimatedPolyline = Animated.createAnimatedComponent(Polyline);
 
 export type MacroTrendSeries = {
   key: string;
@@ -22,14 +28,55 @@ const VIEW_WIDTH = 320;
 const VIEW_HEIGHT = 110;
 const PADDING = 8;
 
-function toPolyline(values: number[], min: number, range: number): string {
-  return values
-    .map((value, index) => {
-      const x = PADDING + (values.length === 1 ? 0 : (index / (values.length - 1)) * (VIEW_WIDTH - PADDING * 2));
-      const y = VIEW_HEIGHT - PADDING - ((value - min) / range) * (VIEW_HEIGHT - PADDING * 2);
-      return `${x},${y}`;
-    })
-    .join(' ');
+function toPoints(values: number[], min: number, range: number): { x: number; y: number }[] {
+  return values.map((value, index) => {
+    const x = PADDING + (values.length === 1 ? 0 : (index / (values.length - 1)) * (VIEW_WIDTH - PADDING * 2));
+    const y = VIEW_HEIGHT - PADDING - ((value - min) / range) * (VIEW_HEIGHT - PADDING * 2);
+    return { x, y };
+  });
+}
+
+type AnimatedMacroLineProps = {
+  points: { x: number; y: number }[];
+  stroke: string;
+  delayMs: number;
+  reduceMotion: boolean;
+};
+
+/** Draws a single macro trend line left-to-right on first show/dataset
+ * change, via a `strokeDasharray`/`strokeDashoffset` sized to the line's
+ * own pixel length — same technique as WeightChart's line. */
+function AnimatedMacroLine({ points, stroke, delayMs, reduceMotion }: AnimatedMacroLineProps) {
+  const pointsStr = points.map((p) => `${p.x},${p.y}`).join(' ');
+  const length = polylineLength(points);
+  const progress = useSharedValue(0);
+
+  useEffect(() => {
+    const ms = resolveDuration(Duration.chart, reduceMotion);
+    if (ms <= 0) {
+      progress.set(1);
+      return;
+    }
+    progress.set(0);
+    progress.set(withDelay(delayMs, withTiming(1, { duration: ms, easing: Easing.out(Easing.cubic) })));
+  }, [pointsStr, length, delayMs, reduceMotion, progress]);
+
+  const animatedProps = useAnimatedProps(() => ({
+    strokeDashoffset: length * (1 - progress.get()),
+  }));
+
+  return (
+    <AnimatedPolyline
+      points={pointsStr}
+      fill="none"
+      stroke={stroke}
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeDasharray={`${length} ${length}`}
+      animatedProps={animatedProps}
+    />
+  );
 }
 
 // A small, shared-axis trend line per macro (protein/carbs/fat) — deliberately
@@ -38,6 +85,7 @@ function toPolyline(values: number[], min: number, range: number): string {
 // logic (min = min(all, 0), max = max(all, 1)) is unchanged from before D3.
 export function MacroTrendChart({ points, accessibilityLabel }: MacroTrendChartProps) {
   const theme = useTheme();
+  const reduceMotion = useReducedMotion();
 
   if (points.length < 2) {
     return null;
@@ -62,30 +110,9 @@ export function MacroTrendChart({ points, accessibilityLabel }: MacroTrendChartP
           {gridYs.map((y) => (
             <Line key={y} x1={PADDING} y1={y} x2={VIEW_WIDTH - PADDING} y2={y} stroke={theme.border} strokeWidth={1} />
           ))}
-          <Polyline
-            points={toPolyline(protein, min, range)}
-            fill="none"
-            stroke={theme.protein}
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <Polyline
-            points={toPolyline(carbs, min, range)}
-            fill="none"
-            stroke={theme.carbs}
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <Polyline
-            points={toPolyline(fat, min, range)}
-            fill="none"
-            stroke={theme.fat}
-            strokeWidth={2.5}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
+          <AnimatedMacroLine points={toPoints(protein, min, range)} stroke={theme.protein} delayMs={staggerDelay(0, reduceMotion)} reduceMotion={reduceMotion} />
+          <AnimatedMacroLine points={toPoints(carbs, min, range)} stroke={theme.carbs} delayMs={staggerDelay(1, reduceMotion)} reduceMotion={reduceMotion} />
+          <AnimatedMacroLine points={toPoints(fat, min, range)} stroke={theme.fat} delayMs={staggerDelay(2, reduceMotion)} reduceMotion={reduceMotion} />
         </Svg>
       </View>
       <View style={styles.legendRow}>

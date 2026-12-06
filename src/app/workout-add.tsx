@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, Chip } from '@/components/ui';
+import { Button, Card, CenteredColumn, Chip } from '@/components/ui';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
 import { useProfile } from '@/features/profile/use-profile';
@@ -17,6 +17,7 @@ import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
 import { useTheme } from '@/hooks/use-theme';
 import { asString } from '@/lib/parsers';
 import { getLocalDateString } from '@/lib/date';
+import { haptic } from '@/lib/haptics';
 
 const QUICK_DURATIONS = [15, 30, 45, 60];
 
@@ -70,6 +71,7 @@ export default function WorkoutAddScreen() {
     // dismiss the screen underneath this one too. The optimistic update
     // already lands synchronously in onMutate, so there's nothing to wait
     // for before closing either way.
+    haptic.success();
     addWorkoutLog.mutate({
       activityKey: selectedActivity.key,
       durationMin,
@@ -82,6 +84,7 @@ export default function WorkoutAddScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('workouts.addTitle') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.field}>
           <ThemedText type="caption" themeColor="textSecondary">
@@ -105,7 +108,6 @@ export default function WorkoutAddScreen() {
             label={t('workouts.durationLabel')}
             value={durationText}
             onChangeText={setDurationText}
-            placeholder="30"
             suffix={t('common.min')}
             keyboardType="number-pad"
             error={durationText.length > 0 && !durationValid ? t('workouts.durationError') : undefined}
@@ -140,7 +142,6 @@ export default function WorkoutAddScreen() {
               label={t('workouts.caloriesLabel')}
               value={manualCaloriesText}
               onChangeText={setManualCaloriesText}
-              placeholder="0"
               suffix={t('common.kcal')}
               keyboardType="number-pad"
               error={manualCaloriesText.length > 0 && !manualCaloriesValid ? t('workouts.caloriesError') : undefined}
@@ -152,6 +153,7 @@ export default function WorkoutAddScreen() {
           {t('common.save')}
         </Button>
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

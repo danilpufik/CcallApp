@@ -1,4 +1,4 @@
-import { classifyBar, computeBarChart, computeLineChart, scaleLinear, weekdayShort } from './chart-geometry';
+import { classifyBar, computeBarChart, computeLineChart, polylineLength, scaleLinear, weekdayShort } from './chart-geometry';
 
 describe('scaleLinear', () => {
   it('maps the midpoint of the domain to the midpoint of the range', () => {
@@ -99,6 +99,28 @@ describe('computeBarChart', () => {
     const result = computeBarChart([0, 0], 0, box);
     expect(result.maxValue).toBe(1);
     expect(result.targetY).toBeNull();
+  });
+});
+
+describe('polylineLength', () => {
+  it('is 0 for an empty list', () => {
+    expect(polylineLength([])).toBe(0);
+  });
+
+  it('is 0 for a single point (no segments)', () => {
+    expect(polylineLength([{ x: 5, y: 5 }])).toBe(0);
+  });
+
+  it('is the horizontal distance for 2 points on the same row', () => {
+    expect(polylineLength([{ x: 0, y: 10 }, { x: 30, y: 10 }])).toBe(30);
+  });
+
+  it('is the Euclidean distance for 2 diagonal points', () => {
+    expect(polylineLength([{ x: 0, y: 0 }, { x: 3, y: 4 }])).toBe(5);
+  });
+
+  it('sums each segment for more than 2 points', () => {
+    expect(polylineLength([{ x: 0, y: 0 }, { x: 3, y: 4 }, { x: 3, y: 4 + 12 }])).toBe(5 + 12);
   });
 });
 

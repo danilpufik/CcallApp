@@ -1,8 +1,10 @@
-import { Pressable, View, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { View, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Layout, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+
+import { PressableScale } from './pressable-scale';
 
 type ListRowProps = {
   title: string;
@@ -23,7 +25,7 @@ export function ListRow({ title, subtitle, value, right, onPress, divider = fals
   const theme = useTheme();
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={!onPress}
       accessibilityRole={onPress ? 'button' : undefined}
@@ -43,7 +45,7 @@ export function ListRow({ title, subtitle, value, right, onPress, divider = fals
           </ThemedText>
         ) : null)}
       </View>
-    </Pressable>
+    </PressableScale>
   );
 }
 

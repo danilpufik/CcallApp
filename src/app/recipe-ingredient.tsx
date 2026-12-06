@@ -8,7 +8,7 @@ import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card } from '@/components/ui';
+import { Button, Card, CenteredColumn } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { addIngredient } from '@/features/recipes/recipe-draft-store';
 import {
@@ -110,6 +110,7 @@ export default function RecipeIngredientScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('recipes.ingredientTitle') }} />
+      <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         {/* Editable for manual entry, and as a safety net whenever an imported
             name turns out invalid (e.g. empty) — otherwise the user is stuck. */}
@@ -137,7 +138,6 @@ export default function RecipeIngredientScreen() {
                   label={t('recipes.caloriesPer100gLabel')}
                   value={caloriesText}
                   onChangeText={setCaloriesText}
-                  placeholder="0"
                   suffix={t('common.kcal')}
                   error={caloriesText.length > 0 && !(calories >= 0 && calories <= 900) ? t('recipes.caloriesError') : undefined}
                 />
@@ -145,7 +145,6 @@ export default function RecipeIngredientScreen() {
                   label={t('recipes.proteinPer100gLabel')}
                   value={proteinText}
                   onChangeText={setProteinText}
-                  placeholder="0"
                   suffix={t('common.grams')}
                   error={proteinText.length > 0 && !(protein >= 0 && protein <= 100) ? t('recipes.macroError') : undefined}
                 />
@@ -153,7 +152,6 @@ export default function RecipeIngredientScreen() {
                   label={t('recipes.carbsPer100gLabel')}
                   value={carbsText}
                   onChangeText={setCarbsText}
-                  placeholder="0"
                   suffix={t('common.grams')}
                   error={carbsText.length > 0 && !(carbs >= 0 && carbs <= 100) ? t('recipes.macroError') : undefined}
                 />
@@ -161,7 +159,6 @@ export default function RecipeIngredientScreen() {
                   label={t('recipes.fatPer100gLabel')}
                   value={fatText}
                   onChangeText={setFatText}
-                  placeholder="0"
                   suffix={t('common.grams')}
                   error={fatText.length > 0 && !(fat >= 0 && fat <= 100) ? t('recipes.macroError') : undefined}
                 />
@@ -179,7 +176,6 @@ export default function RecipeIngredientScreen() {
                 label={t('recipes.gramsLabel')}
                 value={gramsText}
                 onChangeText={setGramsText}
-                placeholder="100"
                 suffix={t('common.grams')}
                 error={gramsText.length > 0 && !gramsValid ? t('recipes.gramsError') : undefined}
               />
@@ -189,14 +185,12 @@ export default function RecipeIngredientScreen() {
                   label={t('recipes.piecesLabel')}
                   value={piecesText}
                   onChangeText={setPiecesText}
-                  placeholder="1"
                   error={piecesText.length > 0 && !piecesValid ? t('recipes.piecesError') : undefined}
                 />
                 <NumberField
                   label={t('recipes.pieceWeightLabel')}
                   value={pieceWeightText}
                   onChangeText={setPieceWeightText}
-                  placeholder="0"
                   suffix={t('common.grams')}
                   error={pieceWeightText.length > 0 && !pieceWeightValid ? t('recipes.pieceWeightError') : undefined}
                 />
@@ -209,6 +203,7 @@ export default function RecipeIngredientScreen() {
           {t('recipes.saveIngredientButton')}
         </Button>
       </ScrollView>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

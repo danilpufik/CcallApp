@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/themed-text';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { haptic } from '@/lib/haptics';
 
 type OptionListProps<T extends string> = {
   options: { value: T; label: string; description: string }[];
@@ -20,7 +21,10 @@ export function OptionList<T extends string>({ options, value, onChange }: Optio
         return (
           <Pressable
             key={option.value}
-            onPress={() => onChange(option.value)}
+            onPress={() => {
+              haptic.selection();
+              onChange(option.value);
+            }}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
             style={({ pressed }) => pressed && styles.pressed}>

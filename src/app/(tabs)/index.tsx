@@ -3,6 +3,7 @@ import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { FoodLogRow } from '@/components/today/food-log-row';
@@ -12,7 +13,8 @@ import { WaterCard } from '@/components/today/water-card';
 import { ActivityCard, WorkoutListSection } from '@/components/today/workout-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Button, Card, DashedNote, SectionHeader } from '@/components/ui';
+import { AnimatedNumber, Button, Card, DashedNote, SectionHeader } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
 import { getCalorieSummary } from '@/features/food-log/calorie-summary';
 import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
@@ -24,6 +26,7 @@ import { useActivitySettings } from '@/features/workouts/activity-settings-store
 import { effectiveCalorieTarget } from '@/features/workouts/activity-settings';
 import { totalBurned } from '@/features/workouts/workout-types';
 import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
+import { useAfterFirstPaint } from '@/hooks/use-after-first-paint';
 import { useTheme } from '@/hooks/use-theme';
 import { addDays, formatDisplayDate, formatLongDate, getLocalDateString } from '@/lib/date';
 import { formatNumber } from '@/lib/format-number';
@@ -34,6 +37,7 @@ export default function TodayScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
+  const ready = useAfterFirstPaint();
   const profileQuery = useProfile();
   const [selectedDate, setSelectedDate] = useState(() => getLocalDateString());
   const {
@@ -171,9 +175,7 @@ export default function TodayScreen() {
                 {t('today.calories')}
               </ThemedText>
               <View style={styles.heroBaselineRow}>
-                <ThemedText type="display" numeric>
-                  {formatNumber(totals.calories, i18n.language)}
-                </ThemedText>
+                <AnimatedNumber type="display" value={totals.calories} format={(n) => formatNumber(n, i18n.language)} />
                 {calorieSummary.state !== 'none' ? (
                   <ThemedText type="default" themeColor="textSecondary" numeric>
                     {t('today.ofTarget', { target: formatNumber(calorieTarget, i18n.language), unit: t('common.kcal') })}
@@ -250,7 +252,13 @@ export default function TodayScreen() {
                   {section.entries.length > 0 ? (
                     <Card padded={false}>
                       {section.entries.map((entry, index) => (
-                        <FoodLogRow key={entry.id} entry={entry} divider={index < section.entries.length - 1} />
+                        <Animated.View
+                          key={entry.id}
+                          entering={ready ? FadeInDown.duration(Duration.base).reduceMotion(ReduceMotion.System) : undefined}
+                          exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                          layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
+                          <FoodLogRow entry={entry} divider={index < section.entries.length - 1} />
+                        </Animated.View>
                       ))}
                     </Card>
                   ) : (
@@ -288,7 +296,11 @@ const styles = StyleSheet.create({
   },
   safeArea: {
     flex: 1,
-    alignSelf: 'stretch',
+    // `alignSelf: 'stretch'` + maxWidth pins the column to the LEFT on wide
+    // (web) screens; centre it with an explicit full width instead (same
+    // idiom as explore.tsx).
+    alignSelf: 'center',
+    width: '100%',
     paddingHorizontal: Layout.screenPadding,
     maxWidth: MaxContentWidth,
   },

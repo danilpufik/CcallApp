@@ -1,6 +1,9 @@
+import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
+import { Duration, resolveDuration } from '@/constants/motion';
 import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -17,12 +20,33 @@ type ProgressTrackProps = {
 };
 
 /** The bare track + fill, no label — used where a caller builds its own
- * label layout around it (e.g. the "Today" hero card). */
+ * label layout around it (e.g. the "Today" hero card). The fill's width
+ * eases toward `widthPercent` whenever it changes — including the very
+ * first render, which fills in from empty rather than appearing pre-filled.
+ * The fill's color is applied directly (no transition — an instant color
+ * swap at the moment the bar crosses over target reads clearly as "you're
+ * over now", a fade there would only blur that signal). */
 export function ProgressTrack({ widthPercent, color, thickness = 'regular' }: ProgressTrackProps) {
   const theme = useTheme();
+  const reduceMotion = useReducedMotion();
+  const width = useSharedValue(0);
+
+  useEffect(() => {
+    const ms = resolveDuration(Duration.slow, reduceMotion);
+    if (ms <= 0) {
+      width.set(widthPercent);
+    } else {
+      width.set(withTiming(widthPercent, { duration: ms, easing: Easing.out(Easing.cubic) }));
+    }
+  }, [widthPercent, reduceMotion, width]);
+
+  const animatedStyle = useAnimatedStyle(() => ({
+    width: `${width.get()}%`,
+  }));
+
   return (
     <View style={[styles.track, { backgroundColor: theme.muted, height: THICKNESS_PX[thickness] }]}>
-      <View style={[styles.fill, { width: `${widthPercent}%`, backgroundColor: color }]} />
+      <Animated.View style={[styles.fill, { backgroundColor: color }, animatedStyle]} />
     </View>
   );
 }

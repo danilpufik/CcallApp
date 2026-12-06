@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
+import { CenteredColumn } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { useOnboarding, type ProfileInsert } from '@/features/onboarding/onboarding-context';
@@ -94,28 +95,30 @@ export default function OnboardingStep4() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText type="title">{t('settings.planTitle')}</ThemedText>
+      <CenteredColumn>
+        <ScrollView contentContainerStyle={styles.content}>
+          <ThemedText type="title">{t('settings.planTitle')}</ThemedText>
 
-        <PlanSummary result={result} language={i18n.language} />
+          <PlanSummary result={result} language={i18n.language} />
 
-        {error ? (
-          <ThemedText type="small" themeColor="danger">
-            {error}
-          </ThemedText>
-        ) : null}
-      </ScrollView>
+          {error ? (
+            <ThemedText type="small" themeColor="danger">
+              {error}
+            </ThemedText>
+          ) : null}
+        </ScrollView>
 
-      <View style={styles.footer}>
-        <OnboardingFooter
-          step={4}
-          totalSteps={4}
-          onBack={() => router.back()}
-          onNext={handleConfirm}
-          nextLabel={t('settings.confirm')}
-          nextLoading={submitting}
-        />
-      </View>
+        <View style={styles.footer}>
+          <OnboardingFooter
+            step={4}
+            totalSteps={4}
+            onBack={() => router.back()}
+            onNext={handleConfirm}
+            nextLabel={t('settings.confirm')}
+            nextLoading={submitting}
+          />
+        </View>
+      </CenteredColumn>
     </SafeAreaView>
   );
 }

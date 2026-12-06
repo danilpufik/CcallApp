@@ -1,10 +1,11 @@
-import { Pressable, StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
+import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Layout, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 import { getButtonColors, type ButtonVariant } from './button-colors';
+import { PressableScale } from './pressable-scale';
 
 type ButtonSize = 'md' | 'sm';
 
@@ -42,7 +43,7 @@ export function Button({
   const hitSlop = size === 'sm' ? Math.ceil((Layout.minTouch - Layout.controlHeightSmall) / 2) : 0;
 
   return (
-    <Pressable
+    <PressableScale
       onPress={onPress}
       disabled={isInert}
       hitSlop={hitSlop}
@@ -62,10 +63,12 @@ export function Button({
         pressed && !isInert && styles.pressed,
         style,
       ]}>
-      <ThemedText type={size === 'sm' ? 'smallBold' : 'default'} style={[{ color: colors.text }, size === 'md' && styles.mdText]}>
+      <ThemedText
+        type={size === 'sm' ? 'smallBold' : 'default'}
+        style={[styles.text, { color: colors.text }, size === 'md' && styles.mdText]}>
         {loading ? '...' : children}
       </ThemedText>
-    </Pressable>
+    </PressableScale>
   );
 }
 
@@ -84,6 +87,9 @@ const styles = StyleSheet.create({
     height: Layout.controlHeightSmall,
     borderRadius: Radius.sm,
     paddingHorizontal: Layout.cardPadding,
+  },
+  text: {
+    textAlign: 'center',
   },
   mdText: {
     fontWeight: '600',
