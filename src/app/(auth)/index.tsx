@@ -50,7 +50,7 @@ export default function AuthWelcome() {
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.centerWrap}>
           <ThemedText type="display" style={styles.centerText}>
-            CcallApp
+            Mera
           </ThemedText>
           <ThemedText type="default" themeColor="textSecondary" style={styles.centerText}>
             {t('auth.welcomeSubtitle')}

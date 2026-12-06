@@ -40,7 +40,7 @@ export function AnimatedSplashOverlay({ ready }: { ready: boolean }) {
     },
   });
 
-  const image = <Image style={styles.image} source={require('@/assets/images/expo-logo.png')} />;
+  const image = <Image style={styles.image} source={require('@/assets/images/splash-icon.png')} />;
 
   return animate ? (
     <Animated.View
@@ -60,8 +60,8 @@ export function AnimatedSplashOverlay({ ready }: { ready: boolean }) {
 
 const styles = StyleSheet.create({
   image: {
-    width: 76,
-    height: 71,
+    width: 200,
+    height: 200,
   },
   splashOverlay: {
     ...StyleSheet.absoluteFill,
