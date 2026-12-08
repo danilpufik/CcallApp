@@ -14,7 +14,7 @@ import { ProgressBar } from '@/components/today/progress-bar';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Badge, Button, Card, Chip, DashedNote, ListRow, SectionHeader } from '@/components/ui';
+import { Badge, Button, Card, Chip, DashedNote, ListRow, SectionHeader, Skeleton } from '@/components/ui';
 import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
 import { bucketSeries } from '@/features/food-log/bucket-series';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
@@ -221,9 +221,17 @@ export default function ProgressScreen() {
           </View>
 
           {isLoading ? (
-            <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
-              {t('common.loading')}
-            </ThemedText>
+            <>
+              <Skeleton height={100} />
+              <Skeleton height={40} />
+              <View style={styles.chipRow}>
+                <Skeleton width={72} height={32} />
+                <Skeleton width={72} height={32} />
+                <Skeleton width={72} height={32} />
+              </View>
+              <Skeleton height={180} />
+              <Skeleton height={140} />
+            </>
           ) : loadError ? (
             <ThemedText type="small" themeColor="danger" style={styles.statusText}>
               {t('common.loadError')}

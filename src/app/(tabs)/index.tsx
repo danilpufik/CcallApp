@@ -14,9 +14,9 @@ import { WeekStrip } from '@/components/today/week-strip';
 import { ActivityCard, WorkoutListSection } from '@/components/today/workout-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { AnimatedNumber, Button, Card, DashedNote, SectionHeader } from '@/components/ui';
+import { AnimatedNumber, Button, Card, DashedNote, SectionHeader, Skeleton } from '@/components/ui';
 import { Duration } from '@/constants/motion';
-import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
+import { BottomTabInset, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
 import { getCalorieSummary } from '@/features/food-log/calorie-summary';
 import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
 import { groupByMeal } from '@/features/food-log/meal-sections';
@@ -167,9 +167,23 @@ export default function TodayScreen() {
         </View>
 
         {isLoading ? (
-          <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
-            {t('common.loading')}
-          </ThemedText>
+          <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+            <Card padded="large" style={styles.heroCard}>
+              <Skeleton width={70} height={12} />
+              <Skeleton width={180} height={180} style={styles.skeletonRing} />
+              <View style={styles.macroRow}>
+                <Skeleton height={40} style={styles.flexOne} />
+                <Skeleton height={40} style={styles.flexOne} />
+                <Skeleton height={40} style={styles.flexOne} />
+              </View>
+            </Card>
+            <View style={styles.compactRow}>
+              <Skeleton height={96} style={styles.flexOne} />
+              <Skeleton height={96} style={styles.flexOne} />
+            </View>
+            <Skeleton height={56} />
+            <Skeleton height={56} />
+          </ScrollView>
         ) : loadError ? (
           <ThemedText type="small" themeColor="danger" style={styles.statusText}>
             {t('common.loadError')}
@@ -346,6 +360,13 @@ const styles = StyleSheet.create({
   },
   heroOfTarget: {
     textAlign: 'center',
+  },
+  skeletonRing: {
+    alignSelf: 'center',
+    borderRadius: Radius.pill,
+  },
+  flexOne: {
+    flex: 1,
   },
   heroDivider: {
     height: 1,

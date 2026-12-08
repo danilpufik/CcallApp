@@ -55,4 +55,16 @@ export async function changeAppLanguage(code: LanguageCode): Promise<void> {
   await i18n.changeLanguage(code);
 }
 
+// Single place for this: `languageChanged` fires both from `initI18n`'s own
+// `i18n.init()` and from every later `changeAppLanguage` call, so one
+// listener covers the initial load and every subsequent switch. Guarded by
+// `document`'s existence (not `Platform.OS === 'web'`) — harmless either
+// way, since `initI18n` only ever runs inside a `useEffect` in the root
+// layout, never during the Node-based static web export's render pass.
+i18n.on('languageChanged', (lng) => {
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lng;
+  }
+});
+
 export default i18n;

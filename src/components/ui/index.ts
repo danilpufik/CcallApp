@@ -11,6 +11,7 @@ export { DashedNote } from './dashed-note';
 export { ListRow } from './list-row';
 export { PressableScale } from './pressable-scale';
 export { SectionHeader } from './section-header';
+export { Skeleton } from './skeleton';
 export { Stepper } from './stepper';
 export { Toggle } from './toggle';
 export { UndoToastProvider, useUndoToast } from './undo-toast';

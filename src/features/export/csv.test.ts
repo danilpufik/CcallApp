@@ -58,6 +58,21 @@ describe('toCsv', () => {
     const csv = toCsv<Row>([{ a: 'a=b', b: 1 }], columns);
     expect(csv).toContain('a=b,1');
   });
+
+  it('prefixes a cell starting with a tab, but does not need quotes for the tab alone', () => {
+    const csv = toCsv<Row>([{ a: '\tfoo', b: 1 }], columns);
+    expect(csv).toContain("'\tfoo,1");
+  });
+
+  it('prefixes a cell starting with a carriage return AND quotes it (the guarded \\r still needs escaping)', () => {
+    const csv = toCsv<Row>([{ a: '\rfoo', b: 1 }], columns);
+    expect(csv).toContain(`"'\rfoo",1`);
+  });
+
+  it('quotes a cell containing a carriage return anywhere, not just at the start', () => {
+    const csv = toCsv<Row>([{ a: 'foo\rbar', b: 1 }], columns);
+    expect(csv).toContain('"foo\rbar",1');
+  });
 });
 
 describe('foodLogsToRows / FOOD_LOG_CSV_COLUMNS', () => {
