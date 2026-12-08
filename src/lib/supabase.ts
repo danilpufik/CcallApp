@@ -11,15 +11,19 @@ if (!supabaseUrl || !supabaseAnonKey) {
   );
 }
 
-// persistSession is disabled on web because Expo Router's static export
-// prerenders routes in Node (no `window`), and AsyncStorage's web adapter
-// reads `window.localStorage` as soon as persistSession triggers a session
-// load at client construction, crashing `expo export`/`expo start --web`.
+// persistSession must be off while Expo Router's static export prerenders
+// routes in Node (no `window`): AsyncStorage's web adapter reads
+// `window.localStorage` as soon as persistSession triggers a session load at
+// client construction, crashing `expo export`/`expo start --web`. In an actual
+// browser `window` exists, so the session IS persisted — otherwise every page
+// reload on web would drop the (anonymous) user and orphan their data.
+const canPersistSession = Platform.OS !== "web" || typeof window !== "undefined";
+
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   auth: {
     storage: AsyncStorage,
     autoRefreshToken: true,
-    persistSession: Platform.OS !== "web",
+    persistSession: canPersistSession,
     detectSessionInUrl: false,
   },
 });

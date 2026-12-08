@@ -63,7 +63,9 @@
     "stepProgress": "Krok {{step}} z {{totalSteps}}",
     "loadError": "Data se nepodařilo načíst.",
     "decrease": "Snížit",
-    "increase": "Zvýšit"
+    "increase": "Zvýšit",
+    "undo": "Zpět",
+    "deletedMessage": "Smazáno"
   },
   "confirm": {
     "deleteTitle": "Smazat „{{name}}“?",
@@ -170,7 +172,11 @@
     "macroAverageTitle": "Denní průměr",
     "weightChartLabel": "Graf váhy od {{from}} do {{to}}, v {{unit}}",
     "caloriesChartLabel": "Graf kalorií podle dnů od {{from}} do {{to}}",
-    "macroChartLabel": "Graf bílkovin, sacharidů a tuků od {{from}} do {{to}}"
+    "macroChartLabel": "Graf bílkovin, sacharidů a tuků od {{from}} do {{to}}",
+    "weightForDate": "Váha: {{date}}",
+    "otherDateOption": "Jiné datum",
+    "customDateLabel": "Datum (DD.MM.RRRR)",
+    "customDateError": "Zadejte platné datum, ne v budoucnosti"
   },
   "foodSearch": {
     "productNameLabel": "Název produktu",
@@ -198,7 +204,9 @@
     "nameError": "Zadejte název",
     "mealTypeLabel": "Jídlo",
     "quantityLabel": "Množství",
-    "addButton": "Přidat"
+    "addButton": "Přidat",
+    "portionsLabel": "Počet porcí",
+    "portionsError": "Zadejte kladné číslo"
   },
   "foodLog": {
     "mealTypes": {
@@ -241,7 +249,9 @@
     "forgotPasswordIntro": "Zadejte svůj email — zašleme vám ověřovací kód.",
     "codeSentWithNewPassword": "Odeslali jsme kód na {{email}}. Zadejte ho spolu s novým heslem níže.",
     "newPasswordLabel": "Nové heslo",
-    "setPassword": "Nastavit heslo"
+    "setPassword": "Nastavit heslo",
+    "showPassword": "Zobrazit heslo",
+    "hidePassword": "Skrýt heslo"
   },
   "errorBoundary": {
     "title": "Něco se pokazilo",

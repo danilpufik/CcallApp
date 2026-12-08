@@ -12,7 +12,7 @@ import { SavedFoodRow } from '@/components/food-search/saved-food-row';
 import { SearchField } from '@/components/form/search-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Chip, DashedNote, SectionHeader } from '@/components/ui';
+import { Button, Card, CenteredColumn, Chip, DashedNote, SectionHeader, useConfirmDialog } from '@/components/ui';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { defaultMealTypeForHour } from '@/features/food-log/default-meal';
 import { getMealTypeOptions, parseMealTypeParam } from '@/features/food-log/meal-types';
@@ -23,7 +23,7 @@ import { startDraft } from '@/features/recipes/recipe-draft-store';
 import { perServing, portionForLog, recipeTotals } from '@/features/recipes/recipe-nutrition';
 import type { Recipe } from '@/features/recipes/recipe-types';
 import { useRecipes } from '@/features/recipes/use-recipes';
-import { canSaveToMyFoods } from '@/features/saved-foods/saved-food-match';
+import { canSaveToMyFoods, findSavedFoodMatch, roundTo1 } from '@/features/saved-foods/saved-food-match';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
 import type { SavedFood } from '@/features/saved-foods/use-saved-foods';
 import { useTheme } from '@/hooks/use-theme';
@@ -55,9 +55,10 @@ export default function FoodSearchScreen() {
   const [pickError, setPickError] = useState<string | null>(null);
   const { data: results, isLoading, error, isFetching } = useProductSearch(query);
   const recentFoodsQuery = useRecentFoods();
-  const { data: savedFoods, deleteSavedFood } = useSavedFoods();
+  const { data: savedFoods, addSavedFood, deleteSavedFood } = useSavedFoods();
   const { data: recipes } = useRecipes();
   const isOnline = useIsOnline();
+  const { confirm } = useConfirmDialog();
 
   const LIST_TAB_OPTIONS: { value: ListTab; label: string }[] = isPickingIngredient
     ? [
@@ -231,6 +232,55 @@ export default function FoodSearchScreen() {
     });
   }
 
+  // Quick "save to My foods" directly from a search result row — the only
+  // way to do this before was opening add-food-log.tsx first. Only possible
+  // when OFF actually returned a complete per-100g breakdown (same rule
+  // add-food-log.tsx's own star button follows); products missing any of
+  // the four never show a star at all (isSavableProduct below).
+  function productPer100g(product: OffProduct) {
+    return {
+      calories: product.caloriesPer100g,
+      protein: product.proteinPer100g,
+      carbs: product.carbsPer100g,
+      fat: product.fatPer100g,
+    };
+  }
+
+  function isSavableProduct(product: OffProduct): boolean {
+    return canSaveToMyFoods(productPer100g(product));
+  }
+
+  function isProductSaved(product: OffProduct): boolean {
+    return findSavedFoodMatch(savedFoods ?? [], product.barcode, product.name, productPer100g(product)) !== null;
+  }
+
+  function handleToggleSaveProduct(product: OffProduct) {
+    const per100g = productPer100g(product);
+    if (!canSaveToMyFoods(per100g) || per100g.calories === null || per100g.protein === null || per100g.carbs === null || per100g.fat === null) {
+      return;
+    }
+    const match = findSavedFoodMatch(savedFoods ?? [], product.barcode, product.name, per100g);
+    if (match) {
+      confirm({
+        title: t('confirm.deleteTitle', { name: product.name }),
+        message: t('confirm.deleteMessage'),
+        confirmLabel: t('common.delete'),
+        onConfirm: () => deleteSavedFood.mutate(match.id),
+      });
+      return;
+    }
+    addSavedFood.mutate({
+      name: product.name,
+      brand: product.brand,
+      barcode: product.barcode,
+      calories_per_100g: roundTo1(per100g.calories),
+      protein_per_100g: roundTo1(per100g.protein),
+      carbs_per_100g: roundTo1(per100g.carbs),
+      fat_per_100g: roundTo1(per100g.fat),
+      is_custom: false,
+    });
+  }
+
   const trimmedQuery = query.trim();
   const showIdle = trimmedQuery.length < 2;
   const showEmpty = !showIdle && !isFetching && !error && (results?.length ?? 0) === 0;
@@ -329,6 +379,8 @@ export default function FoodSearchScreen() {
                       key={item.barcode || item.name}
                       product={item}
                       onPress={handleSelectProduct}
+                      isSaved={isSavableProduct(item) ? isProductSaved(item) : null}
+                      onToggleSave={() => handleToggleSaveProduct(item)}
                       divider={index < (results ?? []).length - 1}
                     />
                   ))}

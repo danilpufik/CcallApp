@@ -7,8 +7,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Chip, useConfirmDialog } from '@/components/ui';
+import { Button, Card, CenteredColumn, Chip, useConfirmDialog, useUndoToast } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
+import { parsePortions, scaleFoodLogMacros } from '@/features/food-log/food-log-scaling';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import { useFoodLogs, type MealType } from '@/features/food-log/use-today-food-logs';
 import { canSaveToMyFoods, findSavedFoodMatch, roundTo1, type Per100gValues } from '@/features/saved-foods/saved-food-match';
@@ -16,8 +17,9 @@ import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { haptic } from '@/lib/haptics';
+import { goBackOr } from '@/lib/navigation';
 import { useIsOnline } from '@/lib/network';
-import { asString, parseNonNegativeInt, parseParamNumber } from '@/lib/parsers';
+import { asString, parseNonNegativeDecimal1, parseNonNegativeInt, parseParamNumber } from '@/lib/parsers';
 
 type Per100g = Per100gValues;
 
@@ -25,10 +27,15 @@ function textFor(value: number | null): string {
   return value !== null ? String(Math.round(value)) : '';
 }
 
+function textForDecimal1(value: number | null): string {
+  return value !== null ? String(roundTo1(value)) : '';
+}
+
 export default function AddFoodLogScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const { confirm } = useConfirmDialog();
+  const { showUndo } = useUndoToast();
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
 
   function isMealType(value: string | undefined): value is MealType {
@@ -83,9 +90,9 @@ export default function AddFoodLogScreen() {
   });
   const [quantityText, setQuantityText] = useState('100');
   const [caloriesText, setCaloriesText] = useState(() => textFor(per100g?.calories ?? parseParamNumber(params.calories)));
-  const [proteinText, setProteinText] = useState(() => textFor(per100g?.protein ?? parseParamNumber(params.protein)));
-  const [carbsText, setCarbsText] = useState(() => textFor(per100g?.carbs ?? parseParamNumber(params.carbs)));
-  const [fatText, setFatText] = useState(() => textFor(per100g?.fat ?? parseParamNumber(params.fat)));
+  const [proteinText, setProteinText] = useState(() => textForDecimal1(per100g?.protein ?? parseParamNumber(params.protein)));
+  const [carbsText, setCarbsText] = useState(() => textForDecimal1(per100g?.carbs ?? parseParamNumber(params.carbs)));
+  const [fatText, setFatText] = useState(() => textForDecimal1(per100g?.fat ?? parseParamNumber(params.fat)));
 
   function handleQuantityChange(text: string) {
     setQuantityText(text);
@@ -100,22 +107,60 @@ export default function AddFoodLogScreen() {
       setCaloriesText(String(Math.round((per100g.calories * grams) / 100)));
     }
     if (per100g.protein !== null) {
-      setProteinText(String(Math.round((per100g.protein * grams) / 100)));
+      setProteinText(String(roundTo1((per100g.protein * grams) / 100)));
     }
     if (per100g.carbs !== null) {
-      setCarbsText(String(Math.round((per100g.carbs * grams) / 100)));
+      setCarbsText(String(roundTo1((per100g.carbs * grams) / 100)));
     }
     if (per100g.fat !== null) {
-      setFatText(String(Math.round((per100g.fat * grams) / 100)));
+      setFatText(String(roundTo1((per100g.fat * grams) / 100)));
     }
+  }
+
+  // Editing an already-logged entry with no per-100g reference (it wasn't
+  // added from a search result/barcode) — "portions" lets the user rescale
+  // the whole entry relative to exactly what was originally logged, without
+  // needing a stored per-100g baseline at all.
+  const originalMacros = useMemo(() => {
+    if (!isEditing || per100g) {
+      return null;
+    }
+    const originalCalories = parseParamNumber(params.calories);
+    const originalProtein = parseParamNumber(params.protein);
+    const originalCarbs = parseParamNumber(params.carbs);
+    const originalFat = parseParamNumber(params.fat);
+    if (originalCalories === null || originalProtein === null || originalCarbs === null || originalFat === null) {
+      return null;
+    }
+    return { calories: originalCalories, protein: originalProtein, carbs: originalCarbs, fat: originalFat };
+  }, [isEditing, per100g, params.calories, params.protein, params.carbs, params.fat]);
+
+  const [portionsText, setPortionsText] = useState('1');
+
+  function handlePortionsChange(text: string) {
+    setPortionsText(text);
+    if (!originalMacros) {
+      return;
+    }
+    const portions = parsePortions(text);
+    if (portions === null) {
+      return;
+    }
+    const scaled = scaleFoodLogMacros(originalMacros, portions);
+    setCaloriesText(String(scaled.calories));
+    setProteinText(String(scaled.protein));
+    setCarbsText(String(scaled.carbs));
+    setFatText(String(scaled.fat));
   }
 
   const isNameValid = name.trim().length > 0;
   const calories = parseNonNegativeInt(caloriesText);
-  const protein = parseNonNegativeInt(proteinText);
-  const carbs = parseNonNegativeInt(carbsText);
-  const fat = parseNonNegativeInt(fatText);
-  const isValid = isNameValid && calories !== null && protein !== null && carbs !== null && fat !== null;
+  const protein = parseNonNegativeDecimal1(proteinText);
+  const carbs = parseNonNegativeDecimal1(carbsText);
+  const fat = parseNonNegativeDecimal1(fatText);
+  const showPortions = originalMacros !== null;
+  const portions = showPortions ? parsePortions(portionsText) : 1;
+  const isValid = isNameValid && calories !== null && protein !== null && carbs !== null && fat !== null && portions !== null;
 
   const activeMutation = isEditing ? updateFoodLog : addFoodLog;
 
@@ -180,15 +225,15 @@ export default function AddFoodLogScreen() {
     };
     haptic.success();
     if (isEditing && editingId) {
-      updateFoodLog.mutate({ id: editingId, ...entry }, isOnline ? { onSuccess: () => router.back() } : undefined);
+      updateFoodLog.mutate({ id: editingId, ...entry }, isOnline ? { onSuccess: () => goBackOr(router) } : undefined);
     } else {
-      addFoodLog.mutate(entry, isOnline ? { onSuccess: () => router.back() } : undefined);
+      addFoodLog.mutate(entry, isOnline ? { onSuccess: () => goBackOr(router) } : undefined);
     }
     if (!isOnline) {
       // Queued (see food-log-mutations.ts): don't wait for a server
       // round-trip that can't happen right now — the optimistic update
       // already landed in the cache, so there's nothing to show here.
-      router.back();
+      goBackOr(router);
     }
   }
 
@@ -196,13 +241,31 @@ export default function AddFoodLogScreen() {
     if (!editingId) {
       return;
     }
+    // Snapshot exactly what's on screen right now — the simplest, most
+    // reliable "undo" available: a fresh insert via the same add-mutation
+    // every other entry goes through, not a rollback of the delete's own
+    // optimistic update. Restores whatever was showing even if the user
+    // had unsaved edits in progress when they hit delete (there was never
+    // a saved version of those edits to restore separately).
+    const deletedEntry = {
+      name: name.trim(),
+      meal_type: mealType,
+      calories: calories ?? 0,
+      protein_g: protein ?? 0,
+      carbs_g: carbs ?? 0,
+      fat_g: fat ?? 0,
+    };
     setDeleting(true);
     deleteFoodLog.mutate(
       editingId,
-      isOnline ? { onSuccess: () => router.back(), onError: () => setDeleting(false) } : undefined
+      isOnline ? { onSuccess: () => goBackOr(router), onError: () => setDeleting(false) } : undefined
     );
+    showUndo({
+      message: t('common.deletedMessage'),
+      onUndo: () => addFoodLog.mutate(deletedEntry),
+    });
     if (!isOnline) {
-      router.back();
+      goBackOr(router);
     }
   }
 
@@ -249,6 +312,15 @@ export default function AddFoodLogScreen() {
               onChangeText={handleQuantityChange}
               suffix={t('common.grams')}
               keyboardType="number-pad"
+            />
+          ) : null}
+          {showPortions ? (
+            <NumberField
+              label={t('addFoodLog.portionsLabel')}
+              value={portionsText}
+              onChangeText={handlePortionsChange}
+              keyboardType="decimal-pad"
+              error={portions === null ? t('addFoodLog.portionsError') : undefined}
             />
           ) : null}
 

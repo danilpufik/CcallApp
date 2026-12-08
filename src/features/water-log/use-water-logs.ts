@@ -75,14 +75,17 @@ export function useWaterLogs(date: string) {
   };
 
   // Deletes the most recently added entry for this date (by created_at) —
-  // the "undo last" button on the water card. A no-op with no entries yet.
-  function deleteLatest() {
+  // the "undo last" button on the water card. A no-op (returns null) with
+  // no entries yet. Returns the deleted entry so the caller can offer its
+  // own undo-toast "undo the undo" on top of this.
+  function deleteLatest(): WaterLog | null {
     const entries = query.data ?? [];
     if (entries.length === 0) {
-      return;
+      return null;
     }
     const latest = entries.reduce((a, b) => (a.created_at > b.created_at ? a : b));
     deleteWaterLog.mutate(latest.id);
+    return latest;
   }
 
   return { ...query, addWaterLog, deleteWaterLog, deleteLatest };

@@ -63,7 +63,9 @@
     "stepProgress": "Step {{step}} of {{totalSteps}}",
     "loadError": "Could not load data.",
     "decrease": "Decrease",
-    "increase": "Increase"
+    "increase": "Increase",
+    "undo": "Undo",
+    "deletedMessage": "Deleted"
   },
   "confirm": {
     "deleteTitle": "Delete \"{{name}}\"?",
@@ -170,7 +172,11 @@
     "macroAverageTitle": "Daily average",
     "weightChartLabel": "Weight chart from {{from}} to {{to}}, in {{unit}}",
     "caloriesChartLabel": "Calories chart by day from {{from}} to {{to}}",
-    "macroChartLabel": "Protein, carbs, and fat chart from {{from}} to {{to}}"
+    "macroChartLabel": "Protein, carbs, and fat chart from {{from}} to {{to}}",
+    "weightForDate": "Weight: {{date}}",
+    "otherDateOption": "Other date",
+    "customDateLabel": "Date (DD.MM.YYYY)",
+    "customDateError": "Enter a valid date that is not in the future"
   },
   "foodSearch": {
     "productNameLabel": "Product name",
@@ -198,7 +204,9 @@
     "nameError": "Enter a name",
     "mealTypeLabel": "Meal",
     "quantityLabel": "Quantity",
-    "addButton": "Add"
+    "addButton": "Add",
+    "portionsLabel": "Portions",
+    "portionsError": "Enter a positive number"
   },
   "foodLog": {
     "mealTypes": {
@@ -241,7 +249,9 @@
     "forgotPasswordIntro": "Enter your email — we'll send a verification code.",
     "codeSentWithNewPassword": "We sent a code to {{email}}. Enter it and your new password below.",
     "newPasswordLabel": "New password",
-    "setPassword": "Set password"
+    "setPassword": "Set password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password"
   },
   "errorBoundary": {
     "title": "Something went wrong",

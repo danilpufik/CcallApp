@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, ListRow, SectionHeader, useConfirmDialog } from '@/components/ui';
+import { Button, Card, ListRow, SectionHeader, useConfirmDialog, useUndoToast } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { summarizeWorkouts } from '@/features/workouts/workout-summary';
@@ -122,7 +122,8 @@ function WorkoutListRow({
  * this section once there's something to list. */
 export function WorkoutListSection({ date }: WorkoutListSectionProps) {
   const { t } = useTranslation();
-  const { data: logs, deleteWorkoutLog } = useWorkoutLogs(date);
+  const { data: logs, deleteWorkoutLog, addWorkoutLog } = useWorkoutLogs(date);
+  const { showUndo } = useUndoToast();
   const entries = logs ?? [];
 
   if (entries.length === 0) {
@@ -142,7 +143,19 @@ export function WorkoutListSection({ date }: WorkoutListSectionProps) {
             durationMin={entry.duration_min}
             caloriesBurned={entry.calories_burned}
             divider={index < entries.length - 1}
-            onDelete={() => deleteWorkoutLog.mutate(entry.id)}
+            onDelete={() => {
+              deleteWorkoutLog.mutate(entry.id);
+              showUndo({
+                message: t('common.deletedMessage'),
+                onUndo: () =>
+                  addWorkoutLog.mutate({
+                    activityKey: entry.activity_key,
+                    durationMin: entry.duration_min,
+                    caloriesBurned: entry.calories_burned,
+                    weightKgUsed: entry.weight_kg_used,
+                  }),
+              });
+            }}
           />
         ))}
       </Card>

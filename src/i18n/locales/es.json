@@ -63,7 +63,9 @@
     "stepProgress": "Paso {{step}} de {{totalSteps}}",
     "loadError": "No se pudieron cargar los datos.",
     "decrease": "Disminuir",
-    "increase": "Aumentar"
+    "increase": "Aumentar",
+    "undo": "Deshacer",
+    "deletedMessage": "Eliminado"
   },
   "confirm": {
     "deleteTitle": "¿Eliminar \"{{name}}\"?",
@@ -170,7 +172,11 @@
     "macroAverageTitle": "Promedio diario",
     "weightChartLabel": "Gráfico de peso de {{from}} a {{to}}, en {{unit}}",
     "caloriesChartLabel": "Gráfico de calorías por día de {{from}} a {{to}}",
-    "macroChartLabel": "Gráfico de proteínas, carbohidratos y grasas de {{from}} a {{to}}"
+    "macroChartLabel": "Gráfico de proteínas, carbohidratos y grasas de {{from}} a {{to}}",
+    "weightForDate": "Peso: {{date}}",
+    "otherDateOption": "Otra fecha",
+    "customDateLabel": "Fecha (DD.MM.AAAA)",
+    "customDateError": "Introduzca una fecha válida que no sea futura"
   },
   "foodSearch": {
     "productNameLabel": "Nombre del producto",
@@ -198,7 +204,9 @@
     "nameError": "Indica un nombre",
     "mealTypeLabel": "Comida",
     "quantityLabel": "Cantidad",
-    "addButton": "Añadir"
+    "addButton": "Añadir",
+    "portionsLabel": "Porciones",
+    "portionsError": "Introduzca un número positivo"
   },
   "foodLog": {
     "mealTypes": {
@@ -241,7 +249,9 @@
     "forgotPasswordIntro": "Introduce tu email y te enviaremos un código de verificación.",
     "codeSentWithNewPassword": "Hemos enviado un código a {{email}}. Introdúcelo junto con tu nueva contraseña a continuación.",
     "newPasswordLabel": "Nueva contraseña",
-    "setPassword": "Establecer contraseña"
+    "setPassword": "Establecer contraseña",
+    "showPassword": "Mostrar contraseña",
+    "hidePassword": "Ocultar contraseña"
   },
   "errorBoundary": {
     "title": "Algo salió mal",

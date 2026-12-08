@@ -12,6 +12,7 @@ import { Layout } from '@/constants/theme';
 import { isValidFoodName, parseCaloriesPer100g, parseMacroPer100g } from '@/features/saved-foods/custom-food-form';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
 import { AppError } from '@/lib/app-error';
+import { goBackOr } from '@/lib/navigation';
 import { useIsOnline } from '@/lib/network';
 import { asString, parseParamNumber } from '@/lib/parsers';
 
@@ -68,7 +69,7 @@ export default function CustomFoodScreen() {
           carbs_per_100g: carbs,
           fat_per_100g: fat,
         },
-        isOnline ? { onSuccess: () => router.back() } : undefined
+        isOnline ? { onSuccess: () => goBackOr(router) } : undefined
       );
     } else {
       addSavedFood.mutate(
@@ -82,13 +83,13 @@ export default function CustomFoodScreen() {
           fat_per_100g: fat,
           is_custom: true,
         },
-        isOnline ? { onSuccess: () => router.back() } : undefined
+        isOnline ? { onSuccess: () => goBackOr(router) } : undefined
       );
     }
     if (!isOnline) {
       // Queued (see saved-food-mutations.ts): the optimistic update already
       // landed, there's no server round-trip to wait for right now.
-      router.back();
+      goBackOr(router);
     }
   }
 
@@ -99,10 +100,10 @@ export default function CustomFoodScreen() {
     setDeleting(true);
     deleteSavedFood.mutate(
       editingId,
-      isOnline ? { onSuccess: () => router.back(), onError: () => setDeleting(false) } : undefined
+      isOnline ? { onSuccess: () => goBackOr(router), onError: () => setDeleting(false) } : undefined
     );
     if (!isOnline) {
-      router.back();
+      goBackOr(router);
     }
   }
 

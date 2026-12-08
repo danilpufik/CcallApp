@@ -11,7 +11,9 @@ import { CenteredColumn } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { useOnboarding, type ProfileInsert } from '@/features/onboarding/onboarding-context';
+import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { calculateCalorieTargets } from '@/lib/calorieMath';
+import { goBackOr } from '@/lib/navigation';
 import { supabase } from '@/lib/supabase';
 
 export default function OnboardingStep4() {
@@ -19,6 +21,7 @@ export default function OnboardingStep4() {
   const router = useRouter();
   const { session } = useAuth();
   const { state } = useOnboarding();
+  const { addOrUpdateWeightLog } = useWeightLogs();
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -85,6 +88,15 @@ export default function OnboardingStep4() {
         throw upsertError;
       }
 
+      // The starting weight as a first weight_logs entry, dated today (the
+      // signup date) — not critical to onboarding itself (the profile's own
+      // weight_kg above already has it), so a failure here never blocks
+      // moving on; the mutation's own retry/offline-queue handles it like
+      // any other weight entry. Upserting on (user_id, date) means this can
+      // never create a second entry for today even if handleConfirm somehow
+      // ran twice.
+      addOrUpdateWeightLog.mutate(weightKg as number);
+
       router.push('/(onboarding)/step-5');
     } catch (e) {
       setError(e instanceof Error ? e.message : t('common.genericError'));
@@ -112,7 +124,7 @@ export default function OnboardingStep4() {
           <OnboardingFooter
             step={4}
             totalSteps={4}
-            onBack={() => router.back()}
+            onBack={() => goBackOr(router)}
             onNext={handleConfirm}
             nextLabel={t('settings.confirm')}
             nextLoading={submitting}

@@ -1,6 +1,6 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { Circle, Line, Polyline, Svg } from 'react-native-svg';
 
@@ -8,7 +8,7 @@ import { ThemedText } from '@/components/themed-text';
 import { DashedNote } from '@/components/ui';
 import { Duration, resolveDuration } from '@/constants/motion';
 import { Spacing } from '@/constants/theme';
-import { computeLineChart, polylineLength } from '@/lib/chart-geometry';
+import { computeLineChart, MIN_CHART_WIDTH, polylineLength, resolveChartWidth } from '@/lib/chart-geometry';
 import { formatChartLabel } from '@/lib/chart-label';
 import { formatDecimal } from '@/lib/format-number';
 import { useTheme } from '@/hooks/use-theme';
@@ -36,7 +36,6 @@ type WeightChartProps = {
   changeLabel?: string | null;
 };
 
-const VIEW_WIDTH = 320;
 const VIEW_HEIGHT = 150;
 const PAD_X = 20;
 const PAD_Y = 16;
@@ -49,11 +48,16 @@ export function WeightChart({ entries, goal = null, unit, language, accessibilit
   const reduceMotion = useReducedMotion();
   const drawProgress = useSharedValue(0);
   const revealOpacity = useSharedValue(0);
+  const [chartWidth, setChartWidth] = useState(MIN_CHART_WIDTH);
+
+  function handleLayout(event: LayoutChangeEvent) {
+    setChartWidth(resolveChartWidth(event.nativeEvent.layout.width));
+  }
 
   const hasChart = entries.length >= 2;
   const values = hasChart ? entries.map((entry) => entry.value) : [];
   const { points, goalY, gridYs } = hasChart
-    ? computeLineChart(values, goal, { width: VIEW_WIDTH, height: VIEW_HEIGHT, padX: PAD_X, padY: PAD_Y })
+    ? computeLineChart(values, goal, { width: chartWidth, height: VIEW_HEIGHT, padX: PAD_X, padY: PAD_Y })
     : { points: [], goalY: null, gridYs: [] };
   const polylinePoints = points.map((point) => `${point.x},${point.y}`).join(' ');
   const length = polylineLength(points);
@@ -102,16 +106,16 @@ export function WeightChart({ entries, goal = null, unit, language, accessibilit
           </ThemedText>
         ) : null}
       </View>
-      <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
-        <Svg width="100%" height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}>
+      <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel} onLayout={handleLayout}>
+        <Svg width={chartWidth} height={VIEW_HEIGHT} viewBox={`0 0 ${chartWidth} ${VIEW_HEIGHT}`}>
           {gridYs.map((y) => (
-            <Line key={y} x1={PAD_X} y1={y} x2={VIEW_WIDTH - PAD_X} y2={y} stroke={theme.border} strokeWidth={1} />
+            <Line key={y} x1={PAD_X} y1={y} x2={chartWidth - PAD_X} y2={y} stroke={theme.border} strokeWidth={1} />
           ))}
           {goalY !== null ? (
             <AnimatedLine
               x1={PAD_X}
               y1={goalY}
-              x2={VIEW_WIDTH - PAD_X}
+              x2={chartWidth - PAD_X}
               y2={goalY}
               stroke={theme.chartTarget}
               strokeWidth={1.5}

@@ -5,6 +5,8 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { Layout, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+import { NO_FOCUS_OUTLINE } from './web-input-style';
+
 type SearchFieldProps = {
   value: string;
   onChangeText: (value: string) => void;
@@ -33,7 +35,7 @@ export function SearchField({ value, onChangeText, placeholder, accessibilityLab
         placeholderTextColor={theme.textSecondary}
         autoFocus={autoFocus}
         accessibilityLabel={accessibilityLabel}
-        style={[styles.input, { color: theme.text }]}
+        style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text }]}
       />
     </View>
   );

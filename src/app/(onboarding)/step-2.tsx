@@ -10,6 +10,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Card, CenteredColumn } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';
+import { goBackOr } from '@/lib/navigation';
 import { kgToLb, lbToKg } from '@/lib/units';
 
 const MIN_WEIGHT_KG = 30;
@@ -96,7 +97,7 @@ export default function OnboardingStep2() {
       </ScrollView>
 
       <View style={styles.footer}>
-        <OnboardingFooter step={2} totalSteps={4} onBack={() => router.back()} onNext={handleNext} nextDisabled={!isValid} />
+        <OnboardingFooter step={2} totalSteps={4} onBack={() => goBackOr(router)} onNext={handleNext} nextDisabled={!isValid} />
       </View>
       </CenteredColumn>
     </SafeAreaView>

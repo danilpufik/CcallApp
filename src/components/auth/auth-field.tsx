@@ -1,8 +1,11 @@
+import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
-import { StyleSheet, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { Layout, Radius, Spacing } from '@/constants/theme';
+import { NO_FOCUS_OUTLINE } from '@/components/form/web-input-style';
 import { useTheme } from '@/hooks/use-theme';
 
 type AuthFieldProps = {
@@ -29,8 +32,10 @@ export function AuthField({
   multiline = false,
   autoComplete,
 }: AuthFieldProps) {
+  const { t } = useTranslation();
   const theme = useTheme();
   const [focused, setFocused] = useState(false);
+  const [revealed, setRevealed] = useState(false);
 
   const borderColor = error ? theme.danger : focused ? theme.primary : theme.border;
 
@@ -45,14 +50,31 @@ export function AuthField({
           onChangeText={onChangeText}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
-          secureTextEntry={secureTextEntry}
+          secureTextEntry={secureTextEntry && !revealed}
           autoCapitalize={autoCapitalize}
           autoCorrect={false}
           autoComplete={autoComplete}
           keyboardType={keyboardType}
           multiline={multiline}
-          style={[styles.input, { color: theme.text }, multiline && styles.multilineInput]}
+          style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text }, multiline && styles.multilineInput]}
         />
+        {secureTextEntry ? (
+          <Pressable
+            onPress={() => setRevealed((prev) => !prev)}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel={revealed ? t('auth.hidePassword') : t('auth.showPassword')}>
+            <SymbolView
+              name={{
+                ios: revealed ? 'eye.slash' : 'eye',
+                android: revealed ? 'visibility_off' : 'visibility',
+                web: revealed ? 'visibility_off' : 'visibility',
+              }}
+              size={20}
+              tintColor={theme.textSecondary}
+            />
+          </Pressable>
+        ) : null}
       </View>
       {error ? (
         <ThemedText type="small" themeColor="danger">
@@ -68,6 +90,9 @@ const styles = StyleSheet.create({
     gap: Spacing.one,
   },
   inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
     height: Layout.controlHeight,
     justifyContent: 'center',
     borderWidth: 1,
@@ -79,6 +104,7 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.two,
   },
   input: {
+    flex: 1,
     fontSize: 16,
     lineHeight: 24,
     fontWeight: '500',

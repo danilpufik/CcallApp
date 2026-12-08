@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -7,6 +8,9 @@ import { Button, Card } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 
 type WeightEntryCardProps = {
+  /** Overrides the default "Weight today" caption — e.g. when the caller
+   * lets the user pick a different date to log for. */
+  caption?: string;
   value: string;
   onChangeText: (value: string) => void;
   suffix: string;
@@ -14,16 +18,19 @@ type WeightEntryCardProps = {
   isPending: boolean;
   hasError: boolean;
   onSave: () => void;
+  /** Rendered between the caption and the input row — a date picker, etc. */
+  children?: ReactNode;
 };
 
-export function WeightEntryCard({ value, onChangeText, suffix, isValid, isPending, hasError, onSave }: WeightEntryCardProps) {
+export function WeightEntryCard({ caption, value, onChangeText, suffix, isValid, isPending, hasError, onSave, children }: WeightEntryCardProps) {
   const { t } = useTranslation();
 
   return (
     <Card padded="large" style={styles.card}>
       <ThemedText type="caption" themeColor="textSecondary">
-        {t('progress.weightToday')}
+        {caption ?? t('progress.weightToday')}
       </ThemedText>
+      {children}
       <View style={styles.row}>
         <View style={styles.field}>
           <NumberField value={value} onChangeText={onChangeText} suffix={suffix} keyboardType="decimal-pad" />

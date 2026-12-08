@@ -12,6 +12,50 @@ export function addDays(dateString: string, delta: number): string {
   return getLocalDateString(date);
 }
 
+/**
+ * Parses this app's one date-entry format ("DD.MM.YYYY" — matching
+ * `formatDisplayDate`'s own fallback shape) into a canonical 'YYYY-MM-DD',
+ * or `null` if it isn't a real calendar date. `Date`'s constructor silently
+ * clamps an out-of-range day/month (31.02 becomes 03.03) instead of
+ * rejecting it — round-tripping the parsed components back out catches that.
+ */
+export function parseDisplayDate(text: string): string | null {
+  const match = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(text.trim());
+  if (!match) {
+    return null;
+  }
+  const day = Number(match[1]);
+  const month = Number(match[2]);
+  const year = Number(match[3]);
+  const date = new Date(year, month - 1, day);
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    return null;
+  }
+  return getLocalDateString(date);
+}
+
+export type WeightLogDatePreset = 'today' | 'yesterday' | 'other';
+
+/**
+ * Resolves the "Today / Yesterday / Other date" choice into a canonical
+ * 'YYYY-MM-DD', or `null` when it isn't resolvable (an unparseable "other"
+ * date) or not allowed (any date after `today` — there's nothing to weigh
+ * yet in the future).
+ */
+export function resolveWeightLogDate(preset: WeightLogDatePreset, customText: string, today: string = getLocalDateString()): string | null {
+  if (preset === 'today') {
+    return today;
+  }
+  if (preset === 'yesterday') {
+    return addDays(today, -1);
+  }
+  const parsed = parseDisplayDate(customText);
+  if (parsed === null || parsed > today) {
+    return null;
+  }
+  return parsed;
+}
+
 export function formatDisplayDate(dateString: string, t?: (key: string) => string): string {
   const today = getLocalDateString();
   if (dateString === today) return t ? t('today.tabLabel') : 'Сьогодні';

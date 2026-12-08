@@ -1,13 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { Line, Polyline, Svg } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
 import { Duration, resolveDuration, staggerDelay } from '@/constants/motion';
 import { Radius, Spacing } from '@/constants/theme';
-import { polylineLength } from '@/lib/chart-geometry';
+import { MIN_CHART_WIDTH, polylineLength, resolveChartWidth } from '@/lib/chart-geometry';
 import { useTheme } from '@/hooks/use-theme';
 
 const AnimatedPolyline = Animated.createAnimatedComponent(Polyline);
@@ -24,13 +24,12 @@ type MacroTrendChartProps = {
   accessibilityLabel: string;
 };
 
-const VIEW_WIDTH = 320;
 const VIEW_HEIGHT = 110;
 const PADDING = 8;
 
-function toPoints(values: number[], min: number, range: number): { x: number; y: number }[] {
+function toPoints(values: number[], min: number, range: number, viewWidth: number): { x: number; y: number }[] {
   return values.map((value, index) => {
-    const x = PADDING + (values.length === 1 ? 0 : (index / (values.length - 1)) * (VIEW_WIDTH - PADDING * 2));
+    const x = PADDING + (values.length === 1 ? 0 : (index / (values.length - 1)) * (viewWidth - PADDING * 2));
     const y = VIEW_HEIGHT - PADDING - ((value - min) / range) * (VIEW_HEIGHT - PADDING * 2);
     return { x, y };
   });
@@ -86,6 +85,11 @@ function AnimatedMacroLine({ points, stroke, delayMs, reduceMotion }: AnimatedMa
 export function MacroTrendChart({ points, accessibilityLabel }: MacroTrendChartProps) {
   const theme = useTheme();
   const reduceMotion = useReducedMotion();
+  const [chartWidth, setChartWidth] = useState(MIN_CHART_WIDTH);
+
+  function handleLayout(event: LayoutChangeEvent) {
+    setChartWidth(resolveChartWidth(event.nativeEvent.layout.width));
+  }
 
   if (points.length < 2) {
     return null;
@@ -105,14 +109,14 @@ export function MacroTrendChart({ points, accessibilityLabel }: MacroTrendChartP
 
   return (
     <View>
-      <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
-        <Svg width="100%" height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}>
+      <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel} onLayout={handleLayout}>
+        <Svg width={chartWidth} height={VIEW_HEIGHT} viewBox={`0 0 ${chartWidth} ${VIEW_HEIGHT}`}>
           {gridYs.map((y) => (
-            <Line key={y} x1={PADDING} y1={y} x2={VIEW_WIDTH - PADDING} y2={y} stroke={theme.border} strokeWidth={1} />
+            <Line key={y} x1={PADDING} y1={y} x2={chartWidth - PADDING} y2={y} stroke={theme.border} strokeWidth={1} />
           ))}
-          <AnimatedMacroLine points={toPoints(protein, min, range)} stroke={theme.protein} delayMs={staggerDelay(0, reduceMotion)} reduceMotion={reduceMotion} />
-          <AnimatedMacroLine points={toPoints(carbs, min, range)} stroke={theme.carbs} delayMs={staggerDelay(1, reduceMotion)} reduceMotion={reduceMotion} />
-          <AnimatedMacroLine points={toPoints(fat, min, range)} stroke={theme.fat} delayMs={staggerDelay(2, reduceMotion)} reduceMotion={reduceMotion} />
+          <AnimatedMacroLine points={toPoints(protein, min, range, chartWidth)} stroke={theme.protein} delayMs={staggerDelay(0, reduceMotion)} reduceMotion={reduceMotion} />
+          <AnimatedMacroLine points={toPoints(carbs, min, range, chartWidth)} stroke={theme.carbs} delayMs={staggerDelay(1, reduceMotion)} reduceMotion={reduceMotion} />
+          <AnimatedMacroLine points={toPoints(fat, min, range, chartWidth)} stroke={theme.fat} delayMs={staggerDelay(2, reduceMotion)} reduceMotion={reduceMotion} />
         </Svg>
       </View>
       <View style={styles.legendRow}>

@@ -26,6 +26,7 @@ import { isValidGrams, isValidPieces } from '@/features/recipes/ingredient-form'
 import { useAfterFirstPaint } from '@/hooks/use-after-first-paint';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
+import { goBackOr } from '@/lib/navigation';
 import { useIsOnline } from '@/lib/network';
 import { stepValue } from '@/lib/step-value';
 
@@ -138,7 +139,7 @@ export default function RecipeEditScreen() {
     const payload = buildRecipePayload({ name, servings, notes, ingredients });
     function onSaved() {
       clearDraft();
-      router.back();
+      goBackOr(router);
     }
     if (isEditing && draft.editingId) {
       updateRecipe.mutate({ id: draft.editingId, ...payload }, isOnline ? { onSuccess: onSaved } : undefined);
@@ -163,7 +164,7 @@ export default function RecipeEditScreen() {
         ? {
             onSuccess: () => {
               clearDraft();
-              router.back();
+              goBackOr(router);
             },
             onError: () => setDeleting(false),
           }
@@ -171,7 +172,7 @@ export default function RecipeEditScreen() {
     );
     if (!isOnline) {
       clearDraft();
-      router.back();
+      goBackOr(router);
     }
   }
 

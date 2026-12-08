@@ -1,4 +1,4 @@
-import { addDays, formatDisplayDate, formatLongDate, getLocalDateString } from './date';
+import { addDays, formatDisplayDate, formatLongDate, getLocalDateString, parseDisplayDate, resolveWeightLogDate } from './date';
 
 describe('getLocalDateString', () => {
   it('zero-pads single-digit months and days', () => {
@@ -67,6 +67,56 @@ describe('formatDisplayDate', () => {
     expect(formatDisplayDate('2026-06-10')).toBe('10.06.2026');
     const t = (key: string) => key;
     expect(formatDisplayDate('2026-06-10', t)).toBe('10.06.2026');
+  });
+});
+
+describe('parseDisplayDate', () => {
+  it('parses a DD.MM.YYYY string into YYYY-MM-DD', () => {
+    expect(parseDisplayDate('5.1.2026')).toBe('2026-01-05');
+    expect(parseDisplayDate('05.01.2026')).toBe('2026-01-05');
+  });
+
+  it('is null for a malformed string', () => {
+    expect(parseDisplayDate('2026-01-05')).toBeNull();
+    expect(parseDisplayDate('not a date')).toBeNull();
+    expect(parseDisplayDate('')).toBeNull();
+  });
+
+  it('is null for a day that overflows its month instead of silently rolling over', () => {
+    expect(parseDisplayDate('31.02.2026')).toBeNull();
+  });
+
+  it('accepts Feb 29 in a leap year and rejects it otherwise', () => {
+    expect(parseDisplayDate('29.02.2024')).toBe('2024-02-29');
+    expect(parseDisplayDate('29.02.2025')).toBeNull();
+  });
+});
+
+describe('resolveWeightLogDate', () => {
+  const today = '2026-06-15';
+
+  it('resolves "today" to the given today', () => {
+    expect(resolveWeightLogDate('today', '', today)).toBe(today);
+  });
+
+  it('resolves "yesterday" to one day before today', () => {
+    expect(resolveWeightLogDate('yesterday', '', today)).toBe('2026-06-14');
+  });
+
+  it('resolves "other" by parsing the custom text', () => {
+    expect(resolveWeightLogDate('other', '01.06.2026', today)).toBe('2026-06-01');
+  });
+
+  it('is null for "other" with an unparseable custom date', () => {
+    expect(resolveWeightLogDate('other', 'garbage', today)).toBeNull();
+  });
+
+  it('is null for "other" with a future date', () => {
+    expect(resolveWeightLogDate('other', '16.06.2026', today)).toBeNull();
+  });
+
+  it('accepts "other" with exactly today\'s date', () => {
+    expect(resolveWeightLogDate('other', '15.06.2026', today)).toBe(today);
   });
 });
 

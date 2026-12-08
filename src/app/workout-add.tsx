@@ -18,6 +18,7 @@ import { useTheme } from '@/hooks/use-theme';
 import { asString } from '@/lib/parsers';
 import { getLocalDateString } from '@/lib/date';
 import { haptic } from '@/lib/haptics';
+import { goBackOr } from '@/lib/navigation';
 
 const QUICK_DURATIONS = [15, 30, 45, 60];
 
@@ -78,7 +79,7 @@ export default function WorkoutAddScreen() {
       caloriesBurned,
       weightKgUsed: weightKg > 0 ? weightKg : null,
     });
-    router.back();
+    goBackOr(router);
   }
 
   return (

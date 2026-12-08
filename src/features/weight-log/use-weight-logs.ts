@@ -52,16 +52,17 @@ export function useWeightLogs(days = 90) {
 
   const addOrUpdateWeightLog = {
     ...weightLogMutation,
-    mutate: (weightKg: number, options?: Parameters<typeof weightLogMutation.mutate>[1]) => {
+    mutate: (weightKg: number, date?: string, options?: Parameters<typeof weightLogMutation.mutate>[1]) => {
       if (!userId) {
         throw new AppError('errors.userNotFound');
       }
-      // buildWeightLogVariables reads the date HERE, at the moment of the
+      // buildWeightLogVariables reads the date HERE (defaulting to "today"
+      // when the caller doesn't pass one explicitly) at the moment of the
       // tap — not inside the mutationFn, which may only run much later
       // (queued offline, or retried after a restart). A record saved at
       // 23:59 must still land on today's date even if it finally reaches
       // the server after midnight.
-      return weightLogMutation.mutate(buildWeightLogVariables(userId, weightKg), options);
+      return weightLogMutation.mutate(buildWeightLogVariables(userId, weightKg, date), options);
     },
   };
 

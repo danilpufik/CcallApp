@@ -24,6 +24,7 @@ import { buildShareText } from '@/features/shopping-list/share-text';
 import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
+import { goBackOr } from '@/lib/navigation';
 import { asString } from '@/lib/parsers';
 
 const COPIED_MESSAGE_MS = 2000;
@@ -242,7 +243,7 @@ export default function ShoppingListScreen() {
       ) : items.length === 0 ? (
         <View style={styles.emptyState}>
           <DashedNote label={t('shoppingList.emptyPlanMessage')} />
-          <Button variant="secondary" fullWidth onPress={() => router.back()}>
+          <Button variant="secondary" fullWidth onPress={() => goBackOr(router)}>
             {t('shoppingList.backToPlanButton')}
           </Button>
         </View>

@@ -1,13 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
 import { Line, Rect, Svg } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
 import { DashedNote } from '@/components/ui';
 import { Duration, resolveDuration, staggerDelay } from '@/constants/motion';
-import { computeBarChart, weekdayShort, type BarChartBar } from '@/lib/chart-geometry';
+import { computeBarChart, MIN_CHART_WIDTH, resolveChartWidth, weekdayShort, type BarChartBar } from '@/lib/chart-geometry';
 import { formatChartLabel } from '@/lib/chart-label';
 import { formatNumber } from '@/lib/format-number';
 import { useTheme } from '@/hooks/use-theme';
@@ -58,7 +58,6 @@ type CaloriesBarChartProps = {
   accessibilityLabel: string;
 };
 
-const VIEW_WIDTH = 320;
 const VIEW_HEIGHT = 150;
 const PAD_X = 10;
 const PAD_Y = 10;
@@ -69,6 +68,11 @@ export function CaloriesBarChart({ points, target, language, accessibilityLabel 
   const theme = useTheme();
   const reduceMotion = useReducedMotion();
   const revealOpacity = useSharedValue(0);
+  const [chartWidth, setChartWidth] = useState(MIN_CHART_WIDTH);
+
+  function handleLayout(event: LayoutChangeEvent) {
+    setChartWidth(resolveChartWidth(event.nativeEvent.layout.width));
+  }
 
   const values = points.map((point) => point.value);
   const valuesKey = values.join(',');
@@ -93,7 +97,7 @@ export function CaloriesBarChart({ points, target, language, accessibilityLabel 
     return <DashedNote label={t('progress.noDataInPeriod')} />;
   }
 
-  const { bars, targetY } = computeBarChart(values, target, { width: VIEW_WIDTH, height: VIEW_HEIGHT, padX: PAD_X, padY: PAD_Y });
+  const { bars, targetY } = computeBarChart(values, target, { width: chartWidth, height: VIEW_HEIGHT, padX: PAD_X, padY: PAD_Y });
 
   const weekdayLabels = points.length <= WEEKDAY_LABEL_MAX_POINTS ? points.map((point) => weekdayShort(point.key, language)) : null;
   const showWeekdayLabels = weekdayLabels !== null && weekdayLabels.every((label) => label !== null);
@@ -110,8 +114,8 @@ export function CaloriesBarChart({ points, target, language, accessibilityLabel 
           </ThemedText>
         ) : null}
       </View>
-      <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel}>
-        <Svg width="100%" height={VIEW_HEIGHT} viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}>
+      <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel} onLayout={handleLayout}>
+        <Svg width={chartWidth} height={VIEW_HEIGHT} viewBox={`0 0 ${chartWidth} ${VIEW_HEIGHT}`}>
           {bars.map((bar, index) => (
             <AnimatedBar
               key={points[index].key}
@@ -125,7 +129,7 @@ export function CaloriesBarChart({ points, target, language, accessibilityLabel 
             <AnimatedLine
               x1={PAD_X}
               y1={targetY}
-              x2={VIEW_WIDTH - PAD_X}
+              x2={chartWidth - PAD_X}
               y2={targetY}
               stroke={theme.chartTarget}
               strokeWidth={1.5}

@@ -63,7 +63,9 @@
     "stepProgress": "Stap {{step}} van {{totalSteps}}",
     "loadError": "Gegevens konden niet worden geladen.",
     "decrease": "Verlagen",
-    "increase": "Verhogen"
+    "increase": "Verhogen",
+    "undo": "Ongedaan maken",
+    "deletedMessage": "Verwijderd"
   },
   "confirm": {
     "deleteTitle": "\"{{name}}\" verwijderen?",
@@ -170,7 +172,11 @@
     "macroAverageTitle": "Dagelijks gemiddelde",
     "weightChartLabel": "Gewichtsgrafiek van {{from}} tot {{to}}, in {{unit}}",
     "caloriesChartLabel": "Caloriegrafiek per dag van {{from}} tot {{to}}",
-    "macroChartLabel": "Grafiek van eiwitten, koolhydraten en vetten van {{from}} tot {{to}}"
+    "macroChartLabel": "Grafiek van eiwitten, koolhydraten en vetten van {{from}} tot {{to}}",
+    "weightForDate": "Gewicht: {{date}}",
+    "otherDateOption": "Andere datum",
+    "customDateLabel": "Datum (DD.MM.JJJJ)",
+    "customDateError": "Voer een geldige datum in, niet in de toekomst"
   },
   "foodSearch": {
     "productNameLabel": "Productnaam",
@@ -198,7 +204,9 @@
     "nameError": "Voer een naam in",
     "mealTypeLabel": "Maaltijd",
     "quantityLabel": "Hoeveelheid",
-    "addButton": "Toevoegen"
+    "addButton": "Toevoegen",
+    "portionsLabel": "Porties",
+    "portionsError": "Voer een positief getal in"
   },
   "foodLog": {
     "mealTypes": {
@@ -241,7 +249,9 @@
     "forgotPasswordIntro": "Voer je e-mailadres in — we sturen je een verificatiecode.",
     "codeSentWithNewPassword": "We hebben een code gestuurd naar {{email}}. Voer deze samen met je nieuwe wachtwoord hieronder in.",
     "newPasswordLabel": "Nieuw wachtwoord",
-    "setPassword": "Wachtwoord instellen"
+    "setPassword": "Wachtwoord instellen",
+    "showPassword": "Wachtwoord weergeven",
+    "hidePassword": "Wachtwoord verbergen"
   },
   "errorBoundary": {
     "title": "Er is iets misgegaan",

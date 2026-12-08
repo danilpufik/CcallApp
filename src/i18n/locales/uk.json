@@ -63,7 +63,9 @@
     "stepProgress": "Крок {{step}} з {{totalSteps}}",
     "loadError": "Не вдалося завантажити дані.",
     "decrease": "Зменшити",
-    "increase": "Збільшити"
+    "increase": "Збільшити",
+    "undo": "Скасувати",
+    "deletedMessage": "Видалено"
   },
   "confirm": {
     "deleteTitle": "Видалити «{{name}}»?",
@@ -170,7 +172,11 @@
     "macroAverageTitle": "Середнє за день",
     "weightChartLabel": "Графік ваги з {{from}} до {{to}}, у {{unit}}",
     "caloriesChartLabel": "Графік калорій по днях з {{from}} до {{to}}",
-    "macroChartLabel": "Графік білків, вуглеводів і жирів з {{from}} до {{to}}"
+    "macroChartLabel": "Графік білків, вуглеводів і жирів з {{from}} до {{to}}",
+    "weightForDate": "Вага: {{date}}",
+    "otherDateOption": "Інша дата",
+    "customDateLabel": "Дата (ДД.ММ.РРРР)",
+    "customDateError": "Вкажіть коректну дату не в майбутньому"
   },
   "foodSearch": {
     "productNameLabel": "Назва продукту",
@@ -198,7 +204,9 @@
     "nameError": "Вкажіть назву",
     "mealTypeLabel": "Прийом їжі",
     "quantityLabel": "Кількість",
-    "addButton": "Додати"
+    "addButton": "Додати",
+    "portionsLabel": "Кількість порцій",
+    "portionsError": "Вкажіть число більше нуля"
   },
   "foodLog": {
     "mealTypes": {
@@ -241,7 +249,9 @@
     "forgotPasswordIntro": "Введіть email — надішлемо код підтвердження.",
     "codeSentWithNewPassword": "Ми надіслали код на {{email}}. Введіть його та новий пароль нижче.",
     "newPasswordLabel": "Новий пароль",
-    "setPassword": "Встановити пароль"
+    "setPassword": "Встановити пароль",
+    "showPassword": "Показати пароль",
+    "hidePassword": "Сховати пароль"
   },
   "errorBoundary": {
     "title": "Щось пішло не так",

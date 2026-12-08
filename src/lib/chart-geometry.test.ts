@@ -1,4 +1,13 @@
-import { classifyBar, computeBarChart, computeLineChart, polylineLength, scaleLinear, weekdayShort } from './chart-geometry';
+import {
+  classifyBar,
+  computeBarChart,
+  computeLineChart,
+  MIN_CHART_WIDTH,
+  polylineLength,
+  resolveChartWidth,
+  scaleLinear,
+  weekdayShort,
+} from './chart-geometry';
 
 describe('scaleLinear', () => {
   it('maps the midpoint of the domain to the midpoint of the range', () => {
@@ -121,6 +130,24 @@ describe('polylineLength', () => {
 
   it('sums each segment for more than 2 points', () => {
     expect(polylineLength([{ x: 0, y: 0 }, { x: 3, y: 4 }, { x: 3, y: 4 + 12 }])).toBe(5 + 12);
+  });
+});
+
+describe('resolveChartWidth', () => {
+  it('clamps an unmeasured (0) layout up to the minimum', () => {
+    expect(resolveChartWidth(0)).toBe(MIN_CHART_WIDTH);
+  });
+
+  it('clamps a narrower-than-minimum measurement up to the minimum', () => {
+    expect(resolveChartWidth(50)).toBe(MIN_CHART_WIDTH);
+  });
+
+  it('is exactly the minimum at the boundary', () => {
+    expect(resolveChartWidth(MIN_CHART_WIDTH)).toBe(MIN_CHART_WIDTH);
+  });
+
+  it('passes through any measurement at or above the minimum', () => {
+    expect(resolveChartWidth(500)).toBe(500);
   });
 });
 

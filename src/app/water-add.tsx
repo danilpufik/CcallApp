@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProgressBar } from '@/components/today/progress-bar';
 import { NumberField } from '@/components/form/number-field';
-import { Button, Card, CenteredColumn, Chip } from '@/components/ui';
+import { Button, Card, CenteredColumn, Chip, useUndoToast } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
 import { useProfile } from '@/features/profile/use-profile';
@@ -25,6 +25,7 @@ export default function WaterAddScreen() {
 
   const profileQuery = useProfile();
   const { data: entries, addWaterLog, deleteLatest } = useWaterLogs(date);
+  const { showUndo } = useUndoToast();
   const [customText, setCustomText] = useState('');
   const [customError, setCustomError] = useState<string | null>(null);
 
@@ -51,6 +52,16 @@ export default function WaterAddScreen() {
     haptic.success();
     addWaterLog.mutate(amountMl);
     setCustomText('');
+  }
+
+  function handleUndoLastPress() {
+    const deleted = deleteLatest();
+    if (deleted) {
+      showUndo({
+        message: t('common.deletedMessage'),
+        onUndo: () => addWaterLog.mutate(deleted.amount_ml),
+      });
+    }
   }
 
   return (
@@ -108,7 +119,7 @@ export default function WaterAddScreen() {
           disabled={!hasEntries}
           onPress={() => {
             setCustomError(null);
-            deleteLatest();
+            handleUndoLastPress();
           }}>
           {t('water.undoLast')}
         </Button>

@@ -17,6 +17,7 @@ import { startDraft } from '@/features/recipes/recipe-draft-store';
 import { useRecipes } from '@/features/recipes/use-recipes';
 import { useTheme } from '@/hooks/use-theme';
 import { getLocalDateString } from '@/lib/date';
+import { goBackOr } from '@/lib/navigation';
 import { asString } from '@/lib/parsers';
 import { formatCompactDecimal } from '@/lib/format-number';
 import { stepValue } from '@/lib/step-value';
@@ -63,11 +64,11 @@ export default function PlanPickRecipeScreen() {
     if (!selectedRecipe || !isValid) {
       return;
     }
-    // No onSuccess -> router.back(): the screen is already closing, and a
+    // No onSuccess -> goBackOr(): the screen is already closing, and a
     // second back() firing during the pop animation would also pop the
     // meal-plan screen underneath.
     planQuery.addEntry.mutate({ recipe_id: selectedRecipe.id, date, meal_type: mealType, servings });
-    router.back();
+    goBackOr(router);
   }
 
   return (

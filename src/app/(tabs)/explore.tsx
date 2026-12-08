@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AuthField } from '@/components/auth/auth-field';
 import { CaloriesBarChart } from '@/components/progress/calories-bar-chart';
 import { MacroTrendChart } from '@/components/progress/macro-trend-chart';
 import { WeightChart } from '@/components/progress/weight-chart';
@@ -24,7 +25,7 @@ import { getGoalProgress } from '@/features/weight-log/goal-progress';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { calculateBmi, getBmiCategory } from '@/lib/bmi';
 import { formatChartLabel } from '@/lib/chart-label';
-import { getLocalDateString } from '@/lib/date';
+import { formatDisplayDate, getLocalDateString, resolveWeightLogDate, type WeightLogDatePreset } from '@/lib/date';
 import { haptic } from '@/lib/haptics';
 import { formatSignedDecimal } from '@/lib/format-number';
 import { parseWeightKg } from '@/lib/parsers';
@@ -88,41 +89,51 @@ export default function ProgressScreen() {
   const toDisplay = (kg: number) => (isImperial ? kgToLb(kg) : kg);
 
   const today = getLocalDateString();
-  const todayEntry = weightLogs?.find((log) => log.date === today) ?? null;
   const isLoading = profileQuery.isLoading || logsLoading;
   // Same "paused, first launch offline, nothing cached" case as today's screen.
   const isPausedWithoutData =
     (profileQuery.fetchStatus === 'paused' && profileQuery.data === undefined) ||
     (logsFetchStatus === 'paused' && weightLogs === undefined);
 
-  const [weightText, setWeightText] = useState('');
-  const [hasSyncedInitialWeight, setHasSyncedInitialWeight] = useState(false);
+  const [datePreset, setDatePreset] = useState<WeightLogDatePreset>('today');
+  const [customDateText, setCustomDateText] = useState('');
+  const selectedDate = resolveWeightLogDate(datePreset, customDateText, today);
+  const selectedEntry = selectedDate !== null ? weightLogs?.find((log) => log.date === selectedDate) ?? null : null;
 
-  // Seed the field from the server once BOTH profile and weight logs have
-  // loaded, without an Effect: adjusting state during render is React's
-  // documented pattern for this ("sync state to a value the first time it
-  // becomes available"), and the `hasSyncedInitialWeight` guard makes it
-  // fire exactly once. Gating on `isLoading` (not just `logsLoading`)
-  // matters because `isImperial` comes from the profile query, which can
-  // resolve after the weight-logs query — seeding earlier would format the
-  // initial value in the wrong unit and never re-sync.
-  if (!isLoading && !hasSyncedInitialWeight) {
-    setHasSyncedInitialWeight(true);
-    if (todayEntry) {
-      setWeightText(formatWeightText(todayEntry.weight_kg, isImperial));
-    }
+  const [weightText, setWeightText] = useState('');
+  const [syncedForDate, setSyncedForDate] = useState<string | null>(null);
+
+  // Seed the field from the server whenever the selected date changes
+  // (including the very first time, since `syncedForDate` starts null),
+  // without an Effect: adjusting state during render is React's documented
+  // pattern for this ("sync state to a value that just became available/
+  // changed"). Gating on `isLoading` (not just `logsLoading`) matters
+  // because `isImperial` comes from the profile query, which can resolve
+  // after the weight-logs query — seeding earlier would format the initial
+  // value in the wrong unit and never re-sync.
+  if (!isLoading && selectedDate !== null && selectedDate !== syncedForDate) {
+    setSyncedForDate(selectedDate);
+    setWeightText(selectedEntry ? formatWeightText(selectedEntry.weight_kg, isImperial) : '');
   }
 
   const parsedWeight = parseWeightKg(weightText);
-  const isValid = parsedWeight !== null;
+  const isValid = parsedWeight !== null && selectedDate !== null;
+  const entryCaption =
+    datePreset === 'today' ? t('progress.weightToday') : t('progress.weightForDate', { date: formatDisplayDate(selectedDate ?? today, t) });
+
+  const DATE_PRESET_OPTIONS: { value: WeightLogDatePreset; label: string }[] = [
+    { value: 'today', label: t('today.tabLabel') },
+    { value: 'yesterday', label: t('today.yesterdayLabel') },
+    { value: 'other', label: t('progress.otherDateOption') },
+  ];
 
   function handleSave() {
-    if (parsedWeight === null) {
+    if (parsedWeight === null || selectedDate === null) {
       return;
     }
     const weightKg = isImperial ? lbToKg(parsedWeight) : parsedWeight;
     haptic.success();
-    addOrUpdateWeightLog.mutate(weightKg);
+    addOrUpdateWeightLog.mutate(weightKg, selectedDate);
   }
 
   const loadError = profileQuery.error ?? logsError;
@@ -246,14 +257,27 @@ export default function ProgressScreen() {
                   </Card>
 
                   <WeightEntryCard
+                    caption={entryCaption}
                     value={weightText}
                     onChangeText={setWeightText}
                     suffix={unit}
                     isValid={isValid}
                     isPending={addOrUpdateWeightLog.isPending}
                     hasError={!!addOrUpdateWeightLog.error}
-                    onSave={handleSave}
-                  />
+                    onSave={handleSave}>
+                    <View style={styles.dateRow}>
+                      <SegmentedControl options={DATE_PRESET_OPTIONS} value={datePreset} onChange={setDatePreset} />
+                      {datePreset === 'other' ? (
+                        <AuthField
+                          label={t('progress.customDateLabel')}
+                          value={customDateText}
+                          onChangeText={setCustomDateText}
+                          keyboardType="numbers-and-punctuation"
+                          error={customDateText.length > 0 && selectedDate === null ? t('progress.customDateError') : undefined}
+                        />
+                      ) : null}
+                    </View>
+                  </WeightEntryCard>
 
                   {bmi !== null ? (
                     <Card padded={false}>
@@ -345,6 +369,9 @@ export default function ProgressScreen() {
 }
 
 const styles = StyleSheet.create({
+  dateRow: {
+    gap: Spacing.two,
+  },
   // ListRow has no horizontal padding of its own (it also lives inside padded
   // cards) — rows in a `padded={false}` Card must add it, or text sits flush
   // against the card border.

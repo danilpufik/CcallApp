@@ -59,9 +59,15 @@ describe('applyWeightUpsert', () => {
 });
 
 describe('buildWeightLogVariables', () => {
-  it('captures the current local date at call time', () => {
+  it('captures the current local date at call time when no date is given', () => {
     jest.useFakeTimers().setSystemTime(new Date(2026, 0, 1, 23, 59, 0));
     expect(buildWeightLogVariables('u1', 70)).toEqual({ userId: 'u1', date: '2026-01-01', weightKg: 70 });
+    jest.useRealTimers();
+  });
+
+  it('uses the given date instead of today when one is explicitly passed (a past-date entry)', () => {
+    jest.useFakeTimers().setSystemTime(new Date(2026, 0, 5));
+    expect(buildWeightLogVariables('u1', 70, '2026-01-01')).toEqual({ userId: 'u1', date: '2026-01-01', weightKg: 70 });
     jest.useRealTimers();
   });
 });

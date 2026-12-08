@@ -4,7 +4,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform } from 'react-native';
+import { Platform, View, useWindowDimensions } from 'react-native';
 
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 
@@ -13,8 +13,9 @@ import { ConnectionRequired } from '@/components/connection-required';
 import { ErrorFallback } from '@/components/error-fallback';
 import { OfflineBanner } from '@/components/offline-banner';
 import { SyncNoticeBanner } from '@/components/sync-notice-banner';
-import { ConfirmDialogProvider } from '@/components/ui';
-import { Colors } from '@/constants/theme';
+import { ThemedText } from '@/components/themed-text';
+import { ConfirmDialogProvider, UndoToastProvider } from '@/components/ui';
+import { Colors, Layout, MaxContentWidth } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/features/auth/auth-context';
 import { getReminderSettings, loadReminderSettings } from '@/features/reminders/reminder-store';
 import { REMINDER_CHANNEL_ID, syncReminders } from '@/features/reminders/reminder-scheduler';
@@ -98,6 +99,27 @@ function navigateForReminderKind(router: ReturnType<typeof useRouter>, kind: unk
   }
 }
 
+// Web only: native-stack's header spans the full window width while the
+// screen's own body is capped to MaxContentWidth and centered
+// (CenteredColumn) — left flush with the window edge, the default title
+// would sit well left of the content below it on a wide window. Shifting it
+// right by the same centering inset (plus the screen's own left padding)
+// lines the two up. This is a close approximation, not pixel-exact — it
+// doesn't account for the back button's own (small, fairly constant) width.
+function ScreenHeaderTitle({ children }: { children?: string }) {
+  const theme = useTheme();
+  const { width } = useWindowDimensions();
+  const leftInset = Math.max(0, (width - MaxContentWidth) / 2) + Layout.screenPadding;
+
+  return (
+    <View style={{ marginLeft: leftInset }}>
+      <ThemedText type="headline" numberOfLines={1} style={{ color: theme.text }}>
+        {children}
+      </ThemedText>
+    </View>
+  );
+}
+
 function RootNavigator() {
   const { status, refreshProfile } = useAuth();
   const { t } = useTranslation();
@@ -147,6 +169,7 @@ function RootNavigator() {
             headerTintColor: theme.primary,
             headerTitleStyle: { color: theme.text },
             headerShadowVisible: false,
+            headerTitle: Platform.OS === 'web' ? ({ children }) => <ScreenHeaderTitle>{children}</ScreenHeaderTitle> : undefined,
           }}>
           <Stack.Protected guard={status === 'signed-out'}>
             <Stack.Screen name="(auth)" />
@@ -281,7 +304,9 @@ export default function RootLayout() {
         <StatusBar style={colorScheme === 'dark' ? 'light' : 'dark'} />
         <AuthProvider>
           <ConfirmDialogProvider>
-            <RootNavigator />
+            <UndoToastProvider>
+              <RootNavigator />
+            </UndoToastProvider>
           </ConfirmDialogProvider>
         </AuthProvider>
       </ThemeProvider>

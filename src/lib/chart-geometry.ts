@@ -126,6 +126,20 @@ export function polylineLength(points: LineChartPoint[]): number {
   return length;
 }
 
+/** Charts measure their own container via `onLayout` instead of using a
+ * fixed viewBox width — a fixed width "letterboxes" on a wide (web)
+ * container, since the SVG's default `preserveAspectRatio` scales the
+ * whole viewBox uniformly to fit the (fixed) height, leaving the chart
+ * narrower than its label row above/below it. */
+export const MIN_CHART_WIDTH = 200;
+
+/** Clamps a raw `onLayout` measurement to a sane floor — a layout fired
+ * before the container has a real size (0) or an absurdly narrow sliver
+ * must never produce a degenerate/invisible chart. */
+export function resolveChartWidth(measuredWidth: number): number {
+  return Math.max(MIN_CHART_WIDTH, measuredWidth);
+}
+
 /** Short localized weekday ("Mon") for a daily bucket key ('YYYY-MM-DD'),
  * capitalized. Returns null for a non-daily key (e.g. 'YYYY-MM') or
  * anything Intl can't format, rather than throwing — the caller falls back

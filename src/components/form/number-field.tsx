@@ -5,6 +5,8 @@ import { ThemedText } from '@/components/themed-text';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+import { NO_FOCUS_OUTLINE } from './web-input-style';
+
 type NumberFieldProps = {
   /** Omit (or pass `undefined`) to skip the caption row entirely — for a
    * field whose label is already shown by a surrounding card/header. */
@@ -45,7 +47,7 @@ export function NumberField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           keyboardType={keyboardType}
-          style={[styles.input, { color: theme.text }]}
+          style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text }]}
         />
         {suffix ? (
           <ThemedText type="small" themeColor="textSecondary">
@@ -81,8 +83,5 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     fontWeight: '500',
     padding: 0,
-    // Web: the browser's own focus outline would draw a second ring inside
-    // the row, whose border already turns primary on focus.
-    outlineWidth: 0,
   },
 });

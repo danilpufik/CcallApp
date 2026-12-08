@@ -22,9 +22,11 @@ export interface WeightLogVariables {
 // fixed at click time, not when the queued mutation finally sends" guarantee
 // is independently testable: calling this NOW and executing the resulting
 // mutationFn much later (next day, once back online) must still send today's
-// (i.e. click-time's) date.
-export function buildWeightLogVariables(userId: string, weightKg: number): WeightLogVariables {
-  return { userId, date: getLocalDateString(), weightKg };
+// (i.e. click-time's) date, unless the caller explicitly logged for an
+// earlier date (see resolveWeightLogDate) — that explicit choice is never
+// overridden by whatever "now" happens to be when this finally runs.
+export function buildWeightLogVariables(userId: string, weightKg: number, date: string = getLocalDateString()): WeightLogVariables {
+  return { userId, date, weightKg };
 }
 
 // Pure — exported for unit testing without a QueryClient. Replaces the entry

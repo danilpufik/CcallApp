@@ -12,6 +12,7 @@ import { Layout, Spacing } from '@/constants/theme';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { useOnboarding } from '@/features/onboarding/onboarding-context';
 import type { ActivityLevel } from '@/lib/calorieMath';
+import { goBackOr } from '@/lib/navigation';
 
 export default function OnboardingStep3() {
   const { t } = useTranslation();
@@ -44,7 +45,7 @@ export default function OnboardingStep3() {
           <OnboardingFooter
             step={3}
             totalSteps={4}
-            onBack={() => router.back()}
+            onBack={() => goBackOr(router)}
             onNext={handleNext}
             nextDisabled={activityLevel === null}
           />

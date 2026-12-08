@@ -63,7 +63,9 @@
     "stepProgress": "Adım {{step}} / {{totalSteps}}",
     "loadError": "Veriler yüklenemedi.",
     "decrease": "Azalt",
-    "increase": "Artır"
+    "increase": "Artır",
+    "undo": "Geri al",
+    "deletedMessage": "Silindi"
   },
   "confirm": {
     "deleteTitle": "\"{{name}}\" silinsin mi?",
@@ -170,7 +172,11 @@
     "macroAverageTitle": "Günlük ortalama",
     "weightChartLabel": "{{from}} - {{to}} arası kilo grafiği, {{unit}}",
     "caloriesChartLabel": "{{from}} - {{to}} arası güne göre kalori grafiği",
-    "macroChartLabel": "{{from}} - {{to}} arası protein, karbonhidrat ve yağ grafiği"
+    "macroChartLabel": "{{from}} - {{to}} arası protein, karbonhidrat ve yağ grafiği",
+    "weightForDate": "Kilo: {{date}}",
+    "otherDateOption": "Başka tarih",
+    "customDateLabel": "Tarih (GG.AA.YYYY)",
+    "customDateError": "Gelecekte olmayan geçerli bir tarih girin"
   },
   "foodSearch": {
     "productNameLabel": "Ürün adı",
@@ -198,7 +204,9 @@
     "nameError": "Bir ad girin",
     "mealTypeLabel": "Öğün",
     "quantityLabel": "Miktar",
-    "addButton": "Ekle"
+    "addButton": "Ekle",
+    "portionsLabel": "Porsiyon",
+    "portionsError": "Pozitif bir sayı girin"
   },
   "foodLog": {
     "mealTypes": {
@@ -241,7 +249,9 @@
     "forgotPasswordIntro": "E-postanızı girin — size bir doğrulama kodu gönderelim.",
     "codeSentWithNewPassword": "{{email}} adresine bir kod gönderdik. Aşağıya kodu ve yeni şifrenizi girin.",
     "newPasswordLabel": "Yeni şifre",
-    "setPassword": "Şifreyi belirle"
+    "setPassword": "Şifreyi belirle",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle"
   },
   "errorBoundary": {
     "title": "Bir şeyler ters gitti",

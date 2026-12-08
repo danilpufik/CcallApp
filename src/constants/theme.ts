@@ -35,6 +35,10 @@ const light = {
    * not an alpha channel baked into the color (every theme color is a
    * plain 6-digit hex — see theme.test.ts). */
   scrim: '#0E1512',
+  /** Text/icon color for content drawn directly on `scrim` (e.g. the undo
+   * toast's solid-scrim background) — a fixed light color, since `scrim`
+   * itself is a fixed dark one regardless of the app's own theme. */
+  onScrim: '#FFFFFF',
 };
 
 const dark = {
@@ -55,6 +59,7 @@ const dark = {
   danger: '#F07A72',
   chartTarget: '#7E8C84',
   scrim: '#0E1512',
+  onScrim: '#FFFFFF',
 };
 
 export const Colors = {
