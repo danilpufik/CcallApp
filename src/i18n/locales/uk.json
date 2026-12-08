@@ -139,6 +139,8 @@
     "ofTarget": "з {{target}} {{unit}}",
     "remaining": "Залишилось {{value}} {{unit}}",
     "overBy": "Перевищено на {{value}} {{unit}}",
+    "overTargetShort": "Понад ціль",
+    "ringAccessibilityLabel": "З'їдено {{consumed}} з {{target}} {{unit}}",
     "mealEmpty": "Ще немає записів. Додайте першу страву."
   },
   "progress": {

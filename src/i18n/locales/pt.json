@@ -139,6 +139,8 @@
     "ofTarget": "de {{target}} {{unit}}",
     "remaining": "Restante: {{value}} {{unit}}",
     "overBy": "Excedido em {{value}} {{unit}}",
+    "overTargetShort": "Acima da meta",
+    "ringAccessibilityLabel": "Consumido {{consumed}} de {{target}} {{unit}}",
     "mealEmpty": "Ainda não há registos. Adicione o seu primeiro prato."
   },
   "progress": {

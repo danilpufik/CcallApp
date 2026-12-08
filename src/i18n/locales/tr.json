@@ -139,6 +139,8 @@
     "ofTarget": "{{target}} {{unit}} üzerinden",
     "remaining": "Kalan: {{value}} {{unit}}",
     "overBy": "{{value}} {{unit}} aşıldı",
+    "overTargetShort": "Hedefin üzerinde",
+    "ringAccessibilityLabel": "{{target}} {{unit}} içinden {{consumed}} tüketildi",
     "mealEmpty": "Henüz kayıt yok. İlk yemeğini ekle."
   },
   "progress": {

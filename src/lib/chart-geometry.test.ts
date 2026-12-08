@@ -109,6 +109,35 @@ describe('computeBarChart', () => {
     expect(result.maxValue).toBe(1);
     expect(result.targetY).toBeNull();
   });
+
+  it('caps bar width on a wide chart with few points and centers the group, instead of stretching 3 giant bars across the full width', () => {
+    const wideBox = { width: 300, height: 50, padX: 10, padY: 5 };
+    const result = computeBarChart([50, 80, 120], 100, wideBox);
+    // plotWidth = 280; uncapped each bar would be (280/3)*0.6 ≈ 56 wide.
+    result.bars.forEach((bar) => expect(bar.width).toBe(48));
+    // Group of 3 bars at their capped width+gap sits centered, not spread
+    // edge-to-edge across the full 280px plot width.
+    const groupLeft = result.bars[0]!.x;
+    const groupRight = result.bars[2]!.x + result.bars[2]!.width;
+    expect(groupLeft).toBeGreaterThan(10);
+    expect(groupRight).toBeLessThan(290);
+    expect(groupLeft - 10).toBeCloseTo(290 - groupRight, 5);
+  });
+
+  it('is unaffected by the cap for many points (bars already narrower than the cap)', () => {
+    const wideBox = { width: 300, height: 50, padX: 10, padY: 5 };
+    const values = Array.from({ length: 14 }, () => 50);
+    const result = computeBarChart(values, 100, wideBox);
+    result.bars.forEach((bar) => expect(bar.width).toBeLessThan(48));
+    // No group-centering offset kicks in here — slots still evenly fill the
+    // whole plot width, same as before this change, with the last bar's
+    // trailing gap ending flush with the right edge.
+    const plotLeft = 10;
+    const plotRight = 10 + (300 - 10 * 2);
+    const lastBar = result.bars[result.bars.length - 1]!;
+    expect(result.bars[0]!.x).toBeGreaterThan(plotLeft);
+    expect(lastBar.x + lastBar.width).toBeLessThan(plotRight);
+  });
 });
 
 describe('polylineLength', () => {

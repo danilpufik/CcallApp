@@ -6,10 +6,11 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { CalorieRing } from '@/components/today/calorie-ring';
 import { FoodLogRow } from '@/components/today/food-log-row';
-import { ProgressBar, ProgressTrack } from '@/components/today/progress-bar';
-import { computeProgressRatio, resolveFillColorKey } from '@/components/today/progress-ratio';
+import { ProgressBar } from '@/components/today/progress-bar';
 import { WaterCard } from '@/components/today/water-card';
+import { WeekStrip } from '@/components/today/week-strip';
 import { ActivityCard, WorkoutListSection } from '@/components/today/workout-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
@@ -21,6 +22,8 @@ import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
 import { groupByMeal } from '@/features/food-log/meal-sections';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import { useFoodLogs } from '@/features/food-log/use-today-food-logs';
+import { useWeekFoodLogDates } from '@/features/food-log/use-week-food-log-dates';
+import { hasRecordsByDay, weekDays } from '@/features/food-log/week-strip';
 import { useProfile } from '@/features/profile/use-profile';
 import { useActivitySettings } from '@/features/workouts/activity-settings-store';
 import { effectiveCalorieTarget } from '@/features/workouts/activity-settings';
@@ -60,7 +63,12 @@ export default function TodayScreen() {
   const [isCopying, setIsCopying] = useState(false);
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
 
-  const isToday = selectedDate === getLocalDateString();
+  const today = getLocalDateString();
+  const isToday = selectedDate === today;
+  const days = weekDays(selectedDate);
+  const weekStart = days[0]!;
+  const { data: weekLogDates } = useWeekFoodLogDates(weekStart);
+  const recordsByDay = hasRecordsByDay((weekLogDates ?? []).map((date) => ({ date })), days);
   const isLoading = profileQuery.isLoading || entriesLoading;
   const loadError = profileQuery.error ?? entriesError;
   // First launch offline, nothing cached yet: the query is 'paused' (not
@@ -87,8 +95,6 @@ export default function TodayScreen() {
     activitySettings
   );
   const calorieSummary = getCalorieSummary(totals.calories, calorieTarget);
-  const heroRatio = computeProgressRatio(totals.calories, calorieTarget);
-  const heroFillColor = theme[resolveFillColorKey('primary', heroRatio.isOver, true)];
   const burnedCalories = totalBurned(workoutLogs ?? []);
 
   const groupedMeals = groupByMeal(entries ?? []);
@@ -156,6 +162,10 @@ export default function TodayScreen() {
           </View>
         </View>
 
+        <View style={styles.weekStripWrap}>
+          <WeekStrip dates={days} selectedDate={selectedDate} today={today} recordsByDay={recordsByDay} language={i18n.language} onSelectDate={setSelectedDate} />
+        </View>
+
         {isLoading ? (
           <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
             {t('common.loading')}
@@ -174,22 +184,12 @@ export default function TodayScreen() {
               <ThemedText type="caption" themeColor="textSecondary">
                 {t('today.calories')}
               </ThemedText>
-              <View style={styles.heroBaselineRow}>
-                <AnimatedNumber type="display" value={totals.calories} format={(n) => formatNumber(n, i18n.language)} />
-                {calorieSummary.state !== 'none' ? (
-                  <ThemedText type="default" themeColor="textSecondary" numeric>
-                    {t('today.ofTarget', { target: formatNumber(calorieTarget, i18n.language), unit: t('common.kcal') })}
-                  </ThemedText>
-                ) : null}
-              </View>
 
               {calorieSummary.state !== 'none' ? (
                 <>
-                  <ProgressTrack widthPercent={heroRatio.widthPercent} color={heroFillColor} thickness="regular" />
-                  <ThemedText type="caption" themeColor={calorieSummary.state === 'over' ? 'danger' : 'textSecondary'}>
-                    {calorieSummary.state === 'left'
-                      ? t('today.remaining', { value: formatNumber(calorieSummary.value, i18n.language), unit: t('common.kcal') })
-                      : t('today.overBy', { value: formatNumber(calorieSummary.value, i18n.language), unit: t('common.kcal') })}
+                  <CalorieRing consumed={totals.calories} target={calorieTarget} />
+                  <ThemedText type="default" themeColor="textSecondary" numeric style={styles.heroOfTarget}>
+                    {t('today.ofTarget', { target: formatNumber(calorieTarget, i18n.language), unit: t('common.kcal') })}
                   </ThemedText>
                   {activitySettings.addBurnedToLimit && burnedCalories > 0 ? (
                     <ThemedText type="caption" themeColor="textSecondary">
@@ -201,7 +201,9 @@ export default function TodayScreen() {
                     </ThemedText>
                   ) : null}
                 </>
-              ) : null}
+              ) : (
+                <AnimatedNumber type="display" value={totals.calories} format={(n) => formatNumber(n, i18n.language)} />
+              )}
 
               <View style={[styles.heroDivider, { backgroundColor: theme.border }]} />
 
@@ -311,6 +313,9 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.three + TopTabInset,
     paddingBottom: Layout.cardGap,
   },
+  weekStripWrap: {
+    paddingBottom: Layout.cardGap,
+  },
   headerTitles: {
     gap: Spacing.half,
   },
@@ -339,10 +344,8 @@ const styles = StyleSheet.create({
   heroCard: {
     gap: Spacing.three,
   },
-  heroBaselineRow: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    gap: Spacing.two,
+  heroOfTarget: {
+    textAlign: 'center',
   },
   heroDivider: {
     height: 1,

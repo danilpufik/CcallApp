@@ -77,6 +77,10 @@ export interface BarChartResult {
 
 const BAR_WIDTH_RATIO = 0.6;
 const MIN_BAR_WIDTH = 1;
+/** A handful of days of data would otherwise stretch to fill the whole
+ * plot width into a few giant blocks — past this width the bar stops
+ * growing and the group centers itself in the remaining space instead. */
+const MAX_BAR_WIDTH = 48;
 
 /** `over` only when there IS a target (target > 0) and the value exceeds it
  * by more than `tolerancePercent` — exactly at the tolerance boundary
@@ -98,11 +102,17 @@ export function computeBarChart(values: number[], target: number, box: ChartBox)
   const plotHeight = height - padY * 2;
   const n = values.length;
   const barSlot = n > 0 ? plotWidth / n : plotWidth;
-  const barWidth = Math.max(MIN_BAR_WIDTH, barSlot * BAR_WIDTH_RATIO);
+  const barWidth = Math.min(MAX_BAR_WIDTH, Math.max(MIN_BAR_WIDTH, barSlot * BAR_WIDTH_RATIO));
+  // Once the bar hits its cap, its slot shrinks to match (keeping the same
+  // width:gap ratio) instead of staying stretched across the full plot
+  // width — the group below re-centers in whatever space that frees up.
+  const effectiveSlot = Math.min(barSlot, barWidth / BAR_WIDTH_RATIO);
+  const groupWidth = n * effectiveSlot;
+  const groupOffsetX = Math.max(0, (plotWidth - groupWidth) / 2);
 
   const bars = values.map((value, index) => {
     const barHeight = Math.max(0, (value / maxValue) * plotHeight);
-    const x = padX + index * barSlot + (barSlot - barWidth) / 2;
+    const x = padX + groupOffsetX + index * effectiveSlot + (effectiveSlot - barWidth) / 2;
     const y = padY + plotHeight - barHeight;
     return { x, y, width: barWidth, height: barHeight, isOver: classifyBar(value, target) === 'over' };
   });

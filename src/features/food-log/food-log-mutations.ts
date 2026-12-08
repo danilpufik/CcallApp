@@ -57,6 +57,8 @@ function foodLogsQueryKey(userId: string, date: string) {
 // server-side and there's no cheap way to patch it locally.
 function invalidateDailyTotals(client: QueryClient, userId: string): void {
   client.invalidateQueries({ queryKey: ['daily-totals', userId], exact: false });
+  // The Today week strip's "has entries" dots (use-week-food-log-dates).
+  client.invalidateQueries({ queryKey: ['food-log-week-dates', userId], exact: false });
 }
 
 /**

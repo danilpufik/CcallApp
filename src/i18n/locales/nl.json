@@ -139,6 +139,8 @@
     "ofTarget": "van {{target}} {{unit}}",
     "remaining": "Resterend: {{value}} {{unit}}",
     "overBy": "{{value}} {{unit}} overschreden",
+    "overTargetShort": "Boven doel",
+    "ringAccessibilityLabel": "Verbruikt: {{consumed}} van {{target}} {{unit}}",
     "mealEmpty": "Nog geen items. Voeg je eerste gerecht toe."
   },
   "progress": {

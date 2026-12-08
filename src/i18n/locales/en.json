@@ -139,6 +139,8 @@
     "ofTarget": "of {{target}} {{unit}}",
     "remaining": "Remaining: {{value}} {{unit}}",
     "overBy": "Over by {{value}} {{unit}}",
+    "overTargetShort": "Over target",
+    "ringAccessibilityLabel": "Eaten {{consumed}} of {{target}} {{unit}}",
     "mealEmpty": "No entries yet. Add your first dish."
   },
   "progress": {

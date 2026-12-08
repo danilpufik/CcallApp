@@ -139,6 +139,8 @@
     "ofTarget": "von {{target}} {{unit}}",
     "remaining": "Verbleibend: {{value}} {{unit}}",
     "overBy": "Überschritten um {{value}} {{unit}}",
+    "overTargetShort": "Über dem Ziel",
+    "ringAccessibilityLabel": "Verzehrt: {{consumed}} von {{target}} {{unit}}",
     "mealEmpty": "Noch keine Einträge. Füge dein erstes Gericht hinzu."
   },
   "progress": {

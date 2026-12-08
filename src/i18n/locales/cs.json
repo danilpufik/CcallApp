@@ -139,6 +139,8 @@
     "ofTarget": "z {{target}} {{unit}}",
     "remaining": "Zbývá: {{value}} {{unit}}",
     "overBy": "Překročeno o {{value}} {{unit}}",
+    "overTargetShort": "Nad cílem",
+    "ringAccessibilityLabel": "Spotřebováno {{consumed}} z {{target}} {{unit}}",
     "mealEmpty": "Zatím žádné záznamy. Přidejte první jídlo."
   },
   "progress": {
