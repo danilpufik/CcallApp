@@ -14,6 +14,10 @@ type ListRowProps = {
    * `right` instead. */
   value?: string | number;
   right?: React.ReactNode;
+  /** A separately tappable trailing control (star, trash, pencil…). Rendered
+   * as a SIBLING of the pressable row body, never inside it — a button
+   * nested in a button is invalid DOM on web and double-fires taps. */
+  action?: React.ReactNode;
   onPress?: () => void;
   /** Bottom 1px `border`-colored rule — for stacking rows into a list
    * without a surrounding Card per row. */
@@ -21,8 +25,37 @@ type ListRowProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-export function ListRow({ title, subtitle, value, right, onPress, divider = false, style }: ListRowProps) {
+export function ListRow({ title, subtitle, value, right, action, onPress, divider = false, style }: ListRowProps) {
   const theme = useTheme();
+
+  if (action) {
+    return (
+      <View style={[styles.row, divider && { borderBottomWidth: 1, borderBottomColor: theme.border }, style]}>
+        <PressableScale
+          onPress={onPress}
+          disabled={!onPress}
+          accessibilityRole={onPress ? 'button' : undefined}
+          style={({ pressed }) => [styles.main, onPress && pressed && styles.pressed]}>
+          <View style={styles.mainInner}>
+            <View style={styles.titles}>
+              <ThemedText type="default">{title}</ThemedText>
+              {subtitle ? (
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {subtitle}
+                </ThemedText>
+              ) : null}
+            </View>
+            {right ?? (value !== undefined ? (
+              <ThemedText type="default" themeColor="textSecondary" numeric>
+                {value}
+              </ThemedText>
+            ) : null)}
+          </View>
+        </PressableScale>
+        {action}
+      </View>
+    );
+  }
 
   return (
     <PressableScale
@@ -57,6 +90,15 @@ const styles = StyleSheet.create({
     gap: Spacing.three,
     minHeight: Layout.minTouch + Spacing.one, // 48 — comfortably above minTouch
     paddingVertical: Spacing.two,
+  },
+  main: {
+    flex: 1,
+  },
+  mainInner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.three,
   },
   titles: {
     flex: 1,

@@ -40,7 +40,7 @@ export function SavedFoodRow({ food, onPress, onEdit, onRemove, divider = false 
       onPress={() => onPress(food)}
       divider={divider}
       style={styles.row}
-      right={
+      action={
         food.is_custom ? (
           <Pressable
             onPress={() => onEdit(food)}

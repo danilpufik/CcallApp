@@ -1,10 +1,10 @@
 import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { ListRow } from '@/components/ui';
-import { Layout, Spacing } from '@/constants/theme';
+import { Layout } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import type { OffProduct } from '@/lib/open-food-facts';
 
@@ -31,28 +31,28 @@ export function ProductResultRow({ product, onPress, isSaved, onToggleSave, divi
       divider={divider}
       style={styles.row}
       right={
-        <View style={styles.rightRow}>
-          <ThemedText type="default" themeColor="textSecondary" numeric>
-            {product.caloriesPer100g !== null ? t('foodSearch.caloriesPer100g', { value: Math.round(product.caloriesPer100g) }) : '—'}
-          </ThemedText>
-          {isSaved !== null ? (
-            <Pressable
-              onPress={onToggleSave}
-              hitSlop={10}
-              accessibilityRole="button"
-              accessibilityLabel={isSaved ? t('savedFoods.removeFromMyFoods') : t('savedFoods.addToMyFoods')}>
-              <SymbolView
-                name={{
-                  ios: isSaved ? 'star.fill' : 'star',
-                  android: isSaved ? 'star' : 'star_border',
-                  web: isSaved ? 'star' : 'star_border',
-                }}
-                size={18}
-                tintColor={isSaved ? theme.primary : theme.textSecondary}
-              />
-            </Pressable>
-          ) : null}
-        </View>
+        <ThemedText type="default" themeColor="textSecondary" numeric>
+          {product.caloriesPer100g !== null ? t('foodSearch.caloriesPer100g', { value: Math.round(product.caloriesPer100g) }) : '—'}
+        </ThemedText>
+      }
+      action={
+        isSaved !== null ? (
+          <Pressable
+            onPress={onToggleSave}
+            hitSlop={10}
+            accessibilityRole="button"
+            accessibilityLabel={isSaved ? t('savedFoods.removeFromMyFoods') : t('savedFoods.addToMyFoods')}>
+            <SymbolView
+              name={{
+                ios: isSaved ? 'star.fill' : 'star',
+                android: isSaved ? 'star' : 'star_border',
+                web: isSaved ? 'star' : 'star_border',
+              }}
+              size={18}
+              tintColor={isSaved ? theme.primary : theme.textSecondary}
+            />
+          </Pressable>
+        ) : undefined
       }
     />
   );
@@ -61,10 +61,5 @@ export function ProductResultRow({ product, onPress, isSaved, onToggleSave, divi
 const styles = StyleSheet.create({
   row: {
     paddingHorizontal: Layout.cardPadding,
-  },
-  rightRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
   },
 });
