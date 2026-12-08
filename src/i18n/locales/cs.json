@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Trvale smaže váš účet a všechna data — profil, historii jídel, historii váhy, historii pití vody a Moje potraviny. Tuto akci nelze vrátit zpět.",
     "deleteAccountConfirmMessage": "Tuto akci nelze vrátit zpět. Všechna vaše data — profil, historie jídel, historie váhy, historie pití vody a Moje potraviny — budou trvale smazána.",
     "language": "Jazyk",
-    "hapticsLabel": "Haptická odezva"
+    "hapticsLabel": "Haptická odezva",
+    "dataTitle": "Data",
+    "exportFoodCsv": "Exportovat jídlo (CSV)",
+    "exportWeightCsv": "Exportovat váhu (CSV)"
   },
   "common": {
     "save": "Uložit",
@@ -264,7 +267,8 @@
     "bannerMessage": "Žádné připojení k internetu",
     "searchRequiresInternet": "Pro vyhledávání produktů je potřeba připojení k internetu.",
     "noCachedData": "Offline nejsou k dispozici žádná data. Připojte se k internetu.",
-    "pendingSync": "Čeká na synchronizaci: {{count}}"
+    "pendingSync": "Čeká na synchronizaci: {{count}}",
+    "exportRequiresInternet": "Pro export dat je potřeba internetové připojení."
   },
   "connectionRequired": {
     "title": "Je vyžadováno připojení",

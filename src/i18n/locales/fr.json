@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Supprime définitivement votre compte et toutes les données — profil, historique alimentaire, historique de poids, historique d'eau et Mes aliments. Cette action est irréversible.",
     "deleteAccountConfirmMessage": "Cette action est irréversible. Toutes vos données — profil, historique alimentaire, historique de poids, historique d'eau et Mes aliments — seront définitivement supprimées.",
     "language": "Langue",
-    "hapticsLabel": "Retour haptique"
+    "hapticsLabel": "Retour haptique",
+    "dataTitle": "Données",
+    "exportFoodCsv": "Exporter les repas (CSV)",
+    "exportWeightCsv": "Exporter le poids (CSV)"
   },
   "common": {
     "save": "Enregistrer",
@@ -264,7 +267,8 @@
     "bannerMessage": "Aucune connexion internet",
     "searchRequiresInternet": "Une connexion internet est nécessaire pour rechercher des produits.",
     "noCachedData": "Aucune donnée disponible hors connexion. Connectez-vous à internet.",
-    "pendingSync": "En attente de synchronisation : {{count}}"
+    "pendingSync": "En attente de synchronisation : {{count}}",
+    "exportRequiresInternet": "Une connexion internet est nécessaire pour exporter vos données."
   },
   "connectionRequired": {
     "title": "Connexion requise",

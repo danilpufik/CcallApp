@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Löscht dein Konto und alle Daten dauerhaft — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf und Meine Lebensmittel. Diese Aktion kann nicht rückgängig gemacht werden.",
     "deleteAccountConfirmMessage": "Diese Aktion kann nicht rückgängig gemacht werden. Alle deine Daten — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf und Meine Lebensmittel — werden dauerhaft gelöscht.",
     "language": "Sprache",
-    "hapticsLabel": "Haptisches Feedback"
+    "hapticsLabel": "Haptisches Feedback",
+    "dataTitle": "Daten",
+    "exportFoodCsv": "Essen exportieren (CSV)",
+    "exportWeightCsv": "Gewicht exportieren (CSV)"
   },
   "common": {
     "save": "Speichern",
@@ -264,7 +267,8 @@
     "bannerMessage": "Keine Internetverbindung",
     "searchRequiresInternet": "Für die Produktsuche ist eine Internetverbindung erforderlich.",
     "noCachedData": "Offline keine Daten verfügbar. Verbinde dich mit dem Internet.",
-    "pendingSync": "Warten auf Synchronisierung: {{count}}"
+    "pendingSync": "Warten auf Synchronisierung: {{count}}",
+    "exportRequiresInternet": "Für den Export deiner Daten ist eine Internetverbindung erforderlich."
   },
   "connectionRequired": {
     "title": "Verbindung erforderlich",

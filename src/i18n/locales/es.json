@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Elimina permanentemente tu cuenta y todos los datos: perfil, historial de comidas, historial de peso, historial de agua y Mis alimentos. Esta acción no se puede deshacer.",
     "deleteAccountConfirmMessage": "Esta acción no se puede deshacer. Todos tus datos (perfil, historial de comidas, historial de peso, historial de agua y Mis alimentos) se eliminarán permanentemente.",
     "language": "Idioma",
-    "hapticsLabel": "Respuesta háptica"
+    "hapticsLabel": "Respuesta háptica",
+    "dataTitle": "Datos",
+    "exportFoodCsv": "Exportar comida (CSV)",
+    "exportWeightCsv": "Exportar peso (CSV)"
   },
   "common": {
     "save": "Guardar",
@@ -264,7 +267,8 @@
     "bannerMessage": "Sin conexión a internet",
     "searchRequiresInternet": "Necesitas conexión a internet para buscar productos.",
     "noCachedData": "No hay datos disponibles sin conexión. Conéctate a internet.",
-    "pendingSync": "Pendientes de sincronizar: {{count}}"
+    "pendingSync": "Pendientes de sincronizar: {{count}}",
+    "exportRequiresInternet": "Necesitas conexión a internet para exportar tus datos."
   },
   "connectionRequired": {
     "title": "Se requiere conexión",

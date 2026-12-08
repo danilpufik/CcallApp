@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Hesabınızı ve tüm verilerinizi — profil, yemek geçmişi, kilo geçmişi, su geçmişi ve Yiyeceklerim — kalıcı olarak siler. Bu işlem geri alınamaz.",
     "deleteAccountConfirmMessage": "Bu işlem geri alınamaz. Tüm verileriniz — profil, yemek geçmişi, kilo geçmişi, su geçmişi ve Yiyeceklerim — kalıcı olarak silinecek.",
     "language": "Dil",
-    "hapticsLabel": "Dokunsal geri bildirim"
+    "hapticsLabel": "Dokunsal geri bildirim",
+    "dataTitle": "Veriler",
+    "exportFoodCsv": "Yemekleri dışa aktar (CSV)",
+    "exportWeightCsv": "Kiloyu dışa aktar (CSV)"
   },
   "common": {
     "save": "Kaydet",
@@ -264,7 +267,8 @@
     "bannerMessage": "İnternet bağlantısı yok",
     "searchRequiresInternet": "Ürün aramak için internet bağlantısı gerekir.",
     "noCachedData": "Çevrimdışıyken veri yok. İnternete bağlanın.",
-    "pendingSync": "Senkronizasyon bekleniyor: {{count}}"
+    "pendingSync": "Senkronizasyon bekleniyor: {{count}}",
+    "exportRequiresInternet": "Verilerinizi dışa aktarmak için internet bağlantısı gerekir."
   },
   "connectionRequired": {
     "title": "Bağlantı gerekli",

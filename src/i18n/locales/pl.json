@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Trwale usuwa konto i wszystkie dane — profil, historię posiłków, historię wagi, historię nawodnienia i Moje produkty. Tej czynności nie można cofnąć.",
     "deleteAccountConfirmMessage": "Tej czynności nie można cofnąć. Wszystkie Twoje dane — profil, historia posiłków, historia wagi, historia nawodnienia i Moje produkty — zostaną trwale usunięte.",
     "language": "Język",
-    "hapticsLabel": "Wibracje dotykowe"
+    "hapticsLabel": "Wibracje dotykowe",
+    "dataTitle": "Dane",
+    "exportFoodCsv": "Eksportuj posiłki (CSV)",
+    "exportWeightCsv": "Eksportuj wagę (CSV)"
   },
   "common": {
     "save": "Zapisz",
@@ -264,7 +267,8 @@
     "bannerMessage": "Brak połączenia z internetem",
     "searchRequiresInternet": "Wyszukiwanie produktów wymaga połączenia z internetem.",
     "noCachedData": "Brak danych offline. Połącz się z internetem.",
-    "pendingSync": "Oczekuje na synchronizację: {{count}}"
+    "pendingSync": "Oczekuje na synchronizację: {{count}}",
+    "exportRequiresInternet": "Aby wyeksportować dane, potrzebujesz połączenia z internetem."
   },
   "connectionRequired": {
     "title": "Wymagane połączenie",

@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Permanently deletes your account and all data — profile, food history, weight history, water history, and My foods. This action cannot be undone.",
     "deleteAccountConfirmMessage": "This action cannot be undone. All your data — profile, food history, weight history, water history, and My foods — will be permanently deleted.",
     "language": "Language",
-    "hapticsLabel": "Haptic feedback"
+    "hapticsLabel": "Haptic feedback",
+    "dataTitle": "Data",
+    "exportFoodCsv": "Export food (CSV)",
+    "exportWeightCsv": "Export weight (CSV)"
   },
   "common": {
     "save": "Save",
@@ -264,7 +267,8 @@
     "bannerMessage": "No internet connection",
     "searchRequiresInternet": "You need an internet connection to search for products.",
     "noCachedData": "No data available offline. Connect to the internet.",
-    "pendingSync": "Waiting to sync: {{count}}"
+    "pendingSync": "Waiting to sync: {{count}}",
+    "exportRequiresInternet": "You need an internet connection to export your data."
   },
   "connectionRequired": {
     "title": "Connection required",

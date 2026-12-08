@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Verwijdert je account en alle gegevens permanent — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis en Mijn voeding. Deze actie kan niet ongedaan worden gemaakt.",
     "deleteAccountConfirmMessage": "Deze actie kan niet ongedaan worden gemaakt. Al je gegevens — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis en Mijn voeding — worden permanent verwijderd.",
     "language": "Taal",
-    "hapticsLabel": "Haptische feedback"
+    "hapticsLabel": "Haptische feedback",
+    "dataTitle": "Gegevens",
+    "exportFoodCsv": "Voeding exporteren (CSV)",
+    "exportWeightCsv": "Gewicht exporteren (CSV)"
   },
   "common": {
     "save": "Opslaan",
@@ -264,7 +267,8 @@
     "bannerMessage": "Geen internetverbinding",
     "searchRequiresInternet": "Er is een internetverbinding nodig om producten te zoeken.",
     "noCachedData": "Geen gegevens beschikbaar offline. Maak verbinding met internet.",
-    "pendingSync": "Wacht op synchronisatie: {{count}}"
+    "pendingSync": "Wacht op synchronisatie: {{count}}",
+    "exportRequiresInternet": "Je hebt een internetverbinding nodig om je gegevens te exporteren."
   },
   "connectionRequired": {
     "title": "Verbinding vereist",

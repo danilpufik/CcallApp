@@ -45,7 +45,10 @@
     "deleteAccountDescription": "Elimina definitivamente il tuo account e tutti i dati — profilo, cronologia alimentare, cronologia del peso, cronologia dell'acqua e I miei alimenti. Questa azione non può essere annullata.",
     "deleteAccountConfirmMessage": "Questa azione non può essere annullata. Tutti i tuoi dati — profilo, cronologia alimentare, cronologia del peso, cronologia dell'acqua e I miei alimenti — verranno eliminati definitivamente.",
     "language": "Lingua",
-    "hapticsLabel": "Feedback aptico"
+    "hapticsLabel": "Feedback aptico",
+    "dataTitle": "Dati",
+    "exportFoodCsv": "Esporta pasti (CSV)",
+    "exportWeightCsv": "Esporta peso (CSV)"
   },
   "common": {
     "save": "Salva",
@@ -264,7 +267,8 @@
     "bannerMessage": "Nessuna connessione a internet",
     "searchRequiresInternet": "È necessaria una connessione a internet per cercare i prodotti.",
     "noCachedData": "Nessun dato disponibile offline. Connettiti a internet.",
-    "pendingSync": "In attesa di sincronizzazione: {{count}}"
+    "pendingSync": "In attesa di sincronizzazione: {{count}}",
+    "exportRequiresInternet": "È necessaria una connessione a internet per esportare i tuoi dati."
   },
   "connectionRequired": {
     "title": "Connessione necessaria",

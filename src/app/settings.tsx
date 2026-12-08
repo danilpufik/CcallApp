@@ -20,6 +20,7 @@ import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { deleteAccountConfirm, signOutConfirm } from '@/features/auth/confirm-messages';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
+import { useCsvExport } from '@/features/export/use-csv-export';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { useIsProfileSyncPending } from '@/features/profile/profile-mutations';
 import { useProfile, useUpdateProfile } from '@/features/profile/use-profile';
@@ -55,6 +56,7 @@ export default function SettingsScreen() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const { exportingFood, exportingWeight, error: exportError, exportFoodLogs, exportWeightLogs } = useCsvExport();
 
   const profileQuery = useProfile();
   const updateProfile = useUpdateProfile();
@@ -562,6 +564,30 @@ export default function SettingsScreen() {
           <ListRow title={t('mealPlan.title')} style={styles.row2} onPress={() => router.push('/meal-plan')} right={<ChevronRight />} />
         </Card>
 
+        <View style={styles.section}>
+          <SectionHeader title={t('settings.dataTitle')} />
+          <Card padded={false}>
+            <ListRow
+              title={t('settings.exportFoodCsv')}
+              divider
+              style={styles.row2}
+              onPress={exportingFood || exportingWeight ? undefined : exportFoodLogs}
+              right={exportingFood ? <ThemedText type="caption" themeColor="textSecondary">{t('common.loading')}</ThemedText> : <ExportIcon />}
+            />
+            <ListRow
+              title={t('settings.exportWeightCsv')}
+              style={styles.row2}
+              onPress={exportingFood || exportingWeight ? undefined : exportWeightLogs}
+              right={exportingWeight ? <ThemedText type="caption" themeColor="textSecondary">{t('common.loading')}</ThemedText> : <ExportIcon />}
+            />
+          </Card>
+          {exportError ? (
+            <ThemedText type="small" themeColor="danger">
+              {t(exportError.i18nKey)}
+            </ThemedText>
+          ) : null}
+        </View>
+
         <View style={styles.signOutSection}>
           <Button variant="secondary" fullWidth onPress={handleSignOutPress}>
             {t('settings.signOut')}
@@ -597,6 +623,11 @@ export default function SettingsScreen() {
 function ChevronRight() {
   const theme = useTheme();
   return <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={18} tintColor={theme.textSecondary} />;
+}
+
+function ExportIcon() {
+  const theme = useTheme();
+  return <SymbolView name={{ ios: 'square.and.arrow.up', android: 'ios_share', web: 'ios_share' }} size={18} tintColor={theme.textSecondary} />;
 }
 
 const styles = StyleSheet.create({
