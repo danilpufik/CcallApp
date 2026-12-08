@@ -20,6 +20,7 @@ import { bucketSeries } from '@/features/food-log/bucket-series';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
 import { averageCalories, averageMacro, bucketMacroTrend, daysOnTargetCount } from '@/features/food-log/nutrition-stats';
 import { computeStreak } from '@/features/food-log/streak';
+import { resolveMacroTargets } from '@/features/profile/macro-targets';
 import { useProfile } from '@/features/profile/use-profile';
 import { getGoalProgress } from '@/features/weight-log/goal-progress';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
@@ -45,6 +46,7 @@ export default function ProgressScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const profileQuery = useProfile();
+  const macroTargets = profileQuery.data ? resolveMacroTargets(profileQuery.data) : null;
 
   const [period, setPeriod] = useState<Period>('30');
   const [tab, setTab] = useState<Tab>('weight');
@@ -331,7 +333,7 @@ export default function ProgressScreen() {
                       <ProgressBar
                         label={t('settings.protein')}
                         consumed={Math.round(averageProtein)}
-                        target={profileQuery.data?.daily_protein_g ?? 0}
+                        target={macroTargets?.proteinG ?? 0}
                         unit={t('common.grams')}
                         variant="protein"
                         thickness="thin"
@@ -340,7 +342,7 @@ export default function ProgressScreen() {
                       <ProgressBar
                         label={t('settings.carbs')}
                         consumed={Math.round(averageCarbs)}
-                        target={profileQuery.data?.daily_carbs_g ?? 0}
+                        target={macroTargets?.carbsG ?? 0}
                         unit={t('common.grams')}
                         variant="carbs"
                         thickness="thin"
@@ -349,7 +351,7 @@ export default function ProgressScreen() {
                       <ProgressBar
                         label={t('settings.fat')}
                         consumed={Math.round(averageFat)}
-                        target={profileQuery.data?.daily_fat_g ?? 0}
+                        target={macroTargets?.fatG ?? 0}
                         unit={t('common.grams')}
                         variant="fat"
                         thickness="thin"

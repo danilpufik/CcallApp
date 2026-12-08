@@ -43,6 +43,11 @@ export interface ProfileInsert {
   // leaves the column at its DB default (null = auto-calculated goal). Only
   // settings.tsx's water goal field ever sets it explicitly.
   water_goal_ml?: number | null;
+  // Optional, same as water_goal_ml above: null/omitted = use the
+  // auto-calculated daily_*_g columns (see features/profile/macro-targets.ts).
+  protein_target_g?: number | null;
+  carbs_target_g?: number | null;
+  fat_target_g?: number | null;
 }
 
 interface OnboardingContextValue {

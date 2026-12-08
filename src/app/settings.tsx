@@ -21,6 +21,7 @@ import { useAuth } from '@/features/auth/auth-context';
 import { deleteAccountConfirm, signOutConfirm } from '@/features/auth/confirm-messages';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { useCsvExport } from '@/features/export/use-csv-export';
+import { macroKcalMismatch, parseMacroTarget } from '@/features/profile/macro-targets';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { useIsProfileSyncPending } from '@/features/profile/profile-mutations';
 import { useProfile, useUpdateProfile } from '@/features/profile/use-profile';
@@ -98,6 +99,86 @@ export default function SettingsScreen() {
           ? String(Math.round(mlToFlOz(profile.water_goal_ml)))
           : String(profile.water_goal_ml)
       );
+    }
+  }
+
+  const [hasSyncedMacroTargets, setHasSyncedMacroTargets] = useState(false);
+  const [proteinTargetText, setProteinTargetText] = useState('');
+  const [carbsTargetText, setCarbsTargetText] = useState('');
+  const [fatTargetText, setFatTargetText] = useState('');
+  const [macroTargetsError, setMacroTargetsError] = useState<string | null>(null);
+  const [macroTargetsSaved, setMacroTargetsSaved] = useState(false);
+
+  // Same "adjust state during render, once" pattern as the water goal field above.
+  if (profile && !hasSyncedMacroTargets) {
+    setHasSyncedMacroTargets(true);
+    setProteinTargetText(profile.protein_target_g != null ? String(profile.protein_target_g) : '');
+    setCarbsTargetText(profile.carbs_target_g != null ? String(profile.carbs_target_g) : '');
+    setFatTargetText(profile.fat_target_g != null ? String(profile.fat_target_g) : '');
+  }
+
+  const proteinTargetParsed = parseMacroTarget(proteinTargetText);
+  const carbsTargetParsed = parseMacroTarget(carbsTargetText);
+  const fatTargetParsed = parseMacroTarget(fatTargetText);
+  const isMacroTargetsFormValid = proteinTargetParsed.ok && carbsTargetParsed.ok && fatTargetParsed.ok;
+  const macroTargetsMismatchPercent =
+    profile && isMacroTargetsFormValid && proteinTargetParsed.ok && carbsTargetParsed.ok && fatTargetParsed.ok
+      ? macroKcalMismatch(
+          {
+            proteinG: proteinTargetParsed.value ?? profile.daily_protein_g,
+            carbsG: carbsTargetParsed.value ?? profile.daily_carbs_g,
+            fatG: fatTargetParsed.value ?? profile.daily_fat_g,
+          },
+          profile.daily_calorie_target
+        )
+      : 0;
+
+  async function handleSaveMacroTargets() {
+    setMacroTargetsSaved(false);
+    if (!proteinTargetParsed.ok || !carbsTargetParsed.ok || !fatTargetParsed.ok) {
+      setMacroTargetsError(t('settings.invalidMacroTarget'));
+      return;
+    }
+    setMacroTargetsError(null);
+    const patch = {
+      protein_target_g: proteinTargetParsed.value,
+      carbs_target_g: carbsTargetParsed.value,
+      fat_target_g: fatTargetParsed.value,
+    };
+    if (!isOnline) {
+      updateProfile.mutate(patch);
+      haptic.success();
+      setMacroTargetsSaved(true);
+      return;
+    }
+    try {
+      await updateProfile.mutateAsync(patch);
+      haptic.success();
+      setMacroTargetsSaved(true);
+    } catch (e) {
+      setMacroTargetsError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
+    }
+  }
+
+  async function handleResetMacroTargetsToAuto() {
+    setMacroTargetsSaved(false);
+    setMacroTargetsError(null);
+    setProteinTargetText('');
+    setCarbsTargetText('');
+    setFatTargetText('');
+    const patch = { protein_target_g: null, carbs_target_g: null, fat_target_g: null };
+    if (!isOnline) {
+      updateProfile.mutate(patch);
+      haptic.success();
+      setMacroTargetsSaved(true);
+      return;
+    }
+    try {
+      await updateProfile.mutateAsync(patch);
+      haptic.success();
+      setMacroTargetsSaved(true);
+    } catch (e) {
+      setMacroTargetsError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
     }
   }
 
@@ -485,6 +566,92 @@ export default function SettingsScreen() {
             </>
           ) : null}
         </View>
+
+        {profile ? (
+          <View style={styles.section}>
+            <SectionHeader title={t('settings.macroTargetsTitle')} />
+            <Card padded="large" style={styles.cardGap}>
+              <NumberField
+                label={t('settings.protein')}
+                value={proteinTargetText}
+                onChangeText={(text) => {
+                  setMacroTargetsSaved(false);
+                  setProteinTargetText(text);
+                }}
+                suffix={t('common.grams')}
+                keyboardType="decimal-pad"
+                error={!proteinTargetParsed.ok ? t('settings.invalidMacroTarget') : undefined}
+              />
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('settings.macroTargetAutoHint', { value: profile.daily_protein_g, unit: t('common.grams') })}
+              </ThemedText>
+
+              <NumberField
+                label={t('settings.carbs')}
+                value={carbsTargetText}
+                onChangeText={(text) => {
+                  setMacroTargetsSaved(false);
+                  setCarbsTargetText(text);
+                }}
+                suffix={t('common.grams')}
+                keyboardType="decimal-pad"
+                error={!carbsTargetParsed.ok ? t('settings.invalidMacroTarget') : undefined}
+              />
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('settings.macroTargetAutoHint', { value: profile.daily_carbs_g, unit: t('common.grams') })}
+              </ThemedText>
+
+              <NumberField
+                label={t('settings.fat')}
+                value={fatTargetText}
+                onChangeText={(text) => {
+                  setMacroTargetsSaved(false);
+                  setFatTargetText(text);
+                }}
+                suffix={t('common.grams')}
+                keyboardType="decimal-pad"
+                error={!fatTargetParsed.ok ? t('settings.invalidMacroTarget') : undefined}
+              />
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('settings.macroTargetAutoHint', { value: profile.daily_fat_g, unit: t('common.grams') })}
+              </ThemedText>
+
+              {isMacroTargetsFormValid && Math.abs(macroTargetsMismatchPercent) > 10 ? (
+                <ThemedText type="caption" themeColor="danger">
+                  {t('settings.macroTargetsMismatchWarning', { percent: Math.round(Math.abs(macroTargetsMismatchPercent)) })}
+                </ThemedText>
+              ) : null}
+
+              {macroTargetsError ? (
+                <Animated.View
+                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                  <ThemedText type="small" themeColor="danger">
+                    {macroTargetsError}
+                  </ThemedText>
+                </Animated.View>
+              ) : null}
+
+              {macroTargetsSaved ? (
+                <Animated.View
+                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                  <ThemedText type="small" themeColor="primary">
+                    {t('settings.saved')}
+                    {isProfileSyncPending ? ` · ${t('sync.pendingBadge')}` : ''}
+                  </ThemedText>
+                </Animated.View>
+              ) : null}
+
+              <Button variant="primary" fullWidth loading={updateProfile.isPending} disabled={!isMacroTargetsFormValid} onPress={handleSaveMacroTargets}>
+                {t('settings.saveChanges')}
+              </Button>
+              <Button variant="secondary" fullWidth onPress={handleResetMacroTargetsToAuto}>
+                {t('settings.resetMacroTargetsToAuto')}
+              </Button>
+            </Card>
+          </View>
+        ) : null}
 
         {profile ? (
           <View style={styles.section}>

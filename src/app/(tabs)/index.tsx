@@ -24,6 +24,7 @@ import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import { useFoodLogs } from '@/features/food-log/use-today-food-logs';
 import { useWeekFoodLogDates } from '@/features/food-log/use-week-food-log-dates';
 import { hasRecordsByDay, weekDays } from '@/features/food-log/week-strip';
+import { resolveMacroTargets } from '@/features/profile/macro-targets';
 import { useProfile } from '@/features/profile/use-profile';
 import { useActivitySettings } from '@/features/workouts/activity-settings-store';
 import { effectiveCalorieTarget } from '@/features/workouts/activity-settings';
@@ -101,10 +102,11 @@ export default function TodayScreen() {
   const hasEntries = (entries ?? []).length > 0;
   const canCopyFromPreviousDay = !hasEntries && (previousDayEntries ?? []).length > 0;
 
+  const macroTargets = profileQuery.data ? resolveMacroTargets(profileQuery.data) : null;
   const macros = [
-    { key: 'protein' as const, labelKey: 'settings.protein', value: totals.protein, target: profileQuery.data?.daily_protein_g ?? 0 },
-    { key: 'carbs' as const, labelKey: 'settings.carbs', value: totals.carbs, target: profileQuery.data?.daily_carbs_g ?? 0 },
-    { key: 'fat' as const, labelKey: 'settings.fat', value: totals.fat, target: profileQuery.data?.daily_fat_g ?? 0 },
+    { key: 'protein' as const, labelKey: 'settings.protein', value: totals.protein, target: macroTargets?.proteinG ?? 0 },
+    { key: 'carbs' as const, labelKey: 'settings.carbs', value: totals.carbs, target: macroTargets?.carbsG ?? 0 },
+    { key: 'fat' as const, labelKey: 'settings.fat', value: totals.fat, target: macroTargets?.fatG ?? 0 },
   ];
 
   function handleCopyFromPreviousDay() {
