@@ -53,7 +53,8 @@
     "hapticsLabel": "Haptická odezva",
     "dataTitle": "Data",
     "exportFoodCsv": "Exportovat jídlo (CSV)",
-    "exportWeightCsv": "Exportovat váhu (CSV)"
+    "exportWeightCsv": "Exportovat váhu (CSV)",
+    "exportMeasurementsCsv": "Exportovat měření (CSV)"
   },
   "common": {
     "save": "Uložit",
@@ -66,6 +67,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "cm": "cm",
     "back": "Zpět",
     "next": "Další",
     "stepProgress": "Krok {{step}} z {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Váha",
     "tabCalories": "Kalorie",
     "tabMacros": "Makra",
+    "tabBody": "Tělo",
     "streakLabel": "Řada: {{count}}",
     "analyticsUnavailable": "Analýza není dostupná",
     "noDataInPeriod": "Žádná data za toto období",
@@ -186,7 +189,20 @@
     "weightForDate": "Váha: {{date}}",
     "otherDateOption": "Jiné datum",
     "customDateLabel": "Datum (DD.MM.RRRR)",
-    "customDateError": "Zadejte platné datum, ne v budoucnosti"
+    "customDateError": "Zadejte platné datum, ne v budoucnosti",
+    "waistLabel": "Pas",
+    "hipsLabel": "Boky",
+    "chestLabel": "Hrudník",
+    "measurementsUnavailable": "Obvody těla nejsou k dispozici",
+    "measurementsChartLabel": "Graf {{metric}} od {{from}} do {{to}}, v {{unit}}",
+    "noBodyMeasurements": "Zatím žádné záznamy měření.",
+    "needMoreBodyMeasurements": "Přidejte další záznam, abyste viděli graf.",
+    "measurementsToday": "Dnešní měření",
+    "measurementsForDate": "Měření: {{date}}",
+    "invalidMeasurement": "Zadejte platnou hodnotu",
+    "measurementsRequired": "Vyplňte alespoň jedno pole",
+    "measurementsSaveError": "Měření se nepodařilo uložit.",
+    "noBodyMeasurementsList": "Zatím žádné záznamy."
   },
   "foodSearch": {
     "productNameLabel": "Název produktu",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Tuto potravinu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedRecipe": "Recept se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedPlanEntry": "Záznam plánu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
-    "rejectedWorkout": "Trénink se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
+    "rejectedWorkout": "Trénink se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
+    "rejectedBodyMeasurement": "Obvody těla se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
   },
   "water": {
     "title": "Voda",

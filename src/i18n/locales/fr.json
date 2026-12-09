@@ -53,7 +53,8 @@
     "hapticsLabel": "Retour haptique",
     "dataTitle": "Données",
     "exportFoodCsv": "Exporter les repas (CSV)",
-    "exportWeightCsv": "Exporter le poids (CSV)"
+    "exportWeightCsv": "Exporter le poids (CSV)",
+    "exportMeasurementsCsv": "Exporter les mensurations (CSV)"
   },
   "common": {
     "save": "Enregistrer",
@@ -66,6 +67,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "cm": "cm",
     "back": "Retour",
     "next": "Suivant",
     "stepProgress": "Étape {{step}} sur {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Poids",
     "tabCalories": "Calories",
     "tabMacros": "Macros",
+    "tabBody": "Corps",
     "streakLabel": "Série : {{count}}",
     "analyticsUnavailable": "Analyse indisponible",
     "noDataInPeriod": "Aucune donnée pour cette période",
@@ -186,7 +189,20 @@
     "weightForDate": "Poids : {{date}}",
     "otherDateOption": "Autre date",
     "customDateLabel": "Date (JJ.MM.AAAA)",
-    "customDateError": "Saisissez une date valide, pas dans l'avenir"
+    "customDateError": "Saisissez une date valide, pas dans l'avenir",
+    "waistLabel": "Taille",
+    "hipsLabel": "Hanches",
+    "chestLabel": "Poitrine",
+    "measurementsUnavailable": "Mensurations indisponibles",
+    "measurementsChartLabel": "Graphique {{metric}} du {{from}} au {{to}}, en {{unit}}",
+    "noBodyMeasurements": "Aucune mensuration enregistrée pour le moment.",
+    "needMoreBodyMeasurements": "Ajoutez une autre entrée pour voir le graphique.",
+    "measurementsToday": "Mensurations du jour",
+    "measurementsForDate": "Mensurations : {{date}}",
+    "invalidMeasurement": "Indiquez une valeur valide",
+    "measurementsRequired": "Remplissez au moins un champ",
+    "measurementsSaveError": "Impossible d'enregistrer les mensurations.",
+    "noBodyMeasurementsList": "Aucune entrée pour le moment."
   },
   "foodSearch": {
     "productNameLabel": "Nom du produit",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Impossible d'enregistrer cet aliment. Vérifiez les informations et réessayez.",
     "rejectedRecipe": "Impossible d'enregistrer la recette. Vérifiez les données et réessayez.",
     "rejectedPlanEntry": "Impossible d'enregistrer l'entrée du plan. Vérifiez les données et réessayez.",
-    "rejectedWorkout": "Impossible d'enregistrer l'entraînement. Vérifiez les données et réessayez."
+    "rejectedWorkout": "Impossible d'enregistrer l'entraînement. Vérifiez les données et réessayez.",
+    "rejectedBodyMeasurement": "Impossible d'enregistrer vos mensurations. Vérifiez les données et réessayez."
   },
   "water": {
     "title": "Eau",

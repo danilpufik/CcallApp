@@ -4,8 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AuthField } from '@/components/auth/auth-field';
+import { BodyMeasurementsSection } from '@/components/progress/body-measurements-section';
 import { CaloriesBarChart } from '@/components/progress/calories-bar-chart';
+import { DatePresetPicker } from '@/components/progress/date-preset-picker';
 import { MacroTrendChart } from '@/components/progress/macro-trend-chart';
 import { WeightChart } from '@/components/progress/weight-chart';
 import { WeightEntryCard } from '@/components/progress/weight-entry-card';
@@ -33,7 +34,7 @@ import { parseWeightKg } from '@/lib/parsers';
 import { kgToLb, lbToKg } from '@/lib/units';
 
 type Period = '7' | '30' | '90' | '365';
-type Tab = 'weight' | 'calories' | 'macros';
+type Tab = 'weight' | 'calories' | 'macros' | 'body';
 
 const STREAK_LOOKBACK_DAYS = 365;
 const ON_TARGET_TOLERANCE_PERCENT = 10;
@@ -62,6 +63,7 @@ export default function ProgressScreen() {
     { value: 'weight', label: t('progress.tabWeight') },
     { value: 'calories', label: t('progress.tabCalories') },
     { value: 'macros', label: t('progress.tabMacros') },
+    { value: 'body', label: t('progress.tabBody') },
   ];
 
   const {
@@ -122,12 +124,6 @@ export default function ProgressScreen() {
   const isValid = parsedWeight !== null && selectedDate !== null;
   const entryCaption =
     datePreset === 'today' ? t('progress.weightToday') : t('progress.weightForDate', { date: formatDisplayDate(selectedDate ?? today, t) });
-
-  const DATE_PRESET_OPTIONS: { value: WeightLogDatePreset; label: string }[] = [
-    { value: 'today', label: t('today.tabLabel') },
-    { value: 'yesterday', label: t('today.yesterdayLabel') },
-    { value: 'other', label: t('progress.otherDateOption') },
-  ];
 
   function handleSave() {
     if (parsedWeight === null || selectedDate === null) {
@@ -275,18 +271,13 @@ export default function ProgressScreen() {
                     isPending={addOrUpdateWeightLog.isPending}
                     hasError={!!addOrUpdateWeightLog.error}
                     onSave={handleSave}>
-                    <View style={styles.dateRow}>
-                      <SegmentedControl options={DATE_PRESET_OPTIONS} value={datePreset} onChange={setDatePreset} />
-                      {datePreset === 'other' ? (
-                        <AuthField
-                          label={t('progress.customDateLabel')}
-                          value={customDateText}
-                          onChangeText={setCustomDateText}
-                          keyboardType="numbers-and-punctuation"
-                          error={customDateText.length > 0 && selectedDate === null ? t('progress.customDateError') : undefined}
-                        />
-                      ) : null}
-                    </View>
+                    <DatePresetPicker
+                      preset={datePreset}
+                      onPresetChange={setDatePreset}
+                      customDateText={customDateText}
+                      onCustomDateChange={setCustomDateText}
+                      selectedDate={selectedDate}
+                    />
                   </WeightEntryCard>
 
                   {bmi !== null ? (
@@ -300,6 +291,14 @@ export default function ProgressScreen() {
                     </Card>
                   ) : null}
                 </>
+              ) : null}
+
+              {tab === 'body' ? (
+                <BodyMeasurementsSection
+                  periodDays={periodDays}
+                  unitsPreference={profileQuery.data?.units_preference ?? 'metric'}
+                  language={i18n.language}
+                />
               ) : null}
 
               {showTotalsStates ? (

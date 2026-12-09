@@ -53,7 +53,8 @@
     "hapticsLabel": "Haptic feedback",
     "dataTitle": "Data",
     "exportFoodCsv": "Export food (CSV)",
-    "exportWeightCsv": "Export weight (CSV)"
+    "exportWeightCsv": "Export weight (CSV)",
+    "exportMeasurementsCsv": "Export measurements (CSV)"
   },
   "common": {
     "save": "Save",
@@ -66,6 +67,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "cm": "cm",
     "back": "Back",
     "next": "Next",
     "stepProgress": "Step {{step}} of {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Weight",
     "tabCalories": "Calories",
     "tabMacros": "Macros",
+    "tabBody": "Body",
     "streakLabel": "Streak: {{count}}",
     "analyticsUnavailable": "Analytics unavailable",
     "noDataInPeriod": "No data for this period",
@@ -186,7 +189,20 @@
     "weightForDate": "Weight: {{date}}",
     "otherDateOption": "Other date",
     "customDateLabel": "Date (DD.MM.YYYY)",
-    "customDateError": "Enter a valid date that is not in the future"
+    "customDateError": "Enter a valid date that is not in the future",
+    "waistLabel": "Waist",
+    "hipsLabel": "Hips",
+    "chestLabel": "Chest",
+    "measurementsUnavailable": "Body measurements unavailable",
+    "measurementsChartLabel": "{{metric}} chart from {{from}} to {{to}}, in {{unit}}",
+    "noBodyMeasurements": "No measurement entries yet.",
+    "needMoreBodyMeasurements": "Add one more entry to see the chart.",
+    "measurementsToday": "Measurements today",
+    "measurementsForDate": "Measurements: {{date}}",
+    "invalidMeasurement": "Enter a valid value",
+    "measurementsRequired": "Fill in at least one field",
+    "measurementsSaveError": "Couldn't save measurements.",
+    "noBodyMeasurementsList": "No entries yet."
   },
   "foodSearch": {
     "productNameLabel": "Product name",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Couldn't save this food. Check the details and try again.",
     "rejectedRecipe": "Couldn't save the recipe. Check the data and try again.",
     "rejectedPlanEntry": "Couldn't save the plan entry. Check the data and try again.",
-    "rejectedWorkout": "Couldn't save the workout. Check the data and try again."
+    "rejectedWorkout": "Couldn't save the workout. Check the data and try again.",
+    "rejectedBodyMeasurement": "Couldn't save your body measurements. Check the data and try again."
   },
   "water": {
     "title": "Water",

@@ -57,7 +57,15 @@ export default function SettingsScreen() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
-  const { exportingFood, exportingWeight, error: exportError, exportFoodLogs, exportWeightLogs } = useCsvExport();
+  const {
+    exportingFood,
+    exportingWeight,
+    exportingMeasurements,
+    error: exportError,
+    exportFoodLogs,
+    exportWeightLogs,
+    exportMeasurements,
+  } = useCsvExport();
 
   const profileQuery = useProfile();
   const updateProfile = useUpdateProfile();
@@ -738,14 +746,21 @@ export default function SettingsScreen() {
               title={t('settings.exportFoodCsv')}
               divider
               style={styles.row2}
-              onPress={exportingFood || exportingWeight ? undefined : exportFoodLogs}
+              onPress={exportingFood || exportingWeight || exportingMeasurements ? undefined : exportFoodLogs}
               right={exportingFood ? <ThemedText type="caption" themeColor="textSecondary">{t('common.loading')}</ThemedText> : <ExportIcon />}
             />
             <ListRow
               title={t('settings.exportWeightCsv')}
+              divider
               style={styles.row2}
-              onPress={exportingFood || exportingWeight ? undefined : exportWeightLogs}
+              onPress={exportingFood || exportingWeight || exportingMeasurements ? undefined : exportWeightLogs}
               right={exportingWeight ? <ThemedText type="caption" themeColor="textSecondary">{t('common.loading')}</ThemedText> : <ExportIcon />}
+            />
+            <ListRow
+              title={t('settings.exportMeasurementsCsv')}
+              style={styles.row2}
+              onPress={exportingFood || exportingWeight || exportingMeasurements ? undefined : exportMeasurements}
+              right={exportingMeasurements ? <ThemedText type="caption" themeColor="textSecondary">{t('common.loading')}</ThemedText> : <ExportIcon />}
             />
           </Card>
           {exportError ? (

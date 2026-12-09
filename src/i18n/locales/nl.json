@@ -53,7 +53,8 @@
     "hapticsLabel": "Haptische feedback",
     "dataTitle": "Gegevens",
     "exportFoodCsv": "Voeding exporteren (CSV)",
-    "exportWeightCsv": "Gewicht exporteren (CSV)"
+    "exportWeightCsv": "Gewicht exporteren (CSV)",
+    "exportMeasurementsCsv": "Metingen exporteren (CSV)"
   },
   "common": {
     "save": "Opslaan",
@@ -66,6 +67,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "cm": "cm",
     "back": "Terug",
     "next": "Volgende",
     "stepProgress": "Stap {{step}} van {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Gewicht",
     "tabCalories": "Calorieën",
     "tabMacros": "Macro's",
+    "tabBody": "Lichaam",
     "streakLabel": "Reeks: {{count}}",
     "analyticsUnavailable": "Analyse niet beschikbaar",
     "noDataInPeriod": "Geen gegevens voor deze periode",
@@ -186,7 +189,20 @@
     "weightForDate": "Gewicht: {{date}}",
     "otherDateOption": "Andere datum",
     "customDateLabel": "Datum (DD.MM.JJJJ)",
-    "customDateError": "Voer een geldige datum in, niet in de toekomst"
+    "customDateError": "Voer een geldige datum in, niet in de toekomst",
+    "waistLabel": "Taille",
+    "hipsLabel": "Heupen",
+    "chestLabel": "Borst",
+    "measurementsUnavailable": "Lichaamsmaten niet beschikbaar",
+    "measurementsChartLabel": "{{metric}}-grafiek van {{from}} tot {{to}}, in {{unit}}",
+    "noBodyMeasurements": "Nog geen metingen geregistreerd.",
+    "needMoreBodyMeasurements": "Voeg nog een meting toe om de grafiek te zien.",
+    "measurementsToday": "Metingen vandaag",
+    "measurementsForDate": "Metingen: {{date}}",
+    "invalidMeasurement": "Voer een geldige waarde in",
+    "measurementsRequired": "Vul minstens één veld in",
+    "measurementsSaveError": "Metingen konden niet worden opgeslagen.",
+    "noBodyMeasurementsList": "Nog geen items."
   },
   "foodSearch": {
     "productNameLabel": "Productnaam",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Dit voedingsmiddel kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedRecipe": "Recept kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedPlanEntry": "Planitem kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
-    "rejectedWorkout": "Training kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
+    "rejectedWorkout": "Training kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
+    "rejectedBodyMeasurement": "Je lichaamsmaten konden niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
   },
   "water": {
     "title": "Water",

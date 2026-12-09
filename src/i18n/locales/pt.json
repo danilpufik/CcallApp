@@ -53,7 +53,8 @@
     "hapticsLabel": "Resposta háptica",
     "dataTitle": "Dados",
     "exportFoodCsv": "Exportar refeições (CSV)",
-    "exportWeightCsv": "Exportar peso (CSV)"
+    "exportWeightCsv": "Exportar peso (CSV)",
+    "exportMeasurementsCsv": "Exportar medidas (CSV)"
   },
   "common": {
     "save": "Guardar",
@@ -66,6 +67,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "cm": "cm",
     "back": "Voltar",
     "next": "Seguinte",
     "stepProgress": "Passo {{step}} de {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Peso",
     "tabCalories": "Calorias",
     "tabMacros": "Macros",
+    "tabBody": "Corpo",
     "streakLabel": "Sequência: {{count}}",
     "analyticsUnavailable": "Análise indisponível",
     "noDataInPeriod": "Sem dados para este período",
@@ -186,7 +189,20 @@
     "weightForDate": "Peso: {{date}}",
     "otherDateOption": "Outra data",
     "customDateLabel": "Data (DD.MM.AAAA)",
-    "customDateError": "Informe uma data válida, não no futuro"
+    "customDateError": "Informe uma data válida, não no futuro",
+    "waistLabel": "Cintura",
+    "hipsLabel": "Quadril",
+    "chestLabel": "Peito",
+    "measurementsUnavailable": "Medidas corporais indisponíveis",
+    "measurementsChartLabel": "Gráfico de {{metric}} de {{from}} a {{to}}, em {{unit}}",
+    "noBodyMeasurements": "Ainda não há registos de medidas.",
+    "needMoreBodyMeasurements": "Adicione mais um registo para ver o gráfico.",
+    "measurementsToday": "Medidas de hoje",
+    "measurementsForDate": "Medidas: {{date}}",
+    "invalidMeasurement": "Indique um valor válido",
+    "measurementsRequired": "Preencha pelo menos um campo",
+    "measurementsSaveError": "Não foi possível guardar as medidas.",
+    "noBodyMeasurementsList": "Ainda não há registos."
   },
   "foodSearch": {
     "productNameLabel": "Nome do produto",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Não foi possível guardar este alimento. Verifique os dados e tente novamente.",
     "rejectedRecipe": "Não foi possível guardar a receita. Verifica os dados e tenta novamente.",
     "rejectedPlanEntry": "Não foi possível guardar o registo do plano. Verifica os dados e tenta novamente.",
-    "rejectedWorkout": "Não foi possível guardar o treino. Verifica os dados e tenta novamente."
+    "rejectedWorkout": "Não foi possível guardar o treino. Verifica os dados e tenta novamente.",
+    "rejectedBodyMeasurement": "Não foi possível guardar as suas medidas corporais. Verifique os dados e tente novamente."
   },
   "water": {
     "title": "Água",

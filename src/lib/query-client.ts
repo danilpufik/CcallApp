@@ -2,6 +2,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
 import { MutationCache, QueryClient } from '@tanstack/react-query';
 
+import { registerBodyMeasurementMutationDefaults } from '@/features/body-measurements/body-measurement-mutations';
 import { registerFoodLogMutationDefaults } from '@/features/food-log/food-log-mutations';
 import { registerPlanMutationDefaults } from '@/features/meal-plan/plan-mutations';
 import { registerProfileMutationDefaults } from '@/features/profile/profile-mutations';
@@ -41,6 +42,8 @@ const REJECTION_NOTICE_KEYS: Record<string, string> = {
   'plan-delete': 'sync.rejectedPlanEntry',
   'workout-add': 'sync.rejectedWorkout',
   'workout-delete': 'sync.rejectedWorkout',
+  'body-measurement-upsert': 'sync.rejectedBodyMeasurement',
+  'body-measurement-delete': 'sync.rejectedBodyMeasurement',
 };
 
 export const queryClient = new QueryClient({
@@ -89,6 +92,7 @@ registerSavedFoodMutationDefaults(queryClient);
 registerRecipeMutationDefaults(queryClient);
 registerPlanMutationDefaults(queryClient);
 registerWorkoutMutationDefaults(queryClient);
+registerBodyMeasurementMutationDefaults(queryClient);
 
 export const persister = createAsyncStoragePersister({
   storage: AsyncStorage,

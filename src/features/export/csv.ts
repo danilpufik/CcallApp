@@ -1,3 +1,4 @@
+import type { BodyMeasurement } from '@/features/body-measurements/use-body-measurements';
 import type { FoodLog } from '@/features/food-log/use-today-food-logs';
 import type { WeightLog } from '@/features/weight-log/use-weight-logs';
 
@@ -79,4 +80,24 @@ export const WEIGHT_LOG_CSV_COLUMNS: CsvColumn<WeightLogCsvRow>[] = [
 
 export function weightLogsToRows(logs: WeightLog[]): WeightLogCsvRow[] {
   return logs.map((log) => ({ date: log.date, weight_kg: log.weight_kg }));
+}
+
+export interface BodyMeasurementCsvRow {
+  date: string;
+  waist_cm: number | null;
+  hips_cm: number | null;
+  chest_cm: number | null;
+}
+
+// Always cm, regardless of the user's display-units preference — same
+// convention as WEIGHT_LOG_CSV_COLUMNS's always-kg header.
+export const BODY_MEASUREMENT_CSV_COLUMNS: CsvColumn<BodyMeasurementCsvRow>[] = [
+  { header: 'date', value: (row) => row.date },
+  { header: 'waist_cm', value: (row) => row.waist_cm ?? '' },
+  { header: 'hips_cm', value: (row) => row.hips_cm ?? '' },
+  { header: 'chest_cm', value: (row) => row.chest_cm ?? '' },
+];
+
+export function bodyMeasurementsToRows(logs: BodyMeasurement[]): BodyMeasurementCsvRow[] {
+  return logs.map((log) => ({ date: log.date, waist_cm: log.waist_cm, hips_cm: log.hips_cm, chest_cm: log.chest_cm }));
 }

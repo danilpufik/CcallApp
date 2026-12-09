@@ -1,4 +1,4 @@
-import { cmToFeetInches, feetInchesToCm, flOzToMl, kgToLb, lbToKg, mlToFlOz } from './units';
+import { cmToFeetInches, cmToInches, feetInchesToCm, flOzToMl, inchesToCm, kgToLb, lbToKg, mlToFlOz } from './units';
 
 describe('kgToLb / lbToKg', () => {
   it('converts kg to lb using the exact kg-per-lb constant', () => {
@@ -34,6 +34,24 @@ describe('feetInchesToCm', () => {
 
   it('converts a whole number of feet with zero inches', () => {
     expect(feetInchesToCm(6, 0)).toBeCloseTo(182.88, 10);
+  });
+});
+
+describe('cmToInches / inchesToCm', () => {
+  it('converts a typical waist measurement', () => {
+    expect(cmToInches(80)).toBeCloseTo(31.496062992125985, 10);
+  });
+
+  it('converts inches to centimeters', () => {
+    expect(inchesToCm(31.5)).toBeCloseTo(80.01, 10);
+  });
+
+  it('round-trips cm -> in -> cm', () => {
+    expect(inchesToCm(cmToInches(95))).toBeCloseTo(95, 10);
+  });
+
+  it('round-trips in -> cm -> in', () => {
+    expect(cmToInches(inchesToCm(37))).toBeCloseTo(37, 10);
   });
 });
 

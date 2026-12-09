@@ -1,4 +1,4 @@
-import { FOOD_LOG_CSV_COLUMNS, foodLogsToRows, toCsv, WEIGHT_LOG_CSV_COLUMNS, weightLogsToRows } from './csv';
+import { BODY_MEASUREMENT_CSV_COLUMNS, bodyMeasurementsToRows, FOOD_LOG_CSV_COLUMNS, foodLogsToRows, toCsv, WEIGHT_LOG_CSV_COLUMNS, weightLogsToRows } from './csv';
 
 type Row = { a: string; b: string | number };
 const columns = [
@@ -103,5 +103,16 @@ describe('weightLogsToRows / WEIGHT_LOG_CSV_COLUMNS', () => {
     const csv = toCsv(rows, WEIGHT_LOG_CSV_COLUMNS);
     expect(csv).toContain('date,weight_kg');
     expect(csv).toContain('2026-12-08,70.5');
+  });
+});
+
+describe('bodyMeasurementsToRows / BODY_MEASUREMENT_CSV_COLUMNS', () => {
+  it('maps a body measurement to date/waist_cm/hips_cm/chest_cm', () => {
+    const rows = bodyMeasurementsToRows([
+      { id: '1', user_id: 'u', date: '2026-12-08', waist_cm: 80.5, hips_cm: 95, chest_cm: null, created_at: '2026-12-08T12:00:00Z' },
+    ]);
+    const csv = toCsv(rows, BODY_MEASUREMENT_CSV_COLUMNS);
+    expect(csv).toContain('date,waist_cm,hips_cm,chest_cm');
+    expect(csv).toContain('2026-12-08,80.5,95,');
   });
 });

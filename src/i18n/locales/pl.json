@@ -53,7 +53,8 @@
     "hapticsLabel": "Wibracje dotykowe",
     "dataTitle": "Dane",
     "exportFoodCsv": "Eksportuj posiłki (CSV)",
-    "exportWeightCsv": "Eksportuj wagę (CSV)"
+    "exportWeightCsv": "Eksportuj wagę (CSV)",
+    "exportMeasurementsCsv": "Eksportuj pomiary (CSV)"
   },
   "common": {
     "save": "Zapisz",
@@ -66,6 +67,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "cm": "cm",
     "back": "Wstecz",
     "next": "Dalej",
     "stepProgress": "Krok {{step}} z {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Waga",
     "tabCalories": "Kalorie",
     "tabMacros": "Makro",
+    "tabBody": "Ciało",
     "streakLabel": "Seria: {{count}}",
     "analyticsUnavailable": "Analiza niedostępna",
     "noDataInPeriod": "Brak danych dla tego okresu",
@@ -186,7 +189,20 @@
     "weightForDate": "Waga: {{date}}",
     "otherDateOption": "Inna data",
     "customDateLabel": "Data (DD.MM.RRRR)",
-    "customDateError": "Podaj prawidłową datę, nie w przyszłości"
+    "customDateError": "Podaj prawidłową datę, nie w przyszłości",
+    "waistLabel": "Talia",
+    "hipsLabel": "Biodra",
+    "chestLabel": "Klatka",
+    "measurementsUnavailable": "Obwody ciała są niedostępne",
+    "measurementsChartLabel": "Wykres {{metric}} od {{from}} do {{to}}, w {{unit}}",
+    "noBodyMeasurements": "Jeszcze nie ma żadnych pomiarów.",
+    "needMoreBodyMeasurements": "Dodaj kolejny pomiar, aby zobaczyć wykres.",
+    "measurementsToday": "Pomiary dzisiaj",
+    "measurementsForDate": "Pomiary: {{date}}",
+    "invalidMeasurement": "Podaj prawidłową wartość",
+    "measurementsRequired": "Wypełnij przynajmniej jedno pole",
+    "measurementsSaveError": "Nie udało się zapisać pomiarów.",
+    "noBodyMeasurementsList": "Jeszcze nie ma żadnych wpisów."
   },
   "foodSearch": {
     "productNameLabel": "Nazwa produktu",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Nie udało się zapisać tego produktu. Sprawdź dane i spróbuj ponownie.",
     "rejectedRecipe": "Nie udało się zapisać przepisu. Sprawdź dane i spróbuj ponownie.",
     "rejectedPlanEntry": "Nie udało się zapisać wpisu planu. Sprawdź dane i spróbuj ponownie.",
-    "rejectedWorkout": "Nie udało się zapisać treningu. Sprawdź dane i spróbuj ponownie."
+    "rejectedWorkout": "Nie udało się zapisać treningu. Sprawdź dane i spróbuj ponownie.",
+    "rejectedBodyMeasurement": "Nie udało się zapisać obwodów ciała. Sprawdź dane i spróbuj ponownie."
   },
   "water": {
     "title": "Woda",

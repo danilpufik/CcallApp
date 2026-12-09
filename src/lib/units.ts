@@ -30,3 +30,11 @@ export function cmToFeetInches(cm: number): { feet: number; inches: number } {
 export function feetInchesToCm(feet: number, inches: number): number {
   return (feet * 12 + inches) * CM_PER_INCH;
 }
+
+export function cmToInches(cm: number): number {
+  return cm / CM_PER_INCH;
+}
+
+export function inchesToCm(inches: number): number {
+  return inches * CM_PER_INCH;
+}

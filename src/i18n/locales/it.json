@@ -53,7 +53,8 @@
     "hapticsLabel": "Feedback aptico",
     "dataTitle": "Dati",
     "exportFoodCsv": "Esporta pasti (CSV)",
-    "exportWeightCsv": "Esporta peso (CSV)"
+    "exportWeightCsv": "Esporta peso (CSV)",
+    "exportMeasurementsCsv": "Esporta misure (CSV)"
   },
   "common": {
     "save": "Salva",
@@ -66,6 +67,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "cm": "cm",
     "back": "Indietro",
     "next": "Avanti",
     "stepProgress": "Passaggio {{step}} di {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Peso",
     "tabCalories": "Calorie",
     "tabMacros": "Macro",
+    "tabBody": "Corpo",
     "streakLabel": "Serie: {{count}}",
     "analyticsUnavailable": "Analisi non disponibile",
     "noDataInPeriod": "Nessun dato per questo periodo",
@@ -186,7 +189,20 @@
     "weightForDate": "Peso: {{date}}",
     "otherDateOption": "Altra data",
     "customDateLabel": "Data (GG.MM.AAAA)",
-    "customDateError": "Inserisci una data valida, non nel futuro"
+    "customDateError": "Inserisci una data valida, non nel futuro",
+    "waistLabel": "Vita",
+    "hipsLabel": "Fianchi",
+    "chestLabel": "Torace",
+    "measurementsUnavailable": "Misure corporee non disponibili",
+    "measurementsChartLabel": "Grafico {{metric}} dal {{from}} al {{to}}, in {{unit}}",
+    "noBodyMeasurements": "Ancora nessuna misurazione registrata.",
+    "needMoreBodyMeasurements": "Aggiungi un'altra misurazione per vedere il grafico.",
+    "measurementsToday": "Misure di oggi",
+    "measurementsForDate": "Misure: {{date}}",
+    "invalidMeasurement": "Inserisci un valore valido",
+    "measurementsRequired": "Compila almeno un campo",
+    "measurementsSaveError": "Impossibile salvare le misure.",
+    "noBodyMeasurementsList": "Ancora nessuna voce."
   },
   "foodSearch": {
     "productNameLabel": "Nome del prodotto",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Impossibile salvare questo alimento. Controlla i dati e riprova.",
     "rejectedRecipe": "Impossibile salvare la ricetta. Controlla i dati e riprova.",
     "rejectedPlanEntry": "Impossibile salvare la voce del piano. Controlla i dati e riprova.",
-    "rejectedWorkout": "Impossibile salvare l'allenamento. Controlla i dati e riprova."
+    "rejectedWorkout": "Impossibile salvare l'allenamento. Controlla i dati e riprova.",
+    "rejectedBodyMeasurement": "Impossibile salvare le tue misure corporee. Controlla i dati e riprova."
   },
   "water": {
     "title": "Acqua",

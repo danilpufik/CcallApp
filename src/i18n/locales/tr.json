@@ -53,7 +53,8 @@
     "hapticsLabel": "Dokunsal geri bildirim",
     "dataTitle": "Veriler",
     "exportFoodCsv": "Yemekleri dışa aktar (CSV)",
-    "exportWeightCsv": "Kiloyu dışa aktar (CSV)"
+    "exportWeightCsv": "Kiloyu dışa aktar (CSV)",
+    "exportMeasurementsCsv": "Ölçümleri dışa aktar (CSV)"
   },
   "common": {
     "save": "Kaydet",
@@ -66,6 +67,7 @@
     "kg": "kg",
     "min": "dk",
     "ml": "ml",
+    "cm": "cm",
     "back": "Geri",
     "next": "İleri",
     "stepProgress": "Adım {{step}} / {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Kilo",
     "tabCalories": "Kalori",
     "tabMacros": "Makrolar",
+    "tabBody": "Vücut",
     "streakLabel": "Seri: {{count}}",
     "analyticsUnavailable": "Analiz kullanılamıyor",
     "noDataInPeriod": "Bu dönem için veri yok",
@@ -186,7 +189,20 @@
     "weightForDate": "Kilo: {{date}}",
     "otherDateOption": "Başka tarih",
     "customDateLabel": "Tarih (GG.AA.YYYY)",
-    "customDateError": "Gelecekte olmayan geçerli bir tarih girin"
+    "customDateError": "Gelecekte olmayan geçerli bir tarih girin",
+    "waistLabel": "Bel",
+    "hipsLabel": "Kalça",
+    "chestLabel": "Göğüs",
+    "measurementsUnavailable": "Vücut ölçüleri kullanılamıyor",
+    "measurementsChartLabel": "{{from}} - {{to}} arası {{metric}} grafiği, {{unit}}",
+    "noBodyMeasurements": "Henüz ölçüm kaydı yok.",
+    "needMoreBodyMeasurements": "Grafiği görmek için bir ölçüm daha ekleyin.",
+    "measurementsToday": "Bugünkü ölçümler",
+    "measurementsForDate": "Ölçümler: {{date}}",
+    "invalidMeasurement": "Geçerli bir değer girin",
+    "measurementsRequired": "En az bir alanı doldurun",
+    "measurementsSaveError": "Ölçümler kaydedilemedi.",
+    "noBodyMeasurementsList": "Henüz kayıt yok."
   },
   "foodSearch": {
     "productNameLabel": "Ürün adı",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Bu yiyecek kaydedilemedi. Bilgileri kontrol edip tekrar deneyin.",
     "rejectedRecipe": "Tarif kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
     "rejectedPlanEntry": "Plan kaydı kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
-    "rejectedWorkout": "Antrenman kaydedilemedi. Verileri kontrol edip tekrar deneyin."
+    "rejectedWorkout": "Antrenman kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
+    "rejectedBodyMeasurement": "Vücut ölçüleriniz kaydedilemedi. Verileri kontrol edip tekrar deneyin."
   },
   "water": {
     "title": "Su",

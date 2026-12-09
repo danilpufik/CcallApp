@@ -34,6 +34,11 @@ type WeightChartProps = {
    * the `language` this component doesn't need otherwise). `null`/omitted
    * hides the row entirely. */
   changeLabel?: string | null;
+  /** Overrides the default (weight-specific) empty-state copy — e.g. the
+   * body-measurements tab, which plots the same chart shape for a
+   * different metric. */
+  emptyLabel?: string;
+  needMoreLabel?: string;
 };
 
 const VIEW_HEIGHT = 150;
@@ -42,7 +47,16 @@ const PAD_Y = 16;
 const LAST_POINT_RADIUS = 5;
 const LAST_POINT_HALO_RADIUS = 9;
 
-export function WeightChart({ entries, goal = null, unit, language, accessibilityLabel, changeLabel = null }: WeightChartProps) {
+export function WeightChart({
+  entries,
+  goal = null,
+  unit,
+  language,
+  accessibilityLabel,
+  changeLabel = null,
+  emptyLabel,
+  needMoreLabel,
+}: WeightChartProps) {
   const { t } = useTranslation();
   const theme = useTheme();
   const reduceMotion = useReducedMotion();
@@ -84,11 +98,11 @@ export function WeightChart({ entries, goal = null, unit, language, accessibilit
   }));
 
   if (entries.length === 0) {
-    return <DashedNote label={t('progress.noWeightEntries')} />;
+    return <DashedNote label={emptyLabel ?? t('progress.noWeightEntries')} />;
   }
 
   if (entries.length === 1) {
-    return <DashedNote label={t('progress.needMoreEntries')} />;
+    return <DashedNote label={needMoreLabel ?? t('progress.needMoreEntries')} />;
   }
 
   const maxValue = Math.max(...values);

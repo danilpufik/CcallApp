@@ -53,7 +53,8 @@
     "hapticsLabel": "Вібровідгук",
     "dataTitle": "Дані",
     "exportFoodCsv": "Експортувати їжу (CSV)",
-    "exportWeightCsv": "Експортувати вагу (CSV)"
+    "exportWeightCsv": "Експортувати вагу (CSV)",
+    "exportMeasurementsCsv": "Експортувати обхвати (CSV)"
   },
   "common": {
     "save": "Зберегти",
@@ -66,6 +67,7 @@
     "kg": "кг",
     "min": "хв",
     "ml": "мл",
+    "cm": "см",
     "back": "Назад",
     "next": "Далі",
     "stepProgress": "Крок {{step}} з {{totalSteps}}",
@@ -167,6 +169,7 @@
     "tabWeight": "Вага",
     "tabCalories": "Калорії",
     "tabMacros": "БЖВ",
+    "tabBody": "Тіло",
     "streakLabel": "Серія: {{count}}",
     "analyticsUnavailable": "Аналітика недоступна",
     "noDataInPeriod": "Немає даних за цей період",
@@ -186,7 +189,20 @@
     "weightForDate": "Вага: {{date}}",
     "otherDateOption": "Інша дата",
     "customDateLabel": "Дата (ДД.ММ.РРРР)",
-    "customDateError": "Вкажіть коректну дату не в майбутньому"
+    "customDateError": "Вкажіть коректну дату не в майбутньому",
+    "waistLabel": "Талія",
+    "hipsLabel": "Стегна",
+    "chestLabel": "Груди",
+    "measurementsUnavailable": "Обхвати тіла недоступні",
+    "measurementsChartLabel": "Графік {{metric}} з {{from}} до {{to}}, у {{unit}}",
+    "noBodyMeasurements": "Ще немає записів обхватів.",
+    "needMoreBodyMeasurements": "Додайте ще один запис, щоб побачити графік.",
+    "measurementsToday": "Обхвати сьогодні",
+    "measurementsForDate": "Обхвати: {{date}}",
+    "invalidMeasurement": "Вкажіть коректне значення",
+    "measurementsRequired": "Заповніть хоча б одне поле",
+    "measurementsSaveError": "Не вдалося зберегти обхвати.",
+    "noBodyMeasurementsList": "Ще немає записів."
   },
   "foodSearch": {
     "productNameLabel": "Назва продукту",
@@ -291,7 +307,8 @@
     "rejectedSavedFood": "Не вдалося зберегти продукт. Перевірте дані й спробуйте ще раз.",
     "rejectedRecipe": "Не вдалося зберегти рецепт. Перевірте дані й спробуйте ще раз.",
     "rejectedPlanEntry": "Не вдалося зберегти запис плану. Перевірте дані й спробуйте ще раз.",
-    "rejectedWorkout": "Не вдалося зберегти тренування. Перевірте дані й спробуйте ще раз."
+    "rejectedWorkout": "Не вдалося зберегти тренування. Перевірте дані й спробуйте ще раз.",
+    "rejectedBodyMeasurement": "Не вдалося зберегти обхвати тіла. Перевірте дані й спробуйте ще раз."
   },
   "water": {
     "title": "Вода",
