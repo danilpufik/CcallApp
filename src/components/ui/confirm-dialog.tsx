@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Modal, Platform, Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
@@ -77,7 +77,9 @@ function ConfirmDialogModal({
 }) {
   const theme = useTheme();
   const visible = request !== null;
-  const cardRef = useRef<View>(null);
+  // RN 0.88: a ref to a host View is typed via its instance type, not the
+  // component type itself (see react-native's exported `ViewInstance`).
+  const cardRef = useRef<ViewInstance>(null);
 
   useEffect(() => {
     // Moves keyboard focus off whatever's behind the dialog and onto the

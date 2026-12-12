@@ -6,6 +6,7 @@ import {
   TabTriggerSlotProps,
   TabListProps,
 } from 'expo-router/ui';
+import type { ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View, StyleSheet } from 'react-native';
 
@@ -37,8 +38,13 @@ export default function AppTabs() {
 
 export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
   const theme = useTheme();
+  // expo-router/ui's TabTriggerSlotProps still types `ref` against RN's old
+  // class-ref convention (`Ref<View>`), which no longer matches Pressable's
+  // own (now stricter) `Ref<ViewInstance>` — the ref value itself is
+  // unaffected, only its compile-time type needs reconciling here.
+  const pressableProps = props as unknown as ComponentProps<typeof Pressable>;
   return (
-    <Pressable {...props} style={({ pressed }) => pressed && styles.pressed}>
+    <Pressable {...pressableProps} style={({ pressed }) => pressed && styles.pressed}>
       <View style={[styles.tabButtonView, isFocused && { backgroundColor: theme.primarySoft }]}>
         <ThemedText type="small" themeColor={isFocused ? 'primary' : 'textSecondary'}>
           {children}
