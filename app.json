@@ -39,6 +39,14 @@
           "cameraPermission": "Mera використовує камеру для сканування штрихкодів продуктів."
         }
       ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Mera використовує доступ до фото, щоб додати фото прогресу.",
+          "cameraPermission": "Mera використовує камеру, щоб зробити фото прогресу.",
+          "microphonePermission": false
+        }
+      ],
       "expo-localization",
       "expo-notifications"
     ],

@@ -8,6 +8,7 @@ import { BodyMeasurementsSection } from '@/components/progress/body-measurements
 import { CaloriesBarChart } from '@/components/progress/calories-bar-chart';
 import { DatePresetPicker } from '@/components/progress/date-preset-picker';
 import { MacroTrendChart } from '@/components/progress/macro-trend-chart';
+import { ProgressPhotosSection } from '@/components/progress/progress-photos-section';
 import { WeightChart } from '@/components/progress/weight-chart';
 import { WeightEntryCard } from '@/components/progress/weight-entry-card';
 import { WeightHeroCard } from '@/components/progress/weight-hero-card';
@@ -34,7 +35,7 @@ import { parseWeightKg } from '@/lib/parsers';
 import { kgToLb, lbToKg } from '@/lib/units';
 
 type Period = '7' | '30' | '90' | '365';
-type Tab = 'weight' | 'calories' | 'macros' | 'body';
+type Tab = 'weight' | 'calories' | 'macros' | 'body' | 'photos';
 
 const STREAK_LOOKBACK_DAYS = 365;
 const ON_TARGET_TOLERANCE_PERCENT = 10;
@@ -64,6 +65,7 @@ export default function ProgressScreen() {
     { value: 'calories', label: t('progress.tabCalories') },
     { value: 'macros', label: t('progress.tabMacros') },
     { value: 'body', label: t('progress.tabBody') },
+    { value: 'photos', label: t('progress.tabPhotos') },
   ];
 
   const {
@@ -250,11 +252,13 @@ export default function ProgressScreen() {
               />
 
               <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
-              <View style={styles.chipRow}>
-                {PERIOD_OPTIONS.map((option) => (
-                  <Chip key={option.value} label={option.label} selected={option.value === period} onPress={() => setPeriod(option.value)} />
-                ))}
-              </View>
+              {tab !== 'photos' ? (
+                <View style={styles.chipRow}>
+                  {PERIOD_OPTIONS.map((option) => (
+                    <Chip key={option.value} label={option.label} selected={option.value === period} onPress={() => setPeriod(option.value)} />
+                  ))}
+                </View>
+              ) : null}
 
               {tab === 'weight' ? (
                 <>
@@ -300,6 +304,8 @@ export default function ProgressScreen() {
                   language={i18n.language}
                 />
               ) : null}
+
+              {tab === 'photos' ? <ProgressPhotosSection /> : null}
 
               {showTotalsStates ? (
                 totalsLoading ? (
