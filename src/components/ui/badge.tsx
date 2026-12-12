@@ -1,7 +1,7 @@
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Radius } from '@/constants/theme';
+import { interFont, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 type BadgeProps = {
@@ -30,6 +30,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   text: {
-    fontWeight: '600',
+    ...interFont(600),
   },
 });

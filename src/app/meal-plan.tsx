@@ -11,7 +11,7 @@ import { computeProgressRatio, resolveFillColorKey } from '@/components/today/pr
 import { ThemedText } from '@/components/themed-text';
 import { Button, Card, CenteredColumn, Stepper, useConfirmDialog } from '@/components/ui';
 import { Duration } from '@/constants/motion';
-import { Layout, Radius, Spacing } from '@/constants/theme';
+import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
 import type { MealType } from '@/features/food-log/use-today-food-logs';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
 import { isDayCollapsedByDefault } from '@/features/meal-plan/day-collapse';
@@ -355,10 +355,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   weekRangeText: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   thisWeekText: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   shoppingListButtonWrap: {
     paddingHorizontal: Layout.screenPadding,
@@ -397,7 +397,7 @@ const styles = StyleSheet.create({
   todayPillText: {
     fontSize: 11,
     lineHeight: 14,
-    fontWeight: '600',
+    ...interFont(600),
   },
   dayCaloriesText: {
     textAlign: 'right',
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
   addEntryText: {
     fontSize: 14,
     lineHeight: 18,
-    fontWeight: '600',
+    ...interFont(600),
   },
   entryWrapper: {
     gap: Spacing.one,

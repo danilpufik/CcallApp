@@ -1,3 +1,10 @@
+// Each weight is imported from its own subpath (not the package root) so
+// Metro only bundles the 3 TTFs actually used, not all 18 weight/style
+// variants the root barrel file re-exports.
+import { Inter_400Regular } from '@expo-google-fonts/inter/400Regular';
+import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
+import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
+import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, type ErrorBoundaryProps, type Theme } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -261,6 +268,9 @@ async function syncRemindersIfSupported(): Promise<void> {
 export default function RootLayout() {
   const colorScheme = useEffectiveColorScheme();
   const [startupReady, setStartupReady] = useState(false);
+  // Cyrillic-complete, unlike the system font on some Android builds — see
+  // `InterFontFamily` in constants/theme.ts for the weight map this feeds.
+  const [fontsLoaded, fontsError] = useFonts({ Inter_400Regular, Inter_500Medium, Inter_600SemiBold });
 
   useEffect(() => {
     initNetworkMonitoring();
@@ -283,7 +293,7 @@ export default function RootLayout() {
     };
   }, []);
 
-  if (!startupReady) {
+  if (!startupReady || (!fontsLoaded && !fontsError)) {
     return null;
   }
 

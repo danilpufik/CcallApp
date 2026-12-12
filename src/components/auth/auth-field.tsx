@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Layout, Radius, Spacing } from '@/constants/theme';
+import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
 import { NO_FOCUS_OUTLINE } from '@/components/form/web-input-style';
 import { useTheme } from '@/hooks/use-theme';
 
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     lineHeight: 24,
-    fontWeight: '500',
+    ...interFont(500),
     padding: 0,
   },
   multilineInput: {

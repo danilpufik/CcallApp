@@ -83,6 +83,21 @@ export const Colors = {
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
+// Weight → exact postscript name for the bundled Inter font (loaded via
+// `useFonts` in the root layout; see `@expo-google-fonts/inter`) — Cyrillic-
+// complete, unlike the system font on some Android builds. Covers every
+// `fontWeight` used by `themed-text.tsx`'s styles except `code`, which stays
+// on the platform monospace font (`Fonts.mono` below) regardless.
+export const InterFontFamily = {
+  400: 'Inter_400Regular',
+  500: 'Inter_500Medium',
+  600: 'Inter_600SemiBold',
+} as const;
+
+export function interFont(weight: keyof typeof InterFontFamily) {
+  return { fontFamily: InterFontFamily[weight], fontWeight: weight } as const;
+}
+
 export const Fonts = Platform.select({
   ios: {
     /** iOS `UIFontDescriptorSystemDesignDefault` */

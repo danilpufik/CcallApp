@@ -1,7 +1,7 @@
 import { StyleSheet, type StyleProp, type ViewStyle } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Layout, Radius } from '@/constants/theme';
+import { interFont, Layout, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 import { getButtonColors, type ButtonVariant } from './button-colors';
@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   mdText: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   fullWidth: {
     alignSelf: 'stretch',

@@ -7,10 +7,11 @@ import { Line, Rect, Svg } from 'react-native-svg';
 import { ThemedText } from '@/components/themed-text';
 import { DashedNote } from '@/components/ui';
 import { Duration, resolveDuration, staggerDelay } from '@/constants/motion';
+import { interFont } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import { computeBarChart, MIN_CHART_WIDTH, resolveChartWidth, weekdayShort, type BarChartBar } from '@/lib/chart-geometry';
 import { formatChartLabel } from '@/lib/chart-label';
 import { formatNumber } from '@/lib/format-number';
-import { useTheme } from '@/hooks/use-theme';
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 const AnimatedLine = Animated.createAnimatedComponent(Line);
@@ -167,7 +168,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   boldLabel: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   weekdayRow: {
     flexDirection: 'row',

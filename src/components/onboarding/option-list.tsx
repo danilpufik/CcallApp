@@ -1,7 +1,7 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Layout, Radius, Spacing } from '@/constants/theme';
+import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { haptic } from '@/lib/haptics';
 
@@ -74,7 +74,7 @@ const styles = StyleSheet.create({
     gap: Spacing.half,
   },
   title: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   radio: {
     width: 22,

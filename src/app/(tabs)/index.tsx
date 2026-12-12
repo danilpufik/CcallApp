@@ -16,7 +16,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { AnimatedNumber, Button, Card, DashedNote, SectionHeader, Skeleton } from '@/components/ui';
 import { Duration } from '@/constants/motion';
-import { BottomTabInset, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
+import { BottomTabInset, interFont, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
 import { getCalorieSummary } from '@/features/food-log/calorie-summary';
 import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
 import { groupByMeal } from '@/features/food-log/meal-sections';
@@ -382,10 +382,10 @@ const styles = StyleSheet.create({
     gap: Spacing.half,
   },
   macroLabel: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   macroValue: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   compactRow: {
     flexDirection: 'row',

@@ -10,7 +10,7 @@ import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
 import { Button, Card, CenteredColumn, DashedNote, ListRow, SectionHeader, Stepper, useConfirmDialog } from '@/components/ui';
 import { Duration } from '@/constants/motion';
-import { Layout, Spacing } from '@/constants/theme';
+import { interFont, Layout, Spacing } from '@/constants/theme';
 import { buildRecipePayload, isValidNotes, isValidRecipeForm, isValidRecipeName } from '@/features/recipes/recipe-form';
 import { ingredientNutrition, perServing, portionForLog, recipeTotals } from '@/features/recipes/recipe-nutrition';
 import {
@@ -369,7 +369,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   rowLabel: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   ingredientRow: {
     paddingHorizontal: Layout.cardPadding,

@@ -2,7 +2,7 @@ import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { Layout, Radius } from '@/constants/theme';
+import { interFont, Layout, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 import { NO_FOCUS_OUTLINE } from './web-input-style';
@@ -55,6 +55,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 16,
     lineHeight: 24,
+    ...interFont(400),
     padding: 0,
   },
 });

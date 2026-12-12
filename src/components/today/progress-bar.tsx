@@ -4,7 +4,7 @@ import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, w
 
 import { ThemedText } from '@/components/themed-text';
 import { Duration, resolveDuration } from '@/constants/motion';
-import { Radius, Spacing } from '@/constants/theme';
+import { interFont, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
 import { computeProgressRatio, resolveFillColorKey, type ProgressBarVariant } from './progress-ratio';
@@ -109,7 +109,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
   },
   labelText: {
-    fontWeight: '600',
+    ...interFont(600),
   },
   track: {
     borderRadius: Radius.pill,

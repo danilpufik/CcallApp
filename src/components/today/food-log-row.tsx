@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 
 import { ListRow } from '@/components/ui';
 import { ThemedText } from '@/components/themed-text';
-import { Layout } from '@/constants/theme';
+import { interFont, Layout } from '@/constants/theme';
 import { useIsFoodLogSyncing } from '@/features/food-log/food-log-mutations';
 import type { FoodLog } from '@/features/food-log/use-today-food-logs';
 
@@ -57,6 +57,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: Layout.cardPadding,
   },
   calories: {
-    fontWeight: '600',
+    ...interFont(600),
   },
 });
