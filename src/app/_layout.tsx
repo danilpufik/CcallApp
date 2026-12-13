@@ -26,6 +26,7 @@ import { SyncNoticeBanner } from '@/components/sync-notice-banner';
 import { ThemedText } from '@/components/themed-text';
 import { ConfirmDialogProvider, UndoToastProvider } from '@/components/ui';
 import { Colors, Layout, MaxContentWidth } from '@/constants/theme';
+import { loadAdaptiveDismissed } from '@/features/adaptive/adaptive-dismissed-store';
 import { AuthProvider, useAuth } from '@/features/auth/auth-context';
 import { loadFastingState } from '@/features/fasting/fasting-store';
 import { getReminderSettings, loadReminderSettings } from '@/features/reminders/reminder-store';
@@ -314,6 +315,7 @@ export default function RootLayout() {
       loadActivitySettings(),
       loadHapticsPreference(),
       loadFastingState(),
+      loadAdaptiveDismissed(),
     ]).then(() => {
       setStartupReady(true);
       syncRemindersIfSupported();

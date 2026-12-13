@@ -563,5 +563,25 @@
     "endButton": "Termina il digiuno",
     "endedMessage": "Digiuno terminato",
     "progressAccessibilityLabel": "{{hours}} h {{minutes}} min su un digiuno di {{protocolHours}} h"
+  },
+  "adaptive": {
+    "cardTitle": "Revisione settimanale",
+    "insufficientFoodLog": "Mancano {{count}} giorni di diario alimentare",
+    "insufficientWeighIns": "Mancano {{count}} pesate",
+    "insufficientGeneric": "Servono ancora alcuni dati — torna tra qualche giorno",
+    "onTrackMessage": "Il tuo obiettivo attuale corrisponde ai tuoi dati",
+    "estimatedTdeeLabel": "Dispendio stimato",
+    "weightTrendLabel": "Andamento del peso",
+    "suggestedTargetLabel": "Obiettivo suggerito",
+    "confidence": {
+      "low": "Affidabilità bassa",
+      "medium": "Affidabilità media",
+      "high": "Affidabilità alta"
+    },
+    "dismissButton": "Non ora",
+    "applyButton": "Applica",
+    "appliedMessage": "Obiettivo aggiornato",
+    "summarySuggestion": "Revisione settimanale: è disponibile una modifica di {{delta}} kcal",
+    "summaryOnTrack": "Revisione settimanale: il tuo obiettivo corrisponde ai tuoi dati"
   }
 }

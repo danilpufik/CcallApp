@@ -563,5 +563,25 @@
     "endButton": "Zakończ post",
     "endedMessage": "Post zakończony",
     "progressAccessibilityLabel": "{{hours}} godz. {{minutes}} min z {{protocolHours}} godz. postu"
+  },
+  "adaptive": {
+    "cardTitle": "Tygodniowy przegląd",
+    "insufficientFoodLog": "Potrzeba jeszcze {{count}} dni wpisów posiłków",
+    "insufficientWeighIns": "Potrzeba jeszcze {{count}} ważeń",
+    "insufficientGeneric": "Potrzeba trochę więcej danych — sprawdź za kilka dni",
+    "onTrackMessage": "Twój obecny cel pasuje do danych",
+    "estimatedTdeeLabel": "Szacowane zużycie",
+    "weightTrendLabel": "Trend wagi",
+    "suggestedTargetLabel": "Sugerowany cel",
+    "confidence": {
+      "low": "Niska pewność",
+      "medium": "Średnia pewność",
+      "high": "Wysoka pewność"
+    },
+    "dismissButton": "Nie teraz",
+    "applyButton": "Zastosuj",
+    "appliedMessage": "Cel zaktualizowany",
+    "summarySuggestion": "Tygodniowy przegląd: dostępna korekta o {{delta}} kcal",
+    "summaryOnTrack": "Tygodniowy przegląd: twój cel pasuje do danych"
   }
 }

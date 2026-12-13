@@ -563,5 +563,25 @@
     "endButton": "Terminar ayuno",
     "endedMessage": "Ayuno terminado",
     "progressAccessibilityLabel": "{{hours}} h {{minutes}} min de un ayuno de {{protocolHours}} h"
+  },
+  "adaptive": {
+    "cardTitle": "Revisión semanal",
+    "insufficientFoodLog": "Faltan {{count}} días de registros de comida",
+    "insufficientWeighIns": "Faltan {{count}} pesajes",
+    "insufficientGeneric": "Se necesitan más datos — vuelve en unos días",
+    "onTrackMessage": "Tu objetivo actual coincide con tus datos",
+    "estimatedTdeeLabel": "Gasto estimado",
+    "weightTrendLabel": "Tendencia de peso",
+    "suggestedTargetLabel": "Objetivo sugerido",
+    "confidence": {
+      "low": "Confianza baja",
+      "medium": "Confianza media",
+      "high": "Confianza alta"
+    },
+    "dismissButton": "Ahora no",
+    "applyButton": "Aplicar",
+    "appliedMessage": "Objetivo actualizado",
+    "summarySuggestion": "Revisión semanal: hay un ajuste de {{delta}} kcal disponible",
+    "summaryOnTrack": "Revisión semanal: tu objetivo coincide con tus datos"
   }
 }

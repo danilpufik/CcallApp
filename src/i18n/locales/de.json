@@ -563,5 +563,25 @@
     "endButton": "Fasten beenden",
     "endedMessage": "Fasten beendet",
     "progressAccessibilityLabel": "{{hours}} Std. {{minutes}} Min. von {{protocolHours}} Std. Fasten"
+  },
+  "adaptive": {
+    "cardTitle": "Wochenrückblick",
+    "insufficientFoodLog": "Noch {{count}} Tage mit Ernährungseinträgen nötig",
+    "insufficientWeighIns": "Noch {{count}} Wiegungen nötig",
+    "insufficientGeneric": "Es werden noch etwas mehr Daten benötigt — schau in ein paar Tagen wieder vorbei",
+    "onTrackMessage": "Dein aktuelles Ziel passt zu deinen Daten",
+    "estimatedTdeeLabel": "Geschätzter Verbrauch",
+    "weightTrendLabel": "Gewichtstrend",
+    "suggestedTargetLabel": "Vorgeschlagenes Ziel",
+    "confidence": {
+      "low": "Geringe Genauigkeit",
+      "medium": "Mittlere Genauigkeit",
+      "high": "Hohe Genauigkeit"
+    },
+    "dismissButton": "Nicht jetzt",
+    "applyButton": "Übernehmen",
+    "appliedMessage": "Ziel aktualisiert",
+    "summarySuggestion": "Wochenrückblick: Eine Anpassung von {{delta}} kcal ist verfügbar",
+    "summaryOnTrack": "Wochenrückblick: Dein Ziel passt zu deinen Daten"
   }
 }

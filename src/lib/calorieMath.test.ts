@@ -1,4 +1,4 @@
-import { ACTIVITY_FACTORS, calculateBmr, calculateCalorieTargets, calculateTdee } from './calorieMath';
+import { ACTIVITY_FACTORS, calculateBmr, calculateCalorieTargets, calculateTdee, macrosForCalorieTarget } from './calorieMath';
 
 describe('calculateBmr', () => {
   it('computes BMR for a male (Mifflin-St Jeor: 10*w + 6.25*h - 5*a + 5)', () => {
@@ -267,6 +267,27 @@ describe('calculateCalorieTargets', () => {
       const result = calculateCalorieTargets(input);
       const reconstructed = result.dailyProteinG * 4 + result.dailyCarbsG * 4 + result.dailyFatG * 9;
       expect(Math.abs(reconstructed - result.dailyCalorieTarget)).toBeLessThanOrEqual(5);
+    }
+  });
+});
+
+describe('macrosForCalorieTarget', () => {
+  it('matches calculateCalorieTargets exactly for the same calorie target and reference weight, across several cases', () => {
+    const cases: Parameters<typeof calculateCalorieTargets>[0][] = [
+      { age: 30, sex: 'male', heightCm: 180, weightKg: 80, goalWeightKg: 75, timeframeWeeks: 10, activityLevel: 'moderate' },
+      { age: 25, sex: 'female', heightCm: 165, weightKg: 60, goalWeightKg: 65, timeframeWeeks: 10, activityLevel: 'light' },
+      { age: 50, sex: 'female', heightCm: 165, weightKg: 130, goalWeightKg: 100, timeframeWeeks: 10, activityLevel: 'sedentary' },
+      { age: 35, sex: 'male', heightCm: 175, weightKg: 110, goalWeightKg: 100, timeframeWeeks: 20, activityLevel: 'sedentary' },
+    ];
+
+    for (const input of cases) {
+      const result = calculateCalorieTargets(input);
+      const referenceWeightKg = Math.min(input.weightKg, input.goalWeightKg);
+      const macros = macrosForCalorieTarget(result.dailyCalorieTarget, referenceWeightKg);
+      expect(macros.dailyProteinG).toBe(result.dailyProteinG);
+      expect(macros.dailyCarbsG).toBe(result.dailyCarbsG);
+      expect(macros.dailyFatG).toBe(result.dailyFatG);
+      expect(macros.carbsFloored).toBe(result.warnings.some((w) => w.key === 'calorieMath.warnings.carbsFloored'));
     }
   });
 });

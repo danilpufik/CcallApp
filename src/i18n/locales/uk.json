@@ -563,5 +563,25 @@
     "endButton": "Завершити",
     "endedMessage": "Голодування завершено",
     "progressAccessibilityLabel": "{{hours}} год {{minutes}} хв із {{protocolHours}} год голодування"
+  },
+  "adaptive": {
+    "cardTitle": "Тижневий огляд",
+    "insufficientFoodLog": "Потрібно ще {{count}} днів записів їжі",
+    "insufficientWeighIns": "Потрібно ще {{count}} зважувань",
+    "insufficientGeneric": "Потрібно трохи більше даних — перевірте за кілька днів",
+    "onTrackMessage": "Поточна ціль відповідає вашим даним",
+    "estimatedTdeeLabel": "Оцінені витрати",
+    "weightTrendLabel": "Тренд ваги",
+    "suggestedTargetLabel": "Пропонована ціль",
+    "confidence": {
+      "low": "Низька точність",
+      "medium": "Середня точність",
+      "high": "Висока точність"
+    },
+    "dismissButton": "Не зараз",
+    "applyButton": "Застосувати",
+    "appliedMessage": "Ціль оновлено",
+    "summarySuggestion": "Тижневий огляд: можна скоригувати ціль на {{delta}} ккал",
+    "summaryOnTrack": "Тижневий огляд: ціль відповідає вашим даним"
   }
 }

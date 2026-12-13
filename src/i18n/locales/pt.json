@@ -563,5 +563,25 @@
     "endButton": "Terminar jejum",
     "endedMessage": "Jejum terminado",
     "progressAccessibilityLabel": "{{hours}} h {{minutes}} min de um jejum de {{protocolHours}} h"
+  },
+  "adaptive": {
+    "cardTitle": "Revisão semanal",
+    "insufficientFoodLog": "Faltam {{count}} dias de registos de refeições",
+    "insufficientWeighIns": "Faltam {{count}} pesagens",
+    "insufficientGeneric": "São necessários mais dados — volte daqui a uns dias",
+    "onTrackMessage": "A sua meta atual corresponde aos seus dados",
+    "estimatedTdeeLabel": "Gasto estimado",
+    "weightTrendLabel": "Tendência de peso",
+    "suggestedTargetLabel": "Meta sugerida",
+    "confidence": {
+      "low": "Confiança baixa",
+      "medium": "Confiança média",
+      "high": "Confiança alta"
+    },
+    "dismissButton": "Agora não",
+    "applyButton": "Aplicar",
+    "appliedMessage": "Meta atualizada",
+    "summarySuggestion": "Revisão semanal: está disponível um ajuste de {{delta}} kcal",
+    "summaryOnTrack": "Revisão semanal: a sua meta corresponde aos seus dados"
   }
 }

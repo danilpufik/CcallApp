@@ -563,5 +563,25 @@
     "endButton": "End fast",
     "endedMessage": "Fast ended",
     "progressAccessibilityLabel": "{{hours}}h {{minutes}}m of a {{protocolHours}}h fast"
+  },
+  "adaptive": {
+    "cardTitle": "Weekly check-in",
+    "insufficientFoodLog": "{{count}} more days of food logs needed",
+    "insufficientWeighIns": "{{count}} more weigh-ins needed",
+    "insufficientGeneric": "A bit more data needed — check back in a few days",
+    "onTrackMessage": "Your current target matches your data",
+    "estimatedTdeeLabel": "Estimated expenditure",
+    "weightTrendLabel": "Weight trend",
+    "suggestedTargetLabel": "Suggested target",
+    "confidence": {
+      "low": "Low confidence",
+      "medium": "Medium confidence",
+      "high": "High confidence"
+    },
+    "dismissButton": "Not now",
+    "applyButton": "Apply",
+    "appliedMessage": "Target updated",
+    "summarySuggestion": "Weekly check-in: a {{delta}} kcal adjustment is available",
+    "summaryOnTrack": "Weekly check-in: your target matches your data"
   }
 }

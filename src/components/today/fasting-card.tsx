@@ -32,11 +32,13 @@ export function FastingCard() {
     if (!isFasting) {
       return;
     }
-    // Refresh right away (the mount-time `now` can be stale by the time a
-    // fast starts) and whenever the app returns to the foreground — timers
-    // are suspended in the background, so without this the clock would
-    // show the old value for up to a minute after coming back.
-    setNow(Date.now());
+    // Only ever corrected in response to an external event — the interval
+    // tick, or the app returning to the foreground (timers are suspended in
+    // the background, so without this the clock would show the old value
+    // for up to a minute after coming back). Elapsed time naturally starts
+    // near 0 the moment a fast starts, so there's no separate "refresh
+    // immediately" call needed here — that would set state synchronously
+    // within the effect body, which React flags as an anti-pattern.
     const interval = setInterval(() => setNow(Date.now()), TICK_MS);
     const subscription = AppState.addEventListener('change', (status) => {
       if (status === 'active') {

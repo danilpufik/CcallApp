@@ -563,5 +563,25 @@
     "endButton": "Terminer le jeûne",
     "endedMessage": "Jeûne terminé",
     "progressAccessibilityLabel": "{{hours}} h {{minutes}} min sur {{protocolHours}} h de jeûne"
+  },
+  "adaptive": {
+    "cardTitle": "Bilan hebdomadaire",
+    "insufficientFoodLog": "Encore {{count}} jours de repas enregistrés nécessaires",
+    "insufficientWeighIns": "Encore {{count}} pesées nécessaires",
+    "insufficientGeneric": "Un peu plus de données sont nécessaires — revenez dans quelques jours",
+    "onTrackMessage": "Votre objectif actuel correspond à vos données",
+    "estimatedTdeeLabel": "Dépense estimée",
+    "weightTrendLabel": "Tendance du poids",
+    "suggestedTargetLabel": "Objectif suggéré",
+    "confidence": {
+      "low": "Confiance faible",
+      "medium": "Confiance moyenne",
+      "high": "Confiance élevée"
+    },
+    "dismissButton": "Pas maintenant",
+    "applyButton": "Appliquer",
+    "appliedMessage": "Objectif mis à jour",
+    "summarySuggestion": "Bilan hebdomadaire : un ajustement de {{delta}} kcal est disponible",
+    "summaryOnTrack": "Bilan hebdomadaire : votre objectif correspond à vos données"
   }
 }

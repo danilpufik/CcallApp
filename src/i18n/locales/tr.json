@@ -563,5 +563,25 @@
     "endButton": "Orucu bitir",
     "endedMessage": "Oruç sona erdi",
     "progressAccessibilityLabel": "{{protocolHours}} saatlik orucun {{hours}} sa {{minutes}} dk"
+  },
+  "adaptive": {
+    "cardTitle": "Haftalık değerlendirme",
+    "insufficientFoodLog": "{{count}} gün daha yemek kaydı gerekiyor",
+    "insufficientWeighIns": "{{count}} tartım daha gerekiyor",
+    "insufficientGeneric": "Biraz daha veri gerekiyor — birkaç gün sonra tekrar kontrol edin",
+    "onTrackMessage": "Mevcut hedefiniz verilerinizle uyumlu",
+    "estimatedTdeeLabel": "Tahmini harcama",
+    "weightTrendLabel": "Kilo eğilimi",
+    "suggestedTargetLabel": "Önerilen hedef",
+    "confidence": {
+      "low": "Düşük güven",
+      "medium": "Orta güven",
+      "high": "Yüksek güven"
+    },
+    "dismissButton": "Şimdi değil",
+    "applyButton": "Uygula",
+    "appliedMessage": "Hedef güncellendi",
+    "summarySuggestion": "Haftalık değerlendirme: {{delta}} kcal ayarlama mevcut",
+    "summaryOnTrack": "Haftalık değerlendirme: hedefiniz verilerinizle uyumlu"
   }
 }

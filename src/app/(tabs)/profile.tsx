@@ -8,6 +8,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Badge, Card, Chip, ListRow, Skeleton, Toggle } from '@/components/ui';
 import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
+import { useAdaptiveCheckIn } from '@/features/adaptive/use-adaptive-check-in';
 import { FASTING_PROTOCOL_HOURS } from '@/features/fasting/fasting';
 import { setFastingEnabled, setProtocol, useFastingState } from '@/features/fasting/fasting-store';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
@@ -17,7 +18,7 @@ import { computeMonthStats } from '@/features/profile/month-stats';
 import { useProfile } from '@/features/profile/use-profile';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { useTheme } from '@/hooks/use-theme';
-import { formatNumber } from '@/lib/format-number';
+import { formatNumber, formatSignedDecimal } from '@/lib/format-number';
 import { getLocalDateString } from '@/lib/date';
 import { kgToLb } from '@/lib/units';
 
@@ -37,6 +38,8 @@ export default function ProfileScreen() {
   const weightLogsQuery = useWeightLogs(MONTH_LOOKBACK_DAYS);
   const monthTotalsQuery = useDailyTotals(MONTH_LOOKBACK_DAYS);
   const streakTotalsQuery = useDailyTotals(STREAK_LOOKBACK_DAYS);
+
+  const adaptiveCheckIn = useAdaptiveCheckIn();
 
   const profile = profileQuery.data;
   const isLoading = profileQuery.isLoading || weightLogsQuery.isLoading || monthTotalsQuery.isLoading;
@@ -115,6 +118,16 @@ export default function ProfileScreen() {
                       {toDisplay(currentWeightKg).toFixed(1)} → {toDisplay(goalWeightKg).toFixed(1)} {unit}
                     </ThemedText>
                   </View>
+                ) : null}
+
+                {adaptiveCheckIn.result?.status === 'ok' ? (
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {t('adaptive.summarySuggestion', { delta: formatSignedDecimal(adaptiveCheckIn.result.deltaFromCurrent, i18n.language, 0) })}
+                  </ThemedText>
+                ) : adaptiveCheckIn.result?.status === 'on-track' ? (
+                  <ThemedText type="small" themeColor="textSecondary">
+                    {t('adaptive.summaryOnTrack')}
+                  </ThemedText>
                 ) : null}
               </Card>
 

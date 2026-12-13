@@ -18,9 +18,16 @@ export const ACTIVITY_FACTORS: Record<ActivityLevel, number> = {
   very_active: 1.9,
 };
 
-const CALORIES_PER_KG = 7700;
+export const CALORIES_PER_KG = 7700;
 const MAX_SAFE_PACE_KG_PER_WEEK = 1;
 const SAFETY_FLOOR_KCAL: Record<Sex, number> = { male: 1500, female: 1200 };
+
+/** The minimum safe daily calorie target for a sex — exported so the weekly
+ * adaptive-target re-check (features/adaptive) can apply the same floor
+ * without duplicating the table. */
+export function safetyFloorKcal(sex: Sex): number {
+  return SAFETY_FLOOR_KCAL[sex];
+}
 // Protein is g/kg of a REFERENCE weight (the lower of current/goal — for a
 // cut that's the goal weight, for a bulk it's the current weight; so a heavy
 // person's target is never scaled off excess body weight), clamped to a
@@ -70,6 +77,66 @@ export function calculateTdee(bmr: number, activityLevel: ActivityLevel): number
   return bmr * ACTIVITY_FACTORS[activityLevel];
 }
 
+export interface MacrosResult {
+  dailyProteinG: number;
+  dailyCarbsG: number;
+  dailyFatG: number;
+  /** True when protein (capped) + fat already meet or exceed the calorie
+   * target, leaving nothing for carbs — see `calculateCalorieTargets`'s
+   * `calorieMath.warnings.carbsFloored`. */
+  carbsFloored: boolean;
+}
+
+/** The macro split for a given calorie target and protein reference weight —
+ * same protein-clamp/fat-percent/carbs-remainder rule `calculateCalorieTargets`
+ * uses, pulled out so the weekly adaptive-target re-check (features/adaptive)
+ * can recompute macros for a NEW target without duplicating this logic. */
+export function macrosForCalorieTarget(calorieTarget: number, referenceWeightKg: number): MacrosResult {
+  const proteinUpperBoundG = (calorieTarget * PROTEIN_MAX_PERCENT_OF_CALORIES) / 4;
+  const proteinLowerBoundG = referenceWeightKg * PROTEIN_G_PER_KG_FLOOR;
+  const rawProteinG = referenceWeightKg * PROTEIN_G_PER_KG_REFERENCE;
+  const dailyProteinG = Math.round(Math.min(Math.max(rawProteinG, proteinLowerBoundG), proteinUpperBoundG));
+  const dailyFatG = Math.round((calorieTarget * FAT_PERCENT_OF_CALORIES) / 9);
+  const remainingCaloriesForCarbs = calorieTarget - dailyProteinG * 4 - dailyFatG * 9;
+  const dailyCarbsG = Math.max(0, Math.round(remainingCaloriesForCarbs / 4));
+  return { dailyProteinG, dailyCarbsG, dailyFatG, carbsFloored: remainingCaloriesForCarbs < 0 };
+}
+
+export interface SignedDailyAdjustmentResult {
+  signedAdjustment: number;
+  paceCapped: boolean;
+  achievableWeeks?: number;
+}
+
+/** The TDEE-vs-target daily calorie adjustment, capped at a safe pace of
+ * `MAX_SAFE_PACE_KG_PER_WEEK` kg/week — shared by the initial plan
+ * (`calculateCalorieTargets`) and the weekly adaptive re-check
+ * (features/adaptive) so both use the exact same pacing rule. When
+ * `timeframeWeeks` is missing or not a positive number, there is no
+ * requested timeframe to size the adjustment against, so this falls back to
+ * direction-only pacing: the sign of `deltaKg`, at the max safe pace. */
+export function calculateSignedDailyAdjustment(deltaKg: number, timeframeWeeks: number): SignedDailyAdjustmentResult {
+  const maxDailyAdjustment = (MAX_SAFE_PACE_KG_PER_WEEK * CALORIES_PER_KG) / 7;
+
+  if (!Number.isFinite(timeframeWeeks) || timeframeWeeks <= 0) {
+    const signedAdjustment = deltaKg === 0 ? 0 : deltaKg < 0 ? -maxDailyAdjustment : maxDailyAdjustment;
+    return { signedAdjustment, paceCapped: false };
+  }
+
+  const requestedDailyAdjustment = (Math.abs(deltaKg) * CALORIES_PER_KG) / (timeframeWeeks * 7);
+
+  let dailyAdjustment = requestedDailyAdjustment;
+  let paceCapped = false;
+  let achievableWeeks: number | undefined;
+  if (requestedDailyAdjustment > maxDailyAdjustment) {
+    dailyAdjustment = maxDailyAdjustment;
+    paceCapped = true;
+    achievableWeeks = Math.ceil((Math.abs(deltaKg) * CALORIES_PER_KG) / maxDailyAdjustment / 7);
+  }
+
+  return { signedAdjustment: deltaKg < 0 ? -dailyAdjustment : dailyAdjustment, paceCapped, achievableWeeks };
+}
+
 export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathResult {
   const warnings: CalorieWarning[] = [];
 
@@ -77,20 +144,15 @@ export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathRes
   const tdee = calculateTdee(bmr, input.activityLevel);
 
   const deltaKg = input.goalWeightKg - input.weightKg;
-  const maxDailyAdjustment = (MAX_SAFE_PACE_KG_PER_WEEK * CALORIES_PER_KG) / 7;
-  const requestedDailyAdjustment = (Math.abs(deltaKg) * CALORIES_PER_KG) / (input.timeframeWeeks * 7);
+  const { signedAdjustment, paceCapped, achievableWeeks } = calculateSignedDailyAdjustment(deltaKg, input.timeframeWeeks);
 
-  let dailyAdjustment = requestedDailyAdjustment;
-  if (requestedDailyAdjustment > maxDailyAdjustment) {
-    dailyAdjustment = maxDailyAdjustment;
-    const achievableWeeks = Math.ceil((Math.abs(deltaKg) * CALORIES_PER_KG) / maxDailyAdjustment / 7);
+  if (paceCapped) {
     warnings.push({
       key: 'calorieMath.warnings.paceCapped',
-      params: { timeframeWeeks: input.timeframeWeeks, maxPace: MAX_SAFE_PACE_KG_PER_WEEK, achievableWeeks },
+      params: { timeframeWeeks: input.timeframeWeeks, maxPace: MAX_SAFE_PACE_KG_PER_WEEK, achievableWeeks: achievableWeeks ?? 0 },
     });
   }
 
-  const signedAdjustment = deltaKg < 0 ? -dailyAdjustment : dailyAdjustment;
   let dailyCalorieTarget = Math.round(tdee + signedAdjustment);
 
   const floor = SAFETY_FLOOR_KCAL[input.sex];
@@ -105,15 +167,9 @@ export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathRes
   const paceKgPerWeek = (Math.abs(tdee - dailyCalorieTarget) * 7) / CALORIES_PER_KG;
 
   const referenceWeightKg = Math.min(input.weightKg, input.goalWeightKg);
-  const proteinUpperBoundG = (dailyCalorieTarget * PROTEIN_MAX_PERCENT_OF_CALORIES) / 4;
-  const proteinLowerBoundG = referenceWeightKg * PROTEIN_G_PER_KG_FLOOR;
-  const rawProteinG = referenceWeightKg * PROTEIN_G_PER_KG_REFERENCE;
-  const dailyProteinG = Math.round(Math.min(Math.max(rawProteinG, proteinLowerBoundG), proteinUpperBoundG));
-  const dailyFatG = Math.round((dailyCalorieTarget * FAT_PERCENT_OF_CALORIES) / 9);
-  const remainingCaloriesForCarbs = dailyCalorieTarget - dailyProteinG * 4 - dailyFatG * 9;
-  const dailyCarbsG = Math.max(0, Math.round(remainingCaloriesForCarbs / 4));
+  const macros = macrosForCalorieTarget(dailyCalorieTarget, referenceWeightKg);
 
-  if (remainingCaloriesForCarbs < 0) {
+  if (macros.carbsFloored) {
     warnings.push({ key: 'calorieMath.warnings.carbsFloored' });
   }
 
@@ -121,9 +177,9 @@ export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathRes
     bmr: Math.round(bmr),
     tdee: Math.round(tdee),
     dailyCalorieTarget,
-    dailyProteinG,
-    dailyCarbsG,
-    dailyFatG,
+    dailyProteinG: macros.dailyProteinG,
+    dailyCarbsG: macros.dailyCarbsG,
+    dailyFatG: macros.dailyFatG,
     paceKgPerWeek,
     warnings,
   };

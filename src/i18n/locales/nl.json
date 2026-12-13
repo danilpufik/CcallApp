@@ -563,5 +563,25 @@
     "endButton": "Vasten beëindigen",
     "endedMessage": "Vasten beëindigd",
     "progressAccessibilityLabel": "{{hours}} u {{minutes}} min van {{protocolHours}} u vasten"
+  },
+  "adaptive": {
+    "cardTitle": "Wekelijkse check-in",
+    "insufficientFoodLog": "Nog {{count}} dagen met voedingslogboek nodig",
+    "insufficientWeighIns": "Nog {{count}} weegmomenten nodig",
+    "insufficientGeneric": "Er is wat meer data nodig — kom over een paar dagen terug",
+    "onTrackMessage": "Je huidige doel komt overeen met je gegevens",
+    "estimatedTdeeLabel": "Geschat verbruik",
+    "weightTrendLabel": "Gewichtstrend",
+    "suggestedTargetLabel": "Voorgesteld doel",
+    "confidence": {
+      "low": "Lage betrouwbaarheid",
+      "medium": "Gemiddelde betrouwbaarheid",
+      "high": "Hoge betrouwbaarheid"
+    },
+    "dismissButton": "Niet nu",
+    "applyButton": "Toepassen",
+    "appliedMessage": "Doel bijgewerkt",
+    "summarySuggestion": "Wekelijkse check-in: er is een aanpassing van {{delta}} kcal beschikbaar",
+    "summaryOnTrack": "Wekelijkse check-in: je doel komt overeen met je gegevens"
   }
 }

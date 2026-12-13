@@ -563,5 +563,25 @@
     "endButton": "Ukončit půst",
     "endedMessage": "Půst ukončen",
     "progressAccessibilityLabel": "{{hours}} h {{minutes}} min z {{protocolHours}}h půstu"
+  },
+  "adaptive": {
+    "cardTitle": "Týdenní přehled",
+    "insufficientFoodLog": "Je potřeba ještě {{count}} dní záznamů jídla",
+    "insufficientWeighIns": "Je potřeba ještě {{count}} vážení",
+    "insufficientGeneric": "Je potřeba trochu více dat — zkontrolujte za pár dní",
+    "onTrackMessage": "Váš současný cíl odpovídá vašim datům",
+    "estimatedTdeeLabel": "Odhadovaný výdej",
+    "weightTrendLabel": "Trend hmotnosti",
+    "suggestedTargetLabel": "Navrhovaný cíl",
+    "confidence": {
+      "low": "Nízká spolehlivost",
+      "medium": "Střední spolehlivost",
+      "high": "Vysoká spolehlivost"
+    },
+    "dismissButton": "Teď ne",
+    "applyButton": "Použít",
+    "appliedMessage": "Cíl aktualizován",
+    "summarySuggestion": "Týdenní přehled: je k dispozici úprava o {{delta}} kcal",
+    "summaryOnTrack": "Týdenní přehled: váš cíl odpovídá vašim datům"
   }
 }
