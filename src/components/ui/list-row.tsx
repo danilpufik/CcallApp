@@ -9,6 +9,9 @@ import { PressableScale } from './pressable-scale';
 type ListRowProps = {
   title: string;
   subtitle?: string;
+  /** Leading content (e.g. an icon in a rounded square) — rendered before
+   * the title/subtitle column. */
+  left?: React.ReactNode;
   /** Right-aligned value text (e.g. an amount) — rendered with `numeric`
    * for stable digit width. For a custom right-side action/control, use
    * `right` instead. */
@@ -25,7 +28,7 @@ type ListRowProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-export function ListRow({ title, subtitle, value, right, action, onPress, divider = false, style }: ListRowProps) {
+export function ListRow({ title, subtitle, left, value, right, action, onPress, divider = false, style }: ListRowProps) {
   const theme = useTheme();
 
   if (action) {
@@ -37,6 +40,7 @@ export function ListRow({ title, subtitle, value, right, action, onPress, divide
           accessibilityRole={onPress ? 'button' : undefined}
           style={({ pressed }) => [styles.main, onPress && pressed && styles.pressed]}>
           <View style={styles.mainInner}>
+            {left}
             <View style={styles.titles}>
               <ThemedText type="default">{title}</ThemedText>
               {subtitle ? (
@@ -64,6 +68,7 @@ export function ListRow({ title, subtitle, value, right, action, onPress, divide
       accessibilityRole={onPress ? 'button' : undefined}
       style={({ pressed }) => [onPress && pressed && styles.pressed]}>
       <View style={[styles.row, divider && { borderBottomWidth: 1, borderBottomColor: theme.border }, style]}>
+        {left}
         <View style={styles.titles}>
           <ThemedText type="default">{title}</ThemedText>
           {subtitle ? (

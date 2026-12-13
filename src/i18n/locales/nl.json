@@ -533,5 +533,23 @@
     "emptyShort": "Nog geen trainingen",
     "moreCount": "{{count}} meer",
     "sectionTitle": "Trainingen"
+  },
+  "kitchen": {
+    "tabLabel": "Keuken",
+    "title": "Keuken",
+    "subtitle": "Recepten, maaltijdplan en boodschappenlijst",
+    "plannedThisWeek": "{{count}} gepland deze week",
+    "nothingPlanned": "Nog niets gepland",
+    "recipesCount": "{{count}} recepten",
+    "savedFoodsCount": "{{count}} opgeslagen"
+  },
+  "profile": {
+    "tabLabel": "Profiel",
+    "title": "Profiel",
+    "myPlanTitle": "Mijn plan",
+    "calorieTargetLabel": "Caloriedoel",
+    "weightToGoalLabel": "Gewicht → doel",
+    "changePlanButton": "Plan wijzigen",
+    "myMonthTitle": "Mijn maand"
   }
 }

@@ -38,6 +38,22 @@ export default function AppTabs() {
           renderingMode="template"
         />
       </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="kitchen">
+        <NativeTabs.Trigger.Label>{t('kitchen.tabLabel')}</NativeTabs.Trigger.Label>
+        {/* `md` (Material icon name), not a new PNG — Android native tabs
+            accept a vector icon name directly, same as `sf` does for iOS. */}
+        <NativeTabs.Trigger.Icon sf="fork.knife" md="restaurant" renderingMode="template" />
+      </NativeTabs.Trigger>
+
+      <NativeTabs.Trigger name="profile">
+        <NativeTabs.Trigger.Label>{t('profile.tabLabel')}</NativeTabs.Trigger.Label>
+        <NativeTabs.Trigger.Icon
+          sf={{ default: 'person.crop.circle', selected: 'person.crop.circle.fill' }}
+          md={{ default: 'person_outline', selected: 'person' }}
+          renderingMode="template"
+        />
+      </NativeTabs.Trigger>
     </NativeTabs>
   );
 }

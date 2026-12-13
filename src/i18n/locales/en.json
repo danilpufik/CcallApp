@@ -533,5 +533,23 @@
     "emptyShort": "No workouts yet",
     "moreCount": "{{count}} more",
     "sectionTitle": "Workouts"
+  },
+  "kitchen": {
+    "tabLabel": "Kitchen",
+    "title": "Kitchen",
+    "subtitle": "Recipes, meal plan and shopping list",
+    "plannedThisWeek": "{{count}} planned this week",
+    "nothingPlanned": "Nothing planned yet",
+    "recipesCount": "{{count}} recipes",
+    "savedFoodsCount": "{{count}} saved"
+  },
+  "profile": {
+    "tabLabel": "Profile",
+    "title": "Profile",
+    "myPlanTitle": "My plan",
+    "calorieTargetLabel": "Calorie target",
+    "weightToGoalLabel": "Weight → goal",
+    "changePlanButton": "Change plan",
+    "myMonthTitle": "My month"
   }
 }

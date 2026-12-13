@@ -30,6 +30,12 @@ export default function AppTabs() {
           <TabTrigger name="explore" href="/explore" asChild>
             <TabButton>{t('progress.title')}</TabButton>
           </TabTrigger>
+          <TabTrigger name="kitchen" href="/kitchen" asChild>
+            <TabButton>{t('kitchen.tabLabel')}</TabButton>
+          </TabTrigger>
+          <TabTrigger name="profile" href="/profile" asChild>
+            <TabButton>{t('profile.tabLabel')}</TabButton>
+          </TabTrigger>
         </CustomTabList>
       </TabList>
     </Tabs>

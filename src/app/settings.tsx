@@ -1,5 +1,4 @@
 import { useIsMutating } from '@tanstack/react-query';
-import { useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -50,7 +49,6 @@ const MAX_TIMEFRAME_WEEKS = 104;
 
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
-  const router = useRouter();
   const theme = useTheme();
   const { session } = useAuth();
   const [linkedSuccessfully, setLinkedSuccessfully] = useState(false);
@@ -733,12 +731,6 @@ export default function SettingsScreen() {
           </Card>
         </View>
 
-        <Card padded={false}>
-          <ListRow title={t('reminders.title')} divider style={styles.row2} onPress={() => router.push('/reminders')} right={<ChevronRight />} />
-          <ListRow title={t('recipes.title')} divider style={styles.row2} onPress={() => router.push('/recipes')} right={<ChevronRight />} />
-          <ListRow title={t('mealPlan.title')} style={styles.row2} onPress={() => router.push('/meal-plan')} right={<ChevronRight />} />
-        </Card>
-
         <View style={styles.section}>
           <SectionHeader title={t('settings.dataTitle')} />
           <Card padded={false}>
@@ -800,11 +792,6 @@ export default function SettingsScreen() {
       </CenteredColumn>
     </SafeAreaView>
   );
-}
-
-function ChevronRight() {
-  const theme = useTheme();
-  return <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={18} tintColor={theme.textSecondary} />;
 }
 
 function ExportIcon() {

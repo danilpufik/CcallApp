@@ -533,5 +533,23 @@
     "emptyShort": "Pas encore d'entraînement",
     "moreCount": "{{count}} de plus",
     "sectionTitle": "Entraînements"
+  },
+  "kitchen": {
+    "tabLabel": "Cuisine",
+    "title": "Cuisine",
+    "subtitle": "Recettes, plan de repas et liste de courses",
+    "plannedThisWeek": "{{count}} prévus cette semaine",
+    "nothingPlanned": "Rien de prévu pour l'instant",
+    "recipesCount": "{{count}} recettes",
+    "savedFoodsCount": "{{count}} enregistrés"
+  },
+  "profile": {
+    "tabLabel": "Profil",
+    "title": "Profil",
+    "myPlanTitle": "Mon plan",
+    "calorieTargetLabel": "Objectif calorique",
+    "weightToGoalLabel": "Poids → objectif",
+    "changePlanButton": "Modifier le plan",
+    "myMonthTitle": "Mon mois"
   }
 }

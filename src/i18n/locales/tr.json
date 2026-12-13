@@ -533,5 +533,23 @@
     "emptyShort": "Henüz antrenman yok",
     "moreCount": "{{count}} daha",
     "sectionTitle": "Antrenmanlar"
+  },
+  "kitchen": {
+    "tabLabel": "Mutfak",
+    "title": "Mutfak",
+    "subtitle": "Tarifler, yemek planı ve alışveriş listesi",
+    "plannedThisWeek": "Bu hafta {{count}} planlandı",
+    "nothingPlanned": "Henüz bir şey planlanmadı",
+    "recipesCount": "{{count}} tarif",
+    "savedFoodsCount": "{{count}} kayıtlı"
+  },
+  "profile": {
+    "tabLabel": "Profil",
+    "title": "Profil",
+    "myPlanTitle": "Planım",
+    "calorieTargetLabel": "Kalori hedefi",
+    "weightToGoalLabel": "Kilo → hedef",
+    "changePlanButton": "Planı değiştir",
+    "myMonthTitle": "Ayım"
   }
 }

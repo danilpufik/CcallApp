@@ -533,5 +533,23 @@
     "emptyShort": "Ainda não há treinos",
     "moreCount": "{{count}} mais",
     "sectionTitle": "Treinos"
+  },
+  "kitchen": {
+    "tabLabel": "Cozinha",
+    "title": "Cozinha",
+    "subtitle": "Receitas, plano de refeições e lista de compras",
+    "plannedThisWeek": "{{count}} planeadas esta semana",
+    "nothingPlanned": "Ainda nada planeado",
+    "recipesCount": "{{count}} receitas",
+    "savedFoodsCount": "{{count}} guardados"
+  },
+  "profile": {
+    "tabLabel": "Perfil",
+    "title": "Perfil",
+    "myPlanTitle": "O meu plano",
+    "calorieTargetLabel": "Meta calórica",
+    "weightToGoalLabel": "Peso → meta",
+    "changePlanButton": "Alterar plano",
+    "myMonthTitle": "O meu mês"
   }
 }

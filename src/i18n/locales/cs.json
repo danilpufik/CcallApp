@@ -533,5 +533,23 @@
     "emptyShort": "Zatím žádný trénink",
     "moreCount": "{{count}} další",
     "sectionTitle": "Tréninky"
+  },
+  "kitchen": {
+    "tabLabel": "Kuchyně",
+    "title": "Kuchyně",
+    "subtitle": "Recepty, plán jídel a nákupní seznam",
+    "plannedThisWeek": "{{count}} naplánováno na tento týden",
+    "nothingPlanned": "Zatím nic naplánováno",
+    "recipesCount": "{{count}} receptů",
+    "savedFoodsCount": "{{count}} uloženo"
+  },
+  "profile": {
+    "tabLabel": "Profil",
+    "title": "Profil",
+    "myPlanTitle": "Můj plán",
+    "calorieTargetLabel": "Kalorický cíl",
+    "weightToGoalLabel": "Váha → cíl",
+    "changePlanButton": "Změnit plán",
+    "myMonthTitle": "Můj měsíc"
   }
 }

@@ -533,5 +533,23 @@
       "stretching": "Розтяжка",
       "other": "Інше"
     }
+  },
+  "kitchen": {
+    "tabLabel": "Кухня",
+    "title": "Кухня",
+    "subtitle": "Рецепти, план харчування та список покупок",
+    "plannedThisWeek": "{{count}} заплановано цього тижня",
+    "nothingPlanned": "Нічого не заплановано",
+    "recipesCount": "{{count}} рецептів",
+    "savedFoodsCount": "{{count}} збережено"
+  },
+  "profile": {
+    "tabLabel": "Профіль",
+    "title": "Профіль",
+    "myPlanTitle": "Мій план",
+    "calorieTargetLabel": "Ціль калорій",
+    "weightToGoalLabel": "Вага → ціль",
+    "changePlanButton": "Змінити план",
+    "myMonthTitle": "Мій місяць"
   }
 }
