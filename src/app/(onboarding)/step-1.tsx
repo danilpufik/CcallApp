@@ -126,7 +126,7 @@ export default function OnboardingStep1() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <ThemedText type="title">{t('onboarding.step1.title')}</ThemedText>
         <ThemedText type="default" themeColor="textSecondary">
           {t('onboarding.step1.subtitle')}

@@ -289,7 +289,7 @@ export default function FoodSearchScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         {!isPickingIngredient ? (
           <View style={styles.chipRow}>
             {mealTypeOptions.map((option) => (

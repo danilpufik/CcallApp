@@ -56,7 +56,10 @@ export function AuthField({
           autoComplete={autoComplete}
           keyboardType={keyboardType}
           multiline={multiline}
-          style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text }, multiline && styles.multilineInput]}
+          selectionColor={theme.primary}
+          cursorColor={theme.primary}
+          style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text, includeFontPadding: false }, multiline && styles.multilineInput]}
+          textAlignVertical={multiline ? 'top' : 'center'}
         />
         {secureTextEntry ? (
           <Pressable
@@ -106,12 +109,10 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    lineHeight: 24,
     ...interFont(500),
     padding: 0,
   },
   multilineInput: {
     minHeight: 72,
-    textAlignVertical: 'top',
   },
 });

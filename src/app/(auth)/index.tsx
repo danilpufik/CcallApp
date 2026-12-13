@@ -88,7 +88,7 @@ export default function AuthWelcome() {
                 style={styles.languagePickerWrapper}
                 entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
                 exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                <LanguagePicker value={i18n.language as LanguageCode} onChange={handleLanguageChange} />
+                <LanguagePicker value={i18n.language as LanguageCode} onChange={handleLanguageChange} variant="chips" />
               </Animated.View>
             ) : null}
           </View>
@@ -123,6 +123,7 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   languageSection: {
+    width: '100%',
     alignItems: 'center',
   },
   languagePickerWrapper: {

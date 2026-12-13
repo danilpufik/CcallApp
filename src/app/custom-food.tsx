@@ -120,7 +120,7 @@ export default function CustomFoodScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('savedFoods.editTitle') : t('savedFoods.createTitle') }} />
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <AuthField
           label={t('addFoodLog.nameLabel')}
           value={name}

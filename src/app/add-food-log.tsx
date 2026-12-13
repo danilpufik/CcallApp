@@ -282,7 +282,7 @@ export default function AddFoodLogScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('modals.editFood') : t('modals.addFood') }} />
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <AuthFieldWithStar
           name={name}
           onChangeName={setName}
@@ -311,7 +311,7 @@ export default function AddFoodLogScreen() {
               value={quantityText}
               onChangeText={handleQuantityChange}
               suffix={t('common.grams')}
-              keyboardType="number-pad"
+              keyboardType="decimal-pad"
             />
           ) : null}
           {showPortions ? (
@@ -336,21 +336,21 @@ export default function AddFoodLogScreen() {
             value={proteinText}
             onChangeText={setProteinText}
             suffix={t('common.grams')}
-            keyboardType="number-pad"
+            keyboardType="decimal-pad"
           />
           <NumberField
             label={t('settings.carbs')}
             value={carbsText}
             onChangeText={setCarbsText}
             suffix={t('common.grams')}
-            keyboardType="number-pad"
+            keyboardType="decimal-pad"
           />
           <NumberField
             label={t('settings.fat')}
             value={fatText}
             onChangeText={setFatText}
             suffix={t('common.grams')}
-            keyboardType="number-pad"
+            keyboardType="decimal-pad"
           />
         </Card>
 

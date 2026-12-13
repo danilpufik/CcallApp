@@ -86,7 +86,7 @@ export default function WorkoutAddScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('workouts.addTitle') }} />
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <View style={styles.field}>
           <ThemedText type="caption" themeColor="textSecondary">
             {t('workouts.activityLabel')}

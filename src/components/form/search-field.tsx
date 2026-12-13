@@ -35,7 +35,10 @@ export function SearchField({ value, onChangeText, placeholder, accessibilityLab
         placeholderTextColor={theme.textSecondary}
         autoFocus={autoFocus}
         accessibilityLabel={accessibilityLabel}
-        style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text }]}
+        selectionColor={theme.primary}
+        cursorColor={theme.primary}
+        style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text, includeFontPadding: false }]}
+        textAlignVertical="center"
       />
     </View>
   );
@@ -54,7 +57,6 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    lineHeight: 24,
     ...interFont(400),
     padding: 0,
   },

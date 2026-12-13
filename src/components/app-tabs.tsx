@@ -24,6 +24,7 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="index">
         <NativeTabs.Trigger.Label>{t('today.tabLabel')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
+          sf={{ default: 'house', selected: 'house.fill' }}
           src={require('@/assets/images/tabIcons/home.png')}
           renderingMode="template"
         />
@@ -32,6 +33,7 @@ export default function AppTabs() {
       <NativeTabs.Trigger name="explore">
         <NativeTabs.Trigger.Label>{t('progress.title')}</NativeTabs.Trigger.Label>
         <NativeTabs.Trigger.Icon
+          sf="chart.line.uptrend.xyaxis"
           src={require('@/assets/images/tabIcons/explore.png')}
           renderingMode="template"
         />

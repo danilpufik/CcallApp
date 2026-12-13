@@ -9,7 +9,7 @@ export default function OnboardingLayout() {
   return (
     <OnboardingProvider>
       <Stack>
-        <Stack.Screen name="index" options={{ headerShown: false }} />
+        <Stack.Screen name="index" options={{ title: t('common.stepProgress', { step: 1, totalSteps: 4 }) }} />
         <Stack.Screen name="step-1" options={{ title: t('common.stepProgress', { step: 1, totalSteps: 4 }) }} />
         <Stack.Screen name="step-2" options={{ title: t('common.stepProgress', { step: 2, totalSteps: 4 }) }} />
         <Stack.Screen name="step-3" options={{ title: t('common.stepProgress', { step: 3, totalSteps: 4 }) }} />

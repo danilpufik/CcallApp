@@ -219,7 +219,7 @@ export default function RecipeEditScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('recipes.editTitle') : t('recipes.createTitle') }} />
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <AuthField
           label={t('recipes.nameLabel')}
           value={name}
