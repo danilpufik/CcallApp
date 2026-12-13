@@ -245,6 +245,8 @@
     "mealTypeLabel": "Öğün",
     "quantityLabel": "Miktar",
     "addButton": "Ekle",
+    "editManually": "Manuel değiştir",
+    "addButtonWithCalories": "Ekle · {{calories}} kcal",
     "portionsLabel": "Porsiyon",
     "portionsError": "Pozitif bir sayı girin"
   },

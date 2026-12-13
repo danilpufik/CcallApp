@@ -104,6 +104,40 @@ export function rankOffProducts(products: OffProduct[]): OffProduct[] {
   return [...products].sort((a, b) => macroCompleteness(b) - macroCompleteness(a));
 }
 
+function roundOrNull(value: number | null): number | null {
+  return value === null ? null : Math.round(value);
+}
+
+/** OFF's search index often returns the same product multiple times (the
+ * same name+brand re-submitted by different contributors, or variants whose
+ * only difference is noise below a gram) — a search for "Молоко" showing
+ * five near-identical "Milk" rows with nothing to tell them apart. Keyed on
+ * name (case/whitespace-insensitive) + brand + per-100g values rounded to
+ * the nearest whole unit, since that's also everything the row itself shows
+ * the user. Keeps the FIRST occurrence (the search API's own relevance
+ * order), so this must run before `rankOffProducts` re-sorts by
+ * completeness. */
+export function dedupeOffProducts(products: OffProduct[]): OffProduct[] {
+  const seen = new Set<string>();
+  const result: OffProduct[] = [];
+  for (const product of products) {
+    const key = JSON.stringify([
+      product.name.trim().toLowerCase(),
+      product.brand?.trim().toLowerCase() ?? null,
+      roundOrNull(product.caloriesPer100g),
+      roundOrNull(product.proteinPer100g),
+      roundOrNull(product.carbsPer100g),
+      roundOrNull(product.fatPer100g),
+    ]);
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+    result.push(product);
+  }
+  return result;
+}
+
 export async function getProductByBarcode(barcode: string): Promise<OffProduct | null> {
   const url = `https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(barcode)}?fields=${PRODUCT_FIELDS}`;
   const response = await fetchWithTimeout(url);
@@ -128,5 +162,5 @@ export async function searchProductsByName(query: string, pageSize = 20): Promis
   const products = hits
     .map((hit) => normalizeProduct(hit, typeof hit.code === 'string' ? hit.code : ''))
     .filter((product): product is OffProduct => product !== null && isUsableOffProduct(product));
-  return rankOffProducts(products);
+  return rankOffProducts(dedupeOffProducts(products));
 }

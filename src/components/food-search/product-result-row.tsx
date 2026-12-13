@@ -6,6 +6,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ListRow } from '@/components/ui';
 import { Layout } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { formatDecimal } from '@/lib/format-number';
 import type { OffProduct } from '@/lib/open-food-facts';
 
 type ProductResultRowProps = {
@@ -19,14 +20,37 @@ type ProductResultRowProps = {
   divider?: boolean;
 };
 
+// Brand alone doesn't tell "Milk" from "Milk" from "Milk" when several
+// near-identical results share it (or have none) — per-100g macros do.
+function buildSubtitle(product: OffProduct, t: (key: string) => string, language: string): string | undefined {
+  const parts: string[] = [];
+  if (product.brand) {
+    parts.push(product.brand);
+  }
+  const macroParts: string[] = [];
+  if (product.proteinPer100g !== null) {
+    macroParts.push(`${t('today.proteinShort')} ${formatDecimal(product.proteinPer100g, language, 1)}`);
+  }
+  if (product.carbsPer100g !== null) {
+    macroParts.push(`${t('today.carbsShort')} ${formatDecimal(product.carbsPer100g, language, 1)}`);
+  }
+  if (product.fatPer100g !== null) {
+    macroParts.push(`${t('today.fatShort')} ${formatDecimal(product.fatPer100g, language, 1)}`);
+  }
+  if (macroParts.length > 0) {
+    parts.push(macroParts.join(' · '));
+  }
+  return parts.length > 0 ? parts.join(' · ') : undefined;
+}
+
 export function ProductResultRow({ product, onPress, isSaved, onToggleSave, divider = false }: ProductResultRowProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
 
   return (
     <ListRow
       title={product.name}
-      subtitle={product.brand ?? undefined}
+      subtitle={buildSubtitle(product, t, i18n.language)}
       onPress={() => onPress(product)}
       divider={divider}
       style={styles.row}
@@ -39,7 +63,7 @@ export function ProductResultRow({ product, onPress, isSaved, onToggleSave, divi
         isSaved !== null ? (
           <Pressable
             onPress={onToggleSave}
-            hitSlop={10}
+            hitSlop={Math.ceil((Layout.minTouch - 18) / 2)}
             accessibilityRole="button"
             accessibilityLabel={isSaved ? t('savedFoods.removeFromMyFoods') : t('savedFoods.addToMyFoods')}>
             <SymbolView
