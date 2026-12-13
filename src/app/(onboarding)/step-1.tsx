@@ -7,6 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { NumberField } from '@/components/form/number-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
+import { OnboardingStepHeader } from '@/components/onboarding/onboarding-step-header';
 import { ThemedText } from '@/components/themed-text';
 import { Card, CenteredColumn } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
@@ -127,6 +128,7 @@ export default function OnboardingStep1() {
     <SafeAreaView style={styles.safeArea}>
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
+        <OnboardingStepHeader step={1} totalSteps={4} />
         <ThemedText type="title">{t('onboarding.step1.title')}</ThemedText>
         <ThemedText type="default" themeColor="textSecondary">
           {t('onboarding.step1.subtitle')}

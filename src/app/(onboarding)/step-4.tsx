@@ -5,6 +5,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
+import { OnboardingStepHeader } from '@/components/onboarding/onboarding-step-header';
 import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
 import { CenteredColumn } from '@/components/ui';
@@ -111,6 +112,7 @@ export default function OnboardingStep4() {
     <SafeAreaView style={styles.safeArea}>
       <CenteredColumn>
         <ScrollView contentContainerStyle={styles.content}>
+          <OnboardingStepHeader step={4} totalSteps={4} />
           <ThemedText type="title">{t('settings.planTitle')}</ThemedText>
 
           <PlanSummary result={result} language={i18n.language} />

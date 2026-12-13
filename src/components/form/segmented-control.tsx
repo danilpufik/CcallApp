@@ -95,7 +95,15 @@ export function SegmentedControl<T extends string>({ options, value, onChange }:
             accessibilityRole="button"
             accessibilityState={{ selected }}
             style={({ pressed }) => [styles.segment, pressed && styles.pressed]}>
-            <View style={styles.segmentInner}>
+            <View
+              style={[
+                styles.segmentInner,
+                // No segment is selected yet (e.g. onboarding "Sex") — the
+                // indicator stays invisible (see positionIndicator above), so
+                // without this outline the control reads as disabled rather
+                // than as an unmade choice.
+                value === null && { borderWidth: 1, borderColor: theme.border, borderRadius: Radius.sm },
+              ]}>
               <ThemedText type={selected ? 'smallBold' : 'small'} themeColor={selected ? 'text' : 'textSecondary'}>
                 {option.label}
               </ThemedText>
