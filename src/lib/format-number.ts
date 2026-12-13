@@ -51,11 +51,13 @@ export function formatSignedDecimal(value: number, language: string, fractionDig
   }
 }
 
-/** Up to 1 fraction digit, none for whole numbers (1 -> "1", 1.5 -> "1.5" in
- * 'en', "1,5" in 'uk') — for stepper values like portions. */
-export function formatCompactDecimal(value: number, language: string): string {
+/** Up to `maxFractionDigits` fraction digits, none for whole numbers (1 ->
+ * "1", 1.5 -> "1.5" in 'en', "1,5" in 'uk') — for stepper values like
+ * portions (default: up to 1 digit) and compact unit conversions like
+ * ml -> L (up to 2 digits). */
+export function formatCompactDecimal(value: number, language: string, maxFractionDigits = 1): string {
   try {
-    return new Intl.NumberFormat(language, { minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(value);
+    return new Intl.NumberFormat(language, { minimumFractionDigits: 0, maximumFractionDigits: maxFractionDigits }).format(value);
   } catch {
     return String(value);
   }

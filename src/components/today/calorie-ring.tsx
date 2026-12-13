@@ -73,7 +73,7 @@ export function CalorieRing({ consumed, target }: CalorieRingProps) {
             props) starts the arc at 12 o'clock without react-native-svg web
             emitting an invalid `transform-origin` DOM attribute. */}
         <Svg width={size} height={size} style={styles.rotated}>
-          <Circle cx={size / 2} cy={size / 2} r={geometry.radius} stroke={theme.border} strokeWidth={STROKE_WIDTH} fill="none" />
+          <Circle cx={size / 2} cy={size / 2} r={geometry.radius} stroke={theme.chartTarget} strokeWidth={STROKE_WIDTH} fill="none" />
           <AnimatedCircle
             cx={size / 2}
             cy={size / 2}
