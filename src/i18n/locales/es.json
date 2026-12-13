@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Peso → objetivo",
     "changePlanButton": "Cambiar plan",
     "myMonthTitle": "Mi mes"
+  },
+  "fasting": {
+    "sectionTitle": "Ayuno",
+    "toggleLabel": "Temporizador de ayuno",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Ayuno · {{protocolHours}} h",
+    "goalReached": "Objetivo alcanzado",
+    "remaining": "Quedan {{hours}} h {{minutes}} min",
+    "startButton": "Empezar ayuno",
+    "endButton": "Terminar ayuno",
+    "endedMessage": "Ayuno terminado",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min de un ayuno de {{protocolHours}} h"
   }
 }

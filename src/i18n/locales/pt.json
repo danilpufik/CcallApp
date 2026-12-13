@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Peso → meta",
     "changePlanButton": "Alterar plano",
     "myMonthTitle": "O meu mês"
+  },
+  "fasting": {
+    "sectionTitle": "Jejum",
+    "toggleLabel": "Temporizador de jejum",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Jejum · {{protocolHours}} h",
+    "goalReached": "Meta alcançada",
+    "remaining": "Faltam {{hours}} h {{minutes}} min",
+    "startButton": "Iniciar jejum",
+    "endButton": "Terminar jejum",
+    "endedMessage": "Jejum terminado",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min de um jejum de {{protocolHours}} h"
   }
 }

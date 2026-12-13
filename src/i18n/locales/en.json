@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Weight → goal",
     "changePlanButton": "Change plan",
     "myMonthTitle": "My month"
+  },
+  "fasting": {
+    "sectionTitle": "Fasting",
+    "toggleLabel": "Fasting timer",
+    "protocolChip": "{{hours}}h",
+    "cardTitle": "Fasting · {{protocolHours}}h",
+    "goalReached": "Goal reached",
+    "remaining": "{{hours}}h {{minutes}}m left",
+    "startButton": "Start fast",
+    "endButton": "End fast",
+    "endedMessage": "Fast ended",
+    "progressAccessibilityLabel": "{{hours}}h {{minutes}}m of a {{protocolHours}}h fast"
   }
 }

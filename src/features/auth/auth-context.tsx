@@ -3,6 +3,7 @@ import type { Session } from '@supabase/supabase-js';
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type PropsWithChildren } from 'react';
 import { Platform } from 'react-native';
 
+import { clearFastingState } from '@/features/fasting/fasting-store';
 import { cancelAllReminders } from '@/features/reminders/reminder-scheduler';
 import { clearReminderSettings } from '@/features/reminders/reminder-store';
 import { clearShoppingChecked } from '@/features/shopping-list/checked-store';
@@ -101,6 +102,7 @@ export function AuthProvider({ children }: PropsWithChildren) {
         // reason (see clearReminderSettings' comment above).
         clearShoppingChecked();
         clearActivitySettings();
+        clearFastingState();
       }
       evaluateSession(nextSession);
     });

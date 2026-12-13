@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Gewicht → Ziel",
     "changePlanButton": "Plan ändern",
     "myMonthTitle": "Mein Monat"
+  },
+  "fasting": {
+    "sectionTitle": "Fasten",
+    "toggleLabel": "Fasten-Timer",
+    "protocolChip": "{{hours}} Std.",
+    "cardTitle": "Fasten · {{protocolHours}} Std.",
+    "goalReached": "Ziel erreicht",
+    "remaining": "Noch {{hours}} Std. {{minutes}} Min.",
+    "startButton": "Fasten starten",
+    "endButton": "Fasten beenden",
+    "endedMessage": "Fasten beendet",
+    "progressAccessibilityLabel": "{{hours}} Std. {{minutes}} Min. von {{protocolHours}} Std. Fasten"
   }
 }

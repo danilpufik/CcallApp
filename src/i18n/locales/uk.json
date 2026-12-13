@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Вага → ціль",
     "changePlanButton": "Змінити план",
     "myMonthTitle": "Мій місяць"
+  },
+  "fasting": {
+    "sectionTitle": "Голодування",
+    "toggleLabel": "Таймер голодування",
+    "protocolChip": "{{hours}} год",
+    "cardTitle": "Голодування · {{protocolHours}} год",
+    "goalReached": "Ціль досягнуто",
+    "remaining": "Залишилось {{hours}} год {{minutes}} хв",
+    "startButton": "Почати голодування",
+    "endButton": "Завершити",
+    "endedMessage": "Голодування завершено",
+    "progressAccessibilityLabel": "{{hours}} год {{minutes}} хв із {{protocolHours}} год голодування"
   }
 }

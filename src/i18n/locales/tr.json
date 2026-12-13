@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Kilo → hedef",
     "changePlanButton": "Planı değiştir",
     "myMonthTitle": "Ayım"
+  },
+  "fasting": {
+    "sectionTitle": "Oruç",
+    "toggleLabel": "Oruç zamanlayıcısı",
+    "protocolChip": "{{hours}} sa",
+    "cardTitle": "Oruç · {{protocolHours}} sa",
+    "goalReached": "Hedefe ulaşıldı",
+    "remaining": "{{hours}} sa {{minutes}} dk kaldı",
+    "startButton": "Oruca başla",
+    "endButton": "Orucu bitir",
+    "endedMessage": "Oruç sona erdi",
+    "progressAccessibilityLabel": "{{protocolHours}} saatlik orucun {{hours}} sa {{minutes}} dk"
   }
 }

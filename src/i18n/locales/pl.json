@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Waga → cel",
     "changePlanButton": "Zmień plan",
     "myMonthTitle": "Mój miesiąc"
+  },
+  "fasting": {
+    "sectionTitle": "Post",
+    "toggleLabel": "Minutnik postu",
+    "protocolChip": "{{hours}} godz.",
+    "cardTitle": "Post · {{protocolHours}} godz.",
+    "goalReached": "Cel osiągnięty",
+    "remaining": "Pozostało {{hours}} godz. {{minutes}} min",
+    "startButton": "Rozpocznij post",
+    "endButton": "Zakończ post",
+    "endedMessage": "Post zakończony",
+    "progressAccessibilityLabel": "{{hours}} godz. {{minutes}} min z {{protocolHours}} godz. postu"
   }
 }

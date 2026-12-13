@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Poids → objectif",
     "changePlanButton": "Modifier le plan",
     "myMonthTitle": "Mon mois"
+  },
+  "fasting": {
+    "sectionTitle": "Jeûne",
+    "toggleLabel": "Minuteur de jeûne",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Jeûne · {{protocolHours}} h",
+    "goalReached": "Objectif atteint",
+    "remaining": "Il reste {{hours}} h {{minutes}} min",
+    "startButton": "Commencer le jeûne",
+    "endButton": "Terminer le jeûne",
+    "endedMessage": "Jeûne terminé",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min sur {{protocolHours}} h de jeûne"
   }
 }

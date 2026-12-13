@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Peso → obiettivo",
     "changePlanButton": "Modifica piano",
     "myMonthTitle": "Il mio mese"
+  },
+  "fasting": {
+    "sectionTitle": "Digiuno",
+    "toggleLabel": "Timer del digiuno",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Digiuno · {{protocolHours}} h",
+    "goalReached": "Obiettivo raggiunto",
+    "remaining": "Mancano {{hours}} h {{minutes}} min",
+    "startButton": "Inizia il digiuno",
+    "endButton": "Termina il digiuno",
+    "endedMessage": "Digiuno terminato",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min su un digiuno di {{protocolHours}} h"
   }
 }

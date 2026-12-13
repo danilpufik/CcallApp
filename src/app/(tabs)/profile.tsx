@@ -6,8 +6,10 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Badge, Card, ListRow, Skeleton } from '@/components/ui';
+import { Badge, Card, Chip, ListRow, Skeleton, Toggle } from '@/components/ui';
 import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
+import { FASTING_PROTOCOL_HOURS } from '@/features/fasting/fasting';
+import { setFastingEnabled, setProtocol, useFastingState } from '@/features/fasting/fasting-store';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
 import { computeStreak } from '@/features/food-log/streak';
 import { resolveMacroTargets } from '@/features/profile/macro-targets';
@@ -31,6 +33,7 @@ export default function ProfileScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const profileQuery = useProfile();
+  const fastingState = useFastingState();
   const weightLogsQuery = useWeightLogs(MONTH_LOOKBACK_DAYS);
   const monthTotalsQuery = useDailyTotals(MONTH_LOOKBACK_DAYS);
   const streakTotalsQuery = useDailyTotals(STREAK_LOOKBACK_DAYS);
@@ -138,6 +141,28 @@ export default function ProfileScreen() {
                 ) : null}
               </Card>
 
+              <Card padded="large" style={styles.cardGap}>
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {t('fasting.sectionTitle')}
+                </ThemedText>
+                <View style={styles.planRow}>
+                  <ThemedText type="default">{t('fasting.toggleLabel')}</ThemedText>
+                  <Toggle value={fastingState.enabled} onValueChange={setFastingEnabled} accessibilityLabel={t('fasting.toggleLabel')} />
+                </View>
+                {fastingState.enabled ? (
+                  <View style={styles.chipRow}>
+                    {FASTING_PROTOCOL_HOURS.map((hours) => (
+                      <Chip
+                        key={hours}
+                        label={t('fasting.protocolChip', { hours })}
+                        selected={fastingState.protocolHours === hours}
+                        onPress={() => setProtocol(hours)}
+                      />
+                    ))}
+                  </View>
+                ) : null}
+              </Card>
+
               <Card padded={false}>
                 <ListRow title={t('reminders.title')} divider right={<ChevronRight />} style={styles.row} onPress={() => router.push('/reminders')} />
                 <ListRow title={t('modals.settings')} right={<ChevronRight />} style={styles.row} onPress={() => router.push('/settings')} />
@@ -182,6 +207,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: Spacing.three,
+  },
+  chipRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
   },
   monthHeader: {
     flexDirection: 'row',

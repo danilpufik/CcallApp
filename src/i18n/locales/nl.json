@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Gewicht → doel",
     "changePlanButton": "Plan wijzigen",
     "myMonthTitle": "Mijn maand"
+  },
+  "fasting": {
+    "sectionTitle": "Vasten",
+    "toggleLabel": "Vastentimer",
+    "protocolChip": "{{hours}} u",
+    "cardTitle": "Vasten · {{protocolHours}} u",
+    "goalReached": "Doel bereikt",
+    "remaining": "Nog {{hours}} u {{minutes}} min",
+    "startButton": "Vasten starten",
+    "endButton": "Vasten beëindigen",
+    "endedMessage": "Vasten beëindigd",
+    "progressAccessibilityLabel": "{{hours}} u {{minutes}} min van {{protocolHours}} u vasten"
   }
 }

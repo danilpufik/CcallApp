@@ -27,6 +27,7 @@ import { ThemedText } from '@/components/themed-text';
 import { ConfirmDialogProvider, UndoToastProvider } from '@/components/ui';
 import { Colors, Layout, MaxContentWidth } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/features/auth/auth-context';
+import { loadFastingState } from '@/features/fasting/fasting-store';
 import { getReminderSettings, loadReminderSettings } from '@/features/reminders/reminder-store';
 import { REMINDER_CHANNEL_ID, syncReminders } from '@/features/reminders/reminder-scheduler';
 import { loadActivitySettings } from '@/features/workouts/activity-settings-store';
@@ -306,7 +307,14 @@ export default function RootLayout() {
     initNetworkMonitoring();
     // Both must resolve before the first render, so the app never flashes
     // the wrong language or the wrong theme and then corrects itself.
-    Promise.all([initI18n(), loadThemePreference(), loadReminderSettings(), loadActivitySettings(), loadHapticsPreference()]).then(() => {
+    Promise.all([
+      initI18n(),
+      loadThemePreference(),
+      loadReminderSettings(),
+      loadActivitySettings(),
+      loadHapticsPreference(),
+      loadFastingState(),
+    ]).then(() => {
       setStartupReady(true);
       syncRemindersIfSupported();
     });

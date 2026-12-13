@@ -551,5 +551,17 @@
     "weightToGoalLabel": "Váha → cíl",
     "changePlanButton": "Změnit plán",
     "myMonthTitle": "Můj měsíc"
+  },
+  "fasting": {
+    "sectionTitle": "Půst",
+    "toggleLabel": "Časovač půstu",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Půst · {{protocolHours}} h",
+    "goalReached": "Cíl dosažen",
+    "remaining": "Zbývá {{hours}} h {{minutes}} min",
+    "startButton": "Začít půst",
+    "endButton": "Ukončit půst",
+    "endedMessage": "Půst ukončen",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min z {{protocolHours}}h půstu"
   }
 }

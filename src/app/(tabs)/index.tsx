@@ -7,6 +7,7 @@ import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'r
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CalorieRing } from '@/components/today/calorie-ring';
+import { FastingCard } from '@/components/today/fasting-card';
 import { FoodLogRow } from '@/components/today/food-log-row';
 import { ProgressBar } from '@/components/today/progress-bar';
 import { WaterCard } from '@/components/today/water-card';
@@ -17,6 +18,7 @@ import { ThemedView } from '@/components/themed-view';
 import { AnimatedNumber, Button, Card, DashedNote, SectionHeader, Skeleton } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { BottomTabInset, interFont, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
+import { useFastingState } from '@/features/fasting/fasting-store';
 import { getCalorieSummary } from '@/features/food-log/calorie-summary';
 import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
 import { groupByMeal } from '@/features/food-log/meal-sections';
@@ -57,6 +59,7 @@ export default function TodayScreen() {
   // a second request).
   const { data: workoutLogs } = useWorkoutLogs(selectedDate);
   const activitySettings = useActivitySettings();
+  const fastingState = useFastingState();
   const previousDate = addDays(selectedDate, -1);
   // Read-only: only .data is used, to check whether the previous day has
   // anything to offer "Copy from previous day" — never mutated through this.
@@ -287,6 +290,8 @@ export default function TodayScreen() {
               <WaterCard date={selectedDate} />
               <ActivityCard date={selectedDate} />
             </View>
+
+            {fastingState.enabled ? <FastingCard /> : null}
 
             {!hasEntries && canCopyFromPreviousDay ? (
               <Button variant="secondary" fullWidth disabled={isCopying} onPress={handleCopyFromPreviousDay}>
