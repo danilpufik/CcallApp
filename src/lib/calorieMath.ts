@@ -21,7 +21,18 @@ export const ACTIVITY_FACTORS: Record<ActivityLevel, number> = {
 const CALORIES_PER_KG = 7700;
 const MAX_SAFE_PACE_KG_PER_WEEK = 1;
 const SAFETY_FLOOR_KCAL: Record<Sex, number> = { male: 1500, female: 1200 };
-const PROTEIN_G_PER_KG_BODYWEIGHT = 1.8;
+// Protein is g/kg of a REFERENCE weight (the lower of current/goal — for a
+// cut that's the goal weight, for a bulk it's the current weight; so a heavy
+// person's target is never scaled off excess body weight), clamped to a
+// %-of-calories range: a flat 1.8 g/kg off
+// current weight alone, with no upper bound, let a heavy person's deficit
+// plan assign over 40% of calories to protein and starve carbs/fat (e.g.
+// 110 kg -> 198 g protein = 44% of a 1817 kcal target). The upper bound
+// wins if the two ever conflict (very low calorie target + high reference
+// weight) — a higher protein share is the lesser problem of the two.
+const PROTEIN_G_PER_KG_REFERENCE = 1.8;
+const PROTEIN_G_PER_KG_FLOOR = 1.2;
+const PROTEIN_MAX_PERCENT_OF_CALORIES = 0.3;
 const FAT_PERCENT_OF_CALORIES = 0.25;
 
 export interface CalorieMathInput {
@@ -93,7 +104,11 @@ export function calculateCalorieTargets(input: CalorieMathInput): CalorieMathRes
 
   const paceKgPerWeek = (Math.abs(tdee - dailyCalorieTarget) * 7) / CALORIES_PER_KG;
 
-  const dailyProteinG = Math.round(input.weightKg * PROTEIN_G_PER_KG_BODYWEIGHT);
+  const referenceWeightKg = Math.min(input.weightKg, input.goalWeightKg);
+  const proteinUpperBoundG = (dailyCalorieTarget * PROTEIN_MAX_PERCENT_OF_CALORIES) / 4;
+  const proteinLowerBoundG = referenceWeightKg * PROTEIN_G_PER_KG_FLOOR;
+  const rawProteinG = referenceWeightKg * PROTEIN_G_PER_KG_REFERENCE;
+  const dailyProteinG = Math.round(Math.min(Math.max(rawProteinG, proteinLowerBoundG), proteinUpperBoundG));
   const dailyFatG = Math.round((dailyCalorieTarget * FAT_PERCENT_OF_CALORIES) / 9);
   const remainingCaloriesForCarbs = dailyCalorieTarget - dailyProteinG * 4 - dailyFatG * 9;
   const dailyCarbsG = Math.max(0, Math.round(remainingCaloriesForCarbs / 4));
