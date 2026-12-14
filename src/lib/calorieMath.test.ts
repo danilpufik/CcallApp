@@ -1,4 +1,4 @@
-import { ACTIVITY_FACTORS, calculateBmr, calculateCalorieTargets, calculateTdee } from './calorieMath';
+import { ACTIVITY_FACTORS, calculateBmr, calculateCalorieTargets, calculateTdee, macrosForCalorieTarget } from './calorieMath';
 
 describe('calculateBmr', () => {
   it('computes BMR for a male (Mifflin-St Jeor: 10*w + 6.25*h - 5*a + 5)', () => {
@@ -160,12 +160,13 @@ describe('calculateCalorieTargets', () => {
     ]);
   });
 
-  it('floors carbs at 0 and reports calorieMath.warnings.carbsFloored when macros overshoot the target', () => {
+  it('no longer floors carbs for a heavy reference weight now that protein is capped at 30% of calories', () => {
     // bmr = 10*130 + 6.25*165 - 5*50 - 161 = 1920.25; tdee = 1920.25 * 1.2 (sedentary) = 2304.3
     // deltaKg = 100 - 130 = -30; requestedDailyAdjustment = (30*7700)/(10*7) = 3300 (> 1100, capped)
     // dailyCalorieTarget = round(2304.3 - 1100) = round(1204.3) = 1204 (>= female floor 1200)
-    // dailyProteinG = round(130*1.8) = 234 (936 kcal); dailyFatG = round(1204*0.25/9) = 33 (297 kcal)
-    // remaining = 1204 - 936 - 297 = -29 < 0 => carbs floored to 0
+    // Before the protein cap, this used to compute dailyProteinG = round(130*1.8) = 234 (936 kcal,
+    // 78% of calories) and floor carbs to 0. referenceWeightKg = min(130, 100) = 100 now, and the
+    // raw 100*1.8 = 180g is capped at proteinUpperBoundG = 1204*0.3/4 = 90.3 => dailyProteinG = 90.
     const result = calculateCalorieTargets({
       age: 50,
       sex: 'female',
@@ -177,8 +178,79 @@ describe('calculateCalorieTargets', () => {
     });
 
     expect(result.dailyCalorieTarget).toBe(1204);
-    expect(result.dailyCarbsG).toBe(0);
-    expect(result.warnings).toContainEqual({ key: 'calorieMath.warnings.carbsFloored' });
+    expect(result.dailyProteinG).toBe(90);
+    expect(result.dailyFatG).toBe(33);
+    expect(result.dailyCarbsG).toBe(137);
+    expect(result.warnings).not.toContainEqual({ key: 'calorieMath.warnings.carbsFloored' });
+  });
+
+  it('caps protein at 30% of calories for a heavy person on a deficit (regression for the 44%-of-calories bug)', () => {
+    // bmr = 10*110 + 6.25*175 - 5*35 + 5 = 2023.75; tdee = 2023.75 * 1.2 (sedentary) = 2428.5
+    // deltaKg = 100 - 110 = -10; requestedDailyAdjustment = (10*7700)/(20*7) = 550 (<= 1100, not capped)
+    // dailyCalorieTarget = round(2428.5 - 550) = 1879 (>= male floor 1500)
+    // referenceWeightKg = min(110, 100) = 100; raw protein = 100*1.8 = 180g, way above
+    // proteinUpperBoundG = 1879*0.3/4 = 140.925 => dailyProteinG = round(140.925) = 141
+    const result = calculateCalorieTargets({
+      age: 35,
+      sex: 'male',
+      heightCm: 175,
+      weightKg: 110,
+      goalWeightKg: 100,
+      timeframeWeeks: 20,
+      activityLevel: 'sedentary',
+    });
+
+    expect(result.dailyCalorieTarget).toBe(1879);
+    expect(result.dailyProteinG).toBe(141);
+    expect(result.dailyFatG).toBe(52);
+    expect(result.dailyCarbsG).toBe(212);
+    // protein stays at (just above, by rounding only) 30% of calories, not 44% like the old formula
+    expect((result.dailyProteinG * 4) / result.dailyCalorieTarget).toBeLessThanOrEqual(0.31);
+    const reconstructed = result.dailyProteinG * 4 + result.dailyCarbsG * 4 + result.dailyFatG * 9;
+    expect(Math.abs(reconstructed - result.dailyCalorieTarget) / result.dailyCalorieTarget).toBeLessThanOrEqual(0.02);
+  });
+
+  it('uses the current (lower) weight as the protein reference for a weight-gain goal', () => {
+    // bmr = 10*60 + 6.25*180 - 5*25 + 5 = 1605; tdee = 1605 * 1.375 (light) = 2206.875
+    // deltaKg = 75 - 60 = 15; requestedDailyAdjustment = (15*7700)/(15*7) = 1100 (== cap, not exceeded)
+    // dailyCalorieTarget = round(2206.875 + 1100) = 3307
+    // referenceWeightKg = min(60, 75) = 60 (current, not the heavier goal) => raw protein = 60*1.8 = 108g,
+    // well under proteinUpperBoundG (3307*0.3/4 = 248), so neither bound engages.
+    const result = calculateCalorieTargets({
+      age: 25,
+      sex: 'male',
+      heightCm: 180,
+      weightKg: 60,
+      goalWeightKg: 75,
+      timeframeWeeks: 15,
+      activityLevel: 'light',
+    });
+
+    expect(result.dailyCalorieTarget).toBe(3307);
+    expect(result.dailyProteinG).toBe(108);
+    expect(result.dailyFatG).toBe(92);
+    expect(result.dailyCarbsG).toBe(512);
+  });
+
+  it('applies the plain 1.8 g/kg rule for a lean person where neither the floor nor the cap engages', () => {
+    // bmr = 10*50 + 6.25*160 - 5*28 - 161 = 1199; tdee = 1199 * 1.2 (sedentary) = 1438.8
+    // deltaKg = 0 (maintenance) => dailyCalorieTarget = round(1438.8) = 1439 (>= female floor 1200)
+    // referenceWeightKg = min(50, 50) = 50; raw protein = 50*1.8 = 90g, between
+    // proteinLowerBoundG (50*1.2 = 60) and proteinUpperBoundG (1439*0.3/4 = 107.925) => unclamped
+    const result = calculateCalorieTargets({
+      age: 28,
+      sex: 'female',
+      heightCm: 160,
+      weightKg: 50,
+      goalWeightKg: 50,
+      timeframeWeeks: 10,
+      activityLevel: 'sedentary',
+    });
+
+    expect(result.dailyCalorieTarget).toBe(1439);
+    expect(result.dailyProteinG).toBe(90);
+    expect(result.dailyFatG).toBe(40);
+    expect(result.dailyCarbsG).toBe(180);
   });
 
   it('keeps protein*4 + carbs*4 + fat*9 within a small rounding tolerance of the target, across several cases', () => {
@@ -195,6 +267,27 @@ describe('calculateCalorieTargets', () => {
       const result = calculateCalorieTargets(input);
       const reconstructed = result.dailyProteinG * 4 + result.dailyCarbsG * 4 + result.dailyFatG * 9;
       expect(Math.abs(reconstructed - result.dailyCalorieTarget)).toBeLessThanOrEqual(5);
+    }
+  });
+});
+
+describe('macrosForCalorieTarget', () => {
+  it('matches calculateCalorieTargets exactly for the same calorie target and reference weight, across several cases', () => {
+    const cases: Parameters<typeof calculateCalorieTargets>[0][] = [
+      { age: 30, sex: 'male', heightCm: 180, weightKg: 80, goalWeightKg: 75, timeframeWeeks: 10, activityLevel: 'moderate' },
+      { age: 25, sex: 'female', heightCm: 165, weightKg: 60, goalWeightKg: 65, timeframeWeeks: 10, activityLevel: 'light' },
+      { age: 50, sex: 'female', heightCm: 165, weightKg: 130, goalWeightKg: 100, timeframeWeeks: 10, activityLevel: 'sedentary' },
+      { age: 35, sex: 'male', heightCm: 175, weightKg: 110, goalWeightKg: 100, timeframeWeeks: 20, activityLevel: 'sedentary' },
+    ];
+
+    for (const input of cases) {
+      const result = calculateCalorieTargets(input);
+      const referenceWeightKg = Math.min(input.weightKg, input.goalWeightKg);
+      const macros = macrosForCalorieTarget(result.dailyCalorieTarget, referenceWeightKg);
+      expect(macros.dailyProteinG).toBe(result.dailyProteinG);
+      expect(macros.dailyCarbsG).toBe(result.dailyCarbsG);
+      expect(macros.dailyFatG).toBe(result.dailyFatG);
+      expect(macros.carbsFloored).toBe(result.warnings.some((w) => w.key === 'calorieMath.warnings.carbsFloored'));
     }
   });
 });

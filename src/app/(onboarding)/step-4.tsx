@@ -1,10 +1,11 @@
-import { Redirect, useRouter } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
+import { OnboardingStepHeader } from '@/components/onboarding/onboarding-step-header';
 import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
 import { CenteredColumn } from '@/components/ui';
@@ -15,6 +16,8 @@ import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { calculateCalorieTargets } from '@/lib/calorieMath';
 import { goBackOr } from '@/lib/navigation';
 import { supabase } from '@/lib/supabase';
+
+import OnboardingStep1 from './step-1';
 
 export default function OnboardingStep4() {
   const { t, i18n } = useTranslation();
@@ -51,7 +54,7 @@ export default function OnboardingStep4() {
   }, [isComplete, age, sex, heightCm, weightKg, goalWeightKg, timeframeWeeks, activityLevel]);
 
   if (!isComplete || result === null) {
-    return <Redirect href="/(onboarding)/step-1" />;
+    return <OnboardingStep1 />;
   }
 
   async function handleConfirm() {
@@ -109,6 +112,7 @@ export default function OnboardingStep4() {
     <SafeAreaView style={styles.safeArea}>
       <CenteredColumn>
         <ScrollView contentContainerStyle={styles.content}>
+          <OnboardingStepHeader step={4} totalSteps={4} />
           <ThemedText type="title">{t('settings.planTitle')}</ThemedText>
 
           <PlanSummary result={result} language={i18n.language} />

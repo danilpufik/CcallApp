@@ -61,6 +61,7 @@
     "delete": "Verwijderen",
     "cancel": "Annuleren",
     "close": "Sluiten",
+    "done": "Klaar",
     "loading": "Bezig met laden...",
     "genericError": "Er is iets misgegaan. Probeer het opnieuw.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Terug",
     "next": "Volgende",
@@ -141,6 +143,9 @@
     "tabLabel": "Vandaag",
     "yesterdayLabel": "Gisteren",
     "calories": "Calorieën",
+    "eaten": "Gegeten",
+    "target": "Doel",
+    "burned": "Verbrand",
     "proteinShort": "E",
     "carbsShort": "K",
     "fatShort": "V",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Maaltijd",
     "quantityLabel": "Hoeveelheid",
     "addButton": "Toevoegen",
+    "editManually": "Handmatig wijzigen",
+    "addButtonWithCalories": "Toevoegen · {{calories}} kcal",
     "portionsLabel": "Porties",
     "portionsError": "Voer een positief getal in"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Nog geen trainingen",
     "moreCount": "{{count}} meer",
     "sectionTitle": "Trainingen"
+  },
+  "kitchen": {
+    "tabLabel": "Keuken",
+    "title": "Keuken",
+    "subtitle": "Recepten, maaltijdplan en boodschappenlijst",
+    "plannedThisWeek": "{{count}} gepland deze week",
+    "nothingPlanned": "Nog niets gepland",
+    "recipesCount": "{{count}} recepten",
+    "savedFoodsCount": "{{count}} opgeslagen"
+  },
+  "profile": {
+    "tabLabel": "Profiel",
+    "title": "Profiel",
+    "myPlanTitle": "Mijn plan",
+    "calorieTargetLabel": "Caloriedoel",
+    "weightToGoalLabel": "Gewicht → doel",
+    "changePlanButton": "Plan wijzigen",
+    "myMonthTitle": "Mijn maand"
+  },
+  "fasting": {
+    "sectionTitle": "Vasten",
+    "toggleLabel": "Vastentimer",
+    "protocolChip": "{{hours}} u",
+    "cardTitle": "Vasten · {{protocolHours}} u",
+    "goalReached": "Doel bereikt",
+    "remaining": "Nog {{hours}} u {{minutes}} min",
+    "startButton": "Vasten starten",
+    "endButton": "Vasten beëindigen",
+    "endedMessage": "Vasten beëindigd",
+    "progressAccessibilityLabel": "{{hours}} u {{minutes}} min van {{protocolHours}} u vasten"
+  },
+  "adaptive": {
+    "cardTitle": "Wekelijkse check-in",
+    "insufficientFoodLog": "Nog {{count}} dagen met voedingslogboek nodig",
+    "insufficientWeighIns": "Nog {{count}} weegmomenten nodig",
+    "insufficientGeneric": "Er is wat meer data nodig — kom over een paar dagen terug",
+    "onTrackMessage": "Je huidige doel komt overeen met je gegevens",
+    "estimatedTdeeLabel": "Geschat verbruik",
+    "weightTrendLabel": "Gewichtstrend",
+    "suggestedTargetLabel": "Voorgesteld doel",
+    "confidence": {
+      "low": "Lage betrouwbaarheid",
+      "medium": "Gemiddelde betrouwbaarheid",
+      "high": "Hoge betrouwbaarheid"
+    },
+    "dismissButton": "Niet nu",
+    "applyButton": "Toepassen",
+    "appliedMessage": "Doel bijgewerkt",
+    "summarySuggestion": "Wekelijkse check-in: er is een aanpassing van {{delta}} kcal beschikbaar",
+    "summaryOnTrack": "Wekelijkse check-in: je doel komt overeen met je gegevens"
   }
 }

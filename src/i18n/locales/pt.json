@@ -61,6 +61,7 @@
     "delete": "Eliminar",
     "cancel": "Cancelar",
     "close": "Fechar",
+    "done": "Concluído",
     "loading": "A carregar...",
     "genericError": "Ocorreu um erro. Tente novamente.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Voltar",
     "next": "Seguinte",
@@ -141,6 +143,9 @@
     "tabLabel": "Hoje",
     "yesterdayLabel": "Ontem",
     "calories": "Calorias",
+    "eaten": "Consumido",
+    "target": "Meta",
+    "burned": "Queimado",
     "proteinShort": "P",
     "carbsShort": "H",
     "fatShort": "G",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Refeição",
     "quantityLabel": "Quantidade",
     "addButton": "Adicionar",
+    "editManually": "Editar manualmente",
+    "addButtonWithCalories": "Adicionar · {{calories}} kcal",
     "portionsLabel": "Porções",
     "portionsError": "Informe um número positivo"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Ainda não há treinos",
     "moreCount": "{{count}} mais",
     "sectionTitle": "Treinos"
+  },
+  "kitchen": {
+    "tabLabel": "Cozinha",
+    "title": "Cozinha",
+    "subtitle": "Receitas, plano de refeições e lista de compras",
+    "plannedThisWeek": "{{count}} planeadas esta semana",
+    "nothingPlanned": "Ainda nada planeado",
+    "recipesCount": "{{count}} receitas",
+    "savedFoodsCount": "{{count}} guardados"
+  },
+  "profile": {
+    "tabLabel": "Perfil",
+    "title": "Perfil",
+    "myPlanTitle": "O meu plano",
+    "calorieTargetLabel": "Meta calórica",
+    "weightToGoalLabel": "Peso → meta",
+    "changePlanButton": "Alterar plano",
+    "myMonthTitle": "O meu mês"
+  },
+  "fasting": {
+    "sectionTitle": "Jejum",
+    "toggleLabel": "Temporizador de jejum",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Jejum · {{protocolHours}} h",
+    "goalReached": "Meta alcançada",
+    "remaining": "Faltam {{hours}} h {{minutes}} min",
+    "startButton": "Iniciar jejum",
+    "endButton": "Terminar jejum",
+    "endedMessage": "Jejum terminado",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min de um jejum de {{protocolHours}} h"
+  },
+  "adaptive": {
+    "cardTitle": "Revisão semanal",
+    "insufficientFoodLog": "Faltam {{count}} dias de registos de refeições",
+    "insufficientWeighIns": "Faltam {{count}} pesagens",
+    "insufficientGeneric": "São necessários mais dados — volte daqui a uns dias",
+    "onTrackMessage": "A sua meta atual corresponde aos seus dados",
+    "estimatedTdeeLabel": "Gasto estimado",
+    "weightTrendLabel": "Tendência de peso",
+    "suggestedTargetLabel": "Meta sugerida",
+    "confidence": {
+      "low": "Confiança baixa",
+      "medium": "Confiança média",
+      "high": "Confiança alta"
+    },
+    "dismissButton": "Agora não",
+    "applyButton": "Aplicar",
+    "appliedMessage": "Meta atualizada",
+    "summarySuggestion": "Revisão semanal: está disponível um ajuste de {{delta}} kcal",
+    "summaryOnTrack": "Revisão semanal: a sua meta corresponde aos seus dados"
   }
 }

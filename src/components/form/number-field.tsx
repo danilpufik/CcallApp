@@ -1,10 +1,11 @@
 import { useState } from 'react';
-import { StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import { Platform, StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
 import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 
+import { NUMERIC_KEYBOARD_ACCESSORY_ID } from './numeric-keyboard-accessory';
 import { NO_FOCUS_OUTLINE } from './web-input-style';
 
 type NumberFieldProps = {
@@ -47,7 +48,11 @@ export function NumberField({
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           keyboardType={keyboardType}
-          style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text }]}
+          inputAccessoryViewID={Platform.OS === 'ios' ? NUMERIC_KEYBOARD_ACCESSORY_ID : undefined}
+          selectionColor={theme.primary}
+          cursorColor={theme.primary}
+          style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text, includeFontPadding: false }]}
+          textAlignVertical="center"
         />
         {suffix ? (
           <ThemedText type="small" themeColor="textSecondary">
@@ -80,7 +85,6 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     fontSize: 16,
-    lineHeight: 24,
     ...interFont(500),
     padding: 0,
   },

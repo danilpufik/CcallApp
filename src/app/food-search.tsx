@@ -38,7 +38,7 @@ export default function FoodSearchScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
-  const params = useLocalSearchParams<{ date?: string; pick?: string; mealType?: string }>();
+  const params = useLocalSearchParams<{ date?: string; pick?: string; mealType?: string; tab?: string }>();
   const date = params.date ?? getLocalDateString();
   // 'ingredient' pick mode is entered only from recipe-edit.tsx's "Add
   // ingredient" button — selecting anything here then routes to
@@ -51,7 +51,7 @@ export default function FoodSearchScreen() {
     parseMealTypeParam(params.mealType, defaultMealTypeForHour(new Date().getHours()))
   );
   const [query, setQuery] = useState('');
-  const [listTab, setListTab] = useState<ListTab>('search');
+  const [listTab, setListTab] = useState<ListTab>(() => (params.tab === 'saved' ? 'saved' : 'search'));
   const [pickError, setPickError] = useState<string | null>(null);
   const { data: results, isLoading, error, isFetching } = useProductSearch(query);
   const recentFoodsQuery = useRecentFoods();
@@ -289,7 +289,7 @@ export default function FoodSearchScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         {!isPickingIngredient ? (
           <View style={styles.chipRow}>
             {mealTypeOptions.map((option) => (

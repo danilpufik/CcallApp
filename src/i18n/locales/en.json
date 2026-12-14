@@ -61,6 +61,7 @@
     "delete": "Delete",
     "cancel": "Cancel",
     "close": "Close",
+    "done": "Done",
     "loading": "Loading...",
     "genericError": "Something went wrong. Please try again.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "liters": "L",
     "cm": "cm",
     "back": "Back",
     "next": "Next",
@@ -141,6 +143,9 @@
     "tabLabel": "Today",
     "yesterdayLabel": "Yesterday",
     "calories": "Calories",
+    "eaten": "Eaten",
+    "target": "Target",
+    "burned": "Burned",
     "proteinShort": "P",
     "carbsShort": "C",
     "fatShort": "F",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Meal",
     "quantityLabel": "Quantity",
     "addButton": "Add",
+    "editManually": "Change manually",
+    "addButtonWithCalories": "Add · {{calories}} kcal",
     "portionsLabel": "Portions",
     "portionsError": "Enter a positive number"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "No workouts yet",
     "moreCount": "{{count}} more",
     "sectionTitle": "Workouts"
+  },
+  "kitchen": {
+    "tabLabel": "Kitchen",
+    "title": "Kitchen",
+    "subtitle": "Recipes, meal plan and shopping list",
+    "plannedThisWeek": "{{count}} planned this week",
+    "nothingPlanned": "Nothing planned yet",
+    "recipesCount": "{{count}} recipes",
+    "savedFoodsCount": "{{count}} saved"
+  },
+  "profile": {
+    "tabLabel": "Profile",
+    "title": "Profile",
+    "myPlanTitle": "My plan",
+    "calorieTargetLabel": "Calorie target",
+    "weightToGoalLabel": "Weight → goal",
+    "changePlanButton": "Change plan",
+    "myMonthTitle": "My month"
+  },
+  "fasting": {
+    "sectionTitle": "Fasting",
+    "toggleLabel": "Fasting timer",
+    "protocolChip": "{{hours}}h",
+    "cardTitle": "Fasting · {{protocolHours}}h",
+    "goalReached": "Goal reached",
+    "remaining": "{{hours}}h {{minutes}}m left",
+    "startButton": "Start fast",
+    "endButton": "End fast",
+    "endedMessage": "Fast ended",
+    "progressAccessibilityLabel": "{{hours}}h {{minutes}}m of a {{protocolHours}}h fast"
+  },
+  "adaptive": {
+    "cardTitle": "Weekly check-in",
+    "insufficientFoodLog": "{{count}} more days of food logs needed",
+    "insufficientWeighIns": "{{count}} more weigh-ins needed",
+    "insufficientGeneric": "A bit more data needed — check back in a few days",
+    "onTrackMessage": "Your current target matches your data",
+    "estimatedTdeeLabel": "Estimated expenditure",
+    "weightTrendLabel": "Weight trend",
+    "suggestedTargetLabel": "Suggested target",
+    "confidence": {
+      "low": "Low confidence",
+      "medium": "Medium confidence",
+      "high": "High confidence"
+    },
+    "dismissButton": "Not now",
+    "applyButton": "Apply",
+    "appliedMessage": "Target updated",
+    "summarySuggestion": "Weekly check-in: a {{delta}} kcal adjustment is available",
+    "summaryOnTrack": "Weekly check-in: your target matches your data"
   }
 }

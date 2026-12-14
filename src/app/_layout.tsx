@@ -6,24 +6,29 @@ import { Inter_500Medium } from '@expo-google-fonts/inter/500Medium';
 import { Inter_600SemiBold } from '@expo-google-fonts/inter/600SemiBold';
 import { useFonts } from 'expo-font';
 import * as Notifications from 'expo-notifications';
+import { AndroidImportance } from 'expo-notifications';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider, useRouter, type ErrorBoundaryProps, type Theme } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { SymbolView } from 'expo-symbols';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, View, useWindowDimensions } from 'react-native';
+import { Platform, Pressable, View, useWindowDimensions } from 'react-native';
 
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
 import { ConnectionRequired } from '@/components/connection-required';
 import { ErrorFallback } from '@/components/error-fallback';
+import { NumericKeyboardAccessory } from '@/components/form/numeric-keyboard-accessory';
 import { OfflineBanner } from '@/components/offline-banner';
 import { SyncNoticeBanner } from '@/components/sync-notice-banner';
 import { ThemedText } from '@/components/themed-text';
 import { ConfirmDialogProvider, UndoToastProvider } from '@/components/ui';
 import { Colors, Layout, MaxContentWidth } from '@/constants/theme';
+import { loadAdaptiveDismissed } from '@/features/adaptive/adaptive-dismissed-store';
 import { AuthProvider, useAuth } from '@/features/auth/auth-context';
+import { loadFastingState } from '@/features/fasting/fasting-store';
 import { getReminderSettings, loadReminderSettings } from '@/features/reminders/reminder-store';
 import { REMINDER_CHANNEL_ID, syncReminders } from '@/features/reminders/reminder-scheduler';
 import { loadActivitySettings } from '@/features/workouts/activity-settings-store';
@@ -31,6 +36,7 @@ import { useEffectiveColorScheme } from '@/hooks/use-effective-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
 import i18nInstance, { initI18n } from '@/i18n';
 import { loadHapticsPreference } from '@/lib/haptics-store';
+import { goBackOr } from '@/lib/navigation';
 import { initNetworkMonitoring } from '@/lib/network';
 import { loadThemePreference } from '@/lib/theme-store';
 import {
@@ -127,6 +133,32 @@ function ScreenHeaderTitle({ children }: { children?: string }) {
   );
 }
 
+// Shared `headerRight` for every `presentation: 'modal'` screen — a swipe
+// down closes a modal, but iOS 26's Liquid Glass header gives no other
+// visual cue that one can. `goBackOr` (not a bare `router.back()`) so a
+// modal opened via a deep link still has somewhere to go.
+function ModalCloseButton() {
+  const router = useRouter();
+  const { t } = useTranslation();
+  const theme = useTheme();
+
+  return (
+    <Pressable
+      onPress={() => goBackOr(router)}
+      hitSlop={8}
+      accessibilityRole="button"
+      accessibilityLabel={t('common.close')}>
+      <SymbolView name={{ ios: 'xmark', android: 'close', web: 'close' }} size={20} tintColor={theme.text} />
+    </Pressable>
+  );
+}
+
+const MODAL_SCREEN_OPTIONS = {
+  presentation: 'modal' as const,
+  headerShown: true,
+  headerRight: () => <ModalCloseButton />,
+};
+
 function RootNavigator() {
   const { status, refreshProfile } = useAuth();
   const { t } = useTranslation();
@@ -188,59 +220,59 @@ function RootNavigator() {
             <Stack.Screen name="(tabs)" />
             <Stack.Screen
               name="food-search"
-              options={{ presentation: 'modal', headerShown: true, title: t('modals.addFood') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('modals.addFood') }}
             />
             <Stack.Screen
               name="barcode-scanner"
-              options={{ presentation: 'modal', headerShown: true, title: t('modals.barcodeScanner') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('modals.barcodeScanner') }}
             />
             <Stack.Screen
               name="add-food-log"
-              options={{ presentation: 'modal', headerShown: true, title: t('modals.addFood') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('modals.addFood') }}
             />
             <Stack.Screen
               name="custom-food"
-              options={{ presentation: 'modal', headerShown: true, title: t('savedFoods.createTitle') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('savedFoods.createTitle') }}
             />
             <Stack.Screen
               name="settings"
-              options={{ presentation: 'modal', headerShown: true, title: t('modals.settings') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('modals.settings') }}
             />
             <Stack.Screen
               name="reminders"
-              options={{ presentation: 'modal', headerShown: true, title: t('reminders.title') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('reminders.title') }}
             />
             <Stack.Screen
               name="recipes"
-              options={{ presentation: 'modal', headerShown: true, title: t('recipes.title') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('recipes.title') }}
             />
             <Stack.Screen
               name="recipe-edit"
-              options={{ presentation: 'modal', headerShown: true, title: t('recipes.createTitle') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('recipes.createTitle') }}
             />
             <Stack.Screen
               name="recipe-ingredient"
-              options={{ presentation: 'modal', headerShown: true, title: t('recipes.ingredientTitle') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('recipes.ingredientTitle') }}
             />
             <Stack.Screen
               name="meal-plan"
-              options={{ presentation: 'modal', headerShown: true, title: t('mealPlan.title') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('mealPlan.title') }}
             />
             <Stack.Screen
               name="plan-pick-recipe"
-              options={{ presentation: 'modal', headerShown: true, title: t('mealPlan.pickRecipeTitle') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('mealPlan.pickRecipeTitle') }}
             />
             <Stack.Screen
               name="shopping-list"
-              options={{ presentation: 'modal', headerShown: true, title: t('shoppingList.title') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('shoppingList.title') }}
             />
             <Stack.Screen
               name="workout-add"
-              options={{ presentation: 'modal', headerShown: true, title: t('workouts.addTitle') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('workouts.addTitle') }}
             />
             <Stack.Screen
               name="water-add"
-              options={{ presentation: 'modal', headerShown: true, title: t('water.title') }}
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('water.title') }}
             />
           </Stack.Protected>
         </Stack>
@@ -260,7 +292,7 @@ async function syncRemindersIfSupported(): Promise<void> {
   }
   await Notifications.setNotificationChannelAsync(REMINDER_CHANNEL_ID, {
     name: 'Reminders',
-    importance: Notifications.AndroidImportance.DEFAULT,
+    importance: AndroidImportance.DEFAULT,
   });
   await syncReminders(getReminderSettings(), i18nInstance.t).catch(() => {});
 }
@@ -276,7 +308,15 @@ export default function RootLayout() {
     initNetworkMonitoring();
     // Both must resolve before the first render, so the app never flashes
     // the wrong language or the wrong theme and then corrects itself.
-    Promise.all([initI18n(), loadThemePreference(), loadReminderSettings(), loadActivitySettings(), loadHapticsPreference()]).then(() => {
+    Promise.all([
+      initI18n(),
+      loadThemePreference(),
+      loadReminderSettings(),
+      loadActivitySettings(),
+      loadHapticsPreference(),
+      loadFastingState(),
+      loadAdaptiveDismissed(),
+    ]).then(() => {
       setStartupReady(true);
       syncRemindersIfSupported();
     });
@@ -316,6 +356,7 @@ export default function RootLayout() {
           <ConfirmDialogProvider>
             <UndoToastProvider>
               <RootNavigator />
+              <NumericKeyboardAccessory />
             </UndoToastProvider>
           </ConfirmDialogProvider>
         </AuthProvider>

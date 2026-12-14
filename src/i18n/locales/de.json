@@ -61,6 +61,7 @@
     "delete": "Löschen",
     "cancel": "Abbrechen",
     "close": "Schließen",
+    "done": "Fertig",
     "loading": "Wird geladen...",
     "genericError": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "Min.",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Zurück",
     "next": "Weiter",
@@ -141,6 +143,9 @@
     "tabLabel": "Heute",
     "yesterdayLabel": "Gestern",
     "calories": "Kalorien",
+    "eaten": "Gegessen",
+    "target": "Ziel",
+    "burned": "Verbrannt",
     "proteinShort": "E",
     "carbsShort": "K",
     "fatShort": "F",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Mahlzeit",
     "quantityLabel": "Menge",
     "addButton": "Hinzufügen",
+    "editManually": "Manuell bearbeiten",
+    "addButtonWithCalories": "Hinzufügen · {{calories}} kcal",
     "portionsLabel": "Anzahl Portionen",
     "portionsError": "Geben Sie eine positive Zahl ein"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Noch kein Training",
     "moreCount": "{{count}} weitere",
     "sectionTitle": "Trainings"
+  },
+  "kitchen": {
+    "tabLabel": "Küche",
+    "title": "Küche",
+    "subtitle": "Rezepte, Essensplan und Einkaufsliste",
+    "plannedThisWeek": "{{count}} für diese Woche geplant",
+    "nothingPlanned": "Noch nichts geplant",
+    "recipesCount": "{{count}} Rezepte",
+    "savedFoodsCount": "{{count}} gespeichert"
+  },
+  "profile": {
+    "tabLabel": "Profil",
+    "title": "Profil",
+    "myPlanTitle": "Mein Plan",
+    "calorieTargetLabel": "Kalorienziel",
+    "weightToGoalLabel": "Gewicht → Ziel",
+    "changePlanButton": "Plan ändern",
+    "myMonthTitle": "Mein Monat"
+  },
+  "fasting": {
+    "sectionTitle": "Fasten",
+    "toggleLabel": "Fasten-Timer",
+    "protocolChip": "{{hours}} Std.",
+    "cardTitle": "Fasten · {{protocolHours}} Std.",
+    "goalReached": "Ziel erreicht",
+    "remaining": "Noch {{hours}} Std. {{minutes}} Min.",
+    "startButton": "Fasten starten",
+    "endButton": "Fasten beenden",
+    "endedMessage": "Fasten beendet",
+    "progressAccessibilityLabel": "{{hours}} Std. {{minutes}} Min. von {{protocolHours}} Std. Fasten"
+  },
+  "adaptive": {
+    "cardTitle": "Wochenrückblick",
+    "insufficientFoodLog": "Noch {{count}} Tage mit Ernährungseinträgen nötig",
+    "insufficientWeighIns": "Noch {{count}} Wiegungen nötig",
+    "insufficientGeneric": "Es werden noch etwas mehr Daten benötigt — schau in ein paar Tagen wieder vorbei",
+    "onTrackMessage": "Dein aktuelles Ziel passt zu deinen Daten",
+    "estimatedTdeeLabel": "Geschätzter Verbrauch",
+    "weightTrendLabel": "Gewichtstrend",
+    "suggestedTargetLabel": "Vorgeschlagenes Ziel",
+    "confidence": {
+      "low": "Geringe Genauigkeit",
+      "medium": "Mittlere Genauigkeit",
+      "high": "Hohe Genauigkeit"
+    },
+    "dismissButton": "Nicht jetzt",
+    "applyButton": "Übernehmen",
+    "appliedMessage": "Ziel aktualisiert",
+    "summarySuggestion": "Wochenrückblick: Eine Anpassung von {{delta}} kcal ist verfügbar",
+    "summaryOnTrack": "Wochenrückblick: Dein Ziel passt zu deinen Daten"
   }
 }

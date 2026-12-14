@@ -151,7 +151,12 @@ export const Layout = {
   controlHeightSmall: 40,
 } as const;
 
-export const BottomTabInset = Platform.select({ ios: 50, android: 80 }) ?? 0;
+// iOS's native bottom tabs (expo-router/native-tabs) already grow
+// useSafeAreaInsets().bottom to clear the tab bar — a screen's own
+// SafeAreaView picks that up automatically, so adding tab-bar height again
+// here would double it. Android's native tabs don't extend the inset the
+// same way, so it still needs to be accounted for manually.
+export const BottomTabInset = Platform.select({ ios: 0, android: 80 }) ?? 0;
 export const MaxContentWidth = 800;
 
 // Web renders its tab bar as an absolutely-positioned overlay at the TOP of

@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AdaptiveCheckInCard } from '@/components/progress/adaptive-check-in-card';
 import { BodyMeasurementsSection } from '@/components/progress/body-measurements-section';
 import { CaloriesBarChart } from '@/components/progress/calories-bar-chart';
 import { DatePresetPicker } from '@/components/progress/date-preset-picker';
@@ -219,6 +220,8 @@ export default function ProgressScreen() {
             <ThemedText type="title">{t('progress.title')}</ThemedText>
             {streak !== null && streak > 0 ? <Badge label={t('progress.streakLabel', { count: streak })} /> : null}
           </View>
+
+          <AdaptiveCheckInCard />
 
           {isLoading ? (
             <>

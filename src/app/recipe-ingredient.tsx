@@ -111,7 +111,7 @@ export default function RecipeIngredientScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('recipes.ingredientTitle') }} />
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         {/* Editable for manual entry, and as a safety net whenever an imported
             name turns out invalid (e.g. empty) — otherwise the user is stuck. */}
         {isManual || !isNameValid ? (

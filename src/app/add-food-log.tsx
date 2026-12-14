@@ -1,7 +1,7 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
@@ -11,9 +11,11 @@ import { Button, Card, CenteredColumn, Chip, useConfirmDialog, useUndoToast } fr
 import { Layout, Spacing } from '@/constants/theme';
 import { parsePortions, scaleFoodLogMacros } from '@/features/food-log/food-log-scaling';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
+import { matchesQuantityPreset, QUANTITY_PRESETS_G } from '@/features/food-log/quantity-presets';
 import { useFoodLogs, type MealType } from '@/features/food-log/use-today-food-logs';
 import { canSaveToMyFoods, findSavedFoodMatch, roundTo1, type Per100gValues } from '@/features/saved-foods/saved-food-match';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
+import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { haptic } from '@/lib/haptics';
@@ -34,8 +36,10 @@ function textForDecimal1(value: number | null): string {
 export default function AddFoodLogScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const { confirm } = useConfirmDialog();
   const { showUndo } = useUndoToast();
+  const [manualEditOpen, setManualEditOpen] = useState(false);
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
 
   function isMealType(value: string | undefined): value is MealType {
@@ -282,16 +286,139 @@ export default function AddFoodLogScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('modals.editFood') : t('modals.addFood') }} />
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content}>
-        <AuthFieldWithStar
-          name={name}
-          onChangeName={setName}
-          isNameValid={isNameValid}
-          canSaveAsFood={canSaveAsFood}
-          alreadySaved={alreadySaved}
-          onStarPress={handleStarPress}
-          starPending={addSavedFood.isPending || deleteSavedFood.isPending}
-        />
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
+        <View style={styles.field}>
+          <AuthField
+            label={t('addFoodLog.nameLabel')}
+            value={name}
+            onChangeText={setName}
+            autoCapitalize="sentences"
+            error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
+          />
+          {per100g && brand ? (
+            <ThemedText type="caption" themeColor="textSecondary">
+              {brand}
+            </ThemedText>
+          ) : null}
+        </View>
+
+        {per100g ? (
+          <>
+            <View style={styles.field}>
+              <NumberField
+                label={t('addFoodLog.quantityLabel')}
+                value={quantityText}
+                onChangeText={handleQuantityChange}
+                suffix={t('common.grams')}
+                keyboardType="decimal-pad"
+              />
+              <View style={styles.chipRow}>
+                {QUANTITY_PRESETS_G.map((preset) => (
+                  <Chip
+                    key={preset}
+                    label={`${preset} ${t('common.grams')}`}
+                    tone="soft"
+                    selected={matchesQuantityPreset(quantityText, preset)}
+                    onPress={() => handleQuantityChange(String(preset))}
+                  />
+                ))}
+              </View>
+            </View>
+
+            <Card padded="large" style={styles.summaryCard}>
+              <ThemedText type="display" numeric style={styles.summaryCalories}>
+                {caloriesText || '0'}{' '}
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {t('common.kcal')}
+                </ThemedText>
+              </ThemedText>
+              <View style={styles.summaryMacroRow}>
+                <SummaryMacroCell colorKey="protein" value={proteinText} label={t('today.proteinShort')} />
+                <SummaryMacroCell colorKey="carbs" value={carbsText} label={t('today.carbsShort')} />
+                <SummaryMacroCell colorKey="fat" value={fatText} label={t('today.fatShort')} />
+              </View>
+              <Pressable onPress={() => setManualEditOpen((prev) => !prev)} hitSlop={8} style={styles.manualToggle}>
+                <ThemedText type="small" style={{ color: theme.primary }}>
+                  {t('addFoodLog.editManually')}
+                </ThemedText>
+              </Pressable>
+            </Card>
+
+            {manualEditOpen ? (
+              <Card padded="large" style={styles.nutritionCard}>
+                <NumberField
+                  label={t('today.calories')}
+                  value={caloriesText}
+                  onChangeText={setCaloriesText}
+                  suffix={t('common.kcal')}
+                  keyboardType="number-pad"
+                />
+                <NumberField
+                  label={t('settings.protein')}
+                  value={proteinText}
+                  onChangeText={setProteinText}
+                  suffix={t('common.grams')}
+                  keyboardType="decimal-pad"
+                />
+                <NumberField
+                  label={t('settings.carbs')}
+                  value={carbsText}
+                  onChangeText={setCarbsText}
+                  suffix={t('common.grams')}
+                  keyboardType="decimal-pad"
+                />
+                <NumberField
+                  label={t('settings.fat')}
+                  value={fatText}
+                  onChangeText={setFatText}
+                  suffix={t('common.grams')}
+                  keyboardType="decimal-pad"
+                />
+              </Card>
+            ) : null}
+          </>
+        ) : (
+          <Card padded="large" style={styles.nutritionCard}>
+            {showPortions ? (
+              <NumberField
+                label={t('addFoodLog.portionsLabel')}
+                value={portionsText}
+                onChangeText={handlePortionsChange}
+                keyboardType="decimal-pad"
+                error={portions === null ? t('addFoodLog.portionsError') : undefined}
+              />
+            ) : null}
+
+            <NumberField
+              label={t('today.calories')}
+              value={caloriesText}
+              onChangeText={setCaloriesText}
+              suffix={t('common.kcal')}
+              keyboardType="number-pad"
+            />
+            <NumberField
+              label={t('settings.protein')}
+              value={proteinText}
+              onChangeText={setProteinText}
+              suffix={t('common.grams')}
+              keyboardType="decimal-pad"
+            />
+            <NumberField
+              label={t('settings.carbs')}
+              value={carbsText}
+              onChangeText={setCarbsText}
+              suffix={t('common.grams')}
+              keyboardType="decimal-pad"
+            />
+            <NumberField
+              label={t('settings.fat')}
+              value={fatText}
+              onChangeText={setFatText}
+              suffix={t('common.grams')}
+              keyboardType="decimal-pad"
+            />
+          </Card>
+        )}
 
         <View style={styles.field}>
           <ThemedText type="caption" themeColor="textSecondary">
@@ -304,55 +431,17 @@ export default function AddFoodLogScreen() {
           </View>
         </View>
 
-        <Card padded="large" style={styles.nutritionCard}>
-          {per100g ? (
-            <NumberField
-              label={t('addFoodLog.quantityLabel')}
-              value={quantityText}
-              onChangeText={handleQuantityChange}
-              suffix={t('common.grams')}
-              keyboardType="number-pad"
-            />
-          ) : null}
-          {showPortions ? (
-            <NumberField
-              label={t('addFoodLog.portionsLabel')}
-              value={portionsText}
-              onChangeText={handlePortionsChange}
-              keyboardType="decimal-pad"
-              error={portions === null ? t('addFoodLog.portionsError') : undefined}
-            />
-          ) : null}
-
-          <NumberField
-            label={t('today.calories')}
-            value={caloriesText}
-            onChangeText={setCaloriesText}
-            suffix={t('common.kcal')}
-            keyboardType="number-pad"
-          />
-          <NumberField
-            label={t('settings.protein')}
-            value={proteinText}
-            onChangeText={setProteinText}
-            suffix={t('common.grams')}
-            keyboardType="number-pad"
-          />
-          <NumberField
-            label={t('settings.carbs')}
-            value={carbsText}
-            onChangeText={setCarbsText}
-            suffix={t('common.grams')}
-            keyboardType="number-pad"
-          />
-          <NumberField
-            label={t('settings.fat')}
-            value={fatText}
-            onChangeText={setFatText}
-            suffix={t('common.grams')}
-            keyboardType="number-pad"
-          />
-        </Card>
+        {canSaveAsFood ? (
+          <View style={styles.actionsRow}>
+            <Button
+              variant={alreadySaved ? 'secondary' : 'soft'}
+              size="sm"
+              disabled={addSavedFood.isPending || deleteSavedFood.isPending}
+              onPress={handleStarPress}>
+              {alreadySaved ? t('savedFoods.savedState') : t('savedFoods.addToMyFoods')}
+            </Button>
+          </View>
+        ) : null}
 
         {activeMutation.error ? (
           <ThemedText type="small" themeColor="danger">
@@ -364,6 +453,14 @@ export default function AddFoodLogScreen() {
           </ThemedText>
         ) : null}
 
+        {isEditing ? (
+          <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
+            {deleting ? '...' : t('common.delete')}
+          </Button>
+        ) : null}
+      </ScrollView>
+
+      <View style={[styles.bottomButtonWrap, { backgroundColor: theme.background, borderTopColor: theme.border }]}>
         <Button
           variant="primary"
           size="md"
@@ -371,58 +468,37 @@ export default function AddFoodLogScreen() {
           disabled={!isValid}
           loading={activeMutation.isPending}
           onPress={handleSubmit}>
-          {isEditing ? t('settings.saveChanges') : t('addFoodLog.addButton')}
+          {isEditing ? t('settings.saveChanges') : t('addFoodLog.addButtonWithCalories', { calories: calories ?? 0 })}
         </Button>
-
-        {isEditing ? (
-          <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
-            {deleting ? '...' : t('common.delete')}
-          </Button>
-        ) : null}
-      </ScrollView>
+      </View>
       </CenteredColumn>
     </SafeAreaView>
   );
 }
 
-type AuthFieldWithStarProps = {
-  name: string;
-  onChangeName: (value: string) => void;
-  isNameValid: boolean;
-  canSaveAsFood: boolean;
-  alreadySaved: boolean;
-  onStarPress: () => void;
-  starPending: boolean;
+type SummaryMacroCellProps = {
+  colorKey: 'protein' | 'carbs' | 'fat';
+  value: string;
+  label: string;
 };
 
-/** The name field plus the inline "save to my foods" toggle right under it
- * — kept as one small local component just to avoid repeating the error
- * logic inline in the main render. */
-function AuthFieldWithStar({
-  name,
-  onChangeName,
-  isNameValid,
-  canSaveAsFood,
-  alreadySaved,
-  onStarPress,
-  starPending,
-}: AuthFieldWithStarProps) {
-  const { t } = useTranslation();
+/** One read-only macro cell in the per-100g summary card — a colored dot
+ * (matching "Today"'s own macro row) plus the value currently typed into
+ * the field it mirrors, so it always reflects "Change manually" edits. */
+function SummaryMacroCell({ colorKey, value, label }: SummaryMacroCellProps) {
+  const theme = useTheme();
 
   return (
-    <View style={styles.field}>
-      <AuthField
-        label={t('addFoodLog.nameLabel')}
-        value={name}
-        onChangeText={onChangeName}
-        autoCapitalize="sentences"
-        error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
-      />
-      {canSaveAsFood ? (
-        <Button variant={alreadySaved ? 'secondary' : 'soft'} size="sm" disabled={starPending} onPress={onStarPress}>
-          {alreadySaved ? t('savedFoods.savedState') : t('savedFoods.addToMyFoods')}
-        </Button>
-      ) : null}
+    <View style={styles.summaryMacroCell}>
+      <View style={styles.summaryMacroLabelRow}>
+        <View style={[styles.summaryMacroDot, { backgroundColor: theme[colorKey] }]} />
+        <ThemedText type="caption" themeColor="textSecondary">
+          {label}
+        </ThemedText>
+      </View>
+      <ThemedText type="default" numeric>
+        {value || '0'}
+      </ThemedText>
     </View>
   );
 }
@@ -445,5 +521,41 @@ const styles = StyleSheet.create({
   },
   nutritionCard: {
     gap: Spacing.three,
+  },
+  summaryCard: {
+    alignItems: 'center',
+    gap: Spacing.three,
+  },
+  summaryCalories: {
+    textAlign: 'center',
+  },
+  summaryMacroRow: {
+    flexDirection: 'row',
+    gap: Layout.cardGap * 2,
+  },
+  summaryMacroCell: {
+    alignItems: 'center',
+    gap: Spacing.half,
+  },
+  summaryMacroLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one,
+  },
+  summaryMacroDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  manualToggle: {
+    paddingTop: Spacing.one,
+  },
+  actionsRow: {
+    flexDirection: 'row',
+  },
+  bottomButtonWrap: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingTop: Spacing.two,
+    paddingBottom: Spacing.three,
   },
 });

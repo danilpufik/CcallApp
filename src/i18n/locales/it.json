@@ -61,6 +61,7 @@
     "delete": "Elimina",
     "cancel": "Annulla",
     "close": "Chiudi",
+    "done": "Fine",
     "loading": "Caricamento...",
     "genericError": "Si è verificato un errore. Riprova.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Indietro",
     "next": "Avanti",
@@ -141,6 +143,9 @@
     "tabLabel": "Oggi",
     "yesterdayLabel": "Ieri",
     "calories": "Calorie",
+    "eaten": "Consumato",
+    "target": "Obiettivo",
+    "burned": "Bruciato",
     "proteinShort": "P",
     "carbsShort": "C",
     "fatShort": "G",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Pasto",
     "quantityLabel": "Quantità",
     "addButton": "Aggiungi",
+    "editManually": "Modifica manualmente",
+    "addButtonWithCalories": "Aggiungi · {{calories}} kcal",
     "portionsLabel": "Porzioni",
     "portionsError": "Inserisci un numero positivo"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Ancora nessun allenamento",
     "moreCount": "{{count}} altri",
     "sectionTitle": "Allenamenti"
+  },
+  "kitchen": {
+    "tabLabel": "Cucina",
+    "title": "Cucina",
+    "subtitle": "Ricette, piano alimentare e lista della spesa",
+    "plannedThisWeek": "{{count}} pianificati questa settimana",
+    "nothingPlanned": "Ancora nulla di pianificato",
+    "recipesCount": "{{count}} ricette",
+    "savedFoodsCount": "{{count}} salvati"
+  },
+  "profile": {
+    "tabLabel": "Profilo",
+    "title": "Profilo",
+    "myPlanTitle": "Il mio piano",
+    "calorieTargetLabel": "Obiettivo calorico",
+    "weightToGoalLabel": "Peso → obiettivo",
+    "changePlanButton": "Modifica piano",
+    "myMonthTitle": "Il mio mese"
+  },
+  "fasting": {
+    "sectionTitle": "Digiuno",
+    "toggleLabel": "Timer del digiuno",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Digiuno · {{protocolHours}} h",
+    "goalReached": "Obiettivo raggiunto",
+    "remaining": "Mancano {{hours}} h {{minutes}} min",
+    "startButton": "Inizia il digiuno",
+    "endButton": "Termina il digiuno",
+    "endedMessage": "Digiuno terminato",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min su un digiuno di {{protocolHours}} h"
+  },
+  "adaptive": {
+    "cardTitle": "Revisione settimanale",
+    "insufficientFoodLog": "Mancano {{count}} giorni di diario alimentare",
+    "insufficientWeighIns": "Mancano {{count}} pesate",
+    "insufficientGeneric": "Servono ancora alcuni dati — torna tra qualche giorno",
+    "onTrackMessage": "Il tuo obiettivo attuale corrisponde ai tuoi dati",
+    "estimatedTdeeLabel": "Dispendio stimato",
+    "weightTrendLabel": "Andamento del peso",
+    "suggestedTargetLabel": "Obiettivo suggerito",
+    "confidence": {
+      "low": "Affidabilità bassa",
+      "medium": "Affidabilità media",
+      "high": "Affidabilità alta"
+    },
+    "dismissButton": "Non ora",
+    "applyButton": "Applica",
+    "appliedMessage": "Obiettivo aggiornato",
+    "summarySuggestion": "Revisione settimanale: è disponibile una modifica di {{delta}} kcal",
+    "summaryOnTrack": "Revisione settimanale: il tuo obiettivo corrisponde ai tuoi dati"
   }
 }

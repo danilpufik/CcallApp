@@ -61,6 +61,7 @@
     "delete": "Usuń",
     "cancel": "Anuluj",
     "close": "Zamknij",
+    "done": "Gotowe",
     "loading": "Ładowanie...",
     "genericError": "Coś poszło nie tak. Spróbuj ponownie.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Wstecz",
     "next": "Dalej",
@@ -141,6 +143,9 @@
     "tabLabel": "Dziś",
     "yesterdayLabel": "Wczoraj",
     "calories": "Kalorie",
+    "eaten": "Zjedzone",
+    "target": "Cel",
+    "burned": "Spalone",
     "proteinShort": "B",
     "carbsShort": "W",
     "fatShort": "T",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Posiłek",
     "quantityLabel": "Ilość",
     "addButton": "Dodaj",
+    "editManually": "Zmień ręcznie",
+    "addButtonWithCalories": "Dodaj · {{calories}} kcal",
     "portionsLabel": "Liczba porcji",
     "portionsError": "Podaj liczbę większą od zera"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Jeszcze brak treningów",
     "moreCount": "{{count}} więcej",
     "sectionTitle": "Treningi"
+  },
+  "kitchen": {
+    "tabLabel": "Kuchnia",
+    "title": "Kuchnia",
+    "subtitle": "Przepisy, plan posiłków i lista zakupów",
+    "plannedThisWeek": "{{count}} zaplanowanych w tym tygodniu",
+    "nothingPlanned": "Nic nie zaplanowano",
+    "recipesCount": "{{count}} przepisów",
+    "savedFoodsCount": "{{count}} zapisanych"
+  },
+  "profile": {
+    "tabLabel": "Profil",
+    "title": "Profil",
+    "myPlanTitle": "Mój plan",
+    "calorieTargetLabel": "Cel kaloryczny",
+    "weightToGoalLabel": "Waga → cel",
+    "changePlanButton": "Zmień plan",
+    "myMonthTitle": "Mój miesiąc"
+  },
+  "fasting": {
+    "sectionTitle": "Post",
+    "toggleLabel": "Minutnik postu",
+    "protocolChip": "{{hours}} godz.",
+    "cardTitle": "Post · {{protocolHours}} godz.",
+    "goalReached": "Cel osiągnięty",
+    "remaining": "Pozostało {{hours}} godz. {{minutes}} min",
+    "startButton": "Rozpocznij post",
+    "endButton": "Zakończ post",
+    "endedMessage": "Post zakończony",
+    "progressAccessibilityLabel": "{{hours}} godz. {{minutes}} min z {{protocolHours}} godz. postu"
+  },
+  "adaptive": {
+    "cardTitle": "Tygodniowy przegląd",
+    "insufficientFoodLog": "Potrzeba jeszcze {{count}} dni wpisów posiłków",
+    "insufficientWeighIns": "Potrzeba jeszcze {{count}} ważeń",
+    "insufficientGeneric": "Potrzeba trochę więcej danych — sprawdź za kilka dni",
+    "onTrackMessage": "Twój obecny cel pasuje do danych",
+    "estimatedTdeeLabel": "Szacowane zużycie",
+    "weightTrendLabel": "Trend wagi",
+    "suggestedTargetLabel": "Sugerowany cel",
+    "confidence": {
+      "low": "Niska pewność",
+      "medium": "Średnia pewność",
+      "high": "Wysoka pewność"
+    },
+    "dismissButton": "Nie teraz",
+    "applyButton": "Zastosuj",
+    "appliedMessage": "Cel zaktualizowany",
+    "summarySuggestion": "Tygodniowy przegląd: dostępna korekta o {{delta}} kcal",
+    "summaryOnTrack": "Tygodniowy przegląd: twój cel pasuje do danych"
   }
 }

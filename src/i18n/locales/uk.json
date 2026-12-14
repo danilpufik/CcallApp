@@ -61,6 +61,7 @@
     "delete": "Видалити",
     "cancel": "Скасувати",
     "close": "Закрити",
+    "done": "Готово",
     "loading": "Завантаження...",
     "genericError": "Сталася помилка. Спробуйте ще раз.",
     "kcal": "ккал",
@@ -68,6 +69,7 @@
     "kg": "кг",
     "min": "хв",
     "ml": "мл",
+    "liters": "л",
     "cm": "см",
     "back": "Назад",
     "next": "Далі",
@@ -141,6 +143,9 @@
     "tabLabel": "Сьогодні",
     "yesterdayLabel": "Вчора",
     "calories": "Калорії",
+    "eaten": "З'їдено",
+    "target": "Ціль",
+    "burned": "Спалено",
     "proteinShort": "Б",
     "carbsShort": "В",
     "fatShort": "Ж",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Прийом їжі",
     "quantityLabel": "Кількість",
     "addButton": "Додати",
+    "editManually": "Змінити вручну",
+    "addButtonWithCalories": "Додати · {{calories}} ккал",
     "portionsLabel": "Кількість порцій",
     "portionsError": "Вкажіть число більше нуля"
   },
@@ -526,5 +533,55 @@
       "stretching": "Розтяжка",
       "other": "Інше"
     }
+  },
+  "kitchen": {
+    "tabLabel": "Кухня",
+    "title": "Кухня",
+    "subtitle": "Рецепти, план харчування та список покупок",
+    "plannedThisWeek": "{{count}} заплановано цього тижня",
+    "nothingPlanned": "Нічого не заплановано",
+    "recipesCount": "{{count}} рецептів",
+    "savedFoodsCount": "{{count}} збережено"
+  },
+  "profile": {
+    "tabLabel": "Профіль",
+    "title": "Профіль",
+    "myPlanTitle": "Мій план",
+    "calorieTargetLabel": "Ціль калорій",
+    "weightToGoalLabel": "Вага → ціль",
+    "changePlanButton": "Змінити план",
+    "myMonthTitle": "Мій місяць"
+  },
+  "fasting": {
+    "sectionTitle": "Голодування",
+    "toggleLabel": "Таймер голодування",
+    "protocolChip": "{{hours}} год",
+    "cardTitle": "Голодування · {{protocolHours}} год",
+    "goalReached": "Ціль досягнуто",
+    "remaining": "Залишилось {{hours}} год {{minutes}} хв",
+    "startButton": "Почати голодування",
+    "endButton": "Завершити",
+    "endedMessage": "Голодування завершено",
+    "progressAccessibilityLabel": "{{hours}} год {{minutes}} хв із {{protocolHours}} год голодування"
+  },
+  "adaptive": {
+    "cardTitle": "Тижневий огляд",
+    "insufficientFoodLog": "Потрібно ще {{count}} днів записів їжі",
+    "insufficientWeighIns": "Потрібно ще {{count}} зважувань",
+    "insufficientGeneric": "Потрібно трохи більше даних — перевірте за кілька днів",
+    "onTrackMessage": "Поточна ціль відповідає вашим даним",
+    "estimatedTdeeLabel": "Оцінені витрати",
+    "weightTrendLabel": "Тренд ваги",
+    "suggestedTargetLabel": "Пропонована ціль",
+    "confidence": {
+      "low": "Низька точність",
+      "medium": "Середня точність",
+      "high": "Висока точність"
+    },
+    "dismissButton": "Не зараз",
+    "applyButton": "Застосувати",
+    "appliedMessage": "Ціль оновлено",
+    "summarySuggestion": "Тижневий огляд: можна скоригувати ціль на {{delta}} ккал",
+    "summaryOnTrack": "Тижневий огляд: ціль відповідає вашим даним"
   }
 }

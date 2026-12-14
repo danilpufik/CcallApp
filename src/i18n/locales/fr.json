@@ -61,6 +61,7 @@
     "delete": "Supprimer",
     "cancel": "Annuler",
     "close": "Fermer",
+    "done": "Terminé",
     "loading": "Chargement...",
     "genericError": "Une erreur est survenue. Veuillez réessayer.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Retour",
     "next": "Suivant",
@@ -141,6 +143,9 @@
     "tabLabel": "Aujourd'hui",
     "yesterdayLabel": "Hier",
     "calories": "Calories",
+    "eaten": "Consommé",
+    "target": "Objectif",
+    "burned": "Brûlé",
     "proteinShort": "P",
     "carbsShort": "G",
     "fatShort": "L",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Repas",
     "quantityLabel": "Quantité",
     "addButton": "Ajouter",
+    "editManually": "Modifier manuellement",
+    "addButtonWithCalories": "Ajouter · {{calories}} kcal",
     "portionsLabel": "Portions",
     "portionsError": "Saisissez un nombre positif"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Pas encore d'entraînement",
     "moreCount": "{{count}} de plus",
     "sectionTitle": "Entraînements"
+  },
+  "kitchen": {
+    "tabLabel": "Cuisine",
+    "title": "Cuisine",
+    "subtitle": "Recettes, plan de repas et liste de courses",
+    "plannedThisWeek": "{{count}} prévus cette semaine",
+    "nothingPlanned": "Rien de prévu pour l'instant",
+    "recipesCount": "{{count}} recettes",
+    "savedFoodsCount": "{{count}} enregistrés"
+  },
+  "profile": {
+    "tabLabel": "Profil",
+    "title": "Profil",
+    "myPlanTitle": "Mon plan",
+    "calorieTargetLabel": "Objectif calorique",
+    "weightToGoalLabel": "Poids → objectif",
+    "changePlanButton": "Modifier le plan",
+    "myMonthTitle": "Mon mois"
+  },
+  "fasting": {
+    "sectionTitle": "Jeûne",
+    "toggleLabel": "Minuteur de jeûne",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Jeûne · {{protocolHours}} h",
+    "goalReached": "Objectif atteint",
+    "remaining": "Il reste {{hours}} h {{minutes}} min",
+    "startButton": "Commencer le jeûne",
+    "endButton": "Terminer le jeûne",
+    "endedMessage": "Jeûne terminé",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min sur {{protocolHours}} h de jeûne"
+  },
+  "adaptive": {
+    "cardTitle": "Bilan hebdomadaire",
+    "insufficientFoodLog": "Encore {{count}} jours de repas enregistrés nécessaires",
+    "insufficientWeighIns": "Encore {{count}} pesées nécessaires",
+    "insufficientGeneric": "Un peu plus de données sont nécessaires — revenez dans quelques jours",
+    "onTrackMessage": "Votre objectif actuel correspond à vos données",
+    "estimatedTdeeLabel": "Dépense estimée",
+    "weightTrendLabel": "Tendance du poids",
+    "suggestedTargetLabel": "Objectif suggéré",
+    "confidence": {
+      "low": "Confiance faible",
+      "medium": "Confiance moyenne",
+      "high": "Confiance élevée"
+    },
+    "dismissButton": "Pas maintenant",
+    "applyButton": "Appliquer",
+    "appliedMessage": "Objectif mis à jour",
+    "summarySuggestion": "Bilan hebdomadaire : un ajustement de {{delta}} kcal est disponible",
+    "summaryOnTrack": "Bilan hebdomadaire : votre objectif correspond à vos données"
   }
 }

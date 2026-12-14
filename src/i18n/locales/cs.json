@@ -61,6 +61,7 @@
     "delete": "Smazat",
     "cancel": "Zrušit",
     "close": "Zavřít",
+    "done": "Hotovo",
     "loading": "Načítání...",
     "genericError": "Něco se pokazilo. Zkuste to znovu.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Zpět",
     "next": "Další",
@@ -141,6 +143,9 @@
     "tabLabel": "Dnes",
     "yesterdayLabel": "Včera",
     "calories": "Kalorie",
+    "eaten": "Snědeno",
+    "target": "Cíl",
+    "burned": "Spáleno",
     "proteinShort": "B",
     "carbsShort": "S",
     "fatShort": "T",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Jídlo",
     "quantityLabel": "Množství",
     "addButton": "Přidat",
+    "editManually": "Změnit ručně",
+    "addButtonWithCalories": "Přidat · {{calories}} kcal",
     "portionsLabel": "Počet porcí",
     "portionsError": "Zadejte kladné číslo"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Zatím žádný trénink",
     "moreCount": "{{count}} další",
     "sectionTitle": "Tréninky"
+  },
+  "kitchen": {
+    "tabLabel": "Kuchyně",
+    "title": "Kuchyně",
+    "subtitle": "Recepty, plán jídel a nákupní seznam",
+    "plannedThisWeek": "{{count}} naplánováno na tento týden",
+    "nothingPlanned": "Zatím nic naplánováno",
+    "recipesCount": "{{count}} receptů",
+    "savedFoodsCount": "{{count}} uloženo"
+  },
+  "profile": {
+    "tabLabel": "Profil",
+    "title": "Profil",
+    "myPlanTitle": "Můj plán",
+    "calorieTargetLabel": "Kalorický cíl",
+    "weightToGoalLabel": "Váha → cíl",
+    "changePlanButton": "Změnit plán",
+    "myMonthTitle": "Můj měsíc"
+  },
+  "fasting": {
+    "sectionTitle": "Půst",
+    "toggleLabel": "Časovač půstu",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Půst · {{protocolHours}} h",
+    "goalReached": "Cíl dosažen",
+    "remaining": "Zbývá {{hours}} h {{minutes}} min",
+    "startButton": "Začít půst",
+    "endButton": "Ukončit půst",
+    "endedMessage": "Půst ukončen",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min z {{protocolHours}}h půstu"
+  },
+  "adaptive": {
+    "cardTitle": "Týdenní přehled",
+    "insufficientFoodLog": "Je potřeba ještě {{count}} dní záznamů jídla",
+    "insufficientWeighIns": "Je potřeba ještě {{count}} vážení",
+    "insufficientGeneric": "Je potřeba trochu více dat — zkontrolujte za pár dní",
+    "onTrackMessage": "Váš současný cíl odpovídá vašim datům",
+    "estimatedTdeeLabel": "Odhadovaný výdej",
+    "weightTrendLabel": "Trend hmotnosti",
+    "suggestedTargetLabel": "Navrhovaný cíl",
+    "confidence": {
+      "low": "Nízká spolehlivost",
+      "medium": "Střední spolehlivost",
+      "high": "Vysoká spolehlivost"
+    },
+    "dismissButton": "Teď ne",
+    "applyButton": "Použít",
+    "appliedMessage": "Cíl aktualizován",
+    "summarySuggestion": "Týdenní přehled: je k dispozici úprava o {{delta}} kcal",
+    "summaryOnTrack": "Týdenní přehled: váš cíl odpovídá vašim datům"
   }
 }

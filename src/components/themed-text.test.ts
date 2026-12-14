@@ -10,7 +10,9 @@ const STYLES_USING_INTER = Object.keys(themedTextStyles).filter((key) => key !==
 
 describe('themedTextStyles Inter font coverage', () => {
   it.each(STYLES_USING_INTER)('"%s" uses a fontWeight present in InterFontFamily, with a matching fontFamily', (key) => {
-    const flattened: TextStyle = StyleSheet.flatten(themedTextStyles[key as keyof typeof themedTextStyles]);
+    // RN 0.88's flattenStyle type always allows a null/undefined return
+    // regardless of input, even though a themedTextStyles value never is.
+    const flattened: TextStyle = StyleSheet.flatten(themedTextStyles[key as keyof typeof themedTextStyles]) ?? {};
     const weight = flattened.fontWeight;
 
     expect(weight).toBeDefined();

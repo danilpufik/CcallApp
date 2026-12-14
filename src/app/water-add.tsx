@@ -68,7 +68,7 @@ export default function WaterAddScreen() {
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('water.title') }} />
       <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content}>
+      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <Card padded="large" style={styles.card}>
           <ProgressBar
             label={t('water.title')}

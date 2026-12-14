@@ -40,9 +40,7 @@ export function OnboardingFooter({
           <Button variant="secondary" onPress={onBack} style={styles.button}>
             {t('common.back')}
           </Button>
-        ) : (
-          <View style={styles.button} />
-        )}
+        ) : null}
         <Button variant="primary" onPress={onNext} disabled={nextDisabled} loading={nextLoading} style={styles.button}>
           {nextLabel ?? t('common.next')}
         </Button>

@@ -61,6 +61,7 @@
     "delete": "Sil",
     "cancel": "Vazgeç",
     "close": "Kapat",
+    "done": "Tamam",
     "loading": "Yükleniyor...",
     "genericError": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "dk",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Geri",
     "next": "İleri",
@@ -141,6 +143,9 @@
     "tabLabel": "Bugün",
     "yesterdayLabel": "Dün",
     "calories": "Kalori",
+    "eaten": "Yenen",
+    "target": "Hedef",
+    "burned": "Yakılan",
     "proteinShort": "P",
     "carbsShort": "K",
     "fatShort": "Y",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Öğün",
     "quantityLabel": "Miktar",
     "addButton": "Ekle",
+    "editManually": "Manuel değiştir",
+    "addButtonWithCalories": "Ekle · {{calories}} kcal",
     "portionsLabel": "Porsiyon",
     "portionsError": "Pozitif bir sayı girin"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Henüz antrenman yok",
     "moreCount": "{{count}} daha",
     "sectionTitle": "Antrenmanlar"
+  },
+  "kitchen": {
+    "tabLabel": "Mutfak",
+    "title": "Mutfak",
+    "subtitle": "Tarifler, yemek planı ve alışveriş listesi",
+    "plannedThisWeek": "Bu hafta {{count}} planlandı",
+    "nothingPlanned": "Henüz bir şey planlanmadı",
+    "recipesCount": "{{count}} tarif",
+    "savedFoodsCount": "{{count}} kayıtlı"
+  },
+  "profile": {
+    "tabLabel": "Profil",
+    "title": "Profil",
+    "myPlanTitle": "Planım",
+    "calorieTargetLabel": "Kalori hedefi",
+    "weightToGoalLabel": "Kilo → hedef",
+    "changePlanButton": "Planı değiştir",
+    "myMonthTitle": "Ayım"
+  },
+  "fasting": {
+    "sectionTitle": "Oruç",
+    "toggleLabel": "Oruç zamanlayıcısı",
+    "protocolChip": "{{hours}} sa",
+    "cardTitle": "Oruç · {{protocolHours}} sa",
+    "goalReached": "Hedefe ulaşıldı",
+    "remaining": "{{hours}} sa {{minutes}} dk kaldı",
+    "startButton": "Oruca başla",
+    "endButton": "Orucu bitir",
+    "endedMessage": "Oruç sona erdi",
+    "progressAccessibilityLabel": "{{protocolHours}} saatlik orucun {{hours}} sa {{minutes}} dk"
+  },
+  "adaptive": {
+    "cardTitle": "Haftalık değerlendirme",
+    "insufficientFoodLog": "{{count}} gün daha yemek kaydı gerekiyor",
+    "insufficientWeighIns": "{{count}} tartım daha gerekiyor",
+    "insufficientGeneric": "Biraz daha veri gerekiyor — birkaç gün sonra tekrar kontrol edin",
+    "onTrackMessage": "Mevcut hedefiniz verilerinizle uyumlu",
+    "estimatedTdeeLabel": "Tahmini harcama",
+    "weightTrendLabel": "Kilo eğilimi",
+    "suggestedTargetLabel": "Önerilen hedef",
+    "confidence": {
+      "low": "Düşük güven",
+      "medium": "Orta güven",
+      "high": "Yüksek güven"
+    },
+    "dismissButton": "Şimdi değil",
+    "applyButton": "Uygula",
+    "appliedMessage": "Hedef güncellendi",
+    "summarySuggestion": "Haftalık değerlendirme: {{delta}} kcal ayarlama mevcut",
+    "summaryOnTrack": "Haftalık değerlendirme: hedefiniz verilerinizle uyumlu"
   }
 }

@@ -61,6 +61,7 @@
     "delete": "Eliminar",
     "cancel": "Cancelar",
     "close": "Cerrar",
+    "done": "Listo",
     "loading": "Cargando...",
     "genericError": "Ha ocurrido un error. Inténtalo de nuevo.",
     "kcal": "kcal",
@@ -68,6 +69,7 @@
     "kg": "kg",
     "min": "min",
     "ml": "ml",
+    "liters": "l",
     "cm": "cm",
     "back": "Atrás",
     "next": "Siguiente",
@@ -141,6 +143,9 @@
     "tabLabel": "Hoy",
     "yesterdayLabel": "Ayer",
     "calories": "Calorías",
+    "eaten": "Consumido",
+    "target": "Objetivo",
+    "burned": "Quemado",
     "proteinShort": "P",
     "carbsShort": "C",
     "fatShort": "G",
@@ -240,6 +245,8 @@
     "mealTypeLabel": "Comida",
     "quantityLabel": "Cantidad",
     "addButton": "Añadir",
+    "editManually": "Editar manualmente",
+    "addButtonWithCalories": "Añadir · {{calories}} kcal",
     "portionsLabel": "Porciones",
     "portionsError": "Introduzca un número positivo"
   },
@@ -526,5 +533,55 @@
     "emptyShort": "Aún no hay entrenamientos",
     "moreCount": "{{count}} más",
     "sectionTitle": "Entrenamientos"
+  },
+  "kitchen": {
+    "tabLabel": "Cocina",
+    "title": "Cocina",
+    "subtitle": "Recetas, plan de comidas y lista de la compra",
+    "plannedThisWeek": "{{count}} planificadas esta semana",
+    "nothingPlanned": "Nada planificado todavía",
+    "recipesCount": "{{count}} recetas",
+    "savedFoodsCount": "{{count}} guardados"
+  },
+  "profile": {
+    "tabLabel": "Perfil",
+    "title": "Perfil",
+    "myPlanTitle": "Mi plan",
+    "calorieTargetLabel": "Objetivo calórico",
+    "weightToGoalLabel": "Peso → objetivo",
+    "changePlanButton": "Cambiar plan",
+    "myMonthTitle": "Mi mes"
+  },
+  "fasting": {
+    "sectionTitle": "Ayuno",
+    "toggleLabel": "Temporizador de ayuno",
+    "protocolChip": "{{hours}} h",
+    "cardTitle": "Ayuno · {{protocolHours}} h",
+    "goalReached": "Objetivo alcanzado",
+    "remaining": "Quedan {{hours}} h {{minutes}} min",
+    "startButton": "Empezar ayuno",
+    "endButton": "Terminar ayuno",
+    "endedMessage": "Ayuno terminado",
+    "progressAccessibilityLabel": "{{hours}} h {{minutes}} min de un ayuno de {{protocolHours}} h"
+  },
+  "adaptive": {
+    "cardTitle": "Revisión semanal",
+    "insufficientFoodLog": "Faltan {{count}} días de registros de comida",
+    "insufficientWeighIns": "Faltan {{count}} pesajes",
+    "insufficientGeneric": "Se necesitan más datos — vuelve en unos días",
+    "onTrackMessage": "Tu objetivo actual coincide con tus datos",
+    "estimatedTdeeLabel": "Gasto estimado",
+    "weightTrendLabel": "Tendencia de peso",
+    "suggestedTargetLabel": "Objetivo sugerido",
+    "confidence": {
+      "low": "Confianza baja",
+      "medium": "Confianza media",
+      "high": "Confianza alta"
+    },
+    "dismissButton": "Ahora no",
+    "applyButton": "Aplicar",
+    "appliedMessage": "Objetivo actualizado",
+    "summarySuggestion": "Revisión semanal: hay un ajuste de {{delta}} kcal disponible",
+    "summaryOnTrack": "Revisión semanal: tu objetivo coincide con tus datos"
   }
 }

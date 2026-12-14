@@ -7,6 +7,7 @@ import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'r
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { CalorieRing } from '@/components/today/calorie-ring';
+import { FastingCard } from '@/components/today/fasting-card';
 import { FoodLogRow } from '@/components/today/food-log-row';
 import { ProgressBar } from '@/components/today/progress-bar';
 import { WaterCard } from '@/components/today/water-card';
@@ -17,6 +18,7 @@ import { ThemedView } from '@/components/themed-view';
 import { AnimatedNumber, Button, Card, DashedNote, SectionHeader, Skeleton } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { BottomTabInset, interFont, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
+import { useFastingState } from '@/features/fasting/fasting-store';
 import { getCalorieSummary } from '@/features/food-log/calorie-summary';
 import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
 import { groupByMeal } from '@/features/food-log/meal-sections';
@@ -57,6 +59,7 @@ export default function TodayScreen() {
   // a second request).
   const { data: workoutLogs } = useWorkoutLogs(selectedDate);
   const activitySettings = useActivitySettings();
+  const fastingState = useFastingState();
   const previousDate = addDays(selectedDate, -1);
   // Read-only: only .data is used, to check whether the previous day has
   // anything to offer "Copy from previous day" — never mutated through this.
@@ -143,16 +146,20 @@ export default function TodayScreen() {
               style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}>
               <SymbolView name={{ ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }} size={22} tintColor={theme.text} />
             </Pressable>
-            {!isToday ? (
-              <Pressable
-                onPress={() => setSelectedDate((prev) => addDays(prev, 1))}
-                hitSlop={8}
-                accessibilityRole="button"
-                accessibilityLabel={t('today.nextDay')}
-                style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}>
-                <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={22} tintColor={theme.text} />
-              </Pressable>
-            ) : null}
+            <Pressable
+              onPress={() => {
+                if (!isToday) {
+                  setSelectedDate((prev) => addDays(prev, 1));
+                }
+              }}
+              disabled={isToday}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={t('today.nextDay')}
+              accessibilityState={{ disabled: isToday }}
+              style={({ pressed }) => [styles.iconButton, isToday && styles.iconButtonDisabled, pressed && styles.pressed]}>
+              <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={22} tintColor={theme.text} />
+            </Pressable>
             <Pressable
               onPress={() => router.push('/settings')}
               hitSlop={8}
@@ -204,9 +211,34 @@ export default function TodayScreen() {
               {calorieSummary.state !== 'none' ? (
                 <>
                   <CalorieRing consumed={totals.calories} target={calorieTarget} />
-                  <ThemedText type="default" themeColor="textSecondary" numeric style={styles.heroOfTarget}>
-                    {t('today.ofTarget', { target: formatNumber(calorieTarget, i18n.language), unit: t('common.kcal') })}
-                  </ThemedText>
+                  <View style={styles.calorieStatsRow}>
+                    <View style={styles.calorieStatCol}>
+                      <ThemedText type="default" numeric style={styles.calorieStatValue}>
+                        {formatNumber(totals.calories, i18n.language)}
+                      </ThemedText>
+                      <ThemedText type="caption" themeColor="textSecondary">
+                        {t('today.eaten')}
+                      </ThemedText>
+                    </View>
+                    <View style={styles.calorieStatCol}>
+                      <ThemedText type="default" numeric style={styles.calorieStatValue}>
+                        {formatNumber(calorieTarget, i18n.language)}
+                      </ThemedText>
+                      <ThemedText type="caption" themeColor="textSecondary">
+                        {t('today.target')}
+                      </ThemedText>
+                    </View>
+                    {activitySettings.addBurnedToLimit && burnedCalories > 0 ? (
+                      <View style={styles.calorieStatCol}>
+                        <ThemedText type="default" numeric style={styles.calorieStatValue}>
+                          {formatNumber(burnedCalories, i18n.language)}
+                        </ThemedText>
+                        <ThemedText type="caption" themeColor="textSecondary">
+                          {t('today.burned')}
+                        </ThemedText>
+                      </View>
+                    ) : null}
+                  </View>
                   {activitySettings.addBurnedToLimit && burnedCalories > 0 ? (
                     <ThemedText type="caption" themeColor="textSecondary">
                       {t('workouts.limitSummary', {
@@ -226,14 +258,17 @@ export default function TodayScreen() {
               <View style={styles.macroRow}>
                 {macros.map((macro) => (
                   <View key={macro.key} style={styles.macroCol}>
-                    <ThemedText type="caption" style={styles.macroLabel}>
-                      {t(macro.labelKey)}
-                    </ThemedText>
+                    <View style={styles.macroLabelRow}>
+                      <View style={[styles.macroDot, { backgroundColor: theme[macro.key] }]} />
+                      <ThemedText type="caption" style={styles.macroLabel}>
+                        {t(macro.labelKey)}
+                      </ThemedText>
+                    </View>
                     <ThemedText type="default" numeric style={styles.macroValue}>
-                      {macro.value}
+                      {formatNumber(Math.round(macro.value), i18n.language)}
                       <ThemedText type="caption" themeColor="textSecondary">
                         {' '}
-                        / {macro.target} {t('common.grams')}
+                        / {formatNumber(Math.round(macro.target), i18n.language)} {t('common.grams')}
                       </ThemedText>
                     </ThemedText>
                     <ProgressBar
@@ -255,6 +290,8 @@ export default function TodayScreen() {
               <WaterCard date={selectedDate} />
               <ActivityCard date={selectedDate} />
             </View>
+
+            {fastingState.enabled ? <FastingCard /> : null}
 
             {!hasEntries && canCopyFromPreviousDay ? (
               <Button variant="secondary" fullWidth disabled={isCopying} onPress={handleCopyFromPreviousDay}>
@@ -293,7 +330,7 @@ export default function TodayScreen() {
           </ScrollView>
         )}
 
-        <View style={styles.bottomButtonWrap}>
+        <View style={[styles.bottomButtonWrap, { backgroundColor: theme.background, borderTopColor: theme.border }]}>
           <Button
             variant="primary"
             size="md"
@@ -346,6 +383,9 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  iconButtonDisabled: {
+    opacity: 0.3,
+  },
   statusText: {
     paddingVertical: Spacing.four,
     textAlign: 'center',
@@ -360,9 +400,6 @@ const styles = StyleSheet.create({
   heroCard: {
     gap: Spacing.three,
   },
-  heroOfTarget: {
-    textAlign: 'center',
-  },
   skeletonRing: {
     alignSelf: 'center',
     borderRadius: Radius.pill,
@@ -373,6 +410,18 @@ const styles = StyleSheet.create({
   heroDivider: {
     height: 1,
   },
+  calorieStatsRow: {
+    flexDirection: 'row',
+    justifyContent: 'center',
+    gap: Layout.cardGap * 2,
+  },
+  calorieStatCol: {
+    alignItems: 'center',
+    gap: Spacing.half,
+  },
+  calorieStatValue: {
+    ...interFont(600),
+  },
   macroRow: {
     flexDirection: 'row',
     gap: Layout.cardGap,
@@ -380,6 +429,16 @@ const styles = StyleSheet.create({
   macroCol: {
     flex: 1,
     gap: Spacing.half,
+  },
+  macroLabelRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one,
+  },
+  macroDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
   },
   macroLabel: {
     ...interFont(600),
@@ -395,6 +454,7 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   bottomButtonWrap: {
+    borderTopWidth: StyleSheet.hairlineWidth,
     paddingTop: Spacing.two,
     paddingBottom: BottomTabInset + Spacing.three,
   },
