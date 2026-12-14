@@ -1,7 +1,7 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
@@ -97,10 +97,19 @@ export default function AddFoodLogScreen() {
   const [proteinText, setProteinText] = useState(() => textForDecimal1(per100g?.protein ?? parseParamNumber(params.protein)));
   const [carbsText, setCarbsText] = useState(() => textForDecimal1(per100g?.carbs ?? parseParamNumber(params.carbs)));
   const [fatText, setFatText] = useState(() => textForDecimal1(per100g?.fat ?? parseParamNumber(params.fat)));
+  // Set the moment the user types into any of the "editManually" macro
+  // fields directly — once true, a quantity change no longer overwrites
+  // their edits (it still updates quantityText itself).
+  const [macrosEditedManually, setMacrosEditedManually] = useState(false);
+
+  function handleManualMacroChange(setter: (text: string) => void, text: string) {
+    setMacrosEditedManually(true);
+    setter(text);
+  }
 
   function handleQuantityChange(text: string) {
     setQuantityText(text);
-    if (!per100g) {
+    if (!per100g || macrosEditedManually) {
       return;
     }
     const grams = parseFloat(text.replace(',', '.'));
@@ -276,7 +285,8 @@ export default function AddFoodLogScreen() {
   function handleDeletePress() {
     confirm({
       title: t('confirm.deleteTitle', { name: name.trim() }),
-      message: t('confirm.deleteMessage'),
+      // Not confirm.deleteMessage ("This action cannot be undone") — this deletion IS undoable, via the undo toast shown right after.
+      message: t('confirm.deleteUndoableMessage'),
       confirmLabel: t('common.delete'),
       onConfirm: performDelete,
     });
@@ -285,6 +295,7 @@ export default function AddFoodLogScreen() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('modals.editFood') : t('modals.addFood') }} />
+      <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <View style={styles.field}>
@@ -337,7 +348,12 @@ export default function AddFoodLogScreen() {
                 <SummaryMacroCell colorKey="carbs" value={carbsText} label={t('today.carbsShort')} />
                 <SummaryMacroCell colorKey="fat" value={fatText} label={t('today.fatShort')} />
               </View>
-              <Pressable onPress={() => setManualEditOpen((prev) => !prev)} hitSlop={8} style={styles.manualToggle}>
+              <Pressable
+                onPress={() => setManualEditOpen((prev) => !prev)}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={t('addFoodLog.editManually')}
+                style={styles.manualToggle}>
                 <ThemedText type="small" style={{ color: theme.primary }}>
                   {t('addFoodLog.editManually')}
                 </ThemedText>
@@ -349,28 +365,28 @@ export default function AddFoodLogScreen() {
                 <NumberField
                   label={t('today.calories')}
                   value={caloriesText}
-                  onChangeText={setCaloriesText}
+                  onChangeText={(text) => handleManualMacroChange(setCaloriesText, text)}
                   suffix={t('common.kcal')}
                   keyboardType="number-pad"
                 />
                 <NumberField
                   label={t('settings.protein')}
                   value={proteinText}
-                  onChangeText={setProteinText}
+                  onChangeText={(text) => handleManualMacroChange(setProteinText, text)}
                   suffix={t('common.grams')}
                   keyboardType="decimal-pad"
                 />
                 <NumberField
                   label={t('settings.carbs')}
                   value={carbsText}
-                  onChangeText={setCarbsText}
+                  onChangeText={(text) => handleManualMacroChange(setCarbsText, text)}
                   suffix={t('common.grams')}
                   keyboardType="decimal-pad"
                 />
                 <NumberField
                   label={t('settings.fat')}
                   value={fatText}
-                  onChangeText={setFatText}
+                  onChangeText={(text) => handleManualMacroChange(setFatText, text)}
                   suffix={t('common.grams')}
                   keyboardType="decimal-pad"
                 />
@@ -443,6 +459,12 @@ export default function AddFoodLogScreen() {
           </View>
         ) : null}
 
+        {addSavedFood.error || deleteSavedFood.error ? (
+          <ThemedText type="small" themeColor="danger">
+            {t('savedFoods.saveToggleError')}
+          </ThemedText>
+        ) : null}
+
         {activeMutation.error ? (
           <ThemedText type="small" themeColor="danger">
             {activeMutation.error instanceof AppError
@@ -472,6 +494,7 @@ export default function AddFoodLogScreen() {
         </Button>
       </View>
       </CenteredColumn>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -505,6 +528,9 @@ function SummaryMacroCell({ colorKey, value, label }: SummaryMacroCellProps) {
 
 const styles = StyleSheet.create({
   safeArea: {
+    flex: 1,
+  },
+  flex: {
     flex: 1,
   },
   content: {

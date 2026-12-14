@@ -47,8 +47,8 @@
     "signOut": "Wyloguj się",
     "signOutConfirmMessage": "Twoje konto jest anonimowe i nie ma powiązanego emaila. Jeśli wylogujesz się teraz, cały postęp oraz historia posiłków i wagi zostaną utracone na zawsze.",
     "deleteAccountTitle": "Usuń konto",
-    "deleteAccountDescription": "Trwale usuwa konto i wszystkie dane — profil, historię posiłków, historię wagi, historię nawodnienia i Moje produkty. Tej czynności nie można cofnąć.",
-    "deleteAccountConfirmMessage": "Tej czynności nie można cofnąć. Wszystkie Twoje dane — profil, historia posiłków, historia wagi, historia nawodnienia i Moje produkty — zostaną trwale usunięte.",
+    "deleteAccountDescription": "Trwale usuwa konto i wszystkie dane — profil, historię posiłków, historię wagi, historię nawodnienia, pomiary ciała, zdjęcia postępów i Moje produkty. Tej czynności nie można cofnąć.",
+    "deleteAccountConfirmMessage": "Tej czynności nie można cofnąć. Wszystkie Twoje dane — profil, historia posiłków, historia wagi, historia nawodnienia, pomiary ciała, zdjęcia postępów i Moje produkty — zostaną trwale usunięte.",
     "language": "Język",
     "hapticsLabel": "Wibracje dotykowe",
     "dataTitle": "Dane",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "Usunąć „{{name}}”?",
-    "deleteMessage": "Tej czynności nie można odwrócić."
+    "deleteMessage": "Tej czynności nie można odwrócić.",
+    "deleteUndoableMessage": "Przez kilka sekund po usunięciu będzie można to cofnąć."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Podaj prawidłową wartość",
     "measurementsRequired": "Wypełnij przynajmniej jedno pole",
     "measurementsSaveError": "Nie udało się zapisać pomiarów.",
-    "noBodyMeasurementsList": "Jeszcze nie ma żadnych wpisów."
+    "noBodyMeasurementsList": "Jeszcze nie ma żadnych wpisów.",
+    "measurementsDeleteMessage": "Przez kilka sekund po usunięciu będzie można to cofnąć."
   },
   "foodSearch": {
     "productNameLabel": "Nazwa produktu",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Dodaj do Moje produkty",
     "savedState": "Zapisano",
     "editAction": "Edytuj",
-    "removeFromMyFoods": "Usuń z Moje produkty"
+    "removeFromMyFoods": "Usuń z Moje produkty",
+    "saveToggleError": "Nie udało się zaktualizować Moje produkty. Spróbuj ponownie."
   },
   "recentFoods": {
     "title": "Ostatnie",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Mój plan",
     "calorieTargetLabel": "Cel kaloryczny",
     "weightToGoalLabel": "Waga → cel",
-    "changePlanButton": "Zmień plan",
     "myMonthTitle": "Mój miesiąc"
   },
   "fasting": {

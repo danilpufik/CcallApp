@@ -9,6 +9,15 @@ const MIN_WEIGHT_SPAN_DAYS = 10;
 const MAX_ADJUSTMENT_PER_CHECKIN_KCAL = 250;
 const ON_TRACK_THRESHOLD_KCAL = 50;
 
+// A day this far under the current target (or under this absolute floor,
+// whichever is higher) is treated as a sick day / forgotten-to-log-the-rest
+// day rather than a real deficit — averaging it in would skew the estimated
+// TDEE down and suggest a lower target than the user's actual eating
+// supports. Excluded only from the average, never from foodLogDays/
+// confidence — a logged day is still a logged day.
+const LOW_INTAKE_FLOOR_KCAL = 800;
+const LOW_INTAKE_TARGET_RATIO = 0.4;
+
 const HIGH_CONFIDENCE_FOOD_LOG_DAYS = 18;
 const HIGH_CONFIDENCE_WEIGHT_ENTRIES = 6;
 const MEDIUM_CONFIDENCE_FOOD_LOG_DAYS = 14;
@@ -134,7 +143,12 @@ export function computeAdaptiveCheckIn(input: AdaptiveCheckInInput): AdaptiveChe
     };
   }
 
-  const avgIntake = intake.reduce((sum, entry) => sum + entry.calories, 0) / foodLogDays;
+  const lowIntakeThreshold = Math.max(LOW_INTAKE_FLOOR_KCAL, input.currentCalorieTarget * LOW_INTAKE_TARGET_RATIO);
+  const plausibleIntake = intake.filter((entry) => entry.calories >= lowIntakeThreshold);
+  // If every logged day looks suspiciously low, there's nothing more
+  // plausible to fall back to — use them all rather than divide by zero.
+  const avgIntakeSource = plausibleIntake.length > 0 ? plausibleIntake : intake;
+  const avgIntake = avgIntakeSource.reduce((sum, entry) => sum + entry.calories, 0) / avgIntakeSource.length;
   const slopeKgPerDay = weightTrendSlopePerDay(weights);
   const slopeKgPerWeek = slopeKgPerDay * 7;
   const estimatedTdee = avgIntake - slopeKgPerDay * CALORIES_PER_KG;

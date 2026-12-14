@@ -2,7 +2,7 @@ import { fetch } from 'expo/fetch';
 
 import { AppError } from '@/lib/app-error';
 
-const USER_AGENT = 'CcallApp/1.0.0 - Calorie tracking app - Expo/React Native';
+const USER_AGENT = 'Mera/1.0.0 - Calorie tracking app - Expo/React Native';
 const REQUEST_TIMEOUT_MS = 10000;
 
 const PRODUCT_FIELDS = 'code,product_name,brands,nutriments';

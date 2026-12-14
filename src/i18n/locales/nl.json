@@ -47,8 +47,8 @@
     "signOut": "Uitloggen",
     "signOutConfirmMessage": "Je account is anoniem en heeft geen gekoppeld e-mailadres. Als je nu uitlogt, raak je al je voortgang en je eet- en gewichtsgeschiedenis voorgoed kwijt.",
     "deleteAccountTitle": "Account verwijderen",
-    "deleteAccountDescription": "Verwijdert je account en alle gegevens permanent — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis en Mijn voeding. Deze actie kan niet ongedaan worden gemaakt.",
-    "deleteAccountConfirmMessage": "Deze actie kan niet ongedaan worden gemaakt. Al je gegevens — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis en Mijn voeding — worden permanent verwijderd.",
+    "deleteAccountDescription": "Verwijdert je account en alle gegevens permanent — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis, lichaamsmaten, voortgangsfoto's en Mijn voeding. Deze actie kan niet ongedaan worden gemaakt.",
+    "deleteAccountConfirmMessage": "Deze actie kan niet ongedaan worden gemaakt. Al je gegevens — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis, lichaamsmaten, voortgangsfoto's en Mijn voeding — worden permanent verwijderd.",
     "language": "Taal",
     "hapticsLabel": "Haptische feedback",
     "dataTitle": "Gegevens",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "\"{{name}}\" verwijderen?",
-    "deleteMessage": "Deze actie kan niet ongedaan worden gemaakt."
+    "deleteMessage": "Deze actie kan niet ongedaan worden gemaakt.",
+    "deleteUndoableMessage": "Je kunt dit nog een paar seconden na het verwijderen ongedaan maken."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Voer een geldige waarde in",
     "measurementsRequired": "Vul minstens één veld in",
     "measurementsSaveError": "Metingen konden niet worden opgeslagen.",
-    "noBodyMeasurementsList": "Nog geen items."
+    "noBodyMeasurementsList": "Nog geen items.",
+    "measurementsDeleteMessage": "Je kunt dit nog een paar seconden na het verwijderen ongedaan maken."
   },
   "foodSearch": {
     "productNameLabel": "Productnaam",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Toevoegen aan Mijn voeding",
     "savedState": "Opgeslagen",
     "editAction": "Bewerken",
-    "removeFromMyFoods": "Verwijderen uit Mijn voeding"
+    "removeFromMyFoods": "Verwijderen uit Mijn voeding",
+    "saveToggleError": "Mijn voeding kon niet worden bijgewerkt. Probeer het opnieuw."
   },
   "recentFoods": {
     "title": "Recent",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Mijn plan",
     "calorieTargetLabel": "Caloriedoel",
     "weightToGoalLabel": "Gewicht → doel",
-    "changePlanButton": "Plan wijzigen",
     "myMonthTitle": "Mijn maand"
   },
   "fasting": {

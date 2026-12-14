@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -8,10 +9,12 @@ import { dismissAdaptiveCheckIn, useIsAdaptiveCheckInDismissed } from '@/feature
 import { useAdaptiveCheckIn } from '@/features/adaptive/use-adaptive-check-in';
 import { getWeekStart } from '@/features/meal-plan/week';
 import { useUpdateProfile } from '@/features/profile/use-profile';
+import { AppError } from '@/lib/app-error';
 import { macrosForCalorieTarget } from '@/lib/calorieMath';
 import { getLocalDateString } from '@/lib/date';
 import { formatNumber, formatSignedDecimal } from '@/lib/format-number';
 import { haptic } from '@/lib/haptics';
+import { useIsOnline } from '@/lib/network';
 
 /** The free, MacroFactor-style weekly check-in — see
  * features/adaptive/adaptive-target.ts for the pure calculation and
@@ -23,6 +26,8 @@ export function AdaptiveCheckInCard() {
   const weekStart = getWeekStart(getLocalDateString());
   const isDismissed = useIsAdaptiveCheckInDismissed(weekStart);
   const updateProfile = useUpdateProfile();
+  const isOnline = useIsOnline();
+  const [applyError, setApplyError] = useState<string | null>(null);
 
   if (isLoading) {
     return <Skeleton height={120} />;
@@ -31,7 +36,7 @@ export function AdaptiveCheckInCard() {
     return null;
   }
 
-  function handleApply() {
+  async function handleApply() {
     if (result === null || result.status !== 'ok' || profile === null) {
       return;
     }
@@ -45,17 +50,32 @@ export function AdaptiveCheckInCard() {
       daily_carbs_g: profile.daily_carbs_g,
       daily_fat_g: profile.daily_fat_g,
     };
-    haptic.success();
-    updateProfile.mutate({
+    const patch = {
       daily_calorie_target: result.suggestedTarget,
       daily_protein_g: macros.dailyProteinG,
       daily_carbs_g: macros.dailyCarbsG,
       daily_fat_g: macros.dailyFatG,
-    });
-    showUndo({
-      message: t('adaptive.appliedMessage'),
-      onUndo: () => updateProfile.mutate(previousPatch),
-    });
+    };
+    setApplyError(null);
+    if (!isOnline) {
+      updateProfile.mutate(patch);
+      haptic.success();
+      showUndo({
+        message: t('adaptive.appliedMessage'),
+        onUndo: () => updateProfile.mutate(previousPatch),
+      });
+      return;
+    }
+    try {
+      await updateProfile.mutateAsync(patch);
+      haptic.success();
+      showUndo({
+        message: t('adaptive.appliedMessage'),
+        onUndo: () => updateProfile.mutate(previousPatch),
+      });
+    } catch (e) {
+      setApplyError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
+    }
   }
 
   function handleDismiss() {
@@ -129,6 +149,11 @@ export function AdaptiveCheckInCard() {
               {t('adaptive.applyButton')}
             </Button>
           </View>
+          {applyError ? (
+            <ThemedText type="small" themeColor="danger">
+              {applyError}
+            </ThemedText>
+          ) : null}
         </>
       )}
     </Card>

@@ -47,8 +47,8 @@
     "signOut": "Se déconnecter",
     "signOutConfirmMessage": "Votre compte est anonyme et n'a pas d'email associé. Si vous vous déconnectez maintenant, toute votre progression ainsi que votre historique d'aliments et de poids seront définitivement perdus.",
     "deleteAccountTitle": "Supprimer le compte",
-    "deleteAccountDescription": "Supprime définitivement votre compte et toutes les données — profil, historique alimentaire, historique de poids, historique d'eau et Mes aliments. Cette action est irréversible.",
-    "deleteAccountConfirmMessage": "Cette action est irréversible. Toutes vos données — profil, historique alimentaire, historique de poids, historique d'eau et Mes aliments — seront définitivement supprimées.",
+    "deleteAccountDescription": "Supprime définitivement votre compte et toutes les données — profil, historique alimentaire, historique de poids, historique d'eau, mensurations corporelles, photos de progression et Mes aliments. Cette action est irréversible.",
+    "deleteAccountConfirmMessage": "Cette action est irréversible. Toutes vos données — profil, historique alimentaire, historique de poids, historique d'eau, mensurations corporelles, photos de progression et Mes aliments — seront définitivement supprimées.",
     "language": "Langue",
     "hapticsLabel": "Retour haptique",
     "dataTitle": "Données",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "Supprimer « {{name}} » ?",
-    "deleteMessage": "Cette action est irréversible."
+    "deleteMessage": "Cette action est irréversible.",
+    "deleteUndoableMessage": "Vous pourrez annuler pendant quelques secondes après la suppression."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Indiquez une valeur valide",
     "measurementsRequired": "Remplissez au moins un champ",
     "measurementsSaveError": "Impossible d'enregistrer les mensurations.",
-    "noBodyMeasurementsList": "Aucune entrée pour le moment."
+    "noBodyMeasurementsList": "Aucune entrée pour le moment.",
+    "measurementsDeleteMessage": "Vous pourrez annuler pendant quelques secondes après la suppression."
   },
   "foodSearch": {
     "productNameLabel": "Nom du produit",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Ajouter à Mes aliments",
     "savedState": "Enregistré",
     "editAction": "Modifier",
-    "removeFromMyFoods": "Retirer de Mes aliments"
+    "removeFromMyFoods": "Retirer de Mes aliments",
+    "saveToggleError": "Impossible de mettre à jour Mes aliments. Veuillez réessayer."
   },
   "recentFoods": {
     "title": "Récents",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Mon plan",
     "calorieTargetLabel": "Objectif calorique",
     "weightToGoalLabel": "Poids → objectif",
-    "changePlanButton": "Modifier le plan",
     "myMonthTitle": "Mon mois"
   },
   "fasting": {

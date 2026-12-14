@@ -47,8 +47,8 @@
     "signOut": "Çıkış yap",
     "signOutConfirmMessage": "Hesabınız anonim ve bağlı bir e-postası yok. Şimdi çıkış yaparsanız tüm ilerlemeniz, yemek ve kilo geçmişiniz kalıcı olarak kaybolacak.",
     "deleteAccountTitle": "Hesabı sil",
-    "deleteAccountDescription": "Hesabınızı ve tüm verilerinizi — profil, yemek geçmişi, kilo geçmişi, su geçmişi ve Yiyeceklerim — kalıcı olarak siler. Bu işlem geri alınamaz.",
-    "deleteAccountConfirmMessage": "Bu işlem geri alınamaz. Tüm verileriniz — profil, yemek geçmişi, kilo geçmişi, su geçmişi ve Yiyeceklerim — kalıcı olarak silinecek.",
+    "deleteAccountDescription": "Hesabınızı ve tüm verilerinizi — profil, yemek geçmişi, kilo geçmişi, su geçmişi, vücut ölçüleri, ilerleme fotoğrafları ve Yiyeceklerim — kalıcı olarak siler. Bu işlem geri alınamaz.",
+    "deleteAccountConfirmMessage": "Bu işlem geri alınamaz. Tüm verileriniz — profil, yemek geçmişi, kilo geçmişi, su geçmişi, vücut ölçüleri, ilerleme fotoğrafları ve Yiyeceklerim — kalıcı olarak silinecek.",
     "language": "Dil",
     "hapticsLabel": "Dokunsal geri bildirim",
     "dataTitle": "Veriler",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "\"{{name}}\" silinsin mi?",
-    "deleteMessage": "Bu işlem geri alınamaz."
+    "deleteMessage": "Bu işlem geri alınamaz.",
+    "deleteUndoableMessage": "Sildikten sonra birkaç saniye boyunca geri alabilirsin."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Geçerli bir değer girin",
     "measurementsRequired": "En az bir alanı doldurun",
     "measurementsSaveError": "Ölçümler kaydedilemedi.",
-    "noBodyMeasurementsList": "Henüz kayıt yok."
+    "noBodyMeasurementsList": "Henüz kayıt yok.",
+    "measurementsDeleteMessage": "Sildikten sonra birkaç saniye boyunca geri alabilirsin."
   },
   "foodSearch": {
     "productNameLabel": "Ürün adı",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Yiyeceklerime ekle",
     "savedState": "Kaydedildi",
     "editAction": "Düzenle",
-    "removeFromMyFoods": "Yiyeceklerimden kaldır"
+    "removeFromMyFoods": "Yiyeceklerimden kaldır",
+    "saveToggleError": "Yiyeceklerim güncellenemedi. Lütfen tekrar deneyin."
   },
   "recentFoods": {
     "title": "Son kullanılanlar",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Planım",
     "calorieTargetLabel": "Kalori hedefi",
     "weightToGoalLabel": "Kilo → hedef",
-    "changePlanButton": "Planı değiştir",
     "myMonthTitle": "Ayım"
   },
   "fasting": {

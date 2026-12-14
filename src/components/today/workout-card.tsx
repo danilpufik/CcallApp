@@ -95,7 +95,8 @@ function WorkoutListRow({
   function pressRemove() {
     confirm({
       title: t('confirm.deleteTitle', { name: activityLabel }),
-      message: t('confirm.deleteMessage'),
+      // Not confirm.deleteMessage ("This action cannot be undone") — this deletion IS undoable, via the undo toast shown right after.
+      message: t('confirm.deleteUndoableMessage'),
       confirmLabel: t('common.delete'),
       onConfirm: onDelete,
     });

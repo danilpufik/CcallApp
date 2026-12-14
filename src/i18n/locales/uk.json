@@ -47,8 +47,8 @@
     "signOut": "Вийти",
     "signOutConfirmMessage": "У вас анонімний акаунт без прив'язаного email. Якщо вийдете зараз, весь прогрес, історія їжі та ваги будуть втрачені назавжди.",
     "deleteAccountTitle": "Видалити акаунт",
-    "deleteAccountDescription": "Назавжди видаляє акаунт і всі дані — профіль, історію харчування, ваги, води та Моїх продуктів. Цю дію неможливо скасувати.",
-    "deleteAccountConfirmMessage": "Цю дію неможливо скасувати. Усі ваші дані — профіль, історія харчування, ваги, води та Моїх продуктів — будуть видалені назавжди.",
+    "deleteAccountDescription": "Назавжди видаляє акаунт і всі дані — профіль, історію харчування, ваги, води, вимірювання тіла, фото прогресу та Моїх продуктів. Цю дію неможливо скасувати.",
+    "deleteAccountConfirmMessage": "Цю дію неможливо скасувати. Усі ваші дані — профіль, історія харчування, ваги, води, вимірювання тіла, фото прогресу та Моїх продуктів — будуть видалені назавжди.",
     "language": "Мова",
     "hapticsLabel": "Вібровідгук",
     "dataTitle": "Дані",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "Видалити «{{name}}»?",
-    "deleteMessage": "Цю дію неможливо скасувати."
+    "deleteMessage": "Цю дію неможливо скасувати.",
+    "deleteUndoableMessage": "Протягом кількох секунд після видалення можна буде скасувати."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Вкажіть коректне значення",
     "measurementsRequired": "Заповніть хоча б одне поле",
     "measurementsSaveError": "Не вдалося зберегти обхвати.",
-    "noBodyMeasurementsList": "Ще немає записів."
+    "noBodyMeasurementsList": "Ще немає записів.",
+    "measurementsDeleteMessage": "Протягом кількох секунд після видалення можна буде скасувати."
   },
   "foodSearch": {
     "productNameLabel": "Назва продукту",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Додати в Мої продукти",
     "savedState": "Збережено",
     "editAction": "Редагувати",
-    "removeFromMyFoods": "Видалити з Моїх продуктів"
+    "removeFromMyFoods": "Видалити з Моїх продуктів",
+    "saveToggleError": "Не вдалося оновити Мої продукти. Спробуйте ще раз."
   },
   "recentFoods": {
     "title": "Недавні",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Мій план",
     "calorieTargetLabel": "Ціль калорій",
     "weightToGoalLabel": "Вага → ціль",
-    "changePlanButton": "Змінити план",
     "myMonthTitle": "Мій місяць"
   },
   "fasting": {

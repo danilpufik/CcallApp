@@ -155,6 +155,49 @@ describe('computeAdaptiveCheckIn', () => {
     }
   });
 
+  it('excludes suspiciously low days (<40% of target or <800 kcal) from the average', () => {
+    const normalDays = flatIntake(2200, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+    // One sick day at 300 kcal — well under both the 800 floor and 40% of
+    // the 2200 target (880) — would pull a naive 14-day average down to
+    // ~2064, which would wrongly suggest a target well below the stable
+    // estimatedTdee of 2200 this test otherwise expects.
+    const input: AdaptiveCheckInInput = {
+      weights: flatWeights(80, [0, 3, 6, 9, 12, 15, 18, 21]),
+      intake: [...normalDays, { date: d(13), calories: 300 }],
+      currentCalorieTarget: 2200,
+      goalWeightKg: 80,
+      timeframeWeeks: 8,
+      sex: 'male',
+      today: d(21),
+    };
+
+    const result = computeAdaptiveCheckIn(input);
+
+    expect(result.status).toBe('on-track');
+    if (result.status === 'on-track') {
+      expect(result.avgIntake).toBe(2200);
+    }
+  });
+
+  it('falls back to averaging every logged day when all of them look suspiciously low', () => {
+    const input: AdaptiveCheckInInput = {
+      weights: flatWeights(80, [0, 3, 6, 9, 12, 15, 18, 21]),
+      intake: flatIntake(300, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]),
+      currentCalorieTarget: 2200,
+      goalWeightKg: 80,
+      timeframeWeeks: 8,
+      sex: 'male',
+      today: d(21),
+    };
+
+    const result = computeAdaptiveCheckIn(input);
+
+    expect(result.status).not.toBe('insufficient');
+    if (result.status !== 'insufficient') {
+      expect(result.avgIntake).toBe(300);
+    }
+  });
+
   it('falls back to direction-only pacing when timeframeWeeks is missing', () => {
     const withTimeframe = computeAdaptiveCheckIn({
       weights: linearWeights(82, -0.5 / 7, [0, 5, 10, 15, 20]),

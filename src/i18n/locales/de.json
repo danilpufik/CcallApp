@@ -47,8 +47,8 @@
     "signOut": "Abmelden",
     "signOutConfirmMessage": "Dein Konto ist anonym und hat keine verknüpfte E-Mail-Adresse. Wenn du dich jetzt abmeldest, gehen dein gesamter Fortschritt sowie der Ernährungs- und Gewichtsverlauf unwiderruflich verloren.",
     "deleteAccountTitle": "Konto löschen",
-    "deleteAccountDescription": "Löscht dein Konto und alle Daten dauerhaft — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf und Meine Lebensmittel. Diese Aktion kann nicht rückgängig gemacht werden.",
-    "deleteAccountConfirmMessage": "Diese Aktion kann nicht rückgängig gemacht werden. Alle deine Daten — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf und Meine Lebensmittel — werden dauerhaft gelöscht.",
+    "deleteAccountDescription": "Löscht dein Konto und alle Daten dauerhaft — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf, Körpermaße, Fortschrittsfotos und Meine Lebensmittel. Diese Aktion kann nicht rückgängig gemacht werden.",
+    "deleteAccountConfirmMessage": "Diese Aktion kann nicht rückgängig gemacht werden. Alle deine Daten — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf, Körpermaße, Fortschrittsfotos und Meine Lebensmittel — werden dauerhaft gelöscht.",
     "language": "Sprache",
     "hapticsLabel": "Haptisches Feedback",
     "dataTitle": "Daten",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "„{{name}}“ löschen?",
-    "deleteMessage": "Diese Aktion kann nicht widerrufen werden."
+    "deleteMessage": "Diese Aktion kann nicht widerrufen werden.",
+    "deleteUndoableMessage": "Nach dem Löschen kannst du dies noch ein paar Sekunden rückgängig machen."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Gib einen gültigen Wert ein",
     "measurementsRequired": "Fülle mindestens ein Feld aus",
     "measurementsSaveError": "Maße konnten nicht gespeichert werden.",
-    "noBodyMeasurementsList": "Noch keine Einträge."
+    "noBodyMeasurementsList": "Noch keine Einträge.",
+    "measurementsDeleteMessage": "Nach dem Löschen kannst du dies noch ein paar Sekunden rückgängig machen."
   },
   "foodSearch": {
     "productNameLabel": "Produktname",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Zu Meine Lebensmittel hinzufügen",
     "savedState": "Gespeichert",
     "editAction": "Bearbeiten",
-    "removeFromMyFoods": "Aus Meine Lebensmittel entfernen"
+    "removeFromMyFoods": "Aus Meine Lebensmittel entfernen",
+    "saveToggleError": "Meine Lebensmittel konnten nicht aktualisiert werden. Bitte versuche es erneut."
   },
   "recentFoods": {
     "title": "Zuletzt verwendet",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Mein Plan",
     "calorieTargetLabel": "Kalorienziel",
     "weightToGoalLabel": "Gewicht → Ziel",
-    "changePlanButton": "Plan ändern",
     "myMonthTitle": "Mein Monat"
   },
   "fasting": {

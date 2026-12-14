@@ -47,8 +47,8 @@
     "signOut": "Sign out",
     "signOutConfirmMessage": "Your account is anonymous with no linked email. If you sign out now, all your progress, food and weight history will be lost forever.",
     "deleteAccountTitle": "Delete account",
-    "deleteAccountDescription": "Permanently deletes your account and all data — profile, food history, weight history, water history, and My foods. This action cannot be undone.",
-    "deleteAccountConfirmMessage": "This action cannot be undone. All your data — profile, food history, weight history, water history, and My foods — will be permanently deleted.",
+    "deleteAccountDescription": "Permanently deletes your account and all data — profile, food history, weight history, water history, body measurements, progress photos, and My foods. This action cannot be undone.",
+    "deleteAccountConfirmMessage": "This action cannot be undone. All your data — profile, food history, weight history, water history, body measurements, progress photos, and My foods — will be permanently deleted.",
     "language": "Language",
     "hapticsLabel": "Haptic feedback",
     "dataTitle": "Data",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "Delete \"{{name}}\"?",
-    "deleteMessage": "This action cannot be undone."
+    "deleteMessage": "This action cannot be undone.",
+    "deleteUndoableMessage": "You'll be able to undo this for a few seconds after deleting."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Enter a valid value",
     "measurementsRequired": "Fill in at least one field",
     "measurementsSaveError": "Couldn't save measurements.",
-    "noBodyMeasurementsList": "No entries yet."
+    "noBodyMeasurementsList": "No entries yet.",
+    "measurementsDeleteMessage": "You'll be able to undo this for a few seconds after deleting."
   },
   "foodSearch": {
     "productNameLabel": "Product name",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Add to My foods",
     "savedState": "Saved",
     "editAction": "Edit",
-    "removeFromMyFoods": "Remove from My foods"
+    "removeFromMyFoods": "Remove from My foods",
+    "saveToggleError": "Couldn't update My foods. Please try again."
   },
   "recentFoods": {
     "title": "Recent",
@@ -549,7 +552,6 @@
     "myPlanTitle": "My plan",
     "calorieTargetLabel": "Calorie target",
     "weightToGoalLabel": "Weight → goal",
-    "changePlanButton": "Change plan",
     "myMonthTitle": "My month"
   },
   "fasting": {

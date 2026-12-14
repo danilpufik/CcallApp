@@ -47,8 +47,8 @@
     "signOut": "Odhlásit se",
     "signOutConfirmMessage": "Váš účet je anonymní a nemá propojený e-mail. Pokud se nyní odhlásíte, veškerý váš pokrok a historie jídel a váhy budou navždy ztraceny.",
     "deleteAccountTitle": "Smazat účet",
-    "deleteAccountDescription": "Trvale smaže váš účet a všechna data — profil, historii jídel, historii váhy, historii pití vody a Moje potraviny. Tuto akci nelze vrátit zpět.",
-    "deleteAccountConfirmMessage": "Tuto akci nelze vrátit zpět. Všechna vaše data — profil, historie jídel, historie váhy, historie pití vody a Moje potraviny — budou trvale smazána.",
+    "deleteAccountDescription": "Trvale smaže váš účet a všechna data — profil, historii jídel, historii váhy, historii pití vody, tělesné míry, fotky pokroku a Moje potraviny. Tuto akci nelze vrátit zpět.",
+    "deleteAccountConfirmMessage": "Tuto akci nelze vrátit zpět. Všechna vaše data — profil, historie jídel, historie váhy, historie pití vody, tělesné míry, fotky pokroku a Moje potraviny — budou trvale smazána.",
     "language": "Jazyk",
     "hapticsLabel": "Haptická odezva",
     "dataTitle": "Data",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "Smazat „{{name}}“?",
-    "deleteMessage": "Tuto akci nelze vrátit zpět."
+    "deleteMessage": "Tuto akci nelze vrátit zpět.",
+    "deleteUndoableMessage": "Po smazání budete mít několik sekund na vrácení zpět."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Zadejte platnou hodnotu",
     "measurementsRequired": "Vyplňte alespoň jedno pole",
     "measurementsSaveError": "Měření se nepodařilo uložit.",
-    "noBodyMeasurementsList": "Zatím žádné záznamy."
+    "noBodyMeasurementsList": "Zatím žádné záznamy.",
+    "measurementsDeleteMessage": "Po smazání budete mít několik sekund na vrácení zpět."
   },
   "foodSearch": {
     "productNameLabel": "Název produktu",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Přidat do Moje potraviny",
     "savedState": "Uloženo",
     "editAction": "Upravit",
-    "removeFromMyFoods": "Odstranit z Moje potraviny"
+    "removeFromMyFoods": "Odstranit z Moje potraviny",
+    "saveToggleError": "Nepodařilo se aktualizovat Moje potraviny. Zkuste to znovu."
   },
   "recentFoods": {
     "title": "Nedávné",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Můj plán",
     "calorieTargetLabel": "Kalorický cíl",
     "weightToGoalLabel": "Váha → cíl",
-    "changePlanButton": "Změnit plán",
     "myMonthTitle": "Můj měsíc"
   },
   "fasting": {

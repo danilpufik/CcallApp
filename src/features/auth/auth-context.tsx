@@ -33,6 +33,36 @@ async function hasProfile(userId: string): Promise<boolean> {
   return data !== null;
 }
 
+// Every step is isolated: one failing cleanup (e.g. the notification module
+// on a simulator / Expo Go) must never stop the others or surface as an
+// unhandled rejection after sign-out.
+function wipeLocalUserState(previousUserId: string | null): void {
+  const steps: (() => unknown)[] = [
+    () => (previousUserId ? AsyncStorage.removeItem(PROFILE_EXISTS_PREFIX + previousUserId) : undefined),
+    () => clearPersistedCache(),
+    // Reminders are a device property, not an account property (see
+    // reminder-store.ts), but leaving them scheduled against a
+    // no-longer-signed-in device would be confusing. Guarded for web —
+    // scheduling calls throw UnavailabilityError there (no native module).
+    () => (Platform.OS !== 'web' ? cancelAllReminders() : undefined),
+    () => clearReminderSettings(),
+    () => clearShoppingChecked(),
+    () => clearActivitySettings(),
+    () => clearFastingState(),
+    () => clearAdaptiveDismissed(),
+  ];
+  for (const step of steps) {
+    try {
+      const result = step();
+      if (result instanceof Promise) {
+        result.catch(() => {});
+      }
+    } catch {
+      // ignored on purpose — see comment above
+    }
+  }
+}
+
 export function AuthProvider({ children }: PropsWithChildren) {
   const [session, setSession] = useState<Session | null>(null);
   const [status, setStatus] = useState<AuthStatus>('loading');
@@ -84,27 +114,13 @@ export function AuthProvider({ children }: PropsWithChildren) {
       // race, instead of only on a real, explicit sign-out.
       if (event === 'SIGNED_OUT') {
         const previousUserId = lastUserIdRef.current;
-        if (previousUserId) {
-          AsyncStorage.removeItem(PROFILE_EXISTS_PREFIX + previousUserId);
-        }
-        clearPersistedCache();
-        // Reminders are a device property, not an account property (see
-        // reminder-store.ts), but leaving them scheduled against a
-        // no-longer-signed-in device would be confusing, so they're wiped
-        // alongside the rest of this user's local state. Guarded for web
-        // the same way as everywhere else — scheduling calls throw
-        // UnavailabilityError there (no native module).
-        if (Platform.OS !== 'web') {
-          cancelAllReminders().catch(() => {});
-        }
-        clearReminderSettings();
-        // Shopping-list "bought" checkmarks are the same kind of device-only
-        // state as reminder settings — wiped alongside them for the same
-        // reason (see clearReminderSettings' comment above).
-        clearShoppingChecked();
-        clearActivitySettings();
-        clearFastingState();
-        clearAdaptiveDismissed();
+        // Flip the UI to the signed-out stack FIRST so every screen that
+        // still observes the query cache / local stores unmounts, and only
+        // then wipe that state. Wiping it under mounted screens made them
+        // refetch against a dead session while the modal was closing.
+        evaluateSession(nextSession);
+        setTimeout(() => wipeLocalUserState(previousUserId), 250);
+        return;
       }
       evaluateSession(nextSession);
     });

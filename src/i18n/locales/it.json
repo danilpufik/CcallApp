@@ -47,8 +47,8 @@
     "signOut": "Esci",
     "signOutConfirmMessage": "Il tuo account è anonimo e non ha un'email collegata. Se esci ora, tutti i tuoi progressi e la cronologia di alimenti e peso andranno persi per sempre.",
     "deleteAccountTitle": "Elimina account",
-    "deleteAccountDescription": "Elimina definitivamente il tuo account e tutti i dati — profilo, cronologia alimentare, cronologia del peso, cronologia dell'acqua e I miei alimenti. Questa azione non può essere annullata.",
-    "deleteAccountConfirmMessage": "Questa azione non può essere annullata. Tutti i tuoi dati — profilo, cronologia alimentare, cronologia del peso, cronologia dell'acqua e I miei alimenti — verranno eliminati definitivamente.",
+    "deleteAccountDescription": "Elimina definitivamente il tuo account e tutti i dati — profilo, cronologia alimentare, cronologia del peso, cronologia dell'acqua, misurazioni corporee, foto dei progressi e I miei alimenti. Questa azione non può essere annullata.",
+    "deleteAccountConfirmMessage": "Questa azione non può essere annullata. Tutti i tuoi dati — profilo, cronologia alimentare, cronologia del peso, cronologia dell'acqua, misurazioni corporee, foto dei progressi e I miei alimenti — verranno eliminati definitivamente.",
     "language": "Lingua",
     "hapticsLabel": "Feedback aptico",
     "dataTitle": "Dati",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "Eliminare \"{{name}}\"?",
-    "deleteMessage": "Questa azione non può essere annullata."
+    "deleteMessage": "Questa azione non può essere annullata.",
+    "deleteUndoableMessage": "Potrai annullare l'operazione per qualche secondo dopo l'eliminazione."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Inserisci un valore valido",
     "measurementsRequired": "Compila almeno un campo",
     "measurementsSaveError": "Impossibile salvare le misure.",
-    "noBodyMeasurementsList": "Ancora nessuna voce."
+    "noBodyMeasurementsList": "Ancora nessuna voce.",
+    "measurementsDeleteMessage": "Potrai annullare l'operazione per qualche secondo dopo l'eliminazione."
   },
   "foodSearch": {
     "productNameLabel": "Nome del prodotto",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Aggiungi a I miei alimenti",
     "savedState": "Salvato",
     "editAction": "Modifica",
-    "removeFromMyFoods": "Rimuovi da I miei alimenti"
+    "removeFromMyFoods": "Rimuovi da I miei alimenti",
+    "saveToggleError": "Impossibile aggiornare I miei alimenti. Riprova."
   },
   "recentFoods": {
     "title": "Recenti",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Il mio piano",
     "calorieTargetLabel": "Obiettivo calorico",
     "weightToGoalLabel": "Peso → obiettivo",
-    "changePlanButton": "Modifica piano",
     "myMonthTitle": "Il mio mese"
   },
   "fasting": {

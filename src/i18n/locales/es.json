@@ -47,8 +47,8 @@
     "signOut": "Cerrar sesión",
     "signOutConfirmMessage": "Tu cuenta es anónima y no tiene un email vinculado. Si cierras sesión ahora, perderás para siempre todo tu progreso e historial de comidas y peso.",
     "deleteAccountTitle": "Eliminar cuenta",
-    "deleteAccountDescription": "Elimina permanentemente tu cuenta y todos los datos: perfil, historial de comidas, historial de peso, historial de agua y Mis alimentos. Esta acción no se puede deshacer.",
-    "deleteAccountConfirmMessage": "Esta acción no se puede deshacer. Todos tus datos (perfil, historial de comidas, historial de peso, historial de agua y Mis alimentos) se eliminarán permanentemente.",
+    "deleteAccountDescription": "Elimina permanentemente tu cuenta y todos los datos: perfil, historial de comidas, historial de peso, historial de agua, medidas corporales, fotos de progreso y Mis alimentos. Esta acción no se puede deshacer.",
+    "deleteAccountConfirmMessage": "Esta acción no se puede deshacer. Todos tus datos (perfil, historial de comidas, historial de peso, historial de agua, medidas corporales, fotos de progreso y Mis alimentos) se eliminarán permanentemente.",
     "language": "Idioma",
     "hapticsLabel": "Respuesta háptica",
     "dataTitle": "Datos",
@@ -82,7 +82,8 @@
   },
   "confirm": {
     "deleteTitle": "¿Eliminar \"{{name}}\"?",
-    "deleteMessage": "Esta acción no se puede deshacer."
+    "deleteMessage": "Esta acción no se puede deshacer.",
+    "deleteUndoableMessage": "Podrás deshacerlo durante unos segundos después de eliminarlo."
   },
   "activityLevels": {
     "sedentary": {
@@ -216,7 +217,8 @@
     "invalidMeasurement": "Introduce un valor válido",
     "measurementsRequired": "Completa al menos un campo",
     "measurementsSaveError": "No se pudieron guardar las medidas.",
-    "noBodyMeasurementsList": "Aún no hay registros."
+    "noBodyMeasurementsList": "Aún no hay registros.",
+    "measurementsDeleteMessage": "Podrás deshacerlo durante unos segundos después de eliminarlo."
   },
   "foodSearch": {
     "productNameLabel": "Nombre del producto",
@@ -366,7 +368,8 @@
     "addToMyFoods": "Añadir a Mis alimentos",
     "savedState": "Guardado",
     "editAction": "Editar",
-    "removeFromMyFoods": "Eliminar de Mis alimentos"
+    "removeFromMyFoods": "Eliminar de Mis alimentos",
+    "saveToggleError": "No se pudo actualizar Mis alimentos. Inténtalo de nuevo."
   },
   "recentFoods": {
     "title": "Recientes",
@@ -549,7 +552,6 @@
     "myPlanTitle": "Mi plan",
     "calorieTargetLabel": "Objetivo calórico",
     "weightToGoalLabel": "Peso → objetivo",
-    "changePlanButton": "Cambiar plan",
     "myMonthTitle": "Mi mes"
   },
   "fasting": {

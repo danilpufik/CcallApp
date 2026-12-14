@@ -55,6 +55,8 @@ export default function SettingsScreen() {
   const [languageOpen, setLanguageOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<string | null>(null);
   const {
     exportingFood,
     exportingWeight,
@@ -350,7 +352,9 @@ export default function SettingsScreen() {
       if (invokeError) {
         throw invokeError;
       }
-      await supabase.auth.signOut();
+      // 'local': the account is already gone server-side, so there is no
+      // server session to revoke — and a network round-trip here could stall.
+      await supabase.auth.signOut({ scope: 'local' });
       // The auth guard in the root layout reacts to the cleared session on its own.
     } catch (e) {
       const rawMessage = await getEdgeFunctionErrorMessage(e);
@@ -360,8 +364,26 @@ export default function SettingsScreen() {
     }
   }
 
-  function doSignOut() {
-    supabase.auth.signOut();
+  async function doSignOut() {
+    if (signingOut) {
+      return;
+    }
+    setSigningOut(true);
+    setSignOutError(null);
+    try {
+      // 'local' clears this device's session without a server round-trip.
+      // The default (global) scope calls the network first and, when that
+      // call fails (offline, tunnel hiccup), returns an error WITHOUT
+      // signing out — the button then looks dead.
+      const { error } = await supabase.auth.signOut({ scope: 'local' });
+      if (error) {
+        throw error;
+      }
+      // The auth guard in the root layout reacts to SIGNED_OUT on its own.
+    } catch {
+      setSignOutError(t('common.genericError'));
+      setSigningOut(false);
+    }
   }
 
   const signOutResult = signOutConfirm({ isAnonymous, pendingCount: pendingMutationCount });
@@ -763,7 +785,12 @@ export default function SettingsScreen() {
         </View>
 
         <View style={styles.signOutSection}>
-          <Button variant="secondary" fullWidth onPress={handleSignOutPress}>
+          {signOutError ? (
+            <ThemedText type="small" themeColor="danger">
+              {signOutError}
+            </ThemedText>
+          ) : null}
+          <Button variant="secondary" fullWidth loading={signingOut} onPress={handleSignOutPress}>
             {t('settings.signOut')}
           </Button>
         </View>

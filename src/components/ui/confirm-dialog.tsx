@@ -45,6 +45,33 @@ export function ConfirmDialogProvider({ children }: PropsWithChildren) {
     []
   );
 
+  // On iOS a native Modal is a separate view controller. Running a callback
+  // that navigates/unmounts screens (sign-out, delete, router.back) while
+  // that controller is still dismissing can freeze the whole UI, so the
+  // confirm callback is held until the Modal reports it is fully gone
+  // (`onDismiss`), with a timer as a safety net if that event never fires.
+  const pendingRef = useRef<(() => void) | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  function flushPending() {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const callback = pendingRef.current;
+    pendingRef.current = null;
+    callback?.();
+  }
+
+  useEffect(
+    () => () => {
+      if (timerRef.current) {
+        clearTimeout(timerRef.current);
+      }
+    },
+    []
+  );
+
   function handleCancel() {
     setRequest(null);
     resolveConfirmDialogAction(request, 'cancel')?.();
@@ -53,13 +80,27 @@ export function ConfirmDialogProvider({ children }: PropsWithChildren) {
   function handleConfirm() {
     const callback = resolveConfirmDialogAction(request, 'confirm');
     setRequest(null);
-    callback?.();
+    if (!callback) {
+      return;
+    }
+    if (Platform.OS === 'ios') {
+      pendingRef.current = callback;
+      timerRef.current = setTimeout(flushPending, 700);
+    } else {
+      callback();
+    }
   }
 
   return (
     <ConfirmDialogContext.Provider value={value}>
       {children}
-      <ConfirmDialogModal request={request} cancelLabel={t('common.cancel')} onCancel={handleCancel} onConfirm={handleConfirm} />
+      <ConfirmDialogModal
+        request={request}
+        cancelLabel={t('common.cancel')}
+        onCancel={handleCancel}
+        onConfirm={handleConfirm}
+        onDismissed={flushPending}
+      />
     </ConfirmDialogContext.Provider>
   );
 }
@@ -69,11 +110,13 @@ function ConfirmDialogModal({
   cancelLabel,
   onCancel,
   onConfirm,
+  onDismissed,
 }: {
   request: ConfirmRequest | null;
   cancelLabel: string;
   onCancel: () => void;
   onConfirm: () => void;
+  onDismissed: () => void;
 }) {
   const theme = useTheme();
   const visible = request !== null;
@@ -93,7 +136,7 @@ function ConfirmDialogModal({
   }, [visible]);
 
   return (
-    <Modal visible={visible} transparent animationType="none" onRequestClose={onCancel} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="none" onRequestClose={onCancel} onDismiss={onDismissed} statusBarTranslucent>
       {request ? (
         <Animated.View
           style={styles.overlay}

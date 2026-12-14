@@ -7,34 +7,35 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
-// "Calm minimalism, green accent" — the approved redesign direction (see
-// ROADMAP.md's design section). backgroundElement/backgroundSelected are
+// "Calm minimalism, merlot accent" — burgundy palette (variant 2, "Мерло"):
+// cool neutral surfaces + a berry-wine primary. Danger is a deliberate orange-red
+// and `fat` a teal so neither collides with the burgundy primary. backgroundElement/backgroundSelected are
 // legacy names kept for the whole app's sake (every existing screen depends
 // on them) — only their VALUES change here; new screens should prefer the
 // newer, more specific tokens (muted/border/primary/primarySoft/etc.).
 const light = {
-  text: '#18211C',
-  background: '#F6F7F4',
+  text: '#1D1719',
+  background: '#F7F5F6',
   backgroundElement: '#FFFFFF', // legacy name for "surface"
-  backgroundSelected: '#E2F0E8', // legacy name; soft green fill, same value as primarySoft
-  textSecondary: '#5A6760',
-  muted: '#EEF1EC',
-  border: '#E2E6DF',
-  primary: '#2F7D5B',
-  primarySoft: '#E2F0E8',
+  backgroundSelected: '#F6E3E9', // legacy name; soft merlot fill, same value as primarySoft
+  textSecondary: '#625A5D',
+  muted: '#EFEBED',
+  border: '#E3DDE0',
+  primary: '#8C2444',
+  primarySoft: '#F6E3E9',
   onPrimary: '#FFFFFF',
-  onPrimarySoft: '#1F5A41',
+  onPrimarySoft: '#66102B',
   protein: '#4A78B0',
   carbs: '#B8822A',
-  fat: '#C0674F',
-  danger: '#C4423A',
-  chartTarget: '#8A958E',
+  fat: '#3E8E8A',
+  danger: '#C93C14',
+  chartTarget: '#8F8589',
   /** Modal backdrop — a darkened dim, same value in both themes (a scrim
    * dims whatever's behind it regardless of the app's own light/dark mode).
    * Opaque here — the component applies the actual dimming via `opacity`,
    * not an alpha channel baked into the color (every theme color is a
    * plain 6-digit hex — see theme.test.ts). */
-  scrim: '#0E1512',
+  scrim: '#120E10',
   /** Text/icon color for content drawn directly on `scrim` (e.g. the undo
    * toast's solid-scrim background) — a fixed light color, since `scrim`
    * itself is a fixed dark one regardless of the app's own theme. */
@@ -42,23 +43,23 @@ const light = {
 };
 
 const dark = {
-  text: '#E9F0EB',
-  background: '#0E1512',
-  backgroundElement: '#161F1A',
-  backgroundSelected: '#1B3328',
-  textSecondary: '#9BA9A1',
-  muted: '#1D2822',
-  border: '#26332C',
-  primary: '#5CBB8B',
-  primarySoft: '#1B3328',
-  onPrimary: '#08170F',
-  onPrimarySoft: '#8FD9B2',
+  text: '#F1EBED',
+  background: '#120E10',
+  backgroundElement: '#1B1518',
+  backgroundSelected: '#3B1824',
+  textSecondary: '#A89CA0',
+  muted: '#251D21',
+  border: '#33292D',
+  primary: '#E8708F',
+  primarySoft: '#3B1824',
+  onPrimary: '#2B0613',
+  onPrimarySoft: '#F5B0C3',
   protein: '#7FA6D6',
   carbs: '#E0B557',
-  fat: '#E08A72',
-  danger: '#F07A72',
-  chartTarget: '#7E8C84',
-  scrim: '#0E1512',
+  fat: '#6FC0BB',
+  danger: '#FF8A65',
+  chartTarget: '#857A7F',
+  scrim: '#120E10',
   onScrim: '#FFFFFF',
 };
 

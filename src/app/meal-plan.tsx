@@ -32,6 +32,9 @@ import { formatCompactDecimal } from '@/lib/format-number';
 import { stepValue } from '@/lib/step-value';
 
 const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
+// Pads the real touch target up to Layout.minTouch without growing the
+// addEntryButton's own visual height (32) — same idiom as Button's sm size.
+const ADD_ENTRY_HIT_SLOP = Math.ceil((Layout.minTouch - 32) / 2);
 
 // Reuses reminders.weekday1..7 (1=Mon..7=Sun, same convention as this
 // feature's week.ts) rather than introducing a second set of weekday labels.
@@ -191,7 +194,11 @@ export default function MealPlanScreen() {
           style={styles.weekIconButton}>
           <SymbolView name={{ ios: 'chevron.left', android: 'chevron_left', web: 'chevron_left' }} size={22} tintColor={theme.textSecondary} />
         </Pressable>
-        <Pressable onPress={() => setWeekStart(getWeekStart(getLocalDateString()))} style={({ pressed }) => pressed && styles.pressed}>
+        <Pressable
+          onPress={() => setWeekStart(getWeekStart(getLocalDateString()))}
+          accessibilityRole="button"
+          accessibilityLabel={t('mealPlan.thisWeekButton')}
+          style={({ pressed }) => pressed && styles.pressed}>
           <View style={styles.weekLabel}>
             <ThemedText type="default" style={styles.weekRangeText} numeric>
               {formatRangeLabel(weekStart, weekEnd)}
@@ -295,7 +302,9 @@ export default function MealPlanScreen() {
                         </ThemedText>
                         <Pressable
                           onPress={() => goToPickRecipe(date, mealType)}
-                          hitSlop={6}
+                          hitSlop={ADD_ENTRY_HIT_SLOP}
+                          accessibilityRole="button"
+                          accessibilityLabel={t('mealPlan.addEntryButton')}
                           style={({ pressed }) => [styles.addEntryButton, pressed && styles.pressed]}>
                           <ThemedText type="default" themeColor="primary" style={styles.addEntryText}>
                             {t('mealPlan.addEntryButton')}

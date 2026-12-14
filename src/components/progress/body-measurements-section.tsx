@@ -55,14 +55,22 @@ export function BodyMeasurementsSection({ periodDays, unitsPreference, language 
   const [waistText, setWaistText] = useState('');
   const [hipsText, setHipsText] = useState('');
   const [chestText, setChestText] = useState('');
-  const [syncedForDate, setSyncedForDate] = useState<string | null>(null);
+  const [syncedKey, setSyncedKey] = useState<string | null>(null);
   const [metric, setMetric] = useState<MeasurementKey>('waist');
 
+  // Keyed by the entry's own values (not just the date) so the form also
+  // re-seeds — clearing back to empty — when the selected date's entry is
+  // deleted out from under it, not only when the user picks a different date.
+  const syncKey =
+    selectedDate === null
+      ? null
+      : `${selectedDate}:${selectedEntry?.waist_cm ?? ''}:${selectedEntry?.hips_cm ?? ''}:${selectedEntry?.chest_cm ?? ''}`;
+
   // Same "adjust state during render, once" pattern as explore.tsx's weight
-  // tab — seeds the three fields from the server whenever the selected date
-  // changes, without an Effect.
-  if (!isLoading && selectedDate !== null && selectedDate !== syncedForDate) {
-    setSyncedForDate(selectedDate);
+  // tab — seeds the three fields from the server whenever the selected
+  // date's entry changes, without an Effect.
+  if (!isLoading && syncKey !== null && syncKey !== syncedKey) {
+    setSyncedKey(syncKey);
     setWaistText(selectedEntry?.waist_cm != null ? formatMeasurementText(selectedEntry.waist_cm, unitsPreference) : '');
     setHipsText(selectedEntry?.hips_cm != null ? formatMeasurementText(selectedEntry.hips_cm, unitsPreference) : '');
     setChestText(selectedEntry?.chest_cm != null ? formatMeasurementText(selectedEntry.chest_cm, unitsPreference) : '');
@@ -89,7 +97,9 @@ export function BodyMeasurementsSection({ periodDays, unitsPreference, language 
   function handleDelete(entry: BodyMeasurement) {
     confirm({
       title: t('confirm.deleteTitle', { name: formatDisplayDate(entry.date, t) }),
-      message: t('confirm.deleteMessage'),
+      // Not confirm.deleteMessage ("This action cannot be undone") — this
+      // deletion IS undoable, via the undo toast shown right after.
+      message: t('progress.measurementsDeleteMessage'),
       confirmLabel: t('common.delete'),
       onConfirm: () => {
         deleteBodyMeasurement.mutate(entry.id);

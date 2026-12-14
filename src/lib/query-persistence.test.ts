@@ -33,4 +33,8 @@ describe('shouldPersistQuery', () => {
   it('does not persist an unknown query key', () => {
     expect(shouldPersistQuery(fakeQuery(['something-else', 'a-user'], 'success'))).toBe(false);
   });
+
+  it('does not persist progress photos (their signedUrl expires, so it must never be read back from disk)', () => {
+    expect(shouldPersistQuery(fakeQuery(['progress-photos', 'a-user'], 'success'))).toBe(false);
+  });
 });
