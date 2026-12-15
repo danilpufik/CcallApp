@@ -182,7 +182,7 @@
     "choosePhoto": "Gallery",
     "photosRequireInternet": "Adding a photo requires an internet connection.",
     "photosUnavailable": "Couldn't load progress photos.",
-    "noPhotos": "No progress photos yet.",
+    "noPhotos": "No progress photos yet. Photos are stored only in your account and aren't public.",
     "photoUploadError": "Couldn't upload the photo. Please try again.",
     "photoDeleteError": "Couldn't delete the photo. Please try again.",
     "streakLabel": "Streak: {{count}}",

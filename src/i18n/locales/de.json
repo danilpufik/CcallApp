@@ -182,7 +182,7 @@
     "choosePhoto": "Galerie",
     "photosRequireInternet": "Zum Hinzufügen eines Fotos ist eine Internetverbindung erforderlich.",
     "photosUnavailable": "Fortschrittsfotos konnten nicht geladen werden.",
-    "noPhotos": "Noch keine Fortschrittsfotos.",
+    "noPhotos": "Noch keine Fortschrittsfotos. Fotos werden nur in deinem Konto gespeichert und sind nicht öffentlich.",
     "photoUploadError": "Foto konnte nicht hochgeladen werden. Bitte versuche es erneut.",
     "photoDeleteError": "Foto konnte nicht gelöscht werden. Bitte versuche es erneut.",
     "streakLabel": "Serie: {{count}}",

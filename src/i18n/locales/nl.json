@@ -182,7 +182,7 @@
     "choosePhoto": "Galerij",
     "photosRequireInternet": "Een foto toevoegen vereist een internetverbinding.",
     "photosUnavailable": "Voortgangsfoto's konden niet worden geladen.",
-    "noPhotos": "Nog geen voortgangsfoto's.",
+    "noPhotos": "Nog geen voortgangsfoto's. Foto's worden alleen in je account bewaard en zijn niet openbaar.",
     "photoUploadError": "Foto kon niet worden geüpload. Probeer het opnieuw.",
     "photoDeleteError": "Foto kon niet worden verwijderd. Probeer het opnieuw.",
     "streakLabel": "Reeks: {{count}}",

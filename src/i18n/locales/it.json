@@ -182,7 +182,7 @@
     "choosePhoto": "Galleria",
     "photosRequireInternet": "Aggiungere una foto richiede una connessione internet.",
     "photosUnavailable": "Impossibile caricare le foto dei progressi.",
-    "noPhotos": "Ancora nessuna foto dei progressi.",
+    "noPhotos": "Ancora nessuna foto dei progressi. Le foto vengono salvate solo nel tuo account e non sono pubbliche.",
     "photoUploadError": "Impossibile caricare la foto. Riprova.",
     "photoDeleteError": "Impossibile eliminare la foto. Riprova.",
     "streakLabel": "Serie: {{count}}",

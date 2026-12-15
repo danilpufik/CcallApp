@@ -182,7 +182,7 @@
     "choosePhoto": "Galerie",
     "photosRequireInternet": "Přidání fotky vyžaduje internetové připojení.",
     "photosUnavailable": "Fotky pokroku se nepodařilo načíst.",
-    "noPhotos": "Zatím žádné fotky pokroku.",
+    "noPhotos": "Zatím žádné fotky pokroku. Fotky se ukládají pouze ve vašem účtu a nejsou veřejné.",
     "photoUploadError": "Fotku se nepodařilo odeslat. Zkuste to znovu.",
     "photoDeleteError": "Fotku se nepodařilo odstranit. Zkuste to znovu.",
     "streakLabel": "Řada: {{count}}",

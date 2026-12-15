@@ -1,4 +1,3 @@
-import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -17,7 +16,7 @@ import { ProgressBar } from '@/components/today/progress-bar';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Badge, Button, Card, Chip, DashedNote, ListRow, SectionHeader, Skeleton } from '@/components/ui';
+import { Badge, Card, Chip, DashedNote, ListRow, SectionHeader, Skeleton } from '@/components/ui';
 import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
 import { bucketSeries } from '@/features/food-log/bucket-series';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
@@ -47,7 +46,6 @@ function formatWeightText(kg: number, isImperial: boolean): string {
 
 export default function ProgressScreen() {
   const { t, i18n } = useTranslation();
-  const router = useRouter();
   const profileQuery = useProfile();
   const macroTargets = profileQuery.data ? resolveMacroTargets(profileQuery.data) : null;
 
@@ -376,10 +374,6 @@ export default function ProgressScreen() {
               ) : null}
             </>
           )}
-
-          <Button variant="secondary" fullWidth onPress={() => router.push('/settings')}>
-            {t('modals.settings')}
-          </Button>
         </ScrollView>
       </SafeAreaView>
     </ThemedView>

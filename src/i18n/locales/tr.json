@@ -182,7 +182,7 @@
     "choosePhoto": "Galeri",
     "photosRequireInternet": "Fotoğraf eklemek için internet bağlantısı gerekir.",
     "photosUnavailable": "İlerleme fotoğrafları yüklenemedi.",
-    "noPhotos": "Henüz ilerleme fotoğrafı yok.",
+    "noPhotos": "Henüz ilerleme fotoğrafı yok. Fotoğraflar yalnızca hesabınızda saklanır ve herkese açık değildir.",
     "photoUploadError": "Fotoğraf yüklenemedi. Lütfen tekrar deneyin.",
     "photoDeleteError": "Fotoğraf silinemedi. Lütfen tekrar deneyin.",
     "streakLabel": "Seri: {{count}}",

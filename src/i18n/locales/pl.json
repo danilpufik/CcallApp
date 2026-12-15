@@ -182,7 +182,7 @@
     "choosePhoto": "Galeria",
     "photosRequireInternet": "Dodanie zdjęcia wymaga połączenia z internetem.",
     "photosUnavailable": "Nie udało się wczytać zdjęć postępu.",
-    "noPhotos": "Brak zdjęć postępu.",
+    "noPhotos": "Brak zdjęć postępu. Zdjęcia są przechowywane wyłącznie na Twoim koncie i nie są publiczne.",
     "photoUploadError": "Nie udało się przesłać zdjęcia. Spróbuj ponownie.",
     "photoDeleteError": "Nie udało się usunąć zdjęcia. Spróbuj ponownie.",
     "streakLabel": "Seria: {{count}}",

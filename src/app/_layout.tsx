@@ -197,7 +197,7 @@ function RootNavigator() {
     <>
       <OfflineBanner />
       <SyncNoticeBanner />
-      {status === 'unverified' ? (
+      {status === 'loading' ? null : status === 'unverified' ? (
         <ConnectionRequired onRetry={refreshProfile} />
       ) : (
         <Stack
