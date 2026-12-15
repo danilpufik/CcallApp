@@ -10,6 +10,7 @@ import { CalorieRing } from '@/components/today/calorie-ring';
 import { FastingCard } from '@/components/today/fasting-card';
 import { FoodLogRow } from '@/components/today/food-log-row';
 import { ProgressBar } from '@/components/today/progress-bar';
+import { RemainingCard } from '@/components/today/remaining-card';
 import { WaterCard } from '@/components/today/water-card';
 import { WeekStrip } from '@/components/today/week-strip';
 import { ActivityCard, WorkoutListSection } from '@/components/today/workout-card';
@@ -298,6 +299,8 @@ export default function TodayScreen() {
                 {t('today.copyFromPreviousDay')}
               </Button>
             ) : null}
+
+            <RemainingCard date={selectedDate} />
 
             {groupedMeals.map((section) => {
               const label = mealTypeOptions.find((option) => option.value === section.meal)?.label ?? section.meal;
