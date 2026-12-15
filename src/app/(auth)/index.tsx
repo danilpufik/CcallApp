@@ -1,40 +1,47 @@
 import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
-import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { LanguagePicker } from '@/components/form/language-picker';
+import { WelcomeChips } from '@/components/auth/welcome-chips';
+import { WelcomeFeatures } from '@/components/auth/welcome-features';
+import { WelcomeGlow } from '@/components/auth/welcome-glow';
+import { WelcomeLanguageSwitcher } from '@/components/auth/welcome-language-switcher';
 import { ThemedText } from '@/components/themed-text';
 import { Button } from '@/components/ui';
-import { PressableScale } from '@/components/ui/pressable-scale';
 import { Duration } from '@/constants/motion';
-import { Layout, MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { Layout, MaxContentWidth, Radius, Spacing, interFont } from '@/constants/theme';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
-import { useTheme } from '@/hooks/use-theme';
-import { changeAppLanguage } from '@/i18n';
-import { SUPPORTED_LANGUAGES, type LanguageCode } from '@/i18n/languages';
 import { supabase } from '@/lib/supabase';
 
-const BRAND_ICON_SIZE = 72;
+const BRAND_ICON_SIZE = 52;
+// The "why this app" feature lines are the first thing to give up space on
+// a short screen: all 3 rows need real room (>=760pt), 2 rows fit down to
+// 640pt, and below that the block hides entirely rather than risk pushing
+// the buttons past the fold.
+const FEATURES_FULL_HEIGHT_THRESHOLD = 760;
+const FEATURES_COMPACT_HEIGHT_THRESHOLD = 640;
+
+function featureRowsForHeight(height: number): 0 | 2 | 3 {
+  if (height >= FEATURES_FULL_HEIGHT_THRESHOLD) {
+    return 3;
+  }
+  if (height >= FEATURES_COMPACT_HEIGHT_THRESHOLD) {
+    return 2;
+  }
+  return 0;
+}
 
 export default function AuthWelcome() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const router = useRouter();
-  const theme = useTheme();
+  const { height } = useWindowDimensions();
+  const [chipAreaHeight, setChipAreaHeight] = useState(0);
   const [startingOnboarding, setStartingOnboarding] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
-
-  const currentLanguage = SUPPORTED_LANGUAGES.find((lang) => lang.code === i18n.language);
-
-  function handleLanguageChange(code: LanguageCode) {
-    changeAppLanguage(code);
-    setLanguagePickerOpen(false);
-  }
 
   async function handleGetStarted() {
     setStartingOnboarding(true);
@@ -53,30 +60,42 @@ export default function AuthWelcome() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content}>
+    // The glow sits OUTSIDE the SafeAreaView so it paints under the status
+    // bar too — inside, the safe-area strip stayed flat black and showed a
+    // hard seam where the gradient started.
+    <View style={styles.full}>
+      <WelcomeGlow />
+      <SafeAreaView style={styles.safeArea}>
+      <View style={styles.root}>
+        <WelcomeLanguageSwitcher />
+
         <View style={styles.screen}>
-          <View style={styles.brandBlock}>
+          {/* Free space above the bottom block — the chips live inside it
+              (percent positions of THIS area), so they can't overlap it. */}
+          <View style={styles.chipArea} onLayout={(e) => setChipAreaHeight(e.nativeEvent.layout.height)}>
+            <WelcomeChips areaHeight={chipAreaHeight} />
+          </View>
+          <View style={styles.bottomBlock}>
             <Image source={require('@/assets/images/icon.png')} style={[styles.brandIcon, { borderRadius: Radius.xl }]} />
-            <ThemedText type="display" style={styles.centerText}>
+            <ThemedText type="default" style={styles.wordmark} numberOfLines={1} adjustsFontSizeToFit>
               Mera
             </ThemedText>
-            <ThemedText type="default" themeColor="textSecondary" numberOfLines={2} style={styles.centerText}>
+            <ThemedText type="default" themeColor="textSecondary" numberOfLines={2}>
               {t('auth.welcomeSubtitle')}
             </ThemedText>
+
+            <WelcomeFeatures rows={featureRowsForHeight(height)} />
 
             {error ? (
               <Animated.View
                 entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
                 exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                <ThemedText type="caption" themeColor="danger" style={styles.centerText}>
+                <ThemedText type="caption" themeColor="danger">
                   {error}
                 </ThemedText>
               </Animated.View>
             ) : null}
-          </View>
 
-          <View style={styles.bottomBlock}>
             <View style={styles.buttons}>
               <Button variant="primary" fullWidth loading={startingOnboarding} onPress={handleGetStarted}>
                 {t('auth.getStarted')}
@@ -85,84 +104,53 @@ export default function AuthWelcome() {
                 {t('auth.signIn')}
               </Button>
             </View>
-
-            <View style={styles.languageSection}>
-              <PressableScale
-                onPress={() => setLanguagePickerOpen((prev) => !prev)}
-                hitSlop={8}
-                accessibilityRole="button"
-                accessibilityLabel={t('settings.language')}
-                style={styles.languageButton}>
-                <SymbolView name={{ ios: 'globe', android: 'language', web: 'language' }} size={16} tintColor={theme.primary} />
-                <ThemedText type="smallBold" style={{ color: theme.primary }}>
-                  {currentLanguage?.nativeLabel ?? ''}
-                </ThemedText>
-              </PressableScale>
-              {languagePickerOpen ? (
-                <Animated.View
-                  style={styles.languagePickerWrapper}
-                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                  <LanguagePicker value={i18n.language as LanguageCode} onChange={handleLanguageChange} variant="chips" />
-                </Animated.View>
-              ) : null}
-            </View>
           </View>
         </View>
-      </ScrollView>
-    </SafeAreaView>
+      </View>
+      </SafeAreaView>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  full: {
+    flex: 1,
+  },
   safeArea: {
     flex: 1,
   },
-  content: {
-    flexGrow: 1,
-    padding: Layout.screenPadding,
+  root: {
+    flex: 1,
+    position: 'relative',
   },
   screen: {
     flex: 1,
     width: '100%',
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
-    justifyContent: 'space-between',
+    padding: Layout.screenPadding,
   },
-  brandBlock: {
+  chipArea: {
     flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: Spacing.four,
+    position: 'relative',
+  },
+  bottomBlock: {
+    width: '100%',
+    gap: Spacing.three,
   },
   brandIcon: {
     width: BRAND_ICON_SIZE,
     height: BRAND_ICON_SIZE,
   },
-  centerText: {
-    textAlign: 'center',
-  },
-  bottomBlock: {
-    width: '100%',
-    gap: Spacing.four,
+  wordmark: {
+    ...interFont(600),
+    fontSize: 60,
+    lineHeight: 60,
+    letterSpacing: -2,
   },
   buttons: {
     width: '100%',
     gap: Spacing.two,
-  },
-  languageSection: {
-    width: '100%',
-    alignItems: 'center',
-  },
-  languageButton: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.one,
-    height: Layout.controlHeightSmall,
-    paddingHorizontal: Layout.cardPadding,
-  },
-  languagePickerWrapper: {
-    alignSelf: 'stretch',
-    paddingTop: Spacing.two,
+    marginTop: Spacing.two,
   },
 });

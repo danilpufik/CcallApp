@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Calcula tu objetivo diario de calorías y sigue tu progreso.",
+    "welcomeFeature1Title": "Tu objetivo en un minuto",
+    "welcomeFeature1Subtitle": "Meta diaria en 4 pasos simples",
+    "welcomeFeature2Title": "Escanea códigos de barras",
+    "welcomeFeature2Subtitle": "Miles de alimentos, un toque",
+    "welcomeFeature3Title": "Ve tu progreso",
+    "welcomeFeature3Subtitle": "Peso, macros, resúmenes semanales",
     "getStarted": "Empezar",
     "signIn": "Iniciar sesión",
     "loginTitle": "Iniciar sesión",

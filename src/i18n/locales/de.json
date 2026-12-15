@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Berechne dein tägliches Kalorienziel und verfolge deinen Fortschritt.",
+    "welcomeFeature1Title": "Dein Ziel in einer Minute",
+    "welcomeFeature1Subtitle": "Tagesziel in 4 einfachen Schritten",
+    "welcomeFeature2Title": "Barcodes scannen",
+    "welcomeFeature2Subtitle": "Tausende Lebensmittel, ein Tipp",
+    "welcomeFeature3Title": "Fortschritt sehen",
+    "welcomeFeature3Subtitle": "Gewicht, Makros, Wochenübersicht",
     "getStarted": "Loslegen",
     "signIn": "Anmelden",
     "loginTitle": "Anmelden",

@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Oblicz swój dzienny cel kaloryczny i śledź postępy.",
+    "welcomeFeature1Title": "Twój cel w minutę",
+    "welcomeFeature1Subtitle": "Dzienny cel w 4 prostych krokach",
+    "welcomeFeature2Title": "Skanuj kody kreskowe",
+    "welcomeFeature2Subtitle": "Tysiące produktów, jedno dotknięcie",
+    "welcomeFeature3Title": "Zobacz swoje postępy",
+    "welcomeFeature3Subtitle": "Waga, makroskładniki, tygodniowe podsumowania",
     "getStarted": "Zacznij",
     "signIn": "Zaloguj się",
     "loginTitle": "Logowanie",

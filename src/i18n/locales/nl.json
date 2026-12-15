@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Bereken je dagelijkse calorieëndoel en volg je voortgang.",
+    "welcomeFeature1Title": "Je doel in een minuut",
+    "welcomeFeature1Subtitle": "Dagdoel in 4 eenvoudige stappen",
+    "welcomeFeature2Title": "Scan streepjescodes",
+    "welcomeFeature2Subtitle": "Duizenden producten, één tik",
+    "welcomeFeature3Title": "Bekijk je voortgang",
+    "welcomeFeature3Subtitle": "Gewicht, macro's, wekelijkse overzichten",
     "getStarted": "Beginnen",
     "signIn": "Inloggen",
     "loginTitle": "Inloggen",

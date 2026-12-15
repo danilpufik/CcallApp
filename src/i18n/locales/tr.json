@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Günlük kalori hedefinizi hesaplayın ve ilerlemenizi takip edin.",
+    "welcomeFeature1Title": "Hedefin bir dakikada",
+    "welcomeFeature1Subtitle": "4 basit adımda günlük hedef",
+    "welcomeFeature2Title": "Barkod tara",
+    "welcomeFeature2Subtitle": "Binlerce besin, tek dokunuş",
+    "welcomeFeature3Title": "İlerlemeni gör",
+    "welcomeFeature3Subtitle": "Kilo, makrolar, haftalık özetler",
     "getStarted": "Başla",
     "signIn": "Giriş yap",
     "loginTitle": "Giriş",

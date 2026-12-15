@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Vypočítejte si svůj denní cíl kalorií a sledujte svůj pokrok.",
+    "welcomeFeature1Title": "Tvůj cíl za minutu",
+    "welcomeFeature1Subtitle": "Denní cíl ve 4 jednoduchých krocích",
+    "welcomeFeature2Title": "Skenujte čárové kódy",
+    "welcomeFeature2Subtitle": "Tisíce potravin, jedno klepnutí",
+    "welcomeFeature3Title": "Sledujte svůj pokrok",
+    "welcomeFeature3Subtitle": "Váha, makra, týdenní přehledy",
     "getStarted": "Začít",
     "signIn": "Přihlásit se",
     "loginTitle": "Přihlášení",

@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Calcule a sua meta calórica diária e acompanhe o seu progresso.",
+    "welcomeFeature1Title": "Sua meta em um minuto",
+    "welcomeFeature1Subtitle": "Meta diária em 4 passos simples",
+    "welcomeFeature2Title": "Escaneie códigos de barras",
+    "welcomeFeature2Subtitle": "Milhares de alimentos, um toque",
+    "welcomeFeature3Title": "Veja seu progresso",
+    "welcomeFeature3Subtitle": "Peso, macros, resumos semanais",
     "getStarted": "Começar",
     "signIn": "Iniciar sessão",
     "loginTitle": "Iniciar sessão",

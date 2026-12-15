@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Розрахуйте свою денну норму калорій і слідкуйте за прогресом.",
+    "welcomeFeature1Title": "Норма за хвилину",
+    "welcomeFeature1Subtitle": "Денна ціль за 4 прості кроки",
+    "welcomeFeature2Title": "Скануйте штрихкоди",
+    "welcomeFeature2Subtitle": "Тисячі продуктів — один дотик",
+    "welcomeFeature3Title": "Бачте прогрес",
+    "welcomeFeature3Subtitle": "Вага, макроси, тижневі підсумки",
     "getStarted": "Почати",
     "signIn": "Увійти",
     "loginTitle": "Вхід",

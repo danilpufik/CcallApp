@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Calculate your daily calorie target and track your progress.",
+    "welcomeFeature1Title": "Your target in a minute",
+    "welcomeFeature1Subtitle": "Daily goal in 4 simple steps",
+    "welcomeFeature2Title": "Scan barcodes",
+    "welcomeFeature2Subtitle": "Thousands of foods, one tap",
+    "welcomeFeature3Title": "See your progress",
+    "welcomeFeature3Subtitle": "Weight, macros, weekly recaps",
     "getStarted": "Get started",
     "signIn": "Sign in",
     "loginTitle": "Sign in",

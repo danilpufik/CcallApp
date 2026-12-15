@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Calculez votre objectif calorique quotidien et suivez votre progression.",
+    "welcomeFeature1Title": "Votre objectif en une minute",
+    "welcomeFeature1Subtitle": "Objectif quotidien en 4 étapes simples",
+    "welcomeFeature2Title": "Scannez les codes-barres",
+    "welcomeFeature2Subtitle": "Des milliers d'aliments, un geste",
+    "welcomeFeature3Title": "Suivez vos progrès",
+    "welcomeFeature3Subtitle": "Poids, macros, bilans hebdomadaires",
     "getStarted": "Commencer",
     "signIn": "Se connecter",
     "loginTitle": "Connexion",

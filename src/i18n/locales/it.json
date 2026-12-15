@@ -285,6 +285,12 @@
   },
   "auth": {
     "welcomeSubtitle": "Calcola il tuo obiettivo calorico giornaliero e monitora i tuoi progressi.",
+    "welcomeFeature1Title": "Il tuo obiettivo in un minuto",
+    "welcomeFeature1Subtitle": "Obiettivo giornaliero in 4 semplici passi",
+    "welcomeFeature2Title": "Scansiona i codici a barre",
+    "welcomeFeature2Subtitle": "Migliaia di alimenti, un tocco",
+    "welcomeFeature3Title": "Guarda i tuoi progressi",
+    "welcomeFeature3Subtitle": "Peso, macro, riepiloghi settimanali",
     "getStarted": "Inizia",
     "signIn": "Accedi",
     "loginTitle": "Accesso",
