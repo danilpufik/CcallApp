@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
+import { Alert, Modal, Platform, Pressable, StyleSheet, View, type ViewInstance } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { useTranslation } from 'react-i18next';
 
@@ -34,42 +34,34 @@ export function useConfirmDialog(): ConfirmDialogContextValue {
 export function ConfirmDialogProvider({ children }: PropsWithChildren) {
   const { t } = useTranslation();
   const [request, setRequest] = useState<ConfirmRequest | null>(null);
+  const cancelLabel = t('common.cancel');
 
   const value = useMemo<ConfirmDialogContextValue>(
     () => ({
       confirm: (next) => {
         haptic.warning();
+        if (Platform.OS === 'ios') {
+          // iOS: a React Native <Modal> is presented from the ROOT view
+          // controller, so when the caller is itself a native-stack modal
+          // (Settings, add-food, …) the presentation silently fails and
+          // leaves an invisible layer that swallows every touch afterwards.
+          // The system alert always presents from the top-most controller
+          // and its button callbacks run after it has fully closed.
+          Alert.alert(
+            next.title,
+            next.message,
+            [
+              { text: cancelLabel, style: 'cancel' },
+              { text: next.confirmLabel, style: 'destructive', onPress: next.onConfirm },
+            ],
+            { cancelable: true }
+          );
+          return;
+        }
         setRequest(next);
       },
     }),
-    []
-  );
-
-  // On iOS a native Modal is a separate view controller. Running a callback
-  // that navigates/unmounts screens (sign-out, delete, router.back) while
-  // that controller is still dismissing can freeze the whole UI, so the
-  // confirm callback is held until the Modal reports it is fully gone
-  // (`onDismiss`), with a timer as a safety net if that event never fires.
-  const pendingRef = useRef<(() => void) | null>(null);
-  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  function flushPending() {
-    if (timerRef.current) {
-      clearTimeout(timerRef.current);
-      timerRef.current = null;
-    }
-    const callback = pendingRef.current;
-    pendingRef.current = null;
-    callback?.();
-  }
-
-  useEffect(
-    () => () => {
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
-    },
-    []
+    [cancelLabel]
   );
 
   function handleCancel() {
@@ -80,27 +72,13 @@ export function ConfirmDialogProvider({ children }: PropsWithChildren) {
   function handleConfirm() {
     const callback = resolveConfirmDialogAction(request, 'confirm');
     setRequest(null);
-    if (!callback) {
-      return;
-    }
-    if (Platform.OS === 'ios') {
-      pendingRef.current = callback;
-      timerRef.current = setTimeout(flushPending, 700);
-    } else {
-      callback();
-    }
+    callback?.();
   }
 
   return (
     <ConfirmDialogContext.Provider value={value}>
       {children}
-      <ConfirmDialogModal
-        request={request}
-        cancelLabel={t('common.cancel')}
-        onCancel={handleCancel}
-        onConfirm={handleConfirm}
-        onDismissed={flushPending}
-      />
+      <ConfirmDialogModal request={request} cancelLabel={cancelLabel} onCancel={handleCancel} onConfirm={handleConfirm} />
     </ConfirmDialogContext.Provider>
   );
 }
@@ -110,13 +88,11 @@ function ConfirmDialogModal({
   cancelLabel,
   onCancel,
   onConfirm,
-  onDismissed,
 }: {
   request: ConfirmRequest | null;
   cancelLabel: string;
   onCancel: () => void;
   onConfirm: () => void;
-  onDismissed: () => void;
 }) {
   const theme = useTheme();
   const visible = request !== null;
@@ -136,7 +112,7 @@ function ConfirmDialogModal({
   }, [visible]);
 
   return (
-    <Modal visible={visible} transparent animationType="none" onRequestClose={onCancel} onDismiss={onDismissed} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="none" onRequestClose={onCancel} statusBarTranslucent>
       {request ? (
         <Animated.View
           style={styles.overlay}
