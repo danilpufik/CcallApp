@@ -12,6 +12,7 @@ import { ProgressPhotosSection } from '@/components/progress/progress-photos-sec
 import { WeightChart } from '@/components/progress/weight-chart';
 import { WeightEntryCard } from '@/components/progress/weight-entry-card';
 import { WeightHeroCard } from '@/components/progress/weight-hero-card';
+import { WeeklyReviewCard } from '@/components/progress/weekly-review-card';
 import { ProgressBar } from '@/components/today/progress-bar';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
@@ -219,6 +220,7 @@ export default function ProgressScreen() {
             {streak !== null && streak > 0 ? <Badge label={t('progress.streakLabel', { count: streak })} /> : null}
           </View>
 
+          <WeeklyReviewCard />
           <AdaptiveCheckInCard />
 
           {isLoading ? (

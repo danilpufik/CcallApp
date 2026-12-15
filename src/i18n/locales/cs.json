@@ -495,6 +495,16 @@
     "checkedCountLabel": "Koupeno: {{checked}} / {{total}}",
     "pieceUnitShort": "ks"
   },
+  "weeklyReview": {
+    "title": "Týden",
+    "daysOnTargetLine": "{{count}} ze 7 dní v normě",
+    "avgCaloriesLabel": "Průměrné kalorie",
+    "avgProteinLabel": "Průměrné bílkoviny",
+    "etaLine": "Při tomto tempu cíl přibližně {{date}}",
+    "insufficientLine": "Přidejte záznamy ještě za {{count}} dny, abyste viděli souhrn",
+    "shareButton": "Sdílet",
+    "shareTitle": "Týden ({{range}})"
+  },
   "workouts": {
     "title": "Aktivita",
     "addTitle": "Přidat trénink",

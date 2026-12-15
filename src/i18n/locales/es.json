@@ -495,6 +495,16 @@
     "checkedCountLabel": "Comprado: {{checked}} / {{total}}",
     "pieceUnitShort": "ud."
   },
+  "weeklyReview": {
+    "title": "Semana",
+    "daysOnTargetLine": "{{count}} de 7 días dentro del objetivo",
+    "avgCaloriesLabel": "Calorías promedio",
+    "avgProteinLabel": "Proteína promedio",
+    "etaLine": "A este ritmo, meta hacia el {{date}}",
+    "insufficientLine": "Registra {{count}} días más para ver un resumen",
+    "shareButton": "Compartir",
+    "shareTitle": "Semana ({{range}})"
+  },
   "workouts": {
     "title": "Actividad",
     "addTitle": "Añadir entrenamiento",

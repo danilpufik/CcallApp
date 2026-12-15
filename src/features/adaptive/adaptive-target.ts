@@ -15,8 +15,8 @@ const ON_TRACK_THRESHOLD_KCAL = 50;
 // TDEE down and suggest a lower target than the user's actual eating
 // supports. Excluded only from the average, never from foodLogDays/
 // confidence — a logged day is still a logged day.
-const LOW_INTAKE_FLOOR_KCAL = 800;
-const LOW_INTAKE_TARGET_RATIO = 0.4;
+export const LOW_INTAKE_FLOOR_KCAL = 800;
+export const LOW_INTAKE_TARGET_RATIO = 0.4;
 
 const HIGH_CONFIDENCE_FOOD_LOG_DAYS = 18;
 const HIGH_CONFIDENCE_WEIGHT_ENTRIES = 6;
@@ -74,14 +74,14 @@ export type AdaptiveCheckInResult = AdaptiveCheckInInsufficient | AdaptiveCheckI
 /** Days since a fixed local epoch — only ever used to diff two dates from
  * this same function, so the absolute value doesn't matter. Mirrors
  * `date.ts`'s `addDays`/`getLocalDateString` local-Date-arithmetic idiom. */
-function daysSinceEpoch(dateString: string): number {
+export function daysSinceEpoch(dateString: string): number {
   const [year, month, day] = dateString.split('-').map(Number);
   return Math.floor(new Date(year, month - 1, day).getTime() / 86_400_000);
 }
 
 /** OLS slope (kg/day) of weight over time. Needs at least 2 distinct days;
  * returns 0 for a single point or a set of entries all on the same day. */
-function weightTrendSlopePerDay(weights: WeightEntry[]): number {
+export function weightTrendSlopePerDay(weights: WeightEntry[]): number {
   const points = weights.map((entry) => ({ x: daysSinceEpoch(entry.date), y: entry.weightKg }));
   const n = points.length;
   if (n < 2) {

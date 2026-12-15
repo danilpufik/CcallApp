@@ -495,6 +495,16 @@
     "checkedCountLabel": "Alındı: {{checked}} / {{total}}",
     "pieceUnitShort": "adet"
   },
+  "weeklyReview": {
+    "title": "Hafta",
+    "daysOnTargetLine": "7 günden {{count}} günü hedefte",
+    "avgCaloriesLabel": "Ortalama kalori",
+    "avgProteinLabel": "Ortalama protein",
+    "etaLine": "Bu hızla hedefe yaklaşık {{date}} tarihinde",
+    "insufficientLine": "Özeti görmek için {{count}} gün daha kaydet",
+    "shareButton": "Paylaş",
+    "shareTitle": "Hafta ({{range}})"
+  },
   "workouts": {
     "title": "Aktivite",
     "addTitle": "Antrenman ekle",

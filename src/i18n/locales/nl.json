@@ -495,6 +495,16 @@
     "checkedCountLabel": "Gekocht: {{checked}} / {{total}}",
     "pieceUnitShort": "st."
   },
+  "weeklyReview": {
+    "title": "Week",
+    "daysOnTargetLine": "{{count}} van de 7 dagen op doel",
+    "avgCaloriesLabel": "Gemiddelde calorieën",
+    "avgProteinLabel": "Gemiddelde eiwitten",
+    "etaLine": "In dit tempo doel rond {{date}}",
+    "insufficientLine": "Log nog {{count}} dagen om een overzicht te zien",
+    "shareButton": "Delen",
+    "shareTitle": "Week ({{range}})"
+  },
   "workouts": {
     "title": "Activiteit",
     "addTitle": "Training toevoegen",

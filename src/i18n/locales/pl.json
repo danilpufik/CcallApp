@@ -495,6 +495,16 @@
     "checkedCountLabel": "Kupiono: {{checked}} / {{total}}",
     "pieceUnitShort": "szt."
   },
+  "weeklyReview": {
+    "title": "Tydzień",
+    "daysOnTargetLine": "{{count}} z 7 dni w normie",
+    "avgCaloriesLabel": "Średnie kalorie",
+    "avgProteinLabel": "Średnie białko",
+    "etaLine": "W tym tempie cel około {{date}}",
+    "insufficientLine": "Dodaj wpisy jeszcze za {{count}} dni, aby zobaczyć podsumowanie",
+    "shareButton": "Udostępnij",
+    "shareTitle": "Tydzień ({{range}})"
+  },
   "workouts": {
     "title": "Aktywność",
     "addTitle": "Dodaj trening",
