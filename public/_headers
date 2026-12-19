@@ -1,0 +1,22 @@
+# Read by Cloudflare Pages and Netlify at deploy time (same syntax, both
+# hosts). Not used by `expo start`/local dev — only applies once deployed.
+
+# Hashed bundles never change contents under the same URL — safe to cache
+# forever and skip revalidation entirely.
+/_expo/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# These two must always be re-fetched, or a deployed update (new sw.js
+# logic, new manifest icons) can get stuck behind a stale cached copy.
+/sw.js
+  Cache-Control: no-cache
+/manifest.json
+  Cache-Control: no-cache
+
+# Baseline safe headers only — no CSP (would need to allowlist Supabase,
+# Open Food Facts, and the Google Fonts bundled at build time, and any
+# mistake there silently breaks network calls) and no X-Frame-Options
+# (not needed here and can break an embedded preview on some hosts).
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

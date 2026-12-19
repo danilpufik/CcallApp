@@ -1,21 +1,28 @@
 {
+  "id": "/",
   "name": "Mera",
   "short_name": "Mera",
+  "description": "Щоденник харчування, ваги та тренувань — прості дані, без зайвого.",
   "lang": "uk",
   "display": "standalone",
+  "orientation": "portrait",
   "start_url": "/",
+  "scope": "/",
   "theme_color": "#8C2444",
   "background_color": "#8C2444",
+  "categories": ["health", "fitness"],
   "icons": [
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
