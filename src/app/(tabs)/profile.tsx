@@ -12,18 +12,16 @@ import { useAdaptiveCheckIn } from '@/features/adaptive/use-adaptive-check-in';
 import { FASTING_PROTOCOL_HOURS } from '@/features/fasting/fasting';
 import { setFastingEnabled, setProtocol, useFastingState } from '@/features/fasting/fasting-store';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
-import { computeStreak } from '@/features/food-log/streak';
 import { resolveMacroTargets } from '@/features/profile/macro-targets';
 import { computeMonthStats } from '@/features/profile/month-stats';
 import { useProfile } from '@/features/profile/use-profile';
+import { useStreak } from '@/features/streak/use-streak';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { useTheme } from '@/hooks/use-theme';
 import { formatNumber, formatSignedDecimal } from '@/lib/format-number';
-import { getLocalDateString } from '@/lib/date';
 import { kgToLb } from '@/lib/units';
 
 const MONTH_LOOKBACK_DAYS = 30;
-const STREAK_LOOKBACK_DAYS = 365;
 
 function ChevronRight() {
   const theme = useTheme();
@@ -37,7 +35,9 @@ export default function ProfileScreen() {
   const fastingState = useFastingState();
   const weightLogsQuery = useWeightLogs(MONTH_LOOKBACK_DAYS);
   const monthTotalsQuery = useDailyTotals(MONTH_LOOKBACK_DAYS);
-  const streakTotalsQuery = useDailyTotals(STREAK_LOOKBACK_DAYS);
+  // Same grace-aware streak as the "Сьогодні" badge (features/streak) — one
+  // shared source so screens never disagree on the count.
+  const streak = useStreak();
 
   const adaptiveCheckIn = useAdaptiveCheckIn();
 
@@ -60,10 +60,6 @@ export default function ProfileScreen() {
   const macroTargets = profile ? resolveMacroTargets(profile) : null;
 
   const monthStats = computeMonthStats(monthTotalsQuery.data ?? []);
-  const streak =
-    streakTotalsQuery.data !== undefined
-      ? computeStreak(streakTotalsQuery.data.map((entry) => entry.date), getLocalDateString())
-      : null;
 
   return (
     <ThemedView style={styles.container}>
@@ -136,7 +132,7 @@ export default function ProfileScreen() {
                   <ThemedText type="caption" themeColor="textSecondary">
                     {t('profile.myMonthTitle')}
                   </ThemedText>
-                  {streak !== null && streak > 0 ? <Badge label={t('progress.streakLabel', { count: streak })} /> : null}
+                  {!streak.isLoading && streak.current > 0 ? <Badge label={t('progress.streakLabel', { count: streak.current })} /> : null}
                 </View>
                 <View style={styles.planRow}>
                   <ThemedText type="default">{t('progress.daysWithRecords')}</ThemedText>

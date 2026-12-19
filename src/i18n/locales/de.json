@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Keine Daten für den gewählten Zeitraum.",
     "csvSuccessMessage": "CSV-Datei bereit.",
     "backupSuccessMessage": "Backup erstellt."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Serie {{count}} Tage",
+    "badgePendingA11y": "Serie {{count}} Tage, trage heute eine Mahlzeit ein, um sie fortzusetzen",
+    "badgeNoneA11y": "Noch keine Serie",
+    "daysCount": "{{count}} Tage"
+  },
+  "achievements": {
+    "screenTitle": "Erfolge",
+    "currentStreakLabel": "Aktuelle Serie",
+    "longestStreakLabel": "Längste Serie",
+    "graceExplanation": "Freier Tag: 1 pro Woche — {{status}}",
+    "graceStatusAvailable": "verfügbar",
+    "graceStatusUsed": "genutzt am {{date}}",
+    "listTitle": "Alle Erfolge",
+    "unlockedLabel": "Freigeschaltet",
+    "lockedLabel": "Gesperrt",
+    "progressLabel": "{{current}} von {{target}}",
+    "firstLog": {
+      "title": "Erster Eintrag",
+      "description": "Füge deinen ersten Ernährungseintrag hinzu"
+    },
+    "streak3": {
+      "title": "3 Tage in Folge",
+      "description": "Erfasse 3 Tage in Folge dein Essen"
+    },
+    "streak7": {
+      "title": "Eine Woche",
+      "description": "Erfasse 7 Tage in Folge dein Essen"
+    },
+    "streak14": {
+      "title": "Zwei Wochen",
+      "description": "Erfasse 14 Tage in Folge dein Essen"
+    },
+    "streak30": {
+      "title": "Ein Monat",
+      "description": "Erfasse 30 Tage in Folge dein Essen"
+    },
+    "streak100": {
+      "title": "100 Tage",
+      "description": "Erfasse 100 Tage in Folge dein Essen"
+    },
+    "firstWeight": {
+      "title": "Erste Wiegung",
+      "description": "Erfasse dein Gewicht"
+    },
+    "firstWater": {
+      "title": "Erstes Glas",
+      "description": "Erfasse getrunkenes Wasser"
+    },
+    "firstWorkout": {
+      "title": "Erstes Training",
+      "description": "Erfasse ein Training"
+    },
+    "firstRecipe": {
+      "title": "Erstes Rezept",
+      "description": "Erstelle dein erstes Rezept"
+    },
+    "firstTemplate": {
+      "title": "Erste Vorlage",
+      "description": "Speichere eine Mahlzeit als Vorlage"
+    },
+    "firstSavedFood": {
+      "title": "Lieblingsprodukt",
+      "description": "Speichere dein erstes Lebensmittel"
+    }
   }
 }

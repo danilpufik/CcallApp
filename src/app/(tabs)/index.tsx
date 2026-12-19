@@ -11,6 +11,7 @@ import { FastingCard } from '@/components/today/fasting-card';
 import { FoodLogRow } from '@/components/today/food-log-row';
 import { ProgressBar } from '@/components/today/progress-bar';
 import { RemainingCard } from '@/components/today/remaining-card';
+import { StreakBadge } from '@/components/today/streak-badge';
 import { WaterCard } from '@/components/today/water-card';
 import { WeekStrip } from '@/components/today/week-strip';
 import { ActivityCard, WorkoutListSection } from '@/components/today/workout-card';
@@ -133,7 +134,10 @@ export default function TodayScreen() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
           <View style={styles.headerTitles}>
-            <ThemedText type="title">{formatDisplayDate(selectedDate, t)}</ThemedText>
+            <View style={styles.titleRow}>
+              <ThemedText type="title">{formatDisplayDate(selectedDate, t)}</ThemedText>
+              <StreakBadge />
+            </View>
             <ThemedText type="caption" themeColor="textSecondary">
               {formatLongDate(selectedDate, i18n.language)}
             </ThemedText>
@@ -392,6 +396,11 @@ const styles = StyleSheet.create({
   },
   headerTitles: {
     gap: Spacing.half,
+  },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one,
   },
   headerIcons: {
     flexDirection: 'row',

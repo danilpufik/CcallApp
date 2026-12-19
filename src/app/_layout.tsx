@@ -219,6 +219,10 @@ function RootNavigator() {
           <Stack.Protected guard={status === 'ready'}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen
+              name="achievements"
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('achievements.screenTitle') }}
+            />
+            <Stack.Screen
               name="food-search"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('modals.addFood') }}
             />

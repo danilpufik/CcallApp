@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Немає даних за обраний період.",
     "csvSuccessMessage": "CSV-файл готовий.",
     "backupSuccessMessage": "Резервну копію створено."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Серія {{count}} днів",
+    "badgePendingA11y": "Серія {{count}} днів, запишіть їжу сьогодні, щоб продовжити",
+    "badgeNoneA11y": "Серія ще не почалась",
+    "daysCount": "{{count}} днів"
+  },
+  "achievements": {
+    "screenTitle": "Досягнення",
+    "currentStreakLabel": "Поточна серія",
+    "longestStreakLabel": "Найдовша серія",
+    "graceExplanation": "Пільговий день: 1 на тиждень — {{status}}",
+    "graceStatusAvailable": "доступний",
+    "graceStatusUsed": "використано {{date}}",
+    "listTitle": "Усі досягнення",
+    "unlockedLabel": "Відкрито",
+    "lockedLabel": "Закрито",
+    "progressLabel": "{{current}} з {{target}}",
+    "firstLog": {
+      "title": "Перший запис",
+      "description": "Додайте свій перший запис їжі"
+    },
+    "streak3": {
+      "title": "3 дні поспіль",
+      "description": "Ведіть щоденник їжі 3 дні поспіль"
+    },
+    "streak7": {
+      "title": "Тиждень",
+      "description": "Ведіть щоденник їжі 7 днів поспіль"
+    },
+    "streak14": {
+      "title": "Два тижні",
+      "description": "Ведіть щоденник їжі 14 днів поспіль"
+    },
+    "streak30": {
+      "title": "Місяць",
+      "description": "Ведіть щоденник їжі 30 днів поспіль"
+    },
+    "streak100": {
+      "title": "100 днів",
+      "description": "Ведіть щоденник їжі 100 днів поспіль"
+    },
+    "firstWeight": {
+      "title": "Перше зважування",
+      "description": "Запишіть свою вагу"
+    },
+    "firstWater": {
+      "title": "Перша склянка",
+      "description": "Запишіть випиту воду"
+    },
+    "firstWorkout": {
+      "title": "Перше тренування",
+      "description": "Додайте тренування"
+    },
+    "firstRecipe": {
+      "title": "Перший рецепт",
+      "description": "Створіть свій перший рецепт"
+    },
+    "firstTemplate": {
+      "title": "Перший шаблон",
+      "description": "Збережіть прийом їжі як шаблон"
+    },
+    "firstSavedFood": {
+      "title": "Улюблений продукт",
+      "description": "Збережіть свій перший продукт"
+    }
   }
 }

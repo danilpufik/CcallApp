@@ -25,6 +25,7 @@ const PERSISTABLE_QUERY_KEYS = new Set([
   'meal-plan',
   'workout-logs',
   'meal-templates',
+  'logged-dates',
 ]);
 
 export function shouldPersistQuery(query: Query): boolean {

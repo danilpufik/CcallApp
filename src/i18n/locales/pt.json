@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Sem dados para o período selecionado.",
     "csvSuccessMessage": "Ficheiro CSV pronto.",
     "backupSuccessMessage": "Cópia de segurança criada."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Sequência de {{count}} dias",
+    "badgePendingA11y": "Sequência de {{count}} dias, registe uma refeição hoje para continuar",
+    "badgeNoneA11y": "Ainda sem sequência",
+    "daysCount": "{{count}} dias"
+  },
+  "achievements": {
+    "screenTitle": "Conquistas",
+    "currentStreakLabel": "Sequência atual",
+    "longestStreakLabel": "Sequência mais longa",
+    "graceExplanation": "Dia de tolerância: 1 por semana — {{status}}",
+    "graceStatusAvailable": "disponível",
+    "graceStatusUsed": "usado em {{date}}",
+    "listTitle": "Todas as conquistas",
+    "unlockedLabel": "Desbloqueado",
+    "lockedLabel": "Bloqueado",
+    "progressLabel": "{{current}} de {{target}}",
+    "firstLog": {
+      "title": "Primeiro registo",
+      "description": "Adicione a sua primeira refeição"
+    },
+    "streak3": {
+      "title": "3 dias seguidos",
+      "description": "Registe refeições durante 3 dias seguidos"
+    },
+    "streak7": {
+      "title": "Uma semana",
+      "description": "Registe refeições durante 7 dias seguidos"
+    },
+    "streak14": {
+      "title": "Duas semanas",
+      "description": "Registe refeições durante 14 dias seguidos"
+    },
+    "streak30": {
+      "title": "Um mês",
+      "description": "Registe refeições durante 30 dias seguidos"
+    },
+    "streak100": {
+      "title": "100 dias",
+      "description": "Registe refeições durante 100 dias seguidos"
+    },
+    "firstWeight": {
+      "title": "Primeira pesagem",
+      "description": "Registe o seu peso"
+    },
+    "firstWater": {
+      "title": "Primeiro copo",
+      "description": "Registe água bebida"
+    },
+    "firstWorkout": {
+      "title": "Primeiro treino",
+      "description": "Registe um treino"
+    },
+    "firstRecipe": {
+      "title": "Primeira receita",
+      "description": "Crie a sua primeira receita"
+    },
+    "firstTemplate": {
+      "title": "Primeiro modelo",
+      "description": "Guarde uma refeição como modelo"
+    },
+    "firstSavedFood": {
+      "title": "Alimento favorito",
+      "description": "Guarde o seu primeiro alimento"
+    }
   }
 }

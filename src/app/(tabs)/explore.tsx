@@ -22,9 +22,9 @@ import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@
 import { bucketSeries } from '@/features/food-log/bucket-series';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
 import { averageCalories, averageMacro, bucketMacroTrend, daysOnTargetCount } from '@/features/food-log/nutrition-stats';
-import { computeStreak } from '@/features/food-log/streak';
 import { resolveMacroTargets } from '@/features/profile/macro-targets';
 import { useProfile } from '@/features/profile/use-profile';
+import { useStreak } from '@/features/streak/use-streak';
 import { getGoalProgress } from '@/features/weight-log/goal-progress';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { calculateBmi, getBmiCategory } from '@/lib/bmi';
@@ -38,7 +38,6 @@ import { kgToLb, lbToKg } from '@/lib/units';
 type Period = '7' | '30' | '90' | '365';
 type Tab = 'weight' | 'calories' | 'macros' | 'body' | 'photos';
 
-const STREAK_LOOKBACK_DAYS = 365;
 const ON_TARGET_TOLERANCE_PERCENT = 10;
 
 function formatWeightText(kg: number, isImperial: boolean): string {
@@ -82,13 +81,9 @@ export default function ProgressScreen() {
   // of this screen, so its loading/error state is handled locally wherever
   // it's rendered, same as water-card.tsx's soft-unavailable pattern.
   const dailyTotalsQuery = useDailyTotals(periodDays);
-  // Streak always looks at the last 365 days regardless of the selected
-  // period — a separate query (cached independently by its own `days` key).
-  const streakTotalsQuery = useDailyTotals(STREAK_LOOKBACK_DAYS);
-  const streak =
-    streakTotalsQuery.data !== undefined
-      ? computeStreak(streakTotalsQuery.data.map((entry) => entry.date), getLocalDateString())
-      : null;
+  // Same grace-aware streak as the "Сьогодні" badge (features/streak) —
+  // one shared source so the two screens never disagree on the count.
+  const streak = useStreak();
 
   const isImperial = profileQuery.data?.units_preference === 'imperial';
   const unit = isImperial ? 'lb' : t('common.kg');
@@ -217,7 +212,7 @@ export default function ProgressScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.header}>
             <ThemedText type="title">{t('progress.title')}</ThemedText>
-            {streak !== null && streak > 0 ? <Badge label={t('progress.streakLabel', { count: streak })} /> : null}
+            {!streak.isLoading && streak.current > 0 ? <Badge label={t('progress.streakLabel', { count: streak.current })} /> : null}
           </View>
 
           <WeeklyReviewCard />

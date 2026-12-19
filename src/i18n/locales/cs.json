@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Za zvolené období nejsou žádná data.",
     "csvSuccessMessage": "Soubor CSV je připraven.",
     "backupSuccessMessage": "Záloha byla vytvořena."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Série {{count}} dní",
+    "badgePendingA11y": "Série {{count}} dní, zapište si dnes jídlo, abyste pokračovali",
+    "badgeNoneA11y": "Zatím žádná série",
+    "daysCount": "{{count}} dní"
+  },
+  "achievements": {
+    "screenTitle": "Úspěchy",
+    "currentStreakLabel": "Aktuální série",
+    "longestStreakLabel": "Nejdelší série",
+    "graceExplanation": "Volný den: 1 týdně — {{status}}",
+    "graceStatusAvailable": "k dispozici",
+    "graceStatusUsed": "využito {{date}}",
+    "listTitle": "Všechny úspěchy",
+    "unlockedLabel": "Odemčeno",
+    "lockedLabel": "Zamčeno",
+    "progressLabel": "{{current}} z {{target}}",
+    "firstLog": {
+      "title": "První záznam",
+      "description": "Přidejte svůj první záznam jídla"
+    },
+    "streak3": {
+      "title": "3 dny v řadě",
+      "description": "Zapisujte jídlo 3 dny v řadě"
+    },
+    "streak7": {
+      "title": "Jeden týden",
+      "description": "Zapisujte jídlo 7 dní v řadě"
+    },
+    "streak14": {
+      "title": "Dva týdny",
+      "description": "Zapisujte jídlo 14 dní v řadě"
+    },
+    "streak30": {
+      "title": "Jeden měsíc",
+      "description": "Zapisujte jídlo 30 dní v řadě"
+    },
+    "streak100": {
+      "title": "100 dní",
+      "description": "Zapisujte jídlo 100 dní v řadě"
+    },
+    "firstWeight": {
+      "title": "První vážení",
+      "description": "Zapište si svou váhu"
+    },
+    "firstWater": {
+      "title": "První sklenice",
+      "description": "Zapište si vypitou vodu"
+    },
+    "firstWorkout": {
+      "title": "První trénink",
+      "description": "Zapište si trénink"
+    },
+    "firstRecipe": {
+      "title": "První recept",
+      "description": "Vytvořte svůj první recept"
+    },
+    "firstTemplate": {
+      "title": "První šablona",
+      "description": "Uložte jídlo jako šablonu"
+    },
+    "firstSavedFood": {
+      "title": "Oblíbená potravina",
+      "description": "Uložte svou první potravinu"
+    }
   }
 }

@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Nessun dato per il periodo selezionato.",
     "csvSuccessMessage": "File CSV pronto.",
     "backupSuccessMessage": "Backup creato."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Serie di {{count}} giorni",
+    "badgePendingA11y": "Serie di {{count}} giorni, registra un pasto oggi per continuare",
+    "badgeNoneA11y": "Nessuna serie ancora",
+    "daysCount": "{{count}} giorni"
+  },
+  "achievements": {
+    "screenTitle": "Obiettivi raggiunti",
+    "currentStreakLabel": "Serie attuale",
+    "longestStreakLabel": "Serie più lunga",
+    "graceExplanation": "Giorno di grazia: 1 a settimana — {{status}}",
+    "graceStatusAvailable": "disponibile",
+    "graceStatusUsed": "usato il {{date}}",
+    "listTitle": "Tutti gli obiettivi",
+    "unlockedLabel": "Sbloccato",
+    "lockedLabel": "Bloccato",
+    "progressLabel": "{{current}} di {{target}}",
+    "firstLog": {
+      "title": "Primo registro",
+      "description": "Aggiungi il tuo primo pasto"
+    },
+    "streak3": {
+      "title": "3 giorni di fila",
+      "description": "Registra i pasti per 3 giorni di fila"
+    },
+    "streak7": {
+      "title": "Una settimana",
+      "description": "Registra i pasti per 7 giorni di fila"
+    },
+    "streak14": {
+      "title": "Due settimane",
+      "description": "Registra i pasti per 14 giorni di fila"
+    },
+    "streak30": {
+      "title": "Un mese",
+      "description": "Registra i pasti per 30 giorni di fila"
+    },
+    "streak100": {
+      "title": "100 giorni",
+      "description": "Registra i pasti per 100 giorni di fila"
+    },
+    "firstWeight": {
+      "title": "Prima pesata",
+      "description": "Registra il tuo peso"
+    },
+    "firstWater": {
+      "title": "Primo bicchiere",
+      "description": "Registra l'acqua bevuta"
+    },
+    "firstWorkout": {
+      "title": "Primo allenamento",
+      "description": "Registra un allenamento"
+    },
+    "firstRecipe": {
+      "title": "Prima ricetta",
+      "description": "Crea la tua prima ricetta"
+    },
+    "firstTemplate": {
+      "title": "Primo modello",
+      "description": "Salva un pasto come modello"
+    },
+    "firstSavedFood": {
+      "title": "Alimento preferito",
+      "description": "Salva il tuo primo alimento"
+    }
   }
 }

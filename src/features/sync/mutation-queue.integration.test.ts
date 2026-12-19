@@ -403,14 +403,16 @@ describe('g) onSettled only invalidates once nothing else for that resource is s
     pendingResolvers[1]!();
     await secondExec;
 
-    // Three invalidations per settle: food-logs itself, daily-totals (the
-    // Progress screen's analytics) and food-log-week-dates (the Today week
-    // strip's dots) — the last two both from invalidateDailyTotals in
-    // food-log-mutations.ts — each exactly once, not duplicated by the
-    // sibling mutation that was still in flight a moment ago.
-    expect(invalidateSpy).toHaveBeenCalledTimes(3);
+    // Four invalidations per settle: food-logs itself, daily-totals (the
+    // Progress screen's analytics), food-log-week-dates (the Today week
+    // strip's dots) and logged-dates (the streak badge) — the last three
+    // all from invalidateDailyTotals in food-log-mutations.ts — each
+    // exactly once, not duplicated by the sibling mutation that was still
+    // in flight a moment ago.
+    expect(invalidateSpy).toHaveBeenCalledTimes(4);
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['food-logs', USER_ID, DATE] });
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['daily-totals', USER_ID], exact: false });
     expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['food-log-week-dates', USER_ID], exact: false });
+    expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['logged-dates', USER_ID], exact: false });
   });
 });

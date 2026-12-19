@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Brak danych dla wybranego okresu.",
     "csvSuccessMessage": "Plik CSV gotowy.",
     "backupSuccessMessage": "Kopię zapasową utworzono."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Seria {{count}} dni",
+    "badgePendingA11y": "Seria {{count}} dni, zapisz dziś posiłek, aby kontynuować",
+    "badgeNoneA11y": "Jeszcze brak serii",
+    "daysCount": "{{count}} dni"
+  },
+  "achievements": {
+    "screenTitle": "Osiągnięcia",
+    "currentStreakLabel": "Obecna seria",
+    "longestStreakLabel": "Najdłuższa seria",
+    "graceExplanation": "Dzień wolny: 1 w tygodniu — {{status}}",
+    "graceStatusAvailable": "dostępny",
+    "graceStatusUsed": "wykorzystano {{date}}",
+    "listTitle": "Wszystkie osiągnięcia",
+    "unlockedLabel": "Odblokowane",
+    "lockedLabel": "Zablokowane",
+    "progressLabel": "{{current}} z {{target}}",
+    "firstLog": {
+      "title": "Pierwszy wpis",
+      "description": "Dodaj swój pierwszy posiłek"
+    },
+    "streak3": {
+      "title": "3 dni z rzędu",
+      "description": "Zapisuj posiłki przez 3 dni z rzędu"
+    },
+    "streak7": {
+      "title": "Jeden tydzień",
+      "description": "Zapisuj posiłki przez 7 dni z rzędu"
+    },
+    "streak14": {
+      "title": "Dwa tygodnie",
+      "description": "Zapisuj posiłki przez 14 dni z rzędu"
+    },
+    "streak30": {
+      "title": "Jeden miesiąc",
+      "description": "Zapisuj posiłki przez 30 dni z rzędu"
+    },
+    "streak100": {
+      "title": "100 dni",
+      "description": "Zapisuj posiłki przez 100 dni z rzędu"
+    },
+    "firstWeight": {
+      "title": "Pierwsze ważenie",
+      "description": "Zapisz swoją wagę"
+    },
+    "firstWater": {
+      "title": "Pierwsza szklanka",
+      "description": "Zapisz wypitą wodę"
+    },
+    "firstWorkout": {
+      "title": "Pierwszy trening",
+      "description": "Zapisz trening"
+    },
+    "firstRecipe": {
+      "title": "Pierwszy przepis",
+      "description": "Utwórz swój pierwszy przepis"
+    },
+    "firstTemplate": {
+      "title": "Pierwszy szablon",
+      "description": "Zapisz posiłek jako szablon"
+    },
+    "firstSavedFood": {
+      "title": "Ulubiony produkt",
+      "description": "Zapisz swój pierwszy produkt"
+    }
   }
 }

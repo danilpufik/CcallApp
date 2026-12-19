@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "No data for the selected period.",
     "csvSuccessMessage": "CSV file ready.",
     "backupSuccessMessage": "Backup created."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Streak {{count}} days",
+    "badgePendingA11y": "Streak {{count}} days, log food today to keep it going",
+    "badgeNoneA11y": "No streak yet",
+    "daysCount": "{{count}} days"
+  },
+  "achievements": {
+    "screenTitle": "Achievements",
+    "currentStreakLabel": "Current streak",
+    "longestStreakLabel": "Longest streak",
+    "graceExplanation": "Grace day: 1 per week — {{status}}",
+    "graceStatusAvailable": "available",
+    "graceStatusUsed": "used on {{date}}",
+    "listTitle": "All achievements",
+    "unlockedLabel": "Unlocked",
+    "lockedLabel": "Locked",
+    "progressLabel": "{{current}} of {{target}}",
+    "firstLog": {
+      "title": "First entry",
+      "description": "Add your first food log"
+    },
+    "streak3": {
+      "title": "3 days in a row",
+      "description": "Log food 3 days in a row"
+    },
+    "streak7": {
+      "title": "One week",
+      "description": "Log food 7 days in a row"
+    },
+    "streak14": {
+      "title": "Two weeks",
+      "description": "Log food 14 days in a row"
+    },
+    "streak30": {
+      "title": "One month",
+      "description": "Log food 30 days in a row"
+    },
+    "streak100": {
+      "title": "100 days",
+      "description": "Log food 100 days in a row"
+    },
+    "firstWeight": {
+      "title": "First weigh-in",
+      "description": "Record your weight"
+    },
+    "firstWater": {
+      "title": "First glass",
+      "description": "Log some water"
+    },
+    "firstWorkout": {
+      "title": "First workout",
+      "description": "Log a workout"
+    },
+    "firstRecipe": {
+      "title": "First recipe",
+      "description": "Create your first recipe"
+    },
+    "firstTemplate": {
+      "title": "First template",
+      "description": "Save a meal as a template"
+    },
+    "firstSavedFood": {
+      "title": "Favorite food",
+      "description": "Save your first food"
+    }
   }
 }

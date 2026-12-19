@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Geen gegevens voor de gekozen periode.",
     "csvSuccessMessage": "CSV-bestand gereed.",
     "backupSuccessMessage": "Back-up gemaakt."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Reeks van {{count}} dagen",
+    "badgePendingA11y": "Reeks van {{count}} dagen, log vandaag een maaltijd om door te gaan",
+    "badgeNoneA11y": "Nog geen reeks",
+    "daysCount": "{{count}} dagen"
+  },
+  "achievements": {
+    "screenTitle": "Prestaties",
+    "currentStreakLabel": "Huidige reeks",
+    "longestStreakLabel": "Langste reeks",
+    "graceExplanation": "Vrije dag: 1 per week — {{status}}",
+    "graceStatusAvailable": "beschikbaar",
+    "graceStatusUsed": "gebruikt op {{date}}",
+    "listTitle": "Alle prestaties",
+    "unlockedLabel": "Ontgrendeld",
+    "lockedLabel": "Vergrendeld",
+    "progressLabel": "{{current}} van {{target}}",
+    "firstLog": {
+      "title": "Eerste registratie",
+      "description": "Voeg je eerste maaltijd toe"
+    },
+    "streak3": {
+      "title": "3 dagen op rij",
+      "description": "Log 3 dagen op rij je maaltijden"
+    },
+    "streak7": {
+      "title": "Een week",
+      "description": "Log 7 dagen op rij je maaltijden"
+    },
+    "streak14": {
+      "title": "Twee weken",
+      "description": "Log 14 dagen op rij je maaltijden"
+    },
+    "streak30": {
+      "title": "Een maand",
+      "description": "Log 30 dagen op rij je maaltijden"
+    },
+    "streak100": {
+      "title": "100 dagen",
+      "description": "Log 100 dagen op rij je maaltijden"
+    },
+    "firstWeight": {
+      "title": "Eerste weging",
+      "description": "Leg je gewicht vast"
+    },
+    "firstWater": {
+      "title": "Eerste glas",
+      "description": "Leg gedronken water vast"
+    },
+    "firstWorkout": {
+      "title": "Eerste training",
+      "description": "Leg een training vast"
+    },
+    "firstRecipe": {
+      "title": "Eerste recept",
+      "description": "Maak je eerste recept"
+    },
+    "firstTemplate": {
+      "title": "Eerste sjabloon",
+      "description": "Sla een maaltijd op als sjabloon"
+    },
+    "firstSavedFood": {
+      "title": "Favoriet product",
+      "description": "Sla je eerste product op"
+    }
   }
 }

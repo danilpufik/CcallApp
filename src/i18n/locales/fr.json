@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Aucune donnée pour la période sélectionnée.",
     "csvSuccessMessage": "Fichier CSV prêt.",
     "backupSuccessMessage": "Sauvegarde créée."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Série de {{count}} jours",
+    "badgePendingA11y": "Série de {{count}} jours, enregistrez un repas aujourd'hui pour continuer",
+    "badgeNoneA11y": "Pas encore de série",
+    "daysCount": "{{count}} jours"
+  },
+  "achievements": {
+    "screenTitle": "Succès",
+    "currentStreakLabel": "Série actuelle",
+    "longestStreakLabel": "Plus longue série",
+    "graceExplanation": "Jour de grâce : 1 par semaine — {{status}}",
+    "graceStatusAvailable": "disponible",
+    "graceStatusUsed": "utilisé le {{date}}",
+    "listTitle": "Tous les succès",
+    "unlockedLabel": "Débloqué",
+    "lockedLabel": "Verrouillé",
+    "progressLabel": "{{current}} sur {{target}}",
+    "firstLog": {
+      "title": "Première entrée",
+      "description": "Ajoutez votre premier repas"
+    },
+    "streak3": {
+      "title": "3 jours de suite",
+      "description": "Enregistrez vos repas 3 jours de suite"
+    },
+    "streak7": {
+      "title": "Une semaine",
+      "description": "Enregistrez vos repas 7 jours de suite"
+    },
+    "streak14": {
+      "title": "Deux semaines",
+      "description": "Enregistrez vos repas 14 jours de suite"
+    },
+    "streak30": {
+      "title": "Un mois",
+      "description": "Enregistrez vos repas 30 jours de suite"
+    },
+    "streak100": {
+      "title": "100 jours",
+      "description": "Enregistrez vos repas 100 jours de suite"
+    },
+    "firstWeight": {
+      "title": "Première pesée",
+      "description": "Enregistrez votre poids"
+    },
+    "firstWater": {
+      "title": "Premier verre",
+      "description": "Enregistrez de l'eau bue"
+    },
+    "firstWorkout": {
+      "title": "Premier entraînement",
+      "description": "Enregistrez un entraînement"
+    },
+    "firstRecipe": {
+      "title": "Première recette",
+      "description": "Créez votre première recette"
+    },
+    "firstTemplate": {
+      "title": "Premier modèle",
+      "description": "Enregistrez un repas comme modèle"
+    },
+    "firstSavedFood": {
+      "title": "Aliment favori",
+      "description": "Enregistrez votre premier aliment"
+    }
   }
 }

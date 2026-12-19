@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "No hay datos para el período seleccionado.",
     "csvSuccessMessage": "Archivo CSV listo.",
     "backupSuccessMessage": "Copia de seguridad creada."
+  },
+  "streak": {
+    "badgeLoggedA11y": "Racha de {{count}} días",
+    "badgePendingA11y": "Racha de {{count}} días, registra una comida hoy para continuar",
+    "badgeNoneA11y": "Aún sin racha",
+    "daysCount": "{{count}} días"
+  },
+  "achievements": {
+    "screenTitle": "Logros",
+    "currentStreakLabel": "Racha actual",
+    "longestStreakLabel": "Racha más larga",
+    "graceExplanation": "Día de gracia: 1 por semana — {{status}}",
+    "graceStatusAvailable": "disponible",
+    "graceStatusUsed": "usado el {{date}}",
+    "listTitle": "Todos los logros",
+    "unlockedLabel": "Desbloqueado",
+    "lockedLabel": "Bloqueado",
+    "progressLabel": "{{current}} de {{target}}",
+    "firstLog": {
+      "title": "Primer registro",
+      "description": "Añade tu primer registro de comida"
+    },
+    "streak3": {
+      "title": "3 días seguidos",
+      "description": "Registra comidas 3 días seguidos"
+    },
+    "streak7": {
+      "title": "Una semana",
+      "description": "Registra comidas 7 días seguidos"
+    },
+    "streak14": {
+      "title": "Dos semanas",
+      "description": "Registra comidas 14 días seguidos"
+    },
+    "streak30": {
+      "title": "Un mes",
+      "description": "Registra comidas 30 días seguidos"
+    },
+    "streak100": {
+      "title": "100 días",
+      "description": "Registra comidas 100 días seguidos"
+    },
+    "firstWeight": {
+      "title": "Primer pesaje",
+      "description": "Registra tu peso"
+    },
+    "firstWater": {
+      "title": "Primer vaso",
+      "description": "Registra agua bebida"
+    },
+    "firstWorkout": {
+      "title": "Primer entrenamiento",
+      "description": "Registra un entrenamiento"
+    },
+    "firstRecipe": {
+      "title": "Primera receta",
+      "description": "Crea tu primera receta"
+    },
+    "firstTemplate": {
+      "title": "Primera plantilla",
+      "description": "Guarda una comida como plantilla"
+    },
+    "firstSavedFood": {
+      "title": "Alimento favorito",
+      "description": "Guarda tu primer alimento"
+    }
   }
 }

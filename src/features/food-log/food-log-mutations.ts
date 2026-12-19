@@ -59,6 +59,11 @@ function invalidateDailyTotals(client: QueryClient, userId: string): void {
   client.invalidateQueries({ queryKey: ['daily-totals', userId], exact: false });
   // The Today week strip's "has entries" dots (use-week-food-log-dates).
   client.invalidateQueries({ queryKey: ['food-log-week-dates', userId], exact: false });
+  // The streak badge's day list (use-logged-dates) — `useStreak` also merges
+  // in today's own food-logs query directly for an instant offline update,
+  // so this invalidation mainly keeps older days (and a same-day delete
+  // that empties the day back out) accurate once back online.
+  client.invalidateQueries({ queryKey: ['logged-dates', userId], exact: false });
 }
 
 /**

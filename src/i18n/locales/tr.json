@@ -652,5 +652,71 @@
     "emptyDatasetMessage": "Seçilen dönem için veri yok.",
     "csvSuccessMessage": "CSV dosyası hazır.",
     "backupSuccessMessage": "Yedek oluşturuldu."
+  },
+  "streak": {
+    "badgeLoggedA11y": "{{count}} günlük seri",
+    "badgePendingA11y": "{{count}} günlük seri, devam etmek için bugün bir öğün kaydedin",
+    "badgeNoneA11y": "Henüz seri yok",
+    "daysCount": "{{count}} gün"
+  },
+  "achievements": {
+    "screenTitle": "Başarılar",
+    "currentStreakLabel": "Güncel seri",
+    "longestStreakLabel": "En uzun seri",
+    "graceExplanation": "Muafiyet günü: haftada 1 — {{status}}",
+    "graceStatusAvailable": "kullanılabilir",
+    "graceStatusUsed": "{{date}} tarihinde kullanıldı",
+    "listTitle": "Tüm başarılar",
+    "unlockedLabel": "Açıldı",
+    "lockedLabel": "Kilitli",
+    "progressLabel": "{{target}} üzerinden {{current}}",
+    "firstLog": {
+      "title": "İlk kayıt",
+      "description": "İlk yemek kaydını ekleyin"
+    },
+    "streak3": {
+      "title": "Art arda 3 gün",
+      "description": "Art arda 3 gün yemek kaydedin"
+    },
+    "streak7": {
+      "title": "Bir hafta",
+      "description": "Art arda 7 gün yemek kaydedin"
+    },
+    "streak14": {
+      "title": "İki hafta",
+      "description": "Art arda 14 gün yemek kaydedin"
+    },
+    "streak30": {
+      "title": "Bir ay",
+      "description": "Art arda 30 gün yemek kaydedin"
+    },
+    "streak100": {
+      "title": "100 gün",
+      "description": "Art arda 100 gün yemek kaydedin"
+    },
+    "firstWeight": {
+      "title": "İlk tartım",
+      "description": "Kilonuzu kaydedin"
+    },
+    "firstWater": {
+      "title": "İlk bardak",
+      "description": "İçtiğiniz suyu kaydedin"
+    },
+    "firstWorkout": {
+      "title": "İlk antrenman",
+      "description": "Bir antrenman kaydedin"
+    },
+    "firstRecipe": {
+      "title": "İlk tarif",
+      "description": "İlk tarifinizi oluşturun"
+    },
+    "firstTemplate": {
+      "title": "İlk şablon",
+      "description": "Bir öğünü şablon olarak kaydedin"
+    },
+    "firstSavedFood": {
+      "title": "Favori besin",
+      "description": "İlk besininizi kaydedin"
+    }
   }
 }
