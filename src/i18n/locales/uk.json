@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Цю дію неможливо скасувати. Усі ваші дані — профіль, історія харчування, ваги, води, вимірювання тіла, фото прогресу та Моїх продуктів — будуть видалені назавжди.",
     "language": "Мова",
     "hapticsLabel": "Вібровідгук",
-    "dataTitle": "Дані",
-    "exportFoodCsv": "Експортувати їжу (CSV)",
-    "exportWeightCsv": "Експортувати вагу (CSV)",
-    "exportMeasurementsCsv": "Експортувати обхвати (CSV)"
+    "dataTitle": "Дані"
   },
   "common": {
     "save": "Зберегти",
@@ -627,5 +624,33 @@
     "appliedMessage": "Ціль оновлено",
     "summarySuggestion": "Тижневий огляд: можна скоригувати ціль на {{delta}} ккал",
     "summaryOnTrack": "Тижневий огляд: ціль відповідає вашим даним"
+  },
+  "dataExport": {
+    "title": "Експорт даних",
+    "settingsLink": "Експорт даних",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Щоденник їжі",
+    "datasetDescriptionFoodLogs": "Дата, прийом їжі, назва, ккал, білки/вуглеводи/жири",
+    "datasetLabelWeightLogs": "Вага",
+    "datasetDescriptionWeightLogs": "Дата, вага (кг)",
+    "datasetLabelWaterLogs": "Вода",
+    "datasetDescriptionWaterLogs": "Дата, обсяг (мл)",
+    "datasetLabelBodyMeasurements": "Обхвати тіла",
+    "datasetDescriptionBodyMeasurements": "Дата, талія/стегна/груди (см)",
+    "datasetLabelWorkoutLogs": "Тренування",
+    "datasetDescriptionWorkoutLogs": "Дата, активність, тривалість, спалені ккал",
+    "rangeSectionTitle": "Період",
+    "rangeAll": "Увесь час",
+    "range30": "30 днів",
+    "range90": "90 днів",
+    "range365": "365 днів",
+    "exportCsvButton": "Експортувати CSV",
+    "backupSectionTitle": "Повна резервна копія",
+    "backupExplanation": "Один файл JSON з усім — профіль, щоденники, рецепти, збережені продукти й шаблони.",
+    "backupButton": "Створити резервну копію (JSON)",
+    "photosNote": "Фото прогресу не входять до експорту.",
+    "emptyDatasetMessage": "Немає даних за обраний період.",
+    "csvSuccessMessage": "CSV-файл готовий.",
+    "backupSuccessMessage": "Резервну копію створено."
   }
 }

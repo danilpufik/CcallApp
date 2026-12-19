@@ -2,7 +2,7 @@ import { Image } from 'expo-image';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
@@ -15,30 +15,15 @@ import { Button } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { Layout, MaxContentWidth, Radius, Spacing, interFont } from '@/constants/theme';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
+import { featureRowsForHeight } from '@/features/auth/welcome-layout';
 import { supabase } from '@/lib/supabase';
 
 const BRAND_ICON_SIZE = 52;
-// The "why this app" feature lines are the first thing to give up space on
-// a short screen: all 3 rows need real room (>=760pt), 2 rows fit down to
-// 640pt, and below that the block hides entirely rather than risk pushing
-// the buttons past the fold.
-const FEATURES_FULL_HEIGHT_THRESHOLD = 760;
-const FEATURES_COMPACT_HEIGHT_THRESHOLD = 640;
-
-function featureRowsForHeight(height: number): 0 | 2 | 3 {
-  if (height >= FEATURES_FULL_HEIGHT_THRESHOLD) {
-    return 3;
-  }
-  if (height >= FEATURES_COMPACT_HEIGHT_THRESHOLD) {
-    return 2;
-  }
-  return 0;
-}
 
 export default function AuthWelcome() {
   const { t } = useTranslation();
   const router = useRouter();
-  const { height } = useWindowDimensions();
+  const { height, fontScale } = useWindowDimensions();
   const [chipAreaHeight, setChipAreaHeight] = useState(0);
   const [startingOnboarding, setStartingOnboarding] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +54,7 @@ export default function AuthWelcome() {
       <View style={styles.root}>
         <WelcomeLanguageSwitcher />
 
-        <View style={styles.screen}>
+        <ScrollView style={styles.screen} contentContainerStyle={styles.screenContent} showsVerticalScrollIndicator={false}>
           {/* Free space above the bottom block — the chips live inside it
               (percent positions of THIS area), so they can't overlap it. */}
           <View style={styles.chipArea} onLayout={(e) => setChipAreaHeight(e.nativeEvent.layout.height)}>
@@ -77,19 +62,21 @@ export default function AuthWelcome() {
           </View>
           <View style={styles.bottomBlock}>
             <Image source={require('@/assets/images/icon.png')} style={[styles.brandIcon, { borderRadius: Radius.xl }]} />
-            <ThemedText type="default" style={styles.wordmark} numberOfLines={1} adjustsFontSizeToFit>
+            <ThemedText type="default" style={styles.wordmark} numberOfLines={1} adjustsFontSizeToFit maxFontSizeMultiplier={1.2}>
               Mera
             </ThemedText>
             <ThemedText type="default" themeColor="textSecondary" numberOfLines={2}>
               {t('auth.welcomeSubtitle')}
             </ThemedText>
 
-            <WelcomeFeatures rows={featureRowsForHeight(height)} />
+            <WelcomeFeatures rows={featureRowsForHeight(height, fontScale)} />
 
             {error ? (
               <Animated.View
                 entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                accessibilityLiveRegion="polite"
+                accessibilityRole={Platform.OS === 'web' ? 'alert' : undefined}>
                 <ThemedText type="caption" themeColor="danger">
                   {error}
                 </ThemedText>
@@ -105,7 +92,7 @@ export default function AuthWelcome() {
               </Button>
             </View>
           </View>
-        </View>
+        </ScrollView>
       </View>
       </SafeAreaView>
     </View>
@@ -128,6 +115,12 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: MaxContentWidth,
     alignSelf: 'center',
+  },
+  // `flexGrow: 1` lets `chipArea` below keep its `flex: 1` sizing when
+  // content fits the screen (unchanged from before) — content taller than
+  // the screen (large Dynamic Type) scrolls instead of being clipped.
+  screenContent: {
+    flexGrow: 1,
     padding: Layout.screenPadding,
   },
   chipArea: {

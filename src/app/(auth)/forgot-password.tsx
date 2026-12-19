@@ -122,7 +122,7 @@ export default function ForgotPasswordScreen() {
           )}
 
           {error ? (
-            <ThemedText type="caption" themeColor="danger">
+            <ThemedText type="caption" themeColor="danger" accessibilityLiveRegion="polite">
               {error}
             </ThemedText>
           ) : null}

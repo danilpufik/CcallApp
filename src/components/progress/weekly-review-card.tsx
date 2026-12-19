@@ -98,13 +98,17 @@ export function WeeklyReviewCard() {
           {result.avgKcal !== null && result.avgProteinG !== null ? (
             <>
               <View style={styles.row}>
-                <ThemedText type="default">{t('weeklyReview.avgCaloriesLabel')}</ThemedText>
+                <ThemedText type="default" style={styles.rowLabel}>
+                  {t('weeklyReview.avgCaloriesLabel')}
+                </ThemedText>
                 <ThemedText type="default" themeColor="textSecondary" numeric>
                   {formatNumber(result.avgKcal, i18n.language)} / {formatNumber(calorieTarget, i18n.language)} {t('common.kcal')}
                 </ThemedText>
               </View>
               <View style={styles.row}>
-                <ThemedText type="default">{t('weeklyReview.avgProteinLabel')}</ThemedText>
+                <ThemedText type="default" style={styles.rowLabel}>
+                  {t('weeklyReview.avgProteinLabel')}
+                </ThemedText>
                 <ThemedText type="default" themeColor="textSecondary" numeric>
                   {formatNumber(result.avgProteinG, i18n.language)} / {formatNumber(macroTargets.proteinG, i18n.language)} {t('common.grams')}
                 </ThemedText>
@@ -144,6 +148,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: Spacing.three,
+  },
+  // The value side is a short fixed-shape number; the label is the one
+  // that can grow at large Dynamic Type sizes — let it wrap/shrink instead
+  // of pushing the value out of the card.
+  rowLabel: {
+    flexShrink: 1,
   },
   dotsRow: {
     flexDirection: 'row',

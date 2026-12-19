@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Cette action est irréversible. Toutes vos données — profil, historique alimentaire, historique de poids, historique d'eau, mensurations corporelles, photos de progression et Mes aliments — seront définitivement supprimées.",
     "language": "Langue",
     "hapticsLabel": "Retour haptique",
-    "dataTitle": "Données",
-    "exportFoodCsv": "Exporter les repas (CSV)",
-    "exportWeightCsv": "Exporter le poids (CSV)",
-    "exportMeasurementsCsv": "Exporter les mensurations (CSV)"
+    "dataTitle": "Données"
   },
   "common": {
     "save": "Enregistrer",
@@ -627,5 +624,33 @@
     "appliedMessage": "Objectif mis à jour",
     "summarySuggestion": "Bilan hebdomadaire : un ajustement de {{delta}} kcal est disponible",
     "summaryOnTrack": "Bilan hebdomadaire : votre objectif correspond à vos données"
+  },
+  "dataExport": {
+    "title": "Exporter les données",
+    "settingsLink": "Exporter les données",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Journal alimentaire",
+    "datasetDescriptionFoodLogs": "Date, repas, nom, calories, protéines/glucides/lipides",
+    "datasetLabelWeightLogs": "Poids",
+    "datasetDescriptionWeightLogs": "Date, poids (kg)",
+    "datasetLabelWaterLogs": "Eau",
+    "datasetDescriptionWaterLogs": "Date, quantité (ml)",
+    "datasetLabelBodyMeasurements": "Mesures corporelles",
+    "datasetDescriptionBodyMeasurements": "Date, taille/hanches/poitrine (cm)",
+    "datasetLabelWorkoutLogs": "Entraînements",
+    "datasetDescriptionWorkoutLogs": "Date, activité, durée, calories brûlées",
+    "rangeSectionTitle": "Période",
+    "rangeAll": "Tout l'historique",
+    "range30": "30 jours",
+    "range90": "90 jours",
+    "range365": "365 jours",
+    "exportCsvButton": "Exporter en CSV",
+    "backupSectionTitle": "Sauvegarde complète",
+    "backupExplanation": "Un seul fichier JSON avec tout — profil, journaux, recettes, aliments enregistrés et modèles.",
+    "backupButton": "Créer une sauvegarde (JSON)",
+    "photosNote": "Les photos de progression ne sont pas incluses dans l'export.",
+    "emptyDatasetMessage": "Aucune donnée pour la période sélectionnée.",
+    "csvSuccessMessage": "Fichier CSV prêt.",
+    "backupSuccessMessage": "Sauvegarde créée."
   }
 }

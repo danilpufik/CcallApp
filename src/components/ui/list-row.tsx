@@ -26,9 +26,15 @@ type ListRowProps = {
    * without a surrounding Card per row. */
   divider?: boolean;
   style?: StyleProp<ViewStyle>;
+  /** Overrides the default screen-reader announcement. Without it, RN
+   * auto-combines the row's own Text children (title/subtitle/value) into
+   * one spoken label — works, but reads as a plain concatenation rather
+   * than a sentence. Pass a composed sentence here for rows where that
+   * matters (see `ProductResultRow` for an example). */
+  accessibilityLabel?: string;
 };
 
-export function ListRow({ title, subtitle, left, value, right, action, onPress, divider = false, style }: ListRowProps) {
+export function ListRow({ title, subtitle, left, value, right, action, onPress, divider = false, style, accessibilityLabel }: ListRowProps) {
   const theme = useTheme();
 
   if (action) {
@@ -38,6 +44,7 @@ export function ListRow({ title, subtitle, left, value, right, action, onPress, 
           onPress={onPress}
           disabled={!onPress}
           accessibilityRole={onPress ? 'button' : undefined}
+          accessibilityLabel={accessibilityLabel}
           style={({ pressed }) => [styles.main, onPress && pressed && styles.pressed]}>
           <View style={styles.mainInner}>
             {left}
@@ -66,6 +73,7 @@ export function ListRow({ title, subtitle, left, value, right, action, onPress, 
       onPress={onPress}
       disabled={!onPress}
       accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => [onPress && pressed && styles.pressed]}>
       <View style={[styles.row, divider && { borderBottomWidth: 1, borderBottomColor: theme.border }, style]}>
         {left}

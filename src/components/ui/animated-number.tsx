@@ -16,6 +16,10 @@ type AnimatedNumberProps = {
   themeColor?: ThemedTextProps['themeColor'];
   numeric?: boolean;
   style?: StyleProp<TextStyle>;
+  /** Caps Dynamic Type scaling — for a number that sits inside a
+   * geometrically fixed container (e.g. the calorie ring), so it can't
+   * grow past the space actually available for it. */
+  maxFontSizeMultiplier?: number;
 };
 
 /**
@@ -26,7 +30,7 @@ type AnimatedNumberProps = {
  * recomputed in JS on every frame anyway (locale-aware formatting can't
  * run on the UI thread), so a worklet buys nothing here.
  */
-export function AnimatedNumber({ value, format, type, themeColor, numeric = true, style }: AnimatedNumberProps) {
+export function AnimatedNumber({ value, format, type, themeColor, numeric = true, style, maxFontSizeMultiplier }: AnimatedNumberProps) {
   const reduceMotion = useReducedMotion();
   const [displayed, setDisplayed] = useState(value);
   // Mirrors `displayed` on every frame — NOT the animation's original
@@ -90,7 +94,7 @@ export function AnimatedNumber({ value, format, type, themeColor, numeric = true
   const shown = reduceMotion ? value : displayed;
 
   return (
-    <ThemedText type={type} themeColor={themeColor} numeric={numeric} style={style}>
+    <ThemedText type={type} themeColor={themeColor} numeric={numeric} style={style} maxFontSizeMultiplier={maxFontSizeMultiplier}>
       {format(shown)}
     </ThemedText>
   );

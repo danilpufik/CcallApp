@@ -69,6 +69,7 @@ export default function MealTemplatesScreen() {
                     onPress={() => setExpandedId(expanded ? null : template.id)}
                     accessibilityRole="button"
                     accessibilityLabel={`${template.name}, ${countLabel}`}
+                    accessibilityState={{ expanded }}
                     style={({ pressed }) => [styles.headerRow, pressed && styles.pressed]}>
                     <View style={styles.headerTexts}>
                       <ThemedText type="default" numberOfLines={1}>
@@ -104,7 +105,7 @@ export default function MealTemplatesScreen() {
                         {t('mealTemplates.willAddLabel', { kcal: formatNumber(totals.calories, i18n.language) })}
                       </ThemedText>
                       {error ? (
-                        <ThemedText type="small" themeColor="danger">
+                        <ThemedText type="small" themeColor="danger" accessibilityLiveRegion="polite">
                           {error instanceof AppError ? t(error.i18nKey) : t('common.genericError')}
                         </ThemedText>
                       ) : null}

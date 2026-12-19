@@ -79,12 +79,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
   },
   md: {
-    height: Layout.controlHeight,
+    // `minHeight` (not `height`) — a label that wraps to 2 lines at large
+    // Dynamic Type sizes grows the button instead of getting clipped.
+    minHeight: Layout.controlHeight,
     borderRadius: Radius.md,
     paddingHorizontal: Layout.cardPadding,
   },
   sm: {
-    height: Layout.controlHeightSmall,
+    minHeight: Layout.controlHeightSmall,
     borderRadius: Radius.sm,
     paddingHorizontal: Layout.cardPadding,
   },

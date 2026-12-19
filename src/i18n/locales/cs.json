@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Tuto akci nelze vrátit zpět. Všechna vaše data — profil, historie jídel, historie váhy, historie pití vody, tělesné míry, fotky pokroku a Moje potraviny — budou trvale smazána.",
     "language": "Jazyk",
     "hapticsLabel": "Haptická odezva",
-    "dataTitle": "Data",
-    "exportFoodCsv": "Exportovat jídlo (CSV)",
-    "exportWeightCsv": "Exportovat váhu (CSV)",
-    "exportMeasurementsCsv": "Exportovat měření (CSV)"
+    "dataTitle": "Data"
   },
   "common": {
     "save": "Uložit",
@@ -627,5 +624,33 @@
     "appliedMessage": "Cíl aktualizován",
     "summarySuggestion": "Týdenní přehled: je k dispozici úprava o {{delta}} kcal",
     "summaryOnTrack": "Týdenní přehled: váš cíl odpovídá vašim datům"
+  },
+  "dataExport": {
+    "title": "Export dat",
+    "settingsLink": "Export dat",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Deník jídla",
+    "datasetDescriptionFoodLogs": "Datum, jídlo, název, kalorie, bílkoviny/sacharidy/tuky",
+    "datasetLabelWeightLogs": "Váha",
+    "datasetDescriptionWeightLogs": "Datum, váha (kg)",
+    "datasetLabelWaterLogs": "Voda",
+    "datasetDescriptionWaterLogs": "Datum, množství (ml)",
+    "datasetLabelBodyMeasurements": "Obvody těla",
+    "datasetDescriptionBodyMeasurements": "Datum, pas/boky/hrudník (cm)",
+    "datasetLabelWorkoutLogs": "Tréninky",
+    "datasetDescriptionWorkoutLogs": "Datum, aktivita, délka, spálené kalorie",
+    "rangeSectionTitle": "Období",
+    "rangeAll": "Celá historie",
+    "range30": "30 dní",
+    "range90": "90 dní",
+    "range365": "365 dní",
+    "exportCsvButton": "Exportovat CSV",
+    "backupSectionTitle": "Úplná záloha",
+    "backupExplanation": "Jeden soubor JSON se vším — profil, záznamy, recepty, uložené potraviny a šablony.",
+    "backupButton": "Vytvořit zálohu (JSON)",
+    "photosNote": "Fotky pokroku nejsou součástí exportu.",
+    "emptyDatasetMessage": "Za zvolené období nejsou žádná data.",
+    "csvSuccessMessage": "Soubor CSV je připraven.",
+    "backupSuccessMessage": "Záloha byla vytvořena."
   }
 }

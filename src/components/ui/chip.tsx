@@ -55,7 +55,9 @@ export function Chip({ label, selected = false, onPress, tone = 'solid', style }
 
 const styles = StyleSheet.create({
   chip: {
-    height: CHIP_HEIGHT,
+    // `minHeight` — a long label at large Dynamic Type sizes grows the chip
+    // instead of getting clipped.
+    minHeight: CHIP_HEIGHT,
     borderRadius: Radius.pill,
     paddingHorizontal: Layout.cardPadding,
     alignItems: 'center',

@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Questa azione non può essere annullata. Tutti i tuoi dati — profilo, cronologia alimentare, cronologia del peso, cronologia dell'acqua, misurazioni corporee, foto dei progressi e I miei alimenti — verranno eliminati definitivamente.",
     "language": "Lingua",
     "hapticsLabel": "Feedback aptico",
-    "dataTitle": "Dati",
-    "exportFoodCsv": "Esporta pasti (CSV)",
-    "exportWeightCsv": "Esporta peso (CSV)",
-    "exportMeasurementsCsv": "Esporta misure (CSV)"
+    "dataTitle": "Dati"
   },
   "common": {
     "save": "Salva",
@@ -627,5 +624,33 @@
     "appliedMessage": "Obiettivo aggiornato",
     "summarySuggestion": "Revisione settimanale: è disponibile una modifica di {{delta}} kcal",
     "summaryOnTrack": "Revisione settimanale: il tuo obiettivo corrisponde ai tuoi dati"
+  },
+  "dataExport": {
+    "title": "Esporta dati",
+    "settingsLink": "Esporta dati",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Diario alimentare",
+    "datasetDescriptionFoodLogs": "Data, pasto, nome, calorie, proteine/carboidrati/grassi",
+    "datasetLabelWeightLogs": "Peso",
+    "datasetDescriptionWeightLogs": "Data, peso (kg)",
+    "datasetLabelWaterLogs": "Acqua",
+    "datasetDescriptionWaterLogs": "Data, quantità (ml)",
+    "datasetLabelBodyMeasurements": "Misure corporee",
+    "datasetDescriptionBodyMeasurements": "Data, vita/fianchi/petto (cm)",
+    "datasetLabelWorkoutLogs": "Allenamenti",
+    "datasetDescriptionWorkoutLogs": "Data, attività, durata, calorie bruciate",
+    "rangeSectionTitle": "Periodo",
+    "rangeAll": "Da sempre",
+    "range30": "30 giorni",
+    "range90": "90 giorni",
+    "range365": "365 giorni",
+    "exportCsvButton": "Esporta CSV",
+    "backupSectionTitle": "Backup completo",
+    "backupExplanation": "Un unico file JSON con tutto — profilo, diari, ricette, alimenti salvati e modelli.",
+    "backupButton": "Crea backup (JSON)",
+    "photosNote": "Le foto dei progressi non sono incluse nell'esportazione.",
+    "emptyDatasetMessage": "Nessun dato per il periodo selezionato.",
+    "csvSuccessMessage": "File CSV pronto.",
+    "backupSuccessMessage": "Backup creato."
   }
 }

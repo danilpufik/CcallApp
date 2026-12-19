@@ -267,6 +267,10 @@ function RootNavigator() {
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('shoppingList.title') }}
             />
             <Stack.Screen
+              name="export-data"
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('dataExport.title') }}
+            />
+            <Stack.Screen
               name="meal-template-save"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('mealTemplates.saveScreenTitle') }}
             />

@@ -470,13 +470,13 @@ export default function AddFoodLogScreen() {
         ) : null}
 
         {addSavedFood.error || deleteSavedFood.error ? (
-          <ThemedText type="small" themeColor="danger">
+          <ThemedText type="small" themeColor="danger" accessibilityLiveRegion="polite">
             {t('savedFoods.saveToggleError')}
           </ThemedText>
         ) : null}
 
         {activeMutation.error ? (
-          <ThemedText type="small" themeColor="danger">
+          <ThemedText type="small" themeColor="danger" accessibilityLiveRegion="polite">
             {activeMutation.error instanceof AppError
               ? t(activeMutation.error.i18nKey)
               : activeMutation.error instanceof Error

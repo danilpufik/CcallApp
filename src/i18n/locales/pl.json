@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Tej czynności nie można cofnąć. Wszystkie Twoje dane — profil, historia posiłków, historia wagi, historia nawodnienia, pomiary ciała, zdjęcia postępów i Moje produkty — zostaną trwale usunięte.",
     "language": "Język",
     "hapticsLabel": "Wibracje dotykowe",
-    "dataTitle": "Dane",
-    "exportFoodCsv": "Eksportuj posiłki (CSV)",
-    "exportWeightCsv": "Eksportuj wagę (CSV)",
-    "exportMeasurementsCsv": "Eksportuj pomiary (CSV)"
+    "dataTitle": "Dane"
   },
   "common": {
     "save": "Zapisz",
@@ -627,5 +624,33 @@
     "appliedMessage": "Cel zaktualizowany",
     "summarySuggestion": "Tygodniowy przegląd: dostępna korekta o {{delta}} kcal",
     "summaryOnTrack": "Tygodniowy przegląd: twój cel pasuje do danych"
+  },
+  "dataExport": {
+    "title": "Eksport danych",
+    "settingsLink": "Eksport danych",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Dziennik posiłków",
+    "datasetDescriptionFoodLogs": "Data, posiłek, nazwa, kalorie, białko/węglowodany/tłuszcz",
+    "datasetLabelWeightLogs": "Waga",
+    "datasetDescriptionWeightLogs": "Data, waga (kg)",
+    "datasetLabelWaterLogs": "Woda",
+    "datasetDescriptionWaterLogs": "Data, ilość (ml)",
+    "datasetLabelBodyMeasurements": "Obwody ciała",
+    "datasetDescriptionBodyMeasurements": "Data, talia/biodra/klatka piersiowa (cm)",
+    "datasetLabelWorkoutLogs": "Treningi",
+    "datasetDescriptionWorkoutLogs": "Data, aktywność, czas trwania, spalone kalorie",
+    "rangeSectionTitle": "Okres",
+    "rangeAll": "Cały okres",
+    "range30": "30 dni",
+    "range90": "90 dni",
+    "range365": "365 dni",
+    "exportCsvButton": "Eksportuj CSV",
+    "backupSectionTitle": "Pełna kopia zapasowa",
+    "backupExplanation": "Jeden plik JSON ze wszystkim — profil, dzienniki, przepisy, zapisane produkty i szablony.",
+    "backupButton": "Utwórz kopię zapasową (JSON)",
+    "photosNote": "Zdjęcia postępów nie są uwzględnione w eksporcie.",
+    "emptyDatasetMessage": "Brak danych dla wybranego okresu.",
+    "csvSuccessMessage": "Plik CSV gotowy.",
+    "backupSuccessMessage": "Kopię zapasową utworzono."
   }
 }

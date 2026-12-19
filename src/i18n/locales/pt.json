@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Esta ação não pode ser revertida. Todos os seus dados — perfil, histórico de alimentação, histórico de peso, histórico de água, medidas corporais, fotos de progresso e Os meus alimentos — serão eliminados permanentemente.",
     "language": "Idioma",
     "hapticsLabel": "Resposta háptica",
-    "dataTitle": "Dados",
-    "exportFoodCsv": "Exportar refeições (CSV)",
-    "exportWeightCsv": "Exportar peso (CSV)",
-    "exportMeasurementsCsv": "Exportar medidas (CSV)"
+    "dataTitle": "Dados"
   },
   "common": {
     "save": "Guardar",
@@ -627,5 +624,33 @@
     "appliedMessage": "Meta atualizada",
     "summarySuggestion": "Revisão semanal: está disponível um ajuste de {{delta}} kcal",
     "summaryOnTrack": "Revisão semanal: a sua meta corresponde aos seus dados"
+  },
+  "dataExport": {
+    "title": "Exportar dados",
+    "settingsLink": "Exportar dados",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Diário alimentar",
+    "datasetDescriptionFoodLogs": "Data, refeição, nome, calorias, proteínas/hidratos de carbono/gorduras",
+    "datasetLabelWeightLogs": "Peso",
+    "datasetDescriptionWeightLogs": "Data, peso (kg)",
+    "datasetLabelWaterLogs": "Água",
+    "datasetDescriptionWaterLogs": "Data, quantidade (ml)",
+    "datasetLabelBodyMeasurements": "Medidas corporais",
+    "datasetDescriptionBodyMeasurements": "Data, cintura/anca/peito (cm)",
+    "datasetLabelWorkoutLogs": "Treinos",
+    "datasetDescriptionWorkoutLogs": "Data, atividade, duração, calorias queimadas",
+    "rangeSectionTitle": "Período",
+    "rangeAll": "Todo o histórico",
+    "range30": "30 dias",
+    "range90": "90 dias",
+    "range365": "365 dias",
+    "exportCsvButton": "Exportar CSV",
+    "backupSectionTitle": "Cópia de segurança completa",
+    "backupExplanation": "Um único ficheiro JSON com tudo — perfil, registos, receitas, alimentos guardados e modelos.",
+    "backupButton": "Criar cópia de segurança (JSON)",
+    "photosNote": "As fotos de progresso não são incluídas na exportação.",
+    "emptyDatasetMessage": "Sem dados para o período selecionado.",
+    "csvSuccessMessage": "Ficheiro CSV pronto.",
+    "backupSuccessMessage": "Cópia de segurança criada."
   }
 }

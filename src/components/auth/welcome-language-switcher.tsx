@@ -42,9 +42,10 @@ export function WelcomeLanguageSwitcher() {
           hitSlop={8}
           accessibilityRole="button"
           accessibilityLabel={`${t('settings.language')}: ${currentLanguage?.nativeLabel ?? ''}`}
+          accessibilityState={{ expanded: open }}
           style={[styles.pill, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
           <SymbolView name={{ ios: 'globe', android: 'language', web: 'language' }} size={16} tintColor={theme.primary} />
-          <ThemedText type="smallBold" style={{ color: theme.primary }}>
+          <ThemedText type="smallBold" style={{ color: theme.primary }} maxFontSizeMultiplier={1.3}>
             {(currentLanguage?.code ?? '').toUpperCase()}
           </ThemedText>
         </PressableScale>

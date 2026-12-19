@@ -68,7 +68,8 @@ export function CalorieRing({ consumed, target }: CalorieRingProps) {
         style={{ width: size, height: size }}
         accessible
         accessibilityRole="progressbar"
-        accessibilityLabel={accessibilityLabel}>
+        accessibilityLabel={accessibilityLabel}
+        accessibilityValue={{ min: 0, max: Math.round(target), now: Math.round(Math.min(consumed, target)) }}>
         {/* Rotating the whole <Svg> (not the Circle's rotation/originX/originY
             props) starts the arc at 12 o'clock without react-native-svg web
             emitting an invalid `transform-origin` DOM attribute. */}
@@ -97,13 +98,25 @@ export function CalorieRing({ consumed, target }: CalorieRingProps) {
         <View style={styles.centerContent} pointerEvents="none">
           {summary.state !== 'none' ? (
             <>
-              <AnimatedNumber type="title" numeric value={summary.value} format={(n) => formatNumber(Math.round(n), i18n.language)} />
-              <ThemedText type="caption" themeColor={isOver ? 'danger' : 'textSecondary'}>
+              <AnimatedNumber
+                type="title"
+                numeric
+                value={summary.value}
+                format={(n) => formatNumber(Math.round(n), i18n.language)}
+                maxFontSizeMultiplier={1.3}
+              />
+              <ThemedText type="caption" themeColor={isOver ? 'danger' : 'textSecondary'} maxFontSizeMultiplier={1.3}>
                 {isOver ? t('today.overTargetShort') : t('progress.remaining')}
               </ThemedText>
             </>
           ) : (
-            <AnimatedNumber type="title" numeric value={consumed} format={(n) => formatNumber(Math.round(n), i18n.language)} />
+            <AnimatedNumber
+              type="title"
+              numeric
+              value={consumed}
+              format={(n) => formatNumber(Math.round(n), i18n.language)}
+              maxFontSizeMultiplier={1.3}
+            />
           )}
         </View>
       </View>

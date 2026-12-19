@@ -43,6 +43,29 @@ function buildSubtitle(product: OffProduct, t: (key: string) => string, language
   return parts.length > 0 ? parts.join(' · ') : undefined;
 }
 
+// A one-sentence version of the same facts, for screen readers — spelled
+// out (protein/carbs/fat, not the Б/В/Ж shorthand the visible subtitle
+// uses) since that shorthand doesn't read as words.
+function buildAccessibilityLabel(product: OffProduct, t: (key: string, options?: Record<string, unknown>) => string, language: string): string {
+  const parts = [product.name];
+  if (product.brand) {
+    parts.push(product.brand);
+  }
+  if (product.caloriesPer100g !== null) {
+    parts.push(t('foodSearch.caloriesPer100g', { value: Math.round(product.caloriesPer100g) }));
+  }
+  if (product.proteinPer100g !== null) {
+    parts.push(`${t('settings.protein')} ${formatDecimal(product.proteinPer100g, language, 1)} ${t('common.grams')}`);
+  }
+  if (product.carbsPer100g !== null) {
+    parts.push(`${t('settings.carbs')} ${formatDecimal(product.carbsPer100g, language, 1)} ${t('common.grams')}`);
+  }
+  if (product.fatPer100g !== null) {
+    parts.push(`${t('settings.fat')} ${formatDecimal(product.fatPer100g, language, 1)} ${t('common.grams')}`);
+  }
+  return parts.join(', ');
+}
+
 export function ProductResultRow({ product, onPress, isSaved, onToggleSave, divider = false }: ProductResultRowProps) {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -51,6 +74,7 @@ export function ProductResultRow({ product, onPress, isSaved, onToggleSave, divi
     <ListRow
       title={product.name}
       subtitle={buildSubtitle(product, t, i18n.language)}
+      accessibilityLabel={buildAccessibilityLabel(product, t, i18n.language)}
       onPress={() => onPress(product)}
       divider={divider}
       style={styles.row}

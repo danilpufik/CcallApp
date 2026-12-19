@@ -16,7 +16,9 @@ type SectionHeaderProps = {
 export function SectionHeader({ title, caption, action, style }: SectionHeaderProps) {
   return (
     <View style={[styles.row, style]}>
-      <ThemedText type="headline">{title}</ThemedText>
+      <ThemedText type="headline" accessibilityRole="header">
+        {title}
+      </ThemedText>
       {action ??
         (caption ? (
           <ThemedText type="caption" themeColor="textSecondary">

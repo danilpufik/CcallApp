@@ -113,7 +113,7 @@ export default function MealTemplateSaveScreen() {
           </Card>
 
           {addMealTemplate.error ? (
-            <ThemedText type="small" themeColor="danger">
+            <ThemedText type="small" themeColor="danger" accessibilityLiveRegion="polite">
               {addMealTemplate.error instanceof AppError ? t(addMealTemplate.error.i18nKey) : t('common.genericError')}
             </ThemedText>
           ) : null}

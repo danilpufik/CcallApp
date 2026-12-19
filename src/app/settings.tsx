@@ -1,4 +1,5 @@
 import { useIsMutating } from '@tanstack/react-query';
+import { useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -19,7 +20,6 @@ import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { deleteAccountConfirm, signOutConfirm } from '@/features/auth/confirm-messages';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
-import { useCsvExport } from '@/features/export/use-csv-export';
 import { macroKcalMismatch, parseMacroTarget } from '@/features/profile/macro-targets';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { useIsProfileSyncPending } from '@/features/profile/profile-mutations';
@@ -50,6 +50,7 @@ const MAX_TIMEFRAME_WEEKS = 104;
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
+  const router = useRouter();
   const { session } = useAuth();
   const [linkedSuccessfully, setLinkedSuccessfully] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
@@ -57,15 +58,6 @@ export default function SettingsScreen() {
   const [deleteError, setDeleteError] = useState<string | null>(null);
   const [signingOut, setSigningOut] = useState(false);
   const [signOutError, setSignOutError] = useState<string | null>(null);
-  const {
-    exportingFood,
-    exportingWeight,
-    exportingMeasurements,
-    error: exportError,
-    exportFoodLogs,
-    exportWeightLogs,
-    exportMeasurements,
-  } = useCsvExport();
 
   const profileQuery = useProfile();
   const updateProfile = useUpdateProfile();
@@ -756,32 +748,8 @@ export default function SettingsScreen() {
         <View style={styles.section}>
           <SectionHeader title={t('settings.dataTitle')} />
           <Card padded={false}>
-            <ListRow
-              title={t('settings.exportFoodCsv')}
-              divider
-              style={styles.row2}
-              onPress={exportingFood || exportingWeight || exportingMeasurements ? undefined : exportFoodLogs}
-              right={exportingFood ? <ThemedText type="caption" themeColor="textSecondary">{t('common.loading')}</ThemedText> : <ExportIcon />}
-            />
-            <ListRow
-              title={t('settings.exportWeightCsv')}
-              divider
-              style={styles.row2}
-              onPress={exportingFood || exportingWeight || exportingMeasurements ? undefined : exportWeightLogs}
-              right={exportingWeight ? <ThemedText type="caption" themeColor="textSecondary">{t('common.loading')}</ThemedText> : <ExportIcon />}
-            />
-            <ListRow
-              title={t('settings.exportMeasurementsCsv')}
-              style={styles.row2}
-              onPress={exportingFood || exportingWeight || exportingMeasurements ? undefined : exportMeasurements}
-              right={exportingMeasurements ? <ThemedText type="caption" themeColor="textSecondary">{t('common.loading')}</ThemedText> : <ExportIcon />}
-            />
+            <ListRow title={t('dataExport.settingsLink')} style={styles.row2} onPress={() => router.push('/export-data')} right={<ExportIcon />} />
           </Card>
-          {exportError ? (
-            <ThemedText type="small" themeColor="danger">
-              {t(exportError.i18nKey)}
-            </ThemedText>
-          ) : null}
         </View>
 
         <View style={styles.signOutSection}>

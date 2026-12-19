@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Diese Aktion kann nicht rückgängig gemacht werden. Alle deine Daten — Profil, Ernährungsverlauf, Gewichtsverlauf, Wasserverlauf, Körpermaße, Fortschrittsfotos und Meine Lebensmittel — werden dauerhaft gelöscht.",
     "language": "Sprache",
     "hapticsLabel": "Haptisches Feedback",
-    "dataTitle": "Daten",
-    "exportFoodCsv": "Essen exportieren (CSV)",
-    "exportWeightCsv": "Gewicht exportieren (CSV)",
-    "exportMeasurementsCsv": "Maße exportieren (CSV)"
+    "dataTitle": "Daten"
   },
   "common": {
     "save": "Speichern",
@@ -627,5 +624,33 @@
     "appliedMessage": "Ziel aktualisiert",
     "summarySuggestion": "Wochenrückblick: Eine Anpassung von {{delta}} kcal ist verfügbar",
     "summaryOnTrack": "Wochenrückblick: Dein Ziel passt zu deinen Daten"
+  },
+  "dataExport": {
+    "title": "Daten exportieren",
+    "settingsLink": "Daten exportieren",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Ernährungstagebuch",
+    "datasetDescriptionFoodLogs": "Datum, Mahlzeit, Name, Kalorien, Eiweiß/Kohlenhydrate/Fett",
+    "datasetLabelWeightLogs": "Gewicht",
+    "datasetDescriptionWeightLogs": "Datum, Gewicht (kg)",
+    "datasetLabelWaterLogs": "Wasser",
+    "datasetDescriptionWaterLogs": "Datum, Menge (ml)",
+    "datasetLabelBodyMeasurements": "Körpermaße",
+    "datasetDescriptionBodyMeasurements": "Datum, Taille/Hüfte/Brust (cm)",
+    "datasetLabelWorkoutLogs": "Training",
+    "datasetDescriptionWorkoutLogs": "Datum, Aktivität, Dauer, verbrannte Kalorien",
+    "rangeSectionTitle": "Zeitraum",
+    "rangeAll": "Gesamter Zeitraum",
+    "range30": "30 Tage",
+    "range90": "90 Tage",
+    "range365": "365 Tage",
+    "exportCsvButton": "CSV exportieren",
+    "backupSectionTitle": "Vollständiges Backup",
+    "backupExplanation": "Eine JSON-Datei mit allem — Profil, Protokolle, Rezepte, gespeicherte Lebensmittel und Vorlagen.",
+    "backupButton": "Backup erstellen (JSON)",
+    "photosNote": "Fortschrittsfotos sind im Export nicht enthalten.",
+    "emptyDatasetMessage": "Keine Daten für den gewählten Zeitraum.",
+    "csvSuccessMessage": "CSV-Datei bereit.",
+    "backupSuccessMessage": "Backup erstellt."
   }
 }

@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Bu işlem geri alınamaz. Tüm verileriniz — profil, yemek geçmişi, kilo geçmişi, su geçmişi, vücut ölçüleri, ilerleme fotoğrafları ve Yiyeceklerim — kalıcı olarak silinecek.",
     "language": "Dil",
     "hapticsLabel": "Dokunsal geri bildirim",
-    "dataTitle": "Veriler",
-    "exportFoodCsv": "Yemekleri dışa aktar (CSV)",
-    "exportWeightCsv": "Kiloyu dışa aktar (CSV)",
-    "exportMeasurementsCsv": "Ölçümleri dışa aktar (CSV)"
+    "dataTitle": "Veriler"
   },
   "common": {
     "save": "Kaydet",
@@ -627,5 +624,33 @@
     "appliedMessage": "Hedef güncellendi",
     "summarySuggestion": "Haftalık değerlendirme: {{delta}} kcal ayarlama mevcut",
     "summaryOnTrack": "Haftalık değerlendirme: hedefiniz verilerinizle uyumlu"
+  },
+  "dataExport": {
+    "title": "Verileri dışa aktar",
+    "settingsLink": "Verileri dışa aktar",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Beslenme günlüğü",
+    "datasetDescriptionFoodLogs": "Tarih, öğün, ad, kalori, protein/karbonhidrat/yağ",
+    "datasetLabelWeightLogs": "Kilo",
+    "datasetDescriptionWeightLogs": "Tarih, kilo (kg)",
+    "datasetLabelWaterLogs": "Su",
+    "datasetDescriptionWaterLogs": "Tarih, miktar (ml)",
+    "datasetLabelBodyMeasurements": "Vücut ölçüleri",
+    "datasetDescriptionBodyMeasurements": "Tarih, bel/kalça/göğüs (cm)",
+    "datasetLabelWorkoutLogs": "Antrenmanlar",
+    "datasetDescriptionWorkoutLogs": "Tarih, aktivite, süre, yakılan kalori",
+    "rangeSectionTitle": "Dönem",
+    "rangeAll": "Tüm zamanlar",
+    "range30": "30 gün",
+    "range90": "90 gün",
+    "range365": "365 gün",
+    "exportCsvButton": "CSV'yi dışa aktar",
+    "backupSectionTitle": "Tam yedek",
+    "backupExplanation": "Her şeyi içeren tek bir JSON dosyası — profil, günlükler, tarifler, kaydedilen yiyecekler ve şablonlar.",
+    "backupButton": "Yedek oluştur (JSON)",
+    "photosNote": "İlerleme fotoğrafları dışa aktarıma dahil değildir.",
+    "emptyDatasetMessage": "Seçilen dönem için veri yok.",
+    "csvSuccessMessage": "CSV dosyası hazır.",
+    "backupSuccessMessage": "Yedek oluşturuldu."
   }
 }

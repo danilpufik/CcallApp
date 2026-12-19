@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "Deze actie kan niet ongedaan worden gemaakt. Al je gegevens — profiel, eetgeschiedenis, gewichtsgeschiedenis, watergeschiedenis, lichaamsmaten, voortgangsfoto's en Mijn voeding — worden permanent verwijderd.",
     "language": "Taal",
     "hapticsLabel": "Haptische feedback",
-    "dataTitle": "Gegevens",
-    "exportFoodCsv": "Voeding exporteren (CSV)",
-    "exportWeightCsv": "Gewicht exporteren (CSV)",
-    "exportMeasurementsCsv": "Metingen exporteren (CSV)"
+    "dataTitle": "Gegevens"
   },
   "common": {
     "save": "Opslaan",
@@ -627,5 +624,33 @@
     "appliedMessage": "Doel bijgewerkt",
     "summarySuggestion": "Wekelijkse check-in: er is een aanpassing van {{delta}} kcal beschikbaar",
     "summaryOnTrack": "Wekelijkse check-in: je doel komt overeen met je gegevens"
+  },
+  "dataExport": {
+    "title": "Gegevens exporteren",
+    "settingsLink": "Gegevens exporteren",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Voedingsdagboek",
+    "datasetDescriptionFoodLogs": "Datum, maaltijd, naam, calorieën, eiwit/koolhydraten/vet",
+    "datasetLabelWeightLogs": "Gewicht",
+    "datasetDescriptionWeightLogs": "Datum, gewicht (kg)",
+    "datasetLabelWaterLogs": "Water",
+    "datasetDescriptionWaterLogs": "Datum, hoeveelheid (ml)",
+    "datasetLabelBodyMeasurements": "Lichaamsmaten",
+    "datasetDescriptionBodyMeasurements": "Datum, taille/heupen/borst (cm)",
+    "datasetLabelWorkoutLogs": "Work-outs",
+    "datasetDescriptionWorkoutLogs": "Datum, activiteit, duur, verbrande calorieën",
+    "rangeSectionTitle": "Periode",
+    "rangeAll": "Alles",
+    "range30": "30 dagen",
+    "range90": "90 dagen",
+    "range365": "365 dagen",
+    "exportCsvButton": "CSV exporteren",
+    "backupSectionTitle": "Volledige back-up",
+    "backupExplanation": "Eén JSON-bestand met alles — profiel, logboeken, recepten, opgeslagen producten en sjablonen.",
+    "backupButton": "Back-up maken (JSON)",
+    "photosNote": "Voortgangsfoto's zitten niet in de export.",
+    "emptyDatasetMessage": "Geen gegevens voor de gekozen periode.",
+    "csvSuccessMessage": "CSV-bestand gereed.",
+    "backupSuccessMessage": "Back-up gemaakt."
   }
 }

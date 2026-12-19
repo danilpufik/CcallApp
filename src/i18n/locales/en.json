@@ -51,10 +51,7 @@
     "deleteAccountConfirmMessage": "This action cannot be undone. All your data — profile, food history, weight history, water history, body measurements, progress photos, and My foods — will be permanently deleted.",
     "language": "Language",
     "hapticsLabel": "Haptic feedback",
-    "dataTitle": "Data",
-    "exportFoodCsv": "Export food (CSV)",
-    "exportWeightCsv": "Export weight (CSV)",
-    "exportMeasurementsCsv": "Export measurements (CSV)"
+    "dataTitle": "Data"
   },
   "common": {
     "save": "Save",
@@ -627,5 +624,33 @@
     "appliedMessage": "Target updated",
     "summarySuggestion": "Weekly check-in: a {{delta}} kcal adjustment is available",
     "summaryOnTrack": "Weekly check-in: your target matches your data"
+  },
+  "dataExport": {
+    "title": "Export data",
+    "settingsLink": "Export data",
+    "csvSectionTitle": "CSV",
+    "datasetLabelFoodLogs": "Food diary",
+    "datasetDescriptionFoodLogs": "Date, meal, name, calories, protein/carbs/fat",
+    "datasetLabelWeightLogs": "Weight",
+    "datasetDescriptionWeightLogs": "Date, weight (kg)",
+    "datasetLabelWaterLogs": "Water",
+    "datasetDescriptionWaterLogs": "Date, amount (ml)",
+    "datasetLabelBodyMeasurements": "Body measurements",
+    "datasetDescriptionBodyMeasurements": "Date, waist/hips/chest (cm)",
+    "datasetLabelWorkoutLogs": "Workouts",
+    "datasetDescriptionWorkoutLogs": "Date, activity, duration, calories burned",
+    "rangeSectionTitle": "Period",
+    "rangeAll": "All time",
+    "range30": "30 days",
+    "range90": "90 days",
+    "range365": "365 days",
+    "exportCsvButton": "Export CSV",
+    "backupSectionTitle": "Full backup",
+    "backupExplanation": "One JSON file with everything — profile, logs, recipes, saved foods and templates.",
+    "backupButton": "Create backup (JSON)",
+    "photosNote": "Progress photos are not included in the export.",
+    "emptyDatasetMessage": "No data for the selected period.",
+    "csvSuccessMessage": "CSV file ready.",
+    "backupSuccessMessage": "Backup created."
   }
 }

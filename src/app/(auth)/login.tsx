@@ -66,7 +66,7 @@ export default function LoginScreen() {
           />
 
           {error ? (
-            <ThemedText type="caption" themeColor="danger">
+            <ThemedText type="caption" themeColor="danger" accessibilityLiveRegion="polite">
               {error}
             </ThemedText>
           ) : null}
