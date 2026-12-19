@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "Smazat „{{name}}“?",
     "deleteMessage": "Tuto akci nelze vrátit zpět.",
-    "deleteUndoableMessage": "Po smazání budete mít několik sekund na vrácení zpět."
+    "deleteUndoableMessage": "Po smazání budete mít několik sekund na vrácení zpět.",
+    "deleteTemplateMessage": "Šablona bude smazána. Již zaznamenané dny to neovlivní."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Recept se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedPlanEntry": "Záznam plánu se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
     "rejectedWorkout": "Trénink se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
-    "rejectedBodyMeasurement": "Obvody těla se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
+    "rejectedBodyMeasurement": "Obvody těla se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu.",
+    "rejectedMealTemplate": "Šablonu jídla se nepodařilo uložit. Zkontrolujte údaje a zkuste to znovu."
   },
   "water": {
     "title": "Voda",
@@ -496,6 +498,20 @@
     "prevWeek": "Předchozí týden",
     "nextWeek": "Další týden",
     "emptyDay": "Prázdné"
+  },
+  "mealTemplates": {
+    "title": "Šablony jídel",
+    "saveScreenTitle": "Uložit jako šablonu",
+    "saveAsTemplateAction": "Uložit jako šablonu",
+    "addTemplateAction": "Přidat šablonu",
+    "nameLabel": "Název šablony",
+    "itemsSectionLabel": "Potraviny",
+    "totalLabel": "Celkem: {{kcal}} kcal",
+    "saveButton": "Uložit",
+    "emptyStateText": "Uložte jídlo na obrazovce „Dnes“ — a přidávejte ho jedním klepnutím",
+    "itemsCountLabel": "{{count}} položek",
+    "addToMealButton": "Přidat do {{meal}}",
+    "willAddLabel": "Přidá se: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Nákupní seznam",

@@ -4,6 +4,7 @@ import { MutationCache, QueryClient } from '@tanstack/react-query';
 
 import { registerBodyMeasurementMutationDefaults } from '@/features/body-measurements/body-measurement-mutations';
 import { registerFoodLogMutationDefaults } from '@/features/food-log/food-log-mutations';
+import { registerMealTemplateMutationDefaults } from '@/features/meal-templates/meal-template-mutations';
 import { registerPlanMutationDefaults } from '@/features/meal-plan/plan-mutations';
 import { registerProfileMutationDefaults } from '@/features/profile/profile-mutations';
 import { registerRecipeMutationDefaults } from '@/features/recipes/recipe-mutations';
@@ -44,6 +45,8 @@ const REJECTION_NOTICE_KEYS: Record<string, string> = {
   'workout-delete': 'sync.rejectedWorkout',
   'body-measurement-upsert': 'sync.rejectedBodyMeasurement',
   'body-measurement-delete': 'sync.rejectedBodyMeasurement',
+  'meal-template-add': 'sync.rejectedMealTemplate',
+  'meal-template-delete': 'sync.rejectedMealTemplate',
 };
 
 export const queryClient = new QueryClient({
@@ -90,6 +93,7 @@ registerProfileMutationDefaults(queryClient);
 registerWaterMutationDefaults(queryClient);
 registerSavedFoodMutationDefaults(queryClient);
 registerRecipeMutationDefaults(queryClient);
+registerMealTemplateMutationDefaults(queryClient);
 registerPlanMutationDefaults(queryClient);
 registerWorkoutMutationDefaults(queryClient);
 registerBodyMeasurementMutationDefaults(queryClient);

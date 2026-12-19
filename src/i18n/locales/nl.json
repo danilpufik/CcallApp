@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "\"{{name}}\" verwijderen?",
     "deleteMessage": "Deze actie kan niet ongedaan worden gemaakt.",
-    "deleteUndoableMessage": "Je kunt dit nog een paar seconden na het verwijderen ongedaan maken."
+    "deleteUndoableMessage": "Je kunt dit nog een paar seconden na het verwijderen ongedaan maken.",
+    "deleteTemplateMessage": "Het sjabloon wordt verwijderd. Al vastgelegde dagen worden niet beïnvloed."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Recept kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedPlanEntry": "Planitem kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
     "rejectedWorkout": "Training kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
-    "rejectedBodyMeasurement": "Je lichaamsmaten konden niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
+    "rejectedBodyMeasurement": "Je lichaamsmaten konden niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw.",
+    "rejectedMealTemplate": "Maaltijdsjabloon kon niet worden opgeslagen. Controleer de gegevens en probeer het opnieuw."
   },
   "water": {
     "title": "Water",
@@ -496,6 +498,20 @@
     "prevWeek": "Vorige week",
     "nextWeek": "Volgende week",
     "emptyDay": "Leeg"
+  },
+  "mealTemplates": {
+    "title": "Maaltijdsjablonen",
+    "saveScreenTitle": "Opslaan als sjabloon",
+    "saveAsTemplateAction": "Opslaan als sjabloon",
+    "addTemplateAction": "Sjabloon toevoegen",
+    "nameLabel": "Naam van het sjabloon",
+    "itemsSectionLabel": "Producten",
+    "totalLabel": "Totaal: {{kcal}} kcal",
+    "saveButton": "Opslaan",
+    "emptyStateText": "Sla een maaltijd op bij \"Vandaag\" — en voeg hem met één tik weer toe",
+    "itemsCountLabel": "{{count}} producten",
+    "addToMealButton": "Toevoegen aan {{meal}}",
+    "willAddLabel": "Wordt toegevoegd: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Boodschappenlijst",

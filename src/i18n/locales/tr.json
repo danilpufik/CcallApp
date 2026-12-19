@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "\"{{name}}\" silinsin mi?",
     "deleteMessage": "Bu işlem geri alınamaz.",
-    "deleteUndoableMessage": "Sildikten sonra birkaç saniye boyunca geri alabilirsin."
+    "deleteUndoableMessage": "Sildikten sonra birkaç saniye boyunca geri alabilirsin.",
+    "deleteTemplateMessage": "Şablon silinecek. Zaten kaydedilmiş günler bundan etkilenmeyecek."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Tarif kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
     "rejectedPlanEntry": "Plan kaydı kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
     "rejectedWorkout": "Antrenman kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
-    "rejectedBodyMeasurement": "Vücut ölçüleriniz kaydedilemedi. Verileri kontrol edip tekrar deneyin."
+    "rejectedBodyMeasurement": "Vücut ölçüleriniz kaydedilemedi. Verileri kontrol edip tekrar deneyin.",
+    "rejectedMealTemplate": "Öğün şablonu kaydedilemedi. Verileri kontrol edip tekrar deneyin."
   },
   "water": {
     "title": "Su",
@@ -496,6 +498,20 @@
     "prevWeek": "Önceki hafta",
     "nextWeek": "Sonraki hafta",
     "emptyDay": "Boş"
+  },
+  "mealTemplates": {
+    "title": "Öğün şablonları",
+    "saveScreenTitle": "Şablon olarak kaydet",
+    "saveAsTemplateAction": "Şablon olarak kaydet",
+    "addTemplateAction": "Şablon ekle",
+    "nameLabel": "Şablon adı",
+    "itemsSectionLabel": "Ürünler",
+    "totalLabel": "Toplam: {{kcal}} kcal",
+    "saveButton": "Kaydet",
+    "emptyStateText": "\"Bugün\" ekranında bir öğün kaydedin — ve tek dokunuşla tekrar ekleyin",
+    "itemsCountLabel": "{{count}} ürün",
+    "addToMealButton": "{{meal}} için ekle",
+    "willAddLabel": "Eklenecek: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Alışveriş listesi",

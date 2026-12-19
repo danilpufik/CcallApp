@@ -325,6 +325,24 @@ export default function TodayScreen() {
                       onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate, mealType: section.meal } })}
                     />
                   )}
+                  <View style={styles.mealTemplateActions}>
+                    {section.entries.length > 0 ? (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onPress={() =>
+                          router.push({ pathname: '/meal-template-save', params: { date: selectedDate, mealType: section.meal } })
+                        }>
+                        {t('mealTemplates.saveAsTemplateAction')}
+                      </Button>
+                    ) : null}
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onPress={() => router.push({ pathname: '/meal-templates', params: { date: selectedDate, mealType: section.meal } })}>
+                      {t('mealTemplates.addTemplateAction')}
+                    </Button>
+                  </View>
                 </View>
               );
             })}
@@ -454,6 +472,10 @@ const styles = StyleSheet.create({
     gap: Layout.cardGap,
   },
   mealSection: {
+    gap: Spacing.two,
+  },
+  mealTemplateActions: {
+    flexDirection: 'row',
     gap: Spacing.two,
   },
   bottomButtonWrap: {

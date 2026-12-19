@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "Видалити «{{name}}»?",
     "deleteMessage": "Цю дію неможливо скасувати.",
-    "deleteUndoableMessage": "Протягом кількох секунд після видалення можна буде скасувати."
+    "deleteUndoableMessage": "Протягом кількох секунд після видалення можна буде скасувати.",
+    "deleteTemplateMessage": "Шаблон буде видалено. Уже записані дні це не зачепить."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Не вдалося зберегти рецепт. Перевірте дані й спробуйте ще раз.",
     "rejectedPlanEntry": "Не вдалося зберегти запис плану. Перевірте дані й спробуйте ще раз.",
     "rejectedWorkout": "Не вдалося зберегти тренування. Перевірте дані й спробуйте ще раз.",
-    "rejectedBodyMeasurement": "Не вдалося зберегти обхвати тіла. Перевірте дані й спробуйте ще раз."
+    "rejectedBodyMeasurement": "Не вдалося зберегти обхвати тіла. Перевірте дані й спробуйте ще раз.",
+    "rejectedMealTemplate": "Не вдалося зберегти шаблон прийому їжі. Перевірте дані й спробуйте ще раз."
   },
   "water": {
     "title": "Вода",
@@ -496,6 +498,20 @@
     "prevWeek": "Попередній тиждень",
     "nextWeek": "Наступний тиждень",
     "emptyDay": "Порожньо"
+  },
+  "mealTemplates": {
+    "title": "Шаблони прийомів їжі",
+    "saveScreenTitle": "Зберегти як шаблон",
+    "saveAsTemplateAction": "Зберегти як шаблон",
+    "addTemplateAction": "Додати шаблон",
+    "nameLabel": "Назва шаблону",
+    "itemsSectionLabel": "Продукти",
+    "totalLabel": "Разом: {{kcal}} ккал",
+    "saveButton": "Зберегти",
+    "emptyStateText": "Збережіть прийом їжі на «Сьогодні» — і додавайте його одним тапом",
+    "itemsCountLabel": "{{count}} продуктів",
+    "addToMealButton": "Додати до {{meal}}",
+    "willAddLabel": "Буде додано: {{kcal}} ккал"
   },
   "shoppingList": {
     "title": "Список покупок",

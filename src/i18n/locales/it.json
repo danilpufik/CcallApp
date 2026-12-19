@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "Eliminare \"{{name}}\"?",
     "deleteMessage": "Questa azione non può essere annullata.",
-    "deleteUndoableMessage": "Potrai annullare l'operazione per qualche secondo dopo l'eliminazione."
+    "deleteUndoableMessage": "Potrai annullare l'operazione per qualche secondo dopo l'eliminazione.",
+    "deleteTemplateMessage": "Il modello verrà eliminato. I giorni già registrati non saranno interessati."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Impossibile salvare la ricetta. Controlla i dati e riprova.",
     "rejectedPlanEntry": "Impossibile salvare la voce del piano. Controlla i dati e riprova.",
     "rejectedWorkout": "Impossibile salvare l'allenamento. Controlla i dati e riprova.",
-    "rejectedBodyMeasurement": "Impossibile salvare le tue misure corporee. Controlla i dati e riprova."
+    "rejectedBodyMeasurement": "Impossibile salvare le tue misure corporee. Controlla i dati e riprova.",
+    "rejectedMealTemplate": "Impossibile salvare il modello di pasto. Controlla i dati e riprova."
   },
   "water": {
     "title": "Acqua",
@@ -496,6 +498,20 @@
     "prevWeek": "Settimana precedente",
     "nextWeek": "Settimana successiva",
     "emptyDay": "Vuoto"
+  },
+  "mealTemplates": {
+    "title": "Modelli di pasti",
+    "saveScreenTitle": "Salva come modello",
+    "saveAsTemplateAction": "Salva come modello",
+    "addTemplateAction": "Aggiungi modello",
+    "nameLabel": "Nome del modello",
+    "itemsSectionLabel": "Alimenti",
+    "totalLabel": "Totale: {{kcal}} kcal",
+    "saveButton": "Salva",
+    "emptyStateText": "Salva un pasto in \"Oggi\" — e aggiungilo di nuovo con un tocco",
+    "itemsCountLabel": "{{count}} alimenti",
+    "addToMealButton": "Aggiungi a {{meal}}",
+    "willAddLabel": "Verrà aggiunto: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Lista della spesa",

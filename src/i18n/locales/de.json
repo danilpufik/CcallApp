@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "„{{name}}“ löschen?",
     "deleteMessage": "Diese Aktion kann nicht widerrufen werden.",
-    "deleteUndoableMessage": "Nach dem Löschen kannst du dies noch ein paar Sekunden rückgängig machen."
+    "deleteUndoableMessage": "Nach dem Löschen kannst du dies noch ein paar Sekunden rückgängig machen.",
+    "deleteTemplateMessage": "Die Vorlage wird gelöscht. Bereits erfasste Tage sind davon nicht betroffen."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Rezept konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut.",
     "rejectedPlanEntry": "Planeintrag konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut.",
     "rejectedWorkout": "Training konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut.",
-    "rejectedBodyMeasurement": "Deine Körpermaße konnten nicht gespeichert werden. Überprüfe die Daten und versuche es erneut."
+    "rejectedBodyMeasurement": "Deine Körpermaße konnten nicht gespeichert werden. Überprüfe die Daten und versuche es erneut.",
+    "rejectedMealTemplate": "Mahlzeit-Vorlage konnte nicht gespeichert werden. Überprüfe die Daten und versuche es erneut."
   },
   "water": {
     "title": "Wasser",
@@ -496,6 +498,20 @@
     "prevWeek": "Vorherige Woche",
     "nextWeek": "Nächste Woche",
     "emptyDay": "Leer"
+  },
+  "mealTemplates": {
+    "title": "Mahlzeit-Vorlagen",
+    "saveScreenTitle": "Als Vorlage speichern",
+    "saveAsTemplateAction": "Als Vorlage speichern",
+    "addTemplateAction": "Vorlage hinzufügen",
+    "nameLabel": "Name der Vorlage",
+    "itemsSectionLabel": "Lebensmittel",
+    "totalLabel": "Gesamt: {{kcal}} kcal",
+    "saveButton": "Speichern",
+    "emptyStateText": "Speichere eine Mahlzeit unter „Heute“ — und füge sie mit einem Tipp wieder hinzu",
+    "itemsCountLabel": "{{count}} Lebensmittel",
+    "addToMealButton": "Zu {{meal}} hinzufügen",
+    "willAddLabel": "Wird hinzugefügt: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Einkaufsliste",

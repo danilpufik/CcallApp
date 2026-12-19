@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "¿Eliminar \"{{name}}\"?",
     "deleteMessage": "Esta acción no se puede deshacer.",
-    "deleteUndoableMessage": "Podrás deshacerlo durante unos segundos después de eliminarlo."
+    "deleteUndoableMessage": "Podrás deshacerlo durante unos segundos después de eliminarlo.",
+    "deleteTemplateMessage": "La plantilla se eliminará. Los días ya registrados no se verán afectados."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "No se pudo guardar la receta. Comprueba los datos e inténtalo de nuevo.",
     "rejectedPlanEntry": "No se pudo guardar el registro del plan. Comprueba los datos e inténtalo de nuevo.",
     "rejectedWorkout": "No se pudo guardar el entrenamiento. Comprueba los datos e inténtalo de nuevo.",
-    "rejectedBodyMeasurement": "No se pudieron guardar tus medidas corporales. Revisa los datos e inténtalo de nuevo."
+    "rejectedBodyMeasurement": "No se pudieron guardar tus medidas corporales. Revisa los datos e inténtalo de nuevo.",
+    "rejectedMealTemplate": "No se pudo guardar la plantilla de comida. Comprueba los datos e inténtalo de nuevo."
   },
   "water": {
     "title": "Agua",
@@ -496,6 +498,20 @@
     "prevWeek": "Semana anterior",
     "nextWeek": "Semana siguiente",
     "emptyDay": "Vacío"
+  },
+  "mealTemplates": {
+    "title": "Plantillas de comidas",
+    "saveScreenTitle": "Guardar como plantilla",
+    "saveAsTemplateAction": "Guardar como plantilla",
+    "addTemplateAction": "Añadir plantilla",
+    "nameLabel": "Nombre de la plantilla",
+    "itemsSectionLabel": "Alimentos",
+    "totalLabel": "Total: {{kcal}} kcal",
+    "saveButton": "Guardar",
+    "emptyStateText": "Guarda una comida en \"Hoy\" y añádela de nuevo con un toque",
+    "itemsCountLabel": "{{count}} alimentos",
+    "addToMealButton": "Añadir a {{meal}}",
+    "willAddLabel": "Se añadirá: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Lista de la compra",

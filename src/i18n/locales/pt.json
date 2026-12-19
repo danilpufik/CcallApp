@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "Excluir \"{{name}}\"?",
     "deleteMessage": "Esta ação não pode ser desfeita.",
-    "deleteUndoableMessage": "Vais poder desfazer isto durante alguns segundos depois de eliminar."
+    "deleteUndoableMessage": "Vais poder desfazer isto durante alguns segundos depois de eliminar.",
+    "deleteTemplateMessage": "O modelo será eliminado. Os dias já registados não serão afetados."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Não foi possível guardar a receita. Verifica os dados e tenta novamente.",
     "rejectedPlanEntry": "Não foi possível guardar o registo do plano. Verifica os dados e tenta novamente.",
     "rejectedWorkout": "Não foi possível guardar o treino. Verifica os dados e tenta novamente.",
-    "rejectedBodyMeasurement": "Não foi possível guardar as suas medidas corporais. Verifique os dados e tente novamente."
+    "rejectedBodyMeasurement": "Não foi possível guardar as suas medidas corporais. Verifique os dados e tente novamente.",
+    "rejectedMealTemplate": "Não foi possível guardar o modelo de refeição. Verifica os dados e tenta novamente."
   },
   "water": {
     "title": "Água",
@@ -496,6 +498,20 @@
     "prevWeek": "Semana anterior",
     "nextWeek": "Semana seguinte",
     "emptyDay": "Vazio"
+  },
+  "mealTemplates": {
+    "title": "Modelos de refeições",
+    "saveScreenTitle": "Guardar como modelo",
+    "saveAsTemplateAction": "Guardar como modelo",
+    "addTemplateAction": "Adicionar modelo",
+    "nameLabel": "Nome do modelo",
+    "itemsSectionLabel": "Alimentos",
+    "totalLabel": "Total: {{kcal}} kcal",
+    "saveButton": "Guardar",
+    "emptyStateText": "Guarda uma refeição em \"Hoje\" — e adiciona-a de novo com um toque",
+    "itemsCountLabel": "{{count}} alimentos",
+    "addToMealButton": "Adicionar a {{meal}}",
+    "willAddLabel": "Vai ser adicionado: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Lista de compras",

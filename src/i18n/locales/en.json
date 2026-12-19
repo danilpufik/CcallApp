@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "Delete \"{{name}}\"?",
     "deleteMessage": "This action cannot be undone.",
-    "deleteUndoableMessage": "You'll be able to undo this for a few seconds after deleting."
+    "deleteUndoableMessage": "You'll be able to undo this for a few seconds after deleting.",
+    "deleteTemplateMessage": "The template will be deleted. Days already logged won't be affected."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Couldn't save the recipe. Check the data and try again.",
     "rejectedPlanEntry": "Couldn't save the plan entry. Check the data and try again.",
     "rejectedWorkout": "Couldn't save the workout. Check the data and try again.",
-    "rejectedBodyMeasurement": "Couldn't save your body measurements. Check the data and try again."
+    "rejectedBodyMeasurement": "Couldn't save your body measurements. Check the data and try again.",
+    "rejectedMealTemplate": "Couldn't save the meal template. Check the data and try again."
   },
   "water": {
     "title": "Water",
@@ -496,6 +498,20 @@
     "prevWeek": "Previous week",
     "nextWeek": "Next week",
     "emptyDay": "Empty"
+  },
+  "mealTemplates": {
+    "title": "Meal templates",
+    "saveScreenTitle": "Save as template",
+    "saveAsTemplateAction": "Save as template",
+    "addTemplateAction": "Add template",
+    "nameLabel": "Template name",
+    "itemsSectionLabel": "Items",
+    "totalLabel": "Total: {{kcal}} kcal",
+    "saveButton": "Save",
+    "emptyStateText": "Save a meal on \"Today\" — and add it back in one tap",
+    "itemsCountLabel": "{{count}} items",
+    "addToMealButton": "Add to {{meal}}",
+    "willAddLabel": "Will add: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Shopping list",

@@ -267,6 +267,14 @@ function RootNavigator() {
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('shoppingList.title') }}
             />
             <Stack.Screen
+              name="meal-template-save"
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('mealTemplates.saveScreenTitle') }}
+            />
+            <Stack.Screen
+              name="meal-templates"
+              options={{ ...MODAL_SCREEN_OPTIONS, title: t('mealTemplates.title') }}
+            />
+            <Stack.Screen
               name="workout-add"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('workouts.addTitle') }}
             />

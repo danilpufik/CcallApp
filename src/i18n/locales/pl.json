@@ -83,7 +83,8 @@
   "confirm": {
     "deleteTitle": "Usunąć „{{name}}”?",
     "deleteMessage": "Tej czynności nie można odwrócić.",
-    "deleteUndoableMessage": "Przez kilka sekund po usunięciu będzie można to cofnąć."
+    "deleteUndoableMessage": "Przez kilka sekund po usunięciu będzie można to cofnąć.",
+    "deleteTemplateMessage": "Szablon zostanie usunięty. Nie wpłynie to na już zapisane dni."
   },
   "activityLevels": {
     "sedentary": {
@@ -336,7 +337,8 @@
     "rejectedRecipe": "Nie udało się zapisać przepisu. Sprawdź dane i spróbuj ponownie.",
     "rejectedPlanEntry": "Nie udało się zapisać wpisu planu. Sprawdź dane i spróbuj ponownie.",
     "rejectedWorkout": "Nie udało się zapisać treningu. Sprawdź dane i spróbuj ponownie.",
-    "rejectedBodyMeasurement": "Nie udało się zapisać obwodów ciała. Sprawdź dane i spróbuj ponownie."
+    "rejectedBodyMeasurement": "Nie udało się zapisać obwodów ciała. Sprawdź dane i spróbuj ponownie.",
+    "rejectedMealTemplate": "Nie udało się zapisać szablonu posiłku. Sprawdź dane i spróbuj ponownie."
   },
   "water": {
     "title": "Woda",
@@ -496,6 +498,20 @@
     "prevWeek": "Poprzedni tydzień",
     "nextWeek": "Następny tydzień",
     "emptyDay": "Pusto"
+  },
+  "mealTemplates": {
+    "title": "Szablony posiłków",
+    "saveScreenTitle": "Zapisz jako szablon",
+    "saveAsTemplateAction": "Zapisz jako szablon",
+    "addTemplateAction": "Dodaj szablon",
+    "nameLabel": "Nazwa szablonu",
+    "itemsSectionLabel": "Produkty",
+    "totalLabel": "Razem: {{kcal}} kcal",
+    "saveButton": "Zapisz",
+    "emptyStateText": "Zapisz posiłek na ekranie „Dziś” — i dodawaj go jednym dotknięciem",
+    "itemsCountLabel": "{{count}} produktów",
+    "addToMealButton": "Dodaj do {{meal}}",
+    "willAddLabel": "Zostanie dodane: {{kcal}} kcal"
   },
   "shoppingList": {
     "title": "Lista zakupów",
