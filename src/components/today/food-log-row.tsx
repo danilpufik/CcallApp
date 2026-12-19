@@ -4,7 +4,7 @@ import { StyleSheet } from 'react-native';
 
 import { ListRow } from '@/components/ui';
 import { ThemedText } from '@/components/themed-text';
-import { interFont, Layout } from '@/constants/theme';
+import { interFont } from '@/constants/theme';
 import { useIsFoodLogSyncing } from '@/features/food-log/food-log-mutations';
 import type { FoodLog } from '@/features/food-log/use-today-food-logs';
 
@@ -42,7 +42,6 @@ export function FoodLogRow({ entry, divider = false }: FoodLogRowProps) {
       subtitle={isSyncing ? `${macros} · ${t('sync.notSynced')}` : macros}
       onPress={handlePress}
       divider={divider}
-      style={styles.row}
       right={
         <ThemedText type="default" style={styles.calories} numeric>
           {entry.calories}
@@ -53,9 +52,6 @@ export function FoodLogRow({ entry, divider = false }: FoodLogRowProps) {
 }
 
 const styles = StyleSheet.create({
-  row: {
-    paddingHorizontal: Layout.cardPadding,
-  },
   calories: {
     ...interFont(600),
   },

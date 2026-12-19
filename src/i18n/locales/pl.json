@@ -583,7 +583,8 @@
     "plannedThisWeek": "{{count}} zaplanowanych w tym tygodniu",
     "nothingPlanned": "Nic nie zaplanowano",
     "recipesCount": "{{count}} przepisów",
-    "savedFoodsCount": "{{count}} zapisanych"
+    "savedFoodsCount": "{{count}} zapisanych",
+    "mealTemplatesCount": "{{count}} szablonów"
   },
   "profile": {
     "tabLabel": "Profil",
@@ -591,7 +592,8 @@
     "myPlanTitle": "Mój plan",
     "calorieTargetLabel": "Cel kaloryczny",
     "weightToGoalLabel": "Waga → cel",
-    "myMonthTitle": "Mój miesiąc"
+    "myMonthTitle": "Mój miesiąc",
+    "monthGridAccessibilityLabel": "Zarejestrowano {{logged}} z {{total}} dni"
   },
   "fasting": {
     "sectionTitle": "Post",
@@ -657,7 +659,8 @@
     "badgeLoggedA11y": "Seria {{count}} dni",
     "badgePendingA11y": "Seria {{count}} dni, zapisz dziś posiłek, aby kontynuować",
     "badgeNoneA11y": "Jeszcze brak serii",
-    "daysCount": "{{count}} dni"
+    "daysCount": "{{count}} dni",
+    "rowLabel": "Seria"
   },
   "achievements": {
     "screenTitle": "Osiągnięcia",
@@ -717,6 +720,8 @@
     "firstSavedFood": {
       "title": "Ulubiony produkt",
       "description": "Zapisz swój pierwszy produkt"
-    }
+    },
+    "graceStatusLabel": "Dzień wolny",
+    "milestoneCelebration": "Nowy kamień milowy: {{title}}"
   }
 }

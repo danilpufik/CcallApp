@@ -19,6 +19,7 @@ const AnimatedLine = Animated.createAnimatedComponent(Line);
 type AnimatedBarProps = {
   bar: BarChartBar;
   fill: string;
+  fillOpacity: number;
   delayMs: number;
   reduceMotion: boolean;
 };
@@ -26,7 +27,7 @@ type AnimatedBarProps = {
 /** Grows a single bar from its baseline (height 0) up to its full height,
  * starting `delayMs` after mount/dataset-change — staggered per bar so a
  * row of bars fills in left-to-right rather than popping in at once. */
-function AnimatedBar({ bar, fill, delayMs, reduceMotion }: AnimatedBarProps) {
+function AnimatedBar({ bar, fill, fillOpacity, delayMs, reduceMotion }: AnimatedBarProps) {
   const progress = useSharedValue(0);
 
   useEffect(() => {
@@ -44,7 +45,9 @@ function AnimatedBar({ bar, fill, delayMs, reduceMotion }: AnimatedBarProps) {
     return { height, y: bar.y + bar.height - height };
   });
 
-  return <AnimatedRect x={bar.x} width={bar.width} fill={fill} rx={Math.min(6, bar.width / 2)} animatedProps={animatedProps} />;
+  return (
+    <AnimatedRect x={bar.x} width={bar.width} fill={fill} fillOpacity={fillOpacity} rx={Math.min(9, bar.width / 2)} animatedProps={animatedProps} />
+  );
 }
 
 type CaloriesBarChartPoint = {
@@ -122,6 +125,11 @@ export function CaloriesBarChart({ points, target, language, accessibilityLabel 
               key={points[index].key}
               bar={bar}
               fill={bar.isOver ? theme.danger : theme.primary}
+              // A soft rise in opacity left-to-right (never color, which
+              // stays reserved for over/under target) — the same gentle
+              // "latest day stands out a touch more" read as the weight
+              // chart's gradient fill, applied to bars instead.
+              fillOpacity={bar.isOver ? 1 : 0.55 + 0.45 * (bars.length > 1 ? index / (bars.length - 1) : 1)}
               delayMs={staggerDelay(index, reduceMotion)}
               reduceMotion={reduceMotion}
             />

@@ -1,10 +1,10 @@
 import { useRouter } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, ListRow, SectionHeader, useConfirmDialog, useUndoToast } from '@/components/ui';
-import { Layout, Spacing } from '@/constants/theme';
+import { Button, ListRow, SectionHeader, useConfirmDialog, useUndoToast } from '@/components/ui';
+import { Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { summarizeWorkouts } from '@/features/workouts/workout-summary';
 import { useIsWorkoutLogSyncing } from '@/features/workouts/workout-mutations';
@@ -14,7 +14,10 @@ type ActivityCardProps = {
   date: string;
 };
 
-export function ActivityCard({ date }: ActivityCardProps) {
+/** Flat "Тренування" section on "Сьогодні" — same data/mutations as the
+ * old `ActivityCard`, just without the surrounding `Card` chrome (the new
+ * design keeps `Card` only for standalone forms/actions). */
+export function ActivitySection({ date }: ActivityCardProps) {
   const { t } = useTranslation();
   const router = useRouter();
   const { session } = useAuth();
@@ -23,8 +26,8 @@ export function ActivityCard({ date }: ActivityCardProps) {
   const isSyncing = useIsWorkoutLogSyncing(userId, date);
 
   // A failure here (e.g. the migration hasn't been applied yet) must not
-  // block the rest of "Today" — this card shows its own soft fallback,
-  // same convention as WaterCard's isUnavailable.
+  // block the rest of "Today" — this section shows its own soft fallback,
+  // same convention as WaterRow's isUnavailable.
   const isUnavailable = !!error || (fetchStatus === 'paused' && logs === undefined);
 
   if (isLoading) {
@@ -33,25 +36,23 @@ export function ActivityCard({ date }: ActivityCardProps) {
 
   if (isUnavailable) {
     return (
-      <Card style={styles.card}>
-        <ThemedText type="caption" themeColor="textSecondary">
-          {t('workouts.unavailable')}
-        </ThemedText>
-      </Card>
+      <ThemedText type="caption" themeColor="textSecondary">
+        {t('workouts.unavailable')}
+      </ThemedText>
     );
   }
 
   const { burned, first, extraCount } = summarizeWorkouts(logs ?? []);
 
   return (
-    <Card style={styles.card}>
-      <ThemedText type="caption" themeColor="textSecondary">
-        {t('workouts.title')}
-      </ThemedText>
-      <ThemedText type="subtitle" numeric>
-        {burned}
-        <ThemedText type="caption" themeColor="textSecondary"> {t('common.kcal')}</ThemedText>
-      </ThemedText>
+    <View style={styles.section}>
+      <View style={styles.sectionHeaderRow}>
+        <ThemedText type="default">{t('workouts.title')}</ThemedText>
+        <ThemedText type="default" numeric>
+          {burned}
+          <ThemedText type="caption" themeColor="textSecondary"> {t('common.kcal')}</ThemedText>
+        </ThemedText>
+      </View>
       <ThemedText type="caption" themeColor="textSecondary">
         {first
           ? `${t(`workouts.activity.${first.activityKey}`, { defaultValue: first.activityKey })} · ${first.durationMin} ${t('common.min')}${
@@ -67,7 +68,7 @@ export function ActivityCard({ date }: ActivityCardProps) {
       <Button variant="soft" size="sm" fullWidth onPress={() => router.push({ pathname: '/workout-add', params: { date } })}>
         {t('workouts.addShort')}
       </Button>
-    </Card>
+    </View>
   );
 }
 
@@ -107,7 +108,6 @@ function WorkoutListRow({
       title={activityLabel}
       subtitle={`${durationMin} ${t('common.min')} · ${caloriesBurned} ${t('common.kcal')}`}
       divider={divider}
-      style={styles.row}
       right={
         <Pressable onPress={pressRemove} hitSlop={12} accessibilityRole="button" accessibilityLabel={t('common.delete')}>
           <ThemedText type="small" themeColor="textSecondary">
@@ -136,40 +136,39 @@ export function WorkoutListSection({ date }: WorkoutListSectionProps) {
   return (
     <>
       <SectionHeader title={t('workouts.sectionTitle')} caption={t('workouts.burnedSummary', { value: burned })} />
-      <Card padded={false}>
-        {entries.map((entry, index) => (
-          <WorkoutListRow
-            key={entry.id}
-            activityKey={entry.activity_key}
-            durationMin={entry.duration_min}
-            caloriesBurned={entry.calories_burned}
-            divider={index < entries.length - 1}
-            onDelete={() => {
-              deleteWorkoutLog.mutate(entry.id);
-              showUndo({
-                message: t('common.deletedMessage'),
-                onUndo: () =>
-                  addWorkoutLog.mutate({
-                    activityKey: entry.activity_key,
-                    durationMin: entry.duration_min,
-                    caloriesBurned: entry.calories_burned,
-                    weightKgUsed: entry.weight_kg_used,
-                  }),
-              });
-            }}
-          />
-        ))}
-      </Card>
+      {entries.map((entry, index) => (
+        <WorkoutListRow
+          key={entry.id}
+          activityKey={entry.activity_key}
+          durationMin={entry.duration_min}
+          caloriesBurned={entry.calories_burned}
+          divider={index < entries.length - 1}
+          onDelete={() => {
+            deleteWorkoutLog.mutate(entry.id);
+            showUndo({
+              message: t('common.deletedMessage'),
+              onUndo: () =>
+                addWorkoutLog.mutate({
+                  activityKey: entry.activity_key,
+                  durationMin: entry.duration_min,
+                  caloriesBurned: entry.calories_burned,
+                  weightKgUsed: entry.weight_kg_used,
+                }),
+            });
+          }}
+        />
+      ))}
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
-    flex: 1,
+  section: {
     gap: Spacing.two,
   },
-  row: {
-    paddingHorizontal: Layout.cardPadding,
+  sectionHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
   },
 });

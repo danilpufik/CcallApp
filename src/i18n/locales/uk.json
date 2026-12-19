@@ -583,7 +583,8 @@
     "plannedThisWeek": "{{count}} заплановано цього тижня",
     "nothingPlanned": "Нічого не заплановано",
     "recipesCount": "{{count}} рецептів",
-    "savedFoodsCount": "{{count}} збережено"
+    "savedFoodsCount": "{{count}} збережено",
+    "mealTemplatesCount": "{{count}} шаблонів"
   },
   "profile": {
     "tabLabel": "Профіль",
@@ -591,7 +592,8 @@
     "myPlanTitle": "Мій план",
     "calorieTargetLabel": "Ціль калорій",
     "weightToGoalLabel": "Вага → ціль",
-    "myMonthTitle": "Мій місяць"
+    "myMonthTitle": "Мій місяць",
+    "monthGridAccessibilityLabel": "Записано {{logged}} з {{total}} днів"
   },
   "fasting": {
     "sectionTitle": "Голодування",
@@ -657,7 +659,8 @@
     "badgeLoggedA11y": "Серія {{count}} днів",
     "badgePendingA11y": "Серія {{count}} днів, запишіть їжу сьогодні, щоб продовжити",
     "badgeNoneA11y": "Серія ще не почалась",
-    "daysCount": "{{count}} днів"
+    "daysCount": "{{count}} днів",
+    "rowLabel": "Серія"
   },
   "achievements": {
     "screenTitle": "Досягнення",
@@ -717,6 +720,8 @@
     "firstSavedFood": {
       "title": "Улюблений продукт",
       "description": "Збережіть свій перший продукт"
-    }
+    },
+    "graceStatusLabel": "Пільговий день",
+    "milestoneCelebration": "Нова віха: {{title}}"
   }
 }

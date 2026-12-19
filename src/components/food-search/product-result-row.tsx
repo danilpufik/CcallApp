@@ -1,10 +1,10 @@
 import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { ListRow } from '@/components/ui';
-import { Layout } from '@/constants/theme';
+import { ListRow, MacroChip } from '@/components/ui';
+import { Layout, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDecimal } from '@/lib/format-number';
 import type { OffProduct } from '@/lib/open-food-facts';
@@ -20,27 +20,39 @@ type ProductResultRowProps = {
   divider?: boolean;
 };
 
-// Brand alone doesn't tell "Milk" from "Milk" from "Milk" when several
-// near-identical results share it (or have none) — per-100g macros do.
-function buildSubtitle(product: OffProduct, t: (key: string) => string, language: string): string | undefined {
-  const parts: string[] = [];
-  if (product.brand) {
-    parts.push(product.brand);
-  }
-  const macroParts: string[] = [];
+function buildMacroChips(product: OffProduct, t: (key: string) => string, language: string) {
+  const chips: { variant: 'protein' | 'carbs' | 'fat'; label: string }[] = [];
   if (product.proteinPer100g !== null) {
-    macroParts.push(`${t('today.proteinShort')} ${formatDecimal(product.proteinPer100g, language, 1)}`);
+    chips.push({ variant: 'protein', label: `${t('today.proteinShort')} ${formatDecimal(product.proteinPer100g, language, 1)}` });
   }
   if (product.carbsPer100g !== null) {
-    macroParts.push(`${t('today.carbsShort')} ${formatDecimal(product.carbsPer100g, language, 1)}`);
+    chips.push({ variant: 'carbs', label: `${t('today.carbsShort')} ${formatDecimal(product.carbsPer100g, language, 1)}` });
   }
   if (product.fatPer100g !== null) {
-    macroParts.push(`${t('today.fatShort')} ${formatDecimal(product.fatPer100g, language, 1)}`);
+    chips.push({ variant: 'fat', label: `${t('today.fatShort')} ${formatDecimal(product.fatPer100g, language, 1)}` });
   }
-  if (macroParts.length > 0) {
-    parts.push(macroParts.join(' · '));
+  return chips;
+}
+
+// Brand alone doesn't tell "Milk" from "Milk" from "Milk" when several
+// near-identical results share it (or have none) — the macro chips below do.
+function buildSubtitle(product: OffProduct, t: (key: string) => string, language: string) {
+  const macroChips = buildMacroChips(product, t, language);
+  if (!product.brand && macroChips.length === 0) {
+    return undefined;
   }
-  return parts.length > 0 ? parts.join(' · ') : undefined;
+  return (
+    <View style={styles.subtitleRow}>
+      {product.brand ? (
+        <ThemedText type="caption" themeColor="textSecondary" numberOfLines={1}>
+          {product.brand}
+        </ThemedText>
+      ) : null}
+      {macroChips.map((chip) => (
+        <MacroChip key={chip.variant} variant={chip.variant} label={chip.label} />
+      ))}
+    </View>
+  );
 }
 
 // A one-sentence version of the same facts, for screen readers — spelled
@@ -77,7 +89,6 @@ export function ProductResultRow({ product, onPress, isSaved, onToggleSave, divi
       accessibilityLabel={buildAccessibilityLabel(product, t, i18n.language)}
       onPress={() => onPress(product)}
       divider={divider}
-      style={styles.row}
       right={
         <ThemedText type="default" themeColor="textSecondary" numeric>
           {product.caloriesPer100g !== null ? t('foodSearch.caloriesPer100g', { value: Math.round(product.caloriesPer100g) }) : '—'}
@@ -107,7 +118,10 @@ export function ProductResultRow({ product, onPress, isSaved, onToggleSave, divi
 }
 
 const styles = StyleSheet.create({
-  row: {
-    paddingHorizontal: Layout.cardPadding,
+  subtitleRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: Spacing.one,
   },
 });

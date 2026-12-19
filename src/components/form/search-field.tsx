@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     gap: 10,
     height: Layout.controlHeight,
     borderWidth: 1,
-    borderRadius: Radius.md,
+    borderRadius: Radius.lg,
     paddingHorizontal: 14,
   },
   input: {

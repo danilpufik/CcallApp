@@ -1,4 +1,4 @@
-import { resolveDuration, staggerDelay, STAGGER_MAX_ITEMS } from './motion';
+import { ENTER_OFFSET, GLOW_BREATH_MS, GLOW_BREATH_RANGE, resolveDuration, Spring, staggerDelay, STAGGER_MAX_ITEMS } from './motion';
 
 describe('resolveDuration', () => {
   it('returns the duration unchanged when motion is not reduced', () => {
@@ -37,5 +37,34 @@ describe('staggerDelay', () => {
 
   it('is 0 whenever motion is reduced, regardless of index', () => {
     expect(staggerDelay(5, true)).toBe(0);
+  });
+});
+
+describe('Spring', () => {
+  it.each(['press', 'pop', 'soft'] as const)('%s never wobbles loosely (damping >= 16)', (name) => {
+    expect(Spring[name].damping).toBeGreaterThanOrEqual(16);
+  });
+
+  it.each(['press', 'pop', 'soft'] as const)('%s has finite, positive stiffness and mass', (name) => {
+    expect(Spring[name].stiffness).toBeGreaterThan(0);
+    expect(Spring[name].mass).toBeGreaterThan(0);
+  });
+});
+
+describe('glow breathing tokens', () => {
+  it('breathes slowly, not a quick flicker', () => {
+    expect(GLOW_BREATH_MS).toBeGreaterThanOrEqual(3000);
+  });
+
+  it('range stays subtle (< 0.3 opacity swing)', () => {
+    expect(GLOW_BREATH_RANGE).toBeGreaterThan(0);
+    expect(GLOW_BREATH_RANGE).toBeLessThan(0.3);
+  });
+});
+
+describe('ENTER_OFFSET', () => {
+  it('is a small positive pixel offset', () => {
+    expect(ENTER_OFFSET).toBeGreaterThan(0);
+    expect(ENTER_OFFSET).toBeLessThan(40);
   });
 });

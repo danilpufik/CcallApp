@@ -1,7 +1,8 @@
 // Pure motion tokens — no RN/Reanimated imports, so this stays trivially
-// unit-testable. "Calm minimalism": motion explains a change, it never
-// decorates. Short, ease-out, no springs/bounces (the one exception —
-// a light press-scale — lives in pressable-scale.tsx, not here).
+// unit-testable. "Calm, but alive": motion still explains a change first —
+// no spring/bounce on content or lists ever — but presses and "pop" moments
+// (a streak growing, an achievement unlocking) may now use a light spring
+// with a small overshoot (damping >= 16, never a loose wobble).
 
 export const Duration = {
   fast: 120,
@@ -12,6 +13,23 @@ export const Duration = {
 
 /** How far a pressed element shrinks (1 = no shrink). */
 export const PRESS_SCALE = 0.98;
+
+/** Light springs with a small, deliberate overshoot — never a loose,
+ * wobbly bounce. `press`: button/chip release. `pop`: a streak number
+ * growing, an achievement unlocking. `soft`: pill-tab indicator and other
+ * "move from A to B" transitions that still want a touch of life. */
+export const Spring = {
+  press: { damping: 18, stiffness: 260, mass: 0.6 },
+  pop: { damping: 16, stiffness: 220, mass: 0.7 },
+  soft: { damping: 20, stiffness: 200, mass: 0.8 },
+} as const;
+
+/** How far (px) an entering section slides up while it fades in. */
+export const ENTER_OFFSET = 12;
+/** One full breathe-in/breathe-out cycle for `ScreenGlow`'s idle pulse. */
+export const GLOW_BREATH_MS = 6000;
+/** How far the glow's opacity drifts up/down around its base value. */
+export const GLOW_BREATH_RANGE = 0.15;
 
 export const STAGGER_STEP_MS = 40;
 /** Beyond this many items, every later one starts at the same capped delay

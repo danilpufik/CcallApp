@@ -583,7 +583,8 @@
     "plannedThisWeek": "Bu hafta {{count}} planlandı",
     "nothingPlanned": "Henüz bir şey planlanmadı",
     "recipesCount": "{{count}} tarif",
-    "savedFoodsCount": "{{count}} kayıtlı"
+    "savedFoodsCount": "{{count}} kayıtlı",
+    "mealTemplatesCount": "{{count}} şablon"
   },
   "profile": {
     "tabLabel": "Profil",
@@ -591,7 +592,8 @@
     "myPlanTitle": "Planım",
     "calorieTargetLabel": "Kalori hedefi",
     "weightToGoalLabel": "Kilo → hedef",
-    "myMonthTitle": "Ayım"
+    "myMonthTitle": "Ayım",
+    "monthGridAccessibilityLabel": "{{total}} günün {{logged}} günü kaydedildi"
   },
   "fasting": {
     "sectionTitle": "Oruç",
@@ -657,7 +659,8 @@
     "badgeLoggedA11y": "{{count}} günlük seri",
     "badgePendingA11y": "{{count}} günlük seri, devam etmek için bugün bir öğün kaydedin",
     "badgeNoneA11y": "Henüz seri yok",
-    "daysCount": "{{count}} gün"
+    "daysCount": "{{count}} gün",
+    "rowLabel": "Seri"
   },
   "achievements": {
     "screenTitle": "Başarılar",
@@ -717,6 +720,8 @@
     "firstSavedFood": {
       "title": "Favori besin",
       "description": "İlk besininizi kaydedin"
-    }
+    },
+    "graceStatusLabel": "Muafiyet günü",
+    "milestoneCelebration": "Yeni kilometre taşı: {{title}}"
   }
 }

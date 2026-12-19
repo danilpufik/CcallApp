@@ -6,7 +6,7 @@ import { Modal, Pressable, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, DashedNote, Skeleton, useConfirmDialog } from '@/components/ui';
+import { Button, DashedNote, Skeleton, useConfirmDialog } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { Radius, Spacing } from '@/constants/theme';
 import { useProgressPhotos, type ProgressPhoto } from '@/features/progress-photos/use-progress-photos';
@@ -64,7 +64,7 @@ export function ProgressPhotosSection() {
 
   return (
     <>
-      <Card padded="large" style={styles.card}>
+      <View style={styles.card}>
         <View style={styles.actionRow}>
           <Button variant="secondary" size="sm" style={styles.actionButton} disabled={actionsDisabled} loading={isUploading} onPress={() => pick('camera')}>
             {t('progress.takePhoto')}
@@ -83,7 +83,7 @@ export function ProgressPhotosSection() {
             {t(uploadError.i18nKey)}
           </ThemedText>
         ) : null}
-      </Card>
+      </View>
 
       {isLoading ? (
         <Skeleton height={THUMB_SIZE * 2 + Spacing.two} />

@@ -7,7 +7,7 @@ import { DatePresetPicker } from '@/components/progress/date-preset-picker';
 import { WeightChart } from '@/components/progress/weight-chart';
 import { ThemedText } from '@/components/themed-text';
 import { Button, Card, Chip, DashedNote, ListRow, Skeleton, useConfirmDialog, useUndoToast } from '@/components/ui';
-import { Layout, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import {
   formatMeasurementText,
   hasAnyMeasurement,
@@ -171,7 +171,7 @@ export function BodyMeasurementsSection({ periodDays, unitsPreference, language 
         ))}
       </View>
 
-      <Card style={styles.chartCard}>
+      <View style={styles.chartCard}>
         <WeightChart
           entries={chartEntries}
           unit={unit}
@@ -180,7 +180,7 @@ export function BodyMeasurementsSection({ periodDays, unitsPreference, language 
           emptyLabel={t('progress.noBodyMeasurements')}
           needMoreLabel={t('progress.needMoreBodyMeasurements')}
         />
-      </Card>
+      </View>
 
       <Card padded="large" style={styles.card}>
         <ThemedText type="caption" themeColor="textSecondary">
@@ -235,7 +235,7 @@ export function BodyMeasurementsSection({ periodDays, unitsPreference, language 
       </Card>
 
       {listEntries.length > 0 ? (
-        <Card padded={false}>
+        <View>
           {listEntries.map((entry, index) => {
             const parts = [
               entry.waist_cm != null ? `${t('progress.waistLabel')}: ${formatMeasurementText(entry.waist_cm, unitsPreference)} ${unit}` : null,
@@ -248,7 +248,6 @@ export function BodyMeasurementsSection({ periodDays, unitsPreference, language 
                 title={formatDisplayDate(entry.date, t)}
                 subtitle={parts.join(' · ')}
                 divider={index < listEntries.length - 1}
-                style={styles.listRow}
                 action={
                   <Pressable
                     onPress={() => handleDelete(entry)}
@@ -263,7 +262,7 @@ export function BodyMeasurementsSection({ periodDays, unitsPreference, language 
               />
             );
           })}
-        </Card>
+        </View>
       ) : (
         <DashedNote label={t('progress.noBodyMeasurementsList')} />
       )}
@@ -282,9 +281,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: Spacing.two,
-  },
-  listRow: {
-    paddingHorizontal: Layout.cardPadding,
   },
   statusText: {
     paddingVertical: Spacing.four,

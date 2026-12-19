@@ -583,7 +583,8 @@
     "plannedThisWeek": "{{count}} gepland deze week",
     "nothingPlanned": "Nog niets gepland",
     "recipesCount": "{{count}} recepten",
-    "savedFoodsCount": "{{count}} opgeslagen"
+    "savedFoodsCount": "{{count}} opgeslagen",
+    "mealTemplatesCount": "{{count}} sjablonen"
   },
   "profile": {
     "tabLabel": "Profiel",
@@ -591,7 +592,8 @@
     "myPlanTitle": "Mijn plan",
     "calorieTargetLabel": "Caloriedoel",
     "weightToGoalLabel": "Gewicht → doel",
-    "myMonthTitle": "Mijn maand"
+    "myMonthTitle": "Mijn maand",
+    "monthGridAccessibilityLabel": "{{logged}} van {{total}} dagen vastgelegd"
   },
   "fasting": {
     "sectionTitle": "Vasten",
@@ -657,7 +659,8 @@
     "badgeLoggedA11y": "Reeks van {{count}} dagen",
     "badgePendingA11y": "Reeks van {{count}} dagen, log vandaag een maaltijd om door te gaan",
     "badgeNoneA11y": "Nog geen reeks",
-    "daysCount": "{{count}} dagen"
+    "daysCount": "{{count}} dagen",
+    "rowLabel": "Reeks"
   },
   "achievements": {
     "screenTitle": "Prestaties",
@@ -717,6 +720,8 @@
     "firstSavedFood": {
       "title": "Favoriet product",
       "description": "Sla je eerste product op"
-    }
+    },
+    "graceStatusLabel": "Vrije dag",
+    "milestoneCelebration": "Nieuwe mijlpaal: {{title}}"
   }
 }

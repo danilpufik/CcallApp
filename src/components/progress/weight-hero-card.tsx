@@ -2,8 +2,8 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { AnimatedNumber, Card } from '@/components/ui';
-import { Spacing } from '@/constants/theme';
+import { AnimatedNumber, StatRow } from '@/components/ui';
+import { Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { formatDecimal } from '@/lib/format-number';
 
@@ -18,79 +18,87 @@ type WeightHeroCardProps = {
   goalDisplay: number | null;
   /** Display-unit |current - goal| — only read when `goalState === 'remaining'`. */
   remainingDisplay: number | null;
+  /** Already-formatted "−3,6 kg" change label over the selected period —
+   * `null` hides the chip entirely (fewer than 2 points in range). */
+  changeLabel?: string | null;
+  /** Raw signed change (display unit) — only read to pick the chip's tone;
+   * a decrease never reads as a loss/failure elsewhere in this app, so the
+   * chip itself stays a calm, non-alarming color either way (never red/green). */
+  changeValue?: number | null;
 };
 
-export function WeightHeroCard({ displayWeight, unit, language, goalState, goalDisplay, remainingDisplay }: WeightHeroCardProps) {
+export function WeightHeroCard({
+  displayWeight,
+  unit,
+  language,
+  goalState,
+  goalDisplay,
+  remainingDisplay,
+  changeLabel = null,
+  changeValue = null,
+}: WeightHeroCardProps) {
   const { t } = useTranslation();
   const theme = useTheme();
+  const isDecrease = changeValue !== null && changeValue < 0;
+
+  const statItems = [
+    { key: 'goal', label: t('progress.goal'), value: goalDisplay !== null ? `${formatDecimal(goalDisplay, language)} ${unit}` : '—' },
+    {
+      key: 'remaining',
+      label: t('progress.remaining'),
+      value: goalState === 'reached' ? t('progress.goalReached') : remainingDisplay !== null ? `${formatDecimal(remainingDisplay, language)} ${unit}` : '—',
+    },
+  ];
 
   return (
-    <Card padded="large" style={styles.card}>
+    <View style={styles.wrap}>
       <ThemedText type="caption" themeColor="textSecondary">
         {t('progress.currentWeight')}
       </ThemedText>
       <View style={styles.baselineRow}>
-        {displayWeight !== null ? (
-          <AnimatedNumber type="display" value={displayWeight} format={(n) => formatDecimal(n, language)} />
-        ) : (
-          <ThemedText type="display" numeric>
-            —
+        <View style={styles.weightWrap}>
+          {displayWeight !== null ? (
+            <AnimatedNumber type="display" value={displayWeight} format={(n) => formatDecimal(n, language)} />
+          ) : (
+            <ThemedText type="display" numeric>
+              —
+            </ThemedText>
+          )}
+          <ThemedText type="default" themeColor="textSecondary">
+            {unit}
           </ThemedText>
-        )}
-        <ThemedText type="default" themeColor="textSecondary">
-          {unit}
-        </ThemedText>
+        </View>
+        {changeLabel ? (
+          <View style={[styles.changeChip, { backgroundColor: isDecrease ? theme.fatSoft : theme.muted }]}>
+            <ThemedText type="caption" numeric style={{ color: isDecrease ? theme.onFatSoft : theme.textSecondary }}>
+              {changeLabel}
+            </ThemedText>
+          </View>
+        ) : null}
       </View>
 
-      {goalState !== 'none' ? (
-        <>
-          <View style={[styles.divider, { backgroundColor: theme.border }]} />
-          <View style={styles.columnsRow}>
-            <View style={styles.column}>
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('progress.goal')}
-              </ThemedText>
-              <ThemedText type="headline" numeric>
-                {goalDisplay !== null ? `${formatDecimal(goalDisplay, language)} ${unit}` : '—'}
-              </ThemedText>
-            </View>
-            <View style={styles.column}>
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('progress.remaining')}
-              </ThemedText>
-              {goalState === 'reached' ? (
-                <ThemedText type="headline">{t('progress.goalReached')}</ThemedText>
-              ) : (
-                <ThemedText type="headline" numeric>
-                  {remainingDisplay !== null ? `${formatDecimal(remainingDisplay, language)} ${unit}` : '—'}
-                </ThemedText>
-              )}
-            </View>
-          </View>
-        </>
-      ) : null}
-    </Card>
+      {goalState !== 'none' ? <StatRow items={statItems} /> : null}
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
+  wrap: {
     gap: Spacing.three,
   },
   baselineRow: {
     flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  weightWrap: {
+    flexDirection: 'row',
     alignItems: 'baseline',
     gap: Spacing.two,
   },
-  divider: {
-    height: 1,
-  },
-  columnsRow: {
-    flexDirection: 'row',
-    gap: Spacing.four,
-  },
-  column: {
-    flex: 1,
-    gap: Spacing.half,
+  changeChip: {
+    borderRadius: Radius.pill,
+    paddingHorizontal: Spacing.three,
+    paddingVertical: Spacing.one,
   },
 });

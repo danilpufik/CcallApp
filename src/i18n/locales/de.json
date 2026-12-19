@@ -583,7 +583,8 @@
     "plannedThisWeek": "{{count}} für diese Woche geplant",
     "nothingPlanned": "Noch nichts geplant",
     "recipesCount": "{{count}} Rezepte",
-    "savedFoodsCount": "{{count}} gespeichert"
+    "savedFoodsCount": "{{count}} gespeichert",
+    "mealTemplatesCount": "{{count}} Vorlagen"
   },
   "profile": {
     "tabLabel": "Profil",
@@ -591,7 +592,8 @@
     "myPlanTitle": "Mein Plan",
     "calorieTargetLabel": "Kalorienziel",
     "weightToGoalLabel": "Gewicht → Ziel",
-    "myMonthTitle": "Mein Monat"
+    "myMonthTitle": "Mein Monat",
+    "monthGridAccessibilityLabel": "{{logged}} von {{total}} Tagen protokolliert"
   },
   "fasting": {
     "sectionTitle": "Fasten",
@@ -657,7 +659,8 @@
     "badgeLoggedA11y": "Serie {{count}} Tage",
     "badgePendingA11y": "Serie {{count}} Tage, trage heute eine Mahlzeit ein, um sie fortzusetzen",
     "badgeNoneA11y": "Noch keine Serie",
-    "daysCount": "{{count}} Tage"
+    "daysCount": "{{count}} Tage",
+    "rowLabel": "Serie"
   },
   "achievements": {
     "screenTitle": "Erfolge",
@@ -717,6 +720,8 @@
     "firstSavedFood": {
       "title": "Lieblingsprodukt",
       "description": "Speichere dein erstes Lebensmittel"
-    }
+    },
+    "graceStatusLabel": "Freier Tag",
+    "milestoneCelebration": "Neuer Meilenstein: {{title}}"
   }
 }

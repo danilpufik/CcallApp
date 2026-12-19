@@ -3,6 +3,7 @@ import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeInDown, ReduceMotion, useReducedMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LocalFoodResultRow } from '@/components/food-search/local-food-result-row';
@@ -11,9 +12,9 @@ import { RecentFoodRow } from '@/components/food-search/recent-food-row';
 import { RecipeRow } from '@/components/food-search/recipe-row';
 import { SavedFoodRow } from '@/components/food-search/saved-food-row';
 import { SearchField } from '@/components/form/search-field';
-import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Chip, DashedNote, SectionHeader, useConfirmDialog } from '@/components/ui';
+import { Button, CenteredColumn, Chip, DashedNote, PillTabs, ScreenGlow, SectionHeader, useConfirmDialog } from '@/components/ui';
+import { Duration, staggerDelay } from '@/constants/motion';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { defaultMealTypeForHour } from '@/features/food-log/default-meal';
 import { getMealTypeOptions, parseMealTypeParam } from '@/features/food-log/meal-types';
@@ -29,6 +30,7 @@ import { useRecipes } from '@/features/recipes/use-recipes';
 import { canSaveToMyFoods, findSavedFoodMatch, roundTo1 } from '@/features/saved-foods/saved-food-match';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
 import type { SavedFood } from '@/features/saved-foods/use-saved-foods';
+import { useListFirstReveal } from '@/hooks/use-list-first-reveal';
 import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
@@ -306,11 +308,15 @@ export default function FoodSearchScreen() {
   // Offline/built-in, instant, independent of OFF's network state — shown
   // regardless of whether the OFF search below is loading/offline/errored.
   const localFoodMatches = isPickingIngredient ? [] : searchLocalFoods(trimmedQuery, i18n.language);
+  const revealLocalMatches = useListFirstReveal(localFoodMatches.length);
+  const revealProductResults = useListFirstReveal(results?.length ?? 0);
+  const reduceMotion = useReducedMotion();
   // "Nothing found" only when neither OFF nor the local catalogue matched.
   const showEmpty = !showIdle && !isFetching && !error && (results?.length ?? 0) === 0 && localFoodMatches.length === 0;
 
   return (
     <SafeAreaView style={styles.safeArea}>
+      <ScreenGlow />
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         {!isPickingIngredient ? (
@@ -327,7 +333,7 @@ export default function FoodSearchScreen() {
           </View>
         ) : null}
 
-        <SegmentedControl options={LIST_TAB_OPTIONS} value={listTab} onChange={setListTab} />
+        <PillTabs options={LIST_TAB_OPTIONS} value={listTab} onChange={setListTab} />
 
         {listTab === 'search' ? (
           <View style={styles.tabContent}>
@@ -347,13 +353,13 @@ export default function FoodSearchScreen() {
                   accessibilityLabel={t('foodSearch.scanBarcode')}
                   style={({ pressed }) => [
                     styles.scanButton,
-                    { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+                    { backgroundColor: theme.primary },
                     pressed && styles.pressed,
                   ]}>
                   <SymbolView
                     name={{ ios: 'barcode.viewfinder', android: 'qr_code_scanner', web: 'qr_code_scanner' }}
                     size={20}
-                    tintColor={theme.text}
+                    tintColor={theme.onPrimary}
                   />
                 </Pressable>
               ) : null}
@@ -368,11 +374,19 @@ export default function FoodSearchScreen() {
             {!showIdle && localFoodMatches.length > 0 ? (
               <View style={styles.listSection}>
                 <SectionHeader title={t('localFoods.sectionTitle')} />
-                <Card padded={false}>
+                <View>
                   {localFoodMatches.map((food, index) => (
-                    <LocalFoodResultRow key={food.id} food={food} onPress={handleSelectLocalFood} divider={index < localFoodMatches.length - 1} />
+                    <Animated.View
+                      key={food.id}
+                      entering={
+                        revealLocalMatches
+                          ? FadeInDown.duration(Duration.base).delay(staggerDelay(index, reduceMotion)).reduceMotion(ReduceMotion.System)
+                          : undefined
+                      }>
+                      <LocalFoodResultRow food={food} onPress={handleSelectLocalFood} divider={index < localFoodMatches.length - 1} />
+                    </Animated.View>
                   ))}
-                </Card>
+                </View>
               </View>
             ) : null}
 
@@ -380,11 +394,11 @@ export default function FoodSearchScreen() {
               <View style={styles.listSection}>
                 <SectionHeader title={t('recentFoods.title')} />
                 {recents.length > 0 ? (
-                  <Card padded={false}>
+                  <View>
                     {recents.map((item, index) => (
                       <RecentFoodRow key={item.id} entry={item} onPress={handleSelectRecent} divider={index < recents.length - 1} />
                     ))}
-                  </Card>
+                  </View>
                 ) : (
                   <DashedNote label={t('recentFoods.emptyList')} />
                 )}
@@ -407,18 +421,25 @@ export default function FoodSearchScreen() {
               </ThemedText>
             ) : (
               <View style={styles.listSection}>
-                <Card padded={false}>
+                <View>
                   {(results ?? []).map((item, index) => (
-                    <ProductResultRow
+                    <Animated.View
                       key={item.barcode || item.name}
-                      product={item}
-                      onPress={handleSelectProduct}
-                      isSaved={isSavableProduct(item) ? isProductSaved(item) : null}
-                      onToggleSave={() => handleToggleSaveProduct(item)}
-                      divider={index < (results ?? []).length - 1}
-                    />
+                      entering={
+                        revealProductResults
+                          ? FadeInDown.duration(Duration.base).delay(staggerDelay(index, reduceMotion)).reduceMotion(ReduceMotion.System)
+                          : undefined
+                      }>
+                      <ProductResultRow
+                        product={item}
+                        onPress={handleSelectProduct}
+                        isSaved={isSavableProduct(item) ? isProductSaved(item) : null}
+                        onToggleSave={() => handleToggleSaveProduct(item)}
+                        divider={index < (results ?? []).length - 1}
+                      />
+                    </Animated.View>
                   ))}
-                </Card>
+                </View>
                 <ThemedText type="caption" themeColor="textSecondary" style={styles.centerText}>
                   {t('foodSearch.dataSource')}
                 </ThemedText>
@@ -431,7 +452,7 @@ export default function FoodSearchScreen() {
               {t('savedFoods.createTitle')}
             </Button>
             {(savedFoods ?? []).length > 0 ? (
-              <Card padded={false}>
+              <View>
                 {(savedFoods ?? []).map((food, index) => (
                   <SavedFoodRow
                     key={food.id}
@@ -442,7 +463,7 @@ export default function FoodSearchScreen() {
                     divider={index < (savedFoods ?? []).length - 1}
                   />
                 ))}
-              </Card>
+              </View>
             ) : (
               <DashedNote label={t('savedFoods.emptyList')} />
             )}
@@ -453,11 +474,15 @@ export default function FoodSearchScreen() {
               {t('recipes.createButton')}
             </Button>
             {(recipes ?? []).length > 0 ? (
-              <Card padded={false}>
+              // `RecipeRow` carries its own horizontal padding (it's shared
+              // with recipes.tsx, which still wraps it in a zero-padded
+              // Card) — cancel it back out here so it sits flush with this
+              // screen's other, Card-less rows instead of double-indenting.
+              <View style={styles.recipeRowList}>
                 {(recipes ?? []).map((recipe, index) => (
                   <RecipeRow key={recipe.id} recipe={recipe} onPress={handleSelectRecipe} divider={index < (recipes ?? []).length - 1} />
                 ))}
-              </Card>
+              </View>
             ) : (
               <DashedNote label={t('recipes.emptyList')} />
             )}
@@ -486,6 +511,9 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: Spacing.two,
   },
+  recipeRowList: {
+    marginHorizontal: -Layout.cardPadding,
+  },
   tabContent: {
     gap: Layout.cardGap,
   },
@@ -500,8 +528,7 @@ const styles = StyleSheet.create({
   scanButton: {
     width: 48,
     height: 48,
-    borderWidth: 1,
-    borderRadius: Radius.md,
+    borderRadius: Radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },

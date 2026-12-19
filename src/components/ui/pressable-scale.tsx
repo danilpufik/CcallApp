@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Pressable, type PressableProps } from 'react-native';
-import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withSpring, withTiming } from 'react-native-reanimated';
 
-import { Duration, PRESS_SCALE } from '@/constants/motion';
+import { Duration, PRESS_SCALE, Spring } from '@/constants/motion';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 
@@ -49,7 +49,10 @@ export function PressableScale({ onPressIn, onPressOut, disabled, children, styl
       onPressOut={(event) => {
         setPressed(false);
         if (!disabled && !reduceMotion) {
-          scale.set(withTiming(1, { duration: Duration.fast, easing: Easing.out(Easing.cubic) }));
+          // The squeeze-in (above) stays a quick timing — the release is
+          // where a small `Spring.press` overshoot reads as a "pop" back to
+          // rest instead of a mechanical snap.
+          scale.set(withSpring(1, Spring.press));
         }
         onPressOut?.(event);
       }}

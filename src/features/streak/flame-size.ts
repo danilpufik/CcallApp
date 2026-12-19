@@ -15,3 +15,11 @@ export function flameSizeForStreak(streakDays: number): number {
   const progress = (day - 1) / (FLAME_FULL_SIZE_DAY - 1);
   return Math.round(FLAME_MIN_SIZE + (FLAME_MAX_SIZE - FLAME_MIN_SIZE) * progress);
 }
+
+/** Same day-1-to-day-7 growth as `flameSizeForStreak`, but as a 0–1 ratio
+ * against `FLAME_MAX_SIZE` — for animating the growth smoothly via
+ * `transform: scale` on a fixed-size icon instead of jumping the
+ * `SymbolView`'s own `size` prop (which can't be interpolated). */
+export function flameScaleForStreak(streakDays: number): number {
+  return flameSizeForStreak(streakDays) / FLAME_MAX_SIZE;
+}

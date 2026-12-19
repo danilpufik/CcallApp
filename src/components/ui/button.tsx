@@ -19,6 +19,10 @@ type ButtonProps = {
   /** Replaces the label with "..." — the same loading idiom used
    * everywhere else in the app (no new spinner component). */
   loading?: boolean;
+  /** Full pill radius + a soft primary-tinted shadow — the sticky
+   * "+ Додати їжу" / "Створити рецепт" CTA look. Only meaningful for
+   * `variant="primary"`; every other call site is unaffected by default. */
+  pill?: boolean;
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
 };
@@ -31,6 +35,7 @@ export function Button({
   fullWidth = false,
   disabled = false,
   loading = false,
+  pill = false,
   accessibilityLabel,
   style,
 }: ButtonProps) {
@@ -59,6 +64,7 @@ export function Button({
           borderWidth: colors.borderColor ? 1 : 0,
           borderColor: colors.borderColor ?? 'transparent',
         },
+        pill && [styles.pill, { shadowColor: theme.primary }],
         isInert && styles.disabled,
         pressed && !isInert && styles.pressed,
         style,
@@ -98,6 +104,13 @@ const styles = StyleSheet.create({
   },
   fullWidth: {
     alignSelf: 'stretch',
+  },
+  pill: {
+    borderRadius: Radius.lg,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.3,
+    shadowRadius: 14,
+    elevation: 6,
   },
   disabled: {
     opacity: 0.5,

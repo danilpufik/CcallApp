@@ -583,7 +583,8 @@
     "plannedThisWeek": "{{count}} planned this week",
     "nothingPlanned": "Nothing planned yet",
     "recipesCount": "{{count}} recipes",
-    "savedFoodsCount": "{{count}} saved"
+    "savedFoodsCount": "{{count}} saved",
+    "mealTemplatesCount": "{{count}} templates"
   },
   "profile": {
     "tabLabel": "Profile",
@@ -591,7 +592,8 @@
     "myPlanTitle": "My plan",
     "calorieTargetLabel": "Calorie target",
     "weightToGoalLabel": "Weight → goal",
-    "myMonthTitle": "My month"
+    "myMonthTitle": "My month",
+    "monthGridAccessibilityLabel": "Logged {{logged}} of {{total}} days"
   },
   "fasting": {
     "sectionTitle": "Fasting",
@@ -657,7 +659,8 @@
     "badgeLoggedA11y": "Streak {{count}} days",
     "badgePendingA11y": "Streak {{count}} days, log food today to keep it going",
     "badgeNoneA11y": "No streak yet",
-    "daysCount": "{{count}} days"
+    "daysCount": "{{count}} days",
+    "rowLabel": "Streak"
   },
   "achievements": {
     "screenTitle": "Achievements",
@@ -717,6 +720,8 @@
     "firstSavedFood": {
       "title": "Favorite food",
       "description": "Save your first food"
-    }
+    },
+    "graceStatusLabel": "Grace day",
+    "milestoneCelebration": "New milestone: {{title}}"
   }
 }

@@ -28,6 +28,15 @@ const light = {
   protein: '#4A78B0',
   carbs: '#B8822A',
   fat: '#3E8E8A',
+  // Soft chip backgrounds for the per-macro colored chips ("Б 3,6") — a
+  // tinted fill under the macro's own hue, not the same solid color used
+  // for rings/bars (see theme.test.ts's contrast pairs for the check).
+  proteinSoft: '#DFE4EC',
+  carbsSoft: '#EEE5D9',
+  fatSoft: '#DDE7E7',
+  onProteinSoft: '#3A6496',
+  onCarbsSoft: '#7A520E',
+  onFatSoft: '#256B67',
   danger: '#C93C14',
   chartTarget: '#8F8589',
   /** Modal backdrop — a darkened dim, same value in both themes (a scrim
@@ -57,6 +66,12 @@ const dark = {
   protein: '#7FA6D6',
   carbs: '#E0B557',
   fat: '#6FC0BB',
+  proteinSoft: '#21232C',
+  carbsSoft: '#2F251A',
+  fatSoft: '#1F2728',
+  onProteinSoft: '#7FA6D6',
+  onCarbsSoft: '#E0B557',
+  onFatSoft: '#6FC0BB',
   danger: '#FF8A65',
   chartTarget: '#857A7F',
   scrim: '#120E10',

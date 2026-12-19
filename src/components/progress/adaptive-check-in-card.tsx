@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, SectionHeader, Skeleton, useUndoToast } from '@/components/ui';
+import { Button, SectionHeader, Skeleton, useUndoToast } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { dismissAdaptiveCheckIn, useIsAdaptiveCheckInDismissed } from '@/features/adaptive/adaptive-dismissed-store';
 import { useAdaptiveCheckIn } from '@/features/adaptive/use-adaptive-check-in';
@@ -83,7 +83,7 @@ export function AdaptiveCheckInCard() {
   }
 
   return (
-    <Card padded="large" style={styles.card}>
+    <View style={styles.card}>
       <SectionHeader title={t('adaptive.cardTitle')} />
 
       {result.status === 'insufficient' ? (
@@ -156,7 +156,7 @@ export function AdaptiveCheckInCard() {
           ) : null}
         </>
       )}
-    </Card>
+    </View>
   );
 }
 

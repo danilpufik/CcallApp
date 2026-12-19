@@ -1,4 +1,4 @@
-import { FLAME_MAX_SIZE, FLAME_MIN_SIZE, flameSizeForStreak } from './flame-size';
+import { FLAME_MAX_SIZE, FLAME_MIN_SIZE, flameScaleForStreak, flameSizeForStreak } from './flame-size';
 
 describe('flameSizeForStreak', () => {
   it('is the smallest size on day 1 and for an empty streak', () => {
@@ -27,5 +27,23 @@ describe('flameSizeForStreak', () => {
     expect(flameSizeForStreak(-3)).toBe(FLAME_MIN_SIZE);
     expect(flameSizeForStreak(Number.NaN)).toBe(FLAME_MIN_SIZE);
     expect(flameSizeForStreak(Number.POSITIVE_INFINITY)).toBe(FLAME_MIN_SIZE);
+  });
+});
+
+describe('flameScaleForStreak', () => {
+  it('is flameSizeForStreak divided by FLAME_MAX_SIZE', () => {
+    for (const streakDays of [0, 1, 3, 7, 8, 30]) {
+      expect(flameScaleForStreak(streakDays)).toBeCloseTo(flameSizeForStreak(streakDays) / FLAME_MAX_SIZE);
+    }
+  });
+
+  it('reaches 1 at full size and stays there', () => {
+    expect(flameScaleForStreak(7)).toBe(1);
+    expect(flameScaleForStreak(30)).toBe(1);
+  });
+
+  it('is below 1 before full size', () => {
+    expect(flameScaleForStreak(1)).toBeLessThan(1);
+    expect(flameScaleForStreak(1)).toBeGreaterThan(0);
   });
 });

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AdaptiveCheckInCard } from '@/components/progress/adaptive-check-in-card';
@@ -14,10 +15,10 @@ import { WeightEntryCard } from '@/components/progress/weight-entry-card';
 import { WeightHeroCard } from '@/components/progress/weight-hero-card';
 import { WeeklyReviewCard } from '@/components/progress/weekly-review-card';
 import { ProgressBar } from '@/components/today/progress-bar';
-import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Badge, Card, Chip, DashedNote, ListRow, SectionHeader, Skeleton } from '@/components/ui';
+import { Badge, DashedNote, EnterStagger, ListRow, PillTabs, ScreenGlow, SectionHeader, Skeleton } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
 import { bucketSeries } from '@/features/food-log/bucket-series';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
@@ -208,6 +209,7 @@ export default function ProgressScreen() {
 
   return (
     <ThemedView style={styles.container}>
+      <ScreenGlow />
       <SafeAreaView style={styles.safeArea}>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.header}>
@@ -215,8 +217,12 @@ export default function ProgressScreen() {
             {!streak.isLoading && streak.current > 0 ? <Badge label={t('progress.streakLabel', { count: streak.current })} /> : null}
           </View>
 
-          <WeeklyReviewCard />
-          <AdaptiveCheckInCard />
+          <EnterStagger index={0}>
+            <WeeklyReviewCard />
+          </EnterStagger>
+          <EnterStagger index={1}>
+            <AdaptiveCheckInCard />
+          </EnterStagger>
 
           {isLoading ? (
             <>
@@ -240,29 +246,34 @@ export default function ProgressScreen() {
             </ThemedText>
           ) : (
             <>
-              <WeightHeroCard
-                displayWeight={currentWeightKg !== null ? toDisplay(currentWeightKg) : null}
-                unit={unit}
-                language={i18n.language}
-                goalState={goalProgress.state}
-                goalDisplay={goalDisplay}
-                remainingDisplay={remainingDisplay}
-              />
+              <EnterStagger index={2}>
+                <WeightHeroCard
+                  displayWeight={currentWeightKg !== null ? toDisplay(currentWeightKg) : null}
+                  unit={unit}
+                  language={i18n.language}
+                  goalState={goalProgress.state}
+                  goalDisplay={goalDisplay}
+                  remainingDisplay={remainingDisplay}
+                  changeLabel={tab === 'weight' ? changeLabel : null}
+                  changeValue={weightChangeKg !== null ? toDisplay(weightChangeKg) : null}
+                />
+              </EnterStagger>
 
-              <SegmentedControl options={TAB_OPTIONS} value={tab} onChange={setTab} />
-              {tab !== 'photos' ? (
-                <View style={styles.chipRow}>
-                  {PERIOD_OPTIONS.map((option) => (
-                    <Chip key={option.value} label={option.label} selected={option.value === period} onPress={() => setPeriod(option.value)} />
-                  ))}
-                </View>
-              ) : null}
+              <EnterStagger index={3} style={styles.tabsSection}>
+                <PillTabs options={TAB_OPTIONS} value={tab} onChange={setTab} />
+                {tab !== 'photos' ? <PillTabs options={PERIOD_OPTIONS} value={period} onChange={setPeriod} tone="soft" /> : null}
+              </EnterStagger>
 
+              <Animated.View
+                key={tab}
+                entering={FadeIn.duration(Duration.base).reduceMotion(ReduceMotion.System)}
+                exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                style={styles.tabContentSection}>
               {tab === 'weight' ? (
                 <>
-                  <Card style={styles.chartCard}>
+                  <View style={styles.chartSection}>
                     <WeightChart entries={weightChartEntries} goal={goalDisplay} unit={unit} language={i18n.language} accessibilityLabel={weightChartLabel} changeLabel={changeLabel} />
-                  </Card>
+                  </View>
 
                   <WeightEntryCard
                     caption={entryCaption}
@@ -283,14 +294,11 @@ export default function ProgressScreen() {
                   </WeightEntryCard>
 
                   {bmi !== null ? (
-                    <Card padded={false}>
-                      <ListRow
-                        title={t('bmi.title')}
-                        subtitle={t('bmi.note')}
-                        value={showBmiCategory ? `${bmi.toFixed(1)} · ${t(`bmi.${getBmiCategory(bmi)}`)}` : bmi.toFixed(1)}
-                        style={styles.listRow}
-                      />
-                    </Card>
+                    <ListRow
+                      title={t('bmi.title')}
+                      subtitle={t('bmi.note')}
+                      value={showBmiCategory ? `${bmi.toFixed(1)} · ${t(`bmi.${getBmiCategory(bmi)}`)}` : bmi.toFixed(1)}
+                    />
                   ) : null}
                 </>
               ) : null}
@@ -320,18 +328,18 @@ export default function ProgressScreen() {
                   <DashedNote label={t('progress.noDataInPeriod')} />
                 ) : tab === 'calories' ? (
                   <>
-                    <Card style={styles.chartCard}>
+                    <View style={styles.chartSection}>
                       <CaloriesBarChart points={caloriesBuckets} target={calorieTarget} language={i18n.language} accessibilityLabel={caloriesChartLabel} />
-                    </Card>
-                    <Card padded={false}>
-                      <ListRow title={t('progress.averageCaloriesLabel')} value={`${Math.round(averageCaloriesValue)} ${t('common.kcal')}`} divider style={styles.listRow} />
-                      <ListRow title={t('progress.daysWithRecords')} value={t('progress.outOf', { days: dailyTotals.length, total: periodDays })} divider style={styles.listRow} />
-                      <ListRow title={t('progress.daysOnTargetLabel')} value={String(daysOnTarget)} style={styles.listRow} />
-                    </Card>
+                    </View>
+                    <View>
+                      <ListRow title={t('progress.averageCaloriesLabel')} value={`${Math.round(averageCaloriesValue)} ${t('common.kcal')}`} divider />
+                      <ListRow title={t('progress.daysWithRecords')} value={t('progress.outOf', { days: dailyTotals.length, total: periodDays })} divider />
+                      <ListRow title={t('progress.daysOnTargetLabel')} value={String(daysOnTarget)} />
+                    </View>
                   </>
                 ) : (
                   <>
-                    <Card padded="large" style={styles.macroCard}>
+                    <View style={styles.macroSection}>
                       <SectionHeader title={t('progress.macroAverageTitle')} />
                       <ProgressBar
                         label={t('settings.protein')}
@@ -360,15 +368,16 @@ export default function ProgressScreen() {
                         thickness="thin"
                         overTargetDanger={false}
                       />
-                    </Card>
+                    </View>
                     {macroTrendPoints.length >= 2 ? (
-                      <Card style={styles.chartCard}>
+                      <View style={styles.chartSection}>
                         <MacroTrendChart points={macroTrendPoints} accessibilityLabel={macroChartLabel} />
-                      </Card>
+                      </View>
                     ) : null}
                   </>
                 )
               ) : null}
+              </Animated.View>
             </>
           )}
         </ScrollView>
@@ -380,12 +389,6 @@ export default function ProgressScreen() {
 const styles = StyleSheet.create({
   dateRow: {
     gap: Spacing.two,
-  },
-  // ListRow has no horizontal padding of its own (it also lives inside padded
-  // cards) — rows in a `padded={false}` Card must add it, or text sits flush
-  // against the card border.
-  listRow: {
-    paddingHorizontal: Layout.cardPadding,
   },
   container: {
     flex: 1,
@@ -418,10 +421,16 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
     gap: Spacing.two,
   },
-  chartCard: {
+  tabsSection: {
+    gap: Layout.cardGap,
+  },
+  tabContentSection: {
+    gap: Layout.cardGap,
+  },
+  chartSection: {
     gap: Spacing.two,
   },
-  macroCard: {
+  macroSection: {
     gap: Spacing.three,
   },
 });

@@ -583,7 +583,8 @@
     "plannedThisWeek": "{{count}} naplánováno na tento týden",
     "nothingPlanned": "Zatím nic naplánováno",
     "recipesCount": "{{count}} receptů",
-    "savedFoodsCount": "{{count}} uloženo"
+    "savedFoodsCount": "{{count}} uloženo",
+    "mealTemplatesCount": "{{count}} šablon"
   },
   "profile": {
     "tabLabel": "Profil",
@@ -591,7 +592,8 @@
     "myPlanTitle": "Můj plán",
     "calorieTargetLabel": "Kalorický cíl",
     "weightToGoalLabel": "Váha → cíl",
-    "myMonthTitle": "Můj měsíc"
+    "myMonthTitle": "Můj měsíc",
+    "monthGridAccessibilityLabel": "Zaznamenáno {{logged}} z {{total}} dní"
   },
   "fasting": {
     "sectionTitle": "Půst",
@@ -657,7 +659,8 @@
     "badgeLoggedA11y": "Série {{count}} dní",
     "badgePendingA11y": "Série {{count}} dní, zapište si dnes jídlo, abyste pokračovali",
     "badgeNoneA11y": "Zatím žádná série",
-    "daysCount": "{{count}} dní"
+    "daysCount": "{{count}} dní",
+    "rowLabel": "Série"
   },
   "achievements": {
     "screenTitle": "Úspěchy",
@@ -717,6 +720,8 @@
     "firstSavedFood": {
       "title": "Oblíbená potravina",
       "description": "Uložte svou první potravinu"
-    }
+    },
+    "graceStatusLabel": "Volný den",
+    "milestoneCelebration": "Nový milník: {{title}}"
   }
 }

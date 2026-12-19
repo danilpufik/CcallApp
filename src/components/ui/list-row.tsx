@@ -8,7 +8,9 @@ import { PressableScale } from './pressable-scale';
 
 type ListRowProps = {
   title: string;
-  subtitle?: string;
+  /** A plain string renders as the usual secondary-colored caption line; a
+   * node (e.g. a row of `MacroChip`s) renders as-is. */
+  subtitle?: string | React.ReactNode;
   /** Leading content (e.g. an icon in a rounded square) — rendered before
    * the title/subtitle column. */
   left?: React.ReactNode;
@@ -50,11 +52,13 @@ export function ListRow({ title, subtitle, left, value, right, action, onPress, 
             {left}
             <View style={styles.titles}>
               <ThemedText type="default">{title}</ThemedText>
-              {subtitle ? (
+              {typeof subtitle === 'string' ? (
                 <ThemedText type="caption" themeColor="textSecondary">
                   {subtitle}
                 </ThemedText>
-              ) : null}
+              ) : (
+                subtitle ?? null
+              )}
             </View>
             {right ?? (value !== undefined ? (
               <ThemedText type="default" themeColor="textSecondary" numeric>
@@ -79,11 +83,13 @@ export function ListRow({ title, subtitle, left, value, right, action, onPress, 
         {left}
         <View style={styles.titles}>
           <ThemedText type="default">{title}</ThemedText>
-          {subtitle ? (
+          {typeof subtitle === 'string' ? (
             <ThemedText type="caption" themeColor="textSecondary">
               {subtitle}
             </ThemedText>
-          ) : null}
+          ) : (
+            subtitle ?? null
+          )}
         </View>
         {right ?? (value !== undefined ? (
           <ThemedText type="default" themeColor="textSecondary" numeric>

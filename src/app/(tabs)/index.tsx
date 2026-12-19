@@ -3,22 +3,22 @@ import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
+import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion, SlideInUp } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
 import { CalorieRing } from '@/components/today/calorie-ring';
 import { FastingCard } from '@/components/today/fasting-card';
 import { FoodLogRow } from '@/components/today/food-log-row';
-import { ProgressBar } from '@/components/today/progress-bar';
 import { RemainingCard } from '@/components/today/remaining-card';
 import { StreakBadge } from '@/components/today/streak-badge';
-import { WaterCard } from '@/components/today/water-card';
+import { WaterRow } from '@/components/today/water-row';
 import { WeekStrip } from '@/components/today/week-strip';
-import { ActivityCard, WorkoutListSection } from '@/components/today/workout-card';
+import { ActivitySection, WorkoutListSection } from '@/components/today/workout-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { AnimatedNumber, Button, Card, DashedNote, SectionHeader, Skeleton } from '@/components/ui';
-import { Duration } from '@/constants/motion';
+import { AnimatedNumber, Button, EnterStagger, MacroRing, ScreenGlow, SectionHeader, Skeleton } from '@/components/ui';
+import { Duration, Spring } from '@/constants/motion';
 import { BottomTabInset, interFont, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
 import { useFastingState } from '@/features/fasting/fasting-store';
 import { getCalorieSummary } from '@/features/food-log/calorie-summary';
@@ -35,6 +35,7 @@ import { effectiveCalorieTarget } from '@/features/workouts/activity-settings';
 import { totalBurned } from '@/features/workouts/workout-types';
 import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
 import { useAfterFirstPaint } from '@/hooks/use-after-first-paint';
+import { useStickyButtonMotion } from '@/hooks/use-sticky-button-motion';
 import { useTheme } from '@/hooks/use-theme';
 import { addDays, formatDisplayDate, formatLongDate, getLocalDateString } from '@/lib/date';
 import { formatNumber } from '@/lib/format-number';
@@ -46,6 +47,7 @@ export default function TodayScreen() {
   const router = useRouter();
   const theme = useTheme();
   const ready = useAfterFirstPaint();
+  const { onScroll: onStickyScroll, style: stickyButtonStyle } = useStickyButtonMotion();
   const profileQuery = useProfile();
   const [selectedDate, setSelectedDate] = useState(() => getLocalDateString());
   const {
@@ -131,6 +133,7 @@ export default function TodayScreen() {
 
   return (
     <ThemedView style={styles.container}>
+      <ScreenGlow />
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.header}>
           <View style={styles.headerTitles}>
@@ -182,19 +185,17 @@ export default function TodayScreen() {
 
         {isLoading ? (
           <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-            <Card padded="large" style={styles.heroCard}>
-              <Skeleton width={70} height={12} />
+            <View style={styles.heroSection}>
+              <Skeleton width={70} height={12} style={styles.skeletonCentered} />
               <Skeleton width={180} height={180} style={styles.skeletonRing} />
               <View style={styles.macroRow}>
-                <Skeleton height={40} style={styles.flexOne} />
-                <Skeleton height={40} style={styles.flexOne} />
-                <Skeleton height={40} style={styles.flexOne} />
+                <Skeleton height={64} style={styles.flexOne} />
+                <Skeleton height={64} style={styles.flexOne} />
+                <Skeleton height={64} style={styles.flexOne} />
               </View>
-            </Card>
-            <View style={styles.compactRow}>
-              <Skeleton height={96} style={styles.flexOne} />
-              <Skeleton height={96} style={styles.flexOne} />
             </View>
+            <Skeleton height={56} />
+            <Skeleton height={96} />
             <Skeleton height={56} />
             <Skeleton height={56} />
           </ScrollView>
@@ -207,9 +208,9 @@ export default function TodayScreen() {
             {t('offline.noCachedData')}
           </ThemedText>
         ) : (
-          <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
-            <Card padded="large" style={styles.heroCard}>
-              <ThemedText type="caption" themeColor="textSecondary">
+          <Animated.ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} onScroll={onStickyScroll} scrollEventThrottle={16}>
+            <EnterStagger index={0} style={styles.heroSection}>
+              <ThemedText type="caption" themeColor="textSecondary" style={styles.centerText}>
                 {t('today.calories')}
               </ThemedText>
 
@@ -245,7 +246,7 @@ export default function TodayScreen() {
                     ) : null}
                   </View>
                   {activitySettings.addBurnedToLimit && burnedCalories > 0 ? (
-                    <ThemedText type="caption" themeColor="textSecondary">
+                    <ThemedText type="caption" themeColor="textSecondary" style={styles.centerText}>
                       {t('workouts.limitSummary', {
                         target: profileQuery.data?.daily_calorie_target ?? 0,
                         burned: Math.round(burnedCalories * activitySettings.limitShare),
@@ -255,48 +256,37 @@ export default function TodayScreen() {
                   ) : null}
                 </>
               ) : (
-                <AnimatedNumber type="display" value={totals.calories} format={(n) => formatNumber(n, i18n.language)} />
+                <AnimatedNumber type="display" value={totals.calories} format={(n) => formatNumber(n, i18n.language)} style={styles.centerText} />
               )}
 
               <View style={[styles.heroDivider, { backgroundColor: theme.border }]} />
 
               <View style={styles.macroRow}>
                 {macros.map((macro) => (
-                  <View key={macro.key} style={styles.macroCol}>
-                    <View style={styles.macroLabelRow}>
-                      <View style={[styles.macroDot, { backgroundColor: theme[macro.key] }]} />
-                      <ThemedText type="caption" style={styles.macroLabel}>
-                        {t(macro.labelKey)}
-                      </ThemedText>
-                    </View>
-                    <ThemedText type="default" numeric style={styles.macroValue}>
-                      {formatNumber(Math.round(macro.value), i18n.language)}
-                      <ThemedText type="caption" themeColor="textSecondary">
-                        {' '}
-                        / {formatNumber(Math.round(macro.target), i18n.language)} {t('common.grams')}
-                      </ThemedText>
-                    </ThemedText>
-                    <ProgressBar
-                      label=""
-                      unit=""
-                      consumed={macro.value}
-                      target={macro.target}
-                      variant={macro.key}
-                      thickness="thin"
-                      showLabel={false}
-                      overTargetDanger={false}
-                    />
-                  </View>
+                  <MacroRing
+                    key={macro.key}
+                    variant={macro.key}
+                    label={t(macro.labelKey)}
+                    consumed={macro.value}
+                    target={macro.target}
+                    valueText={`${formatNumber(Math.round(macro.value), i18n.language)} / ${formatNumber(Math.round(macro.target), i18n.language)} ${t('common.grams')}`}
+                  />
                 ))}
               </View>
-            </Card>
+            </EnterStagger>
 
-            <View style={styles.compactRow}>
-              <WaterCard date={selectedDate} />
-              <ActivityCard date={selectedDate} />
-            </View>
+            <EnterStagger index={1}>
+              <WaterRow date={selectedDate} />
+            </EnterStagger>
+            <EnterStagger index={2}>
+              <ActivitySection date={selectedDate} />
+            </EnterStagger>
 
-            {fastingState.enabled ? <FastingCard /> : null}
+            {fastingState.enabled ? (
+              <EnterStagger index={3}>
+                <FastingCard />
+              </EnterStagger>
+            ) : null}
 
             {!hasEntries && canCopyFromPreviousDay ? (
               <Button variant="secondary" fullWidth disabled={isCopying} onPress={handleCopyFromPreviousDay}>
@@ -304,15 +294,31 @@ export default function TodayScreen() {
               </Button>
             ) : null}
 
-            <RemainingCard date={selectedDate} />
+            <EnterStagger index={4}>
+              <RemainingCard date={selectedDate} />
+            </EnterStagger>
 
-            {groupedMeals.map((section) => {
+            {groupedMeals.map((section, sectionIndex) => {
               const label = mealTypeOptions.find((option) => option.value === section.meal)?.label ?? section.meal;
               return (
-                <View key={section.meal} style={styles.mealSection}>
-                  <SectionHeader title={label} caption={section.entries.length > 0 ? `${section.calories} ${t('common.kcal')}` : undefined} />
+                <EnterStagger key={section.meal} index={5 + sectionIndex} style={styles.mealSection}>
+                  <View style={styles.mealHeaderRow}>
+                    <SectionHeader
+                      title={label}
+                      caption={section.entries.length > 0 ? `${section.calories} ${t('common.kcal')}` : t('today.mealEmpty')}
+                      style={styles.flexOne}
+                    />
+                    <Pressable
+                      onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate, mealType: section.meal } })}
+                      hitSlop={8}
+                      accessibilityRole="button"
+                      accessibilityLabel={t('modals.addFood')}
+                      style={({ pressed }) => [styles.mealAddButton, { backgroundColor: theme.primarySoft }, pressed && styles.pressed]}>
+                      <SymbolView name={{ ios: 'plus', android: 'add', web: 'add' }} size={18} tintColor={theme.primary} />
+                    </Pressable>
+                  </View>
                   {section.entries.length > 0 ? (
-                    <Card padded={false}>
+                    <View>
                       {section.entries.map((entry, index) => (
                         <Animated.View
                           key={entry.id}
@@ -322,13 +328,8 @@ export default function TodayScreen() {
                           <FoodLogRow entry={entry} divider={index < section.entries.length - 1} />
                         </Animated.View>
                       ))}
-                    </Card>
-                  ) : (
-                    <DashedNote
-                      label={t('today.mealEmpty')}
-                      onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate, mealType: section.meal } })}
-                    />
-                  )}
+                    </View>
+                  ) : null}
                   <View style={styles.mealTemplateActions}>
                     {section.entries.length > 0 ? (
                       <Button
@@ -347,23 +348,44 @@ export default function TodayScreen() {
                       {t('mealTemplates.addTemplateAction')}
                     </Button>
                   </View>
-                </View>
+                </EnterStagger>
               );
             })}
 
-            <WorkoutListSection date={selectedDate} />
-          </ScrollView>
+            <EnterStagger index={5 + groupedMeals.length}>
+              <WorkoutListSection date={selectedDate} />
+            </EnterStagger>
+          </Animated.ScrollView>
         )}
 
-        <View style={[styles.bottomButtonWrap, { backgroundColor: theme.background, borderTopColor: theme.border }]}>
-          <Button
-            variant="primary"
-            size="md"
-            fullWidth
-            onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate } })}>
-            {t('modals.addFood')}
-          </Button>
-        </View>
+        <Animated.View
+          style={[styles.bottomButtonWrap, stickyButtonStyle]}
+          entering={SlideInUp.springify()
+            .damping(Spring.pop.damping)
+            .stiffness(Spring.pop.stiffness)
+            .mass(Spring.pop.mass)
+            .reduceMotion(ReduceMotion.System)}
+          pointerEvents="box-none">
+          <Svg width="100%" height={28} style={styles.bottomFade} pointerEvents="none">
+            <Defs>
+              <LinearGradient id="todayBottomFade" x1="0" y1="0" x2="0" y2="1">
+                <Stop offset="0%" stopColor={theme.background} stopOpacity={0} />
+                <Stop offset="100%" stopColor={theme.background} stopOpacity={1} />
+              </LinearGradient>
+            </Defs>
+            <Rect x={0} y={0} width="100%" height={28} fill="url(#todayBottomFade)" />
+          </Svg>
+          <View style={[styles.bottomButtonInner, { backgroundColor: theme.background }]}>
+            <Button
+              variant="primary"
+              size="md"
+              fullWidth
+              pill
+              onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate } })}>
+              {t('modals.addFood')}
+            </Button>
+          </View>
+        </Animated.View>
       </SafeAreaView>
     </ThemedView>
   );
@@ -427,8 +449,12 @@ const styles = StyleSheet.create({
     gap: Layout.cardGap,
     paddingBottom: BottomTabInset + Spacing.four,
   },
-  heroCard: {
+  heroSection: {
     gap: Spacing.three,
+    alignItems: 'center',
+  },
+  skeletonCentered: {
+    alignSelf: 'center',
   },
   skeletonRing: {
     alignSelf: 'center',
@@ -437,8 +463,12 @@ const styles = StyleSheet.create({
   flexOne: {
     flex: 1,
   },
+  centerText: {
+    textAlign: 'center',
+  },
   heroDivider: {
     height: 1,
+    alignSelf: 'stretch',
   },
   calorieStatsRow: {
     flexDirection: 'row',
@@ -455,42 +485,38 @@ const styles = StyleSheet.create({
   macroRow: {
     flexDirection: 'row',
     gap: Layout.cardGap,
-  },
-  macroCol: {
-    flex: 1,
-    gap: Spacing.half,
-  },
-  macroLabelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.one,
-  },
-  macroDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  macroLabel: {
-    ...interFont(600),
-  },
-  macroValue: {
-    ...interFont(600),
-  },
-  compactRow: {
-    flexDirection: 'row',
-    gap: Layout.cardGap,
+    alignSelf: 'stretch',
   },
   mealSection: {
     gap: Spacing.two,
+  },
+  mealHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  mealAddButton: {
+    width: Layout.minTouch,
+    height: Layout.minTouch,
+    borderRadius: Radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   mealTemplateActions: {
     flexDirection: 'row',
     gap: Spacing.two,
   },
   bottomButtonWrap: {
-    borderTopWidth: StyleSheet.hairlineWidth,
-    paddingTop: Spacing.two,
     paddingBottom: BottomTabInset + Spacing.three,
+  },
+  bottomFade: {
+    position: 'absolute',
+    bottom: '100%',
+    left: 0,
+    right: 0,
+  },
+  bottomButtonInner: {
+    paddingTop: Spacing.two,
   },
   pressed: {
     opacity: 0.7,

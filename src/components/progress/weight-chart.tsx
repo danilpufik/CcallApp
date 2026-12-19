@@ -1,8 +1,16 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
-import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
-import { Circle, Line, Polyline, Svg } from 'react-native-svg';
+import Animated, {
+  Easing,
+  useAnimatedProps,
+  useReducedMotion,
+  useSharedValue,
+  withDelay,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
+import { Circle, Defs, Line, LinearGradient, Polygon, Polyline, Stop, Svg } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
 import { DashedNote } from '@/components/ui';
@@ -62,6 +70,7 @@ export function WeightChart({
   const reduceMotion = useReducedMotion();
   const drawProgress = useSharedValue(0);
   const revealOpacity = useSharedValue(0);
+  const haloScale = useSharedValue(1);
   const [chartWidth, setChartWidth] = useState(MIN_CHART_WIDTH);
 
   function handleLayout(event: LayoutChangeEvent) {
@@ -79,6 +88,7 @@ export function WeightChart({
   useEffect(() => {
     const drawMs = resolveDuration(Duration.chart, reduceMotion);
     const revealMs = resolveDuration(Duration.fast, reduceMotion);
+    haloScale.set(1);
     if (drawMs <= 0) {
       drawProgress.set(1);
       revealOpacity.set(1);
@@ -87,13 +97,29 @@ export function WeightChart({
     drawProgress.set(0);
     revealOpacity.set(0);
     drawProgress.set(withTiming(1, { duration: drawMs, easing: Easing.out(Easing.cubic) }));
-    revealOpacity.set(withDelay(drawMs, withTiming(1, { duration: revealMs, easing: Easing.out(Easing.cubic) })));
-  }, [polylinePoints, length, reduceMotion, drawProgress, revealOpacity]);
+    revealOpacity.set(
+      withDelay(
+        drawMs,
+        withTiming(1, { duration: revealMs, easing: Easing.out(Easing.cubic) }, (finished) => {
+          // One gentle pulse once the last-point halo first appears — never a
+          // looping animation (see motion.ts's "no infinite loop past a
+          // single deliberate moment" rule for charts).
+          if (finished) {
+            haloScale.set(withSequence(withTiming(1.5, { duration: 260 }), withTiming(1, { duration: 260 })));
+          }
+        })
+      )
+    );
+  }, [polylinePoints, length, reduceMotion, drawProgress, revealOpacity, haloScale]);
 
   const lineAnimatedProps = useAnimatedProps(() => ({
     strokeDashoffset: length * (1 - drawProgress.get()),
   }));
   const revealAnimatedProps = useAnimatedProps(() => ({
+    opacity: revealOpacity.get(),
+  }));
+  const haloAnimatedProps = useAnimatedProps(() => ({
+    r: LAST_POINT_HALO_RADIUS * haloScale.get(),
     opacity: revealOpacity.get(),
   }));
 
@@ -107,6 +133,7 @@ export function WeightChart({
 
   const maxValue = Math.max(...values);
   const lastPoint = points[points.length - 1];
+  const fillPoints = `${polylinePoints} ${lastPoint.x},${VIEW_HEIGHT} ${points[0].x},${VIEW_HEIGHT}`;
 
   return (
     <View>
@@ -122,9 +149,16 @@ export function WeightChart({
       </View>
       <View accessible accessibilityRole="image" accessibilityLabel={accessibilityLabel} onLayout={handleLayout}>
         <Svg width={chartWidth} height={VIEW_HEIGHT} viewBox={`0 0 ${chartWidth} ${VIEW_HEIGHT}`}>
+          <Defs>
+            <LinearGradient id="weightChartFill" x1="0" y1="0" x2="0" y2="1">
+              <Stop offset="0%" stopColor={theme.primary} stopOpacity={0.25} />
+              <Stop offset="100%" stopColor={theme.primary} stopOpacity={0} />
+            </LinearGradient>
+          </Defs>
           {gridYs.map((y) => (
             <Line key={y} x1={PAD_X} y1={y} x2={chartWidth - PAD_X} y2={y} stroke={theme.border} strokeWidth={1} />
           ))}
+          <Polygon points={fillPoints} fill="url(#weightChartFill)" />
           {goalY !== null ? (
             <AnimatedLine
               x1={PAD_X}
@@ -147,7 +181,7 @@ export function WeightChart({
             strokeDasharray={`${length} ${length}`}
             animatedProps={lineAnimatedProps}
           />
-          <AnimatedCircle cx={lastPoint.x} cy={lastPoint.y} r={LAST_POINT_HALO_RADIUS} fill={theme.primary} fillOpacity={0.18} animatedProps={revealAnimatedProps} />
+          <AnimatedCircle cx={lastPoint.x} cy={lastPoint.y} fill={theme.primary} fillOpacity={0.18} animatedProps={haloAnimatedProps} />
           <AnimatedCircle cx={lastPoint.x} cy={lastPoint.y} r={LAST_POINT_RADIUS} fill={theme.primary} animatedProps={revealAnimatedProps} />
         </Svg>
       </View>

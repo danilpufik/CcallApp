@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Card, PressableScale, SectionHeader, Skeleton } from '@/components/ui';
+import { PressableScale, SectionHeader, Skeleton } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { defaultMealTypeForHour } from '@/features/food-log/default-meal';
 import type { RemainingCandidate } from '@/features/remaining-suggestions/remaining-suggestions';
@@ -107,7 +107,7 @@ export function RemainingCard({ date }: { date: string }) {
   }
 
   return (
-    <Card padded="large" style={styles.card}>
+    <View style={styles.card}>
       <View style={styles.header}>
         <SectionHeader title={t('remainingSuggestions.title')} />
         <ThemedText type="small" themeColor="textSecondary">
@@ -130,7 +130,7 @@ export function RemainingCard({ date }: { date: string }) {
           ))}
         </View>
       )}
-    </Card>
+    </View>
   );
 }
 

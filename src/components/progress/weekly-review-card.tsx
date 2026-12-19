@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, Share, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, SectionHeader, Skeleton } from '@/components/ui';
+import { Button, SectionHeader, Skeleton } from '@/components/ui';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { resolveMacroTargets } from '@/features/profile/macro-targets';
 import { useProfile } from '@/features/profile/use-profile';
@@ -78,7 +78,7 @@ export function WeeklyReviewCard() {
   }
 
   return (
-    <Card padded="large" style={styles.card}>
+    <View style={styles.card}>
       <SectionHeader title={t('weeklyReview.title')} caption={rangeLabel} />
 
       {result.status === 'insufficient' ? (
@@ -135,7 +135,7 @@ export function WeeklyReviewCard() {
           ) : null}
         </>
       )}
-    </Card>
+    </View>
   );
 }
 
