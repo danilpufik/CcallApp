@@ -49,7 +49,11 @@ export default function Root({ children }: PropsWithChildren) {
             as a plain bookmark tab instead of a standalone app. */}
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-title" content="Mera" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+        {/* `black`: a dark status-bar strip with light text. `default` painted a
+            white strip above the dark UI (and the light UI is legible with
+            a dark strip too); `black-translucent` would put white text on the
+            light theme's background. */}
+        <meta name="apple-mobile-web-app-status-bar-style" content="black" />
         <meta name="mobile-web-app-capable" content="yes" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
