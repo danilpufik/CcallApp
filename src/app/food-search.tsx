@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { LocalFoodResultRow } from '@/components/food-search/local-food-result-row';
 import { ProductResultRow } from '@/components/food-search/product-result-row';
 import { RecentFoodRow } from '@/components/food-search/recent-food-row';
 import { RecipeRow } from '@/components/food-search/recipe-row';
@@ -19,6 +20,8 @@ import { getMealTypeOptions, parseMealTypeParam } from '@/features/food-log/meal
 import type { FoodLog, MealType } from '@/features/food-log/use-today-food-logs';
 import { useRecentFoods } from '@/features/food-log/use-recent-foods';
 import { useProductSearch } from '@/features/food-search/use-product-search';
+import { localFoodDisplayName, searchLocalFoods } from '@/features/local-foods/local-food-search';
+import type { LocalFood } from '@/features/local-foods/ukrainian-foods';
 import { startDraft } from '@/features/recipes/recipe-draft-store';
 import { perServing, portionForLog, recipeTotals } from '@/features/recipes/recipe-nutrition';
 import type { Recipe } from '@/features/recipes/recipe-types';
@@ -35,7 +38,7 @@ import type { OffProduct } from '@/lib/open-food-facts';
 type ListTab = 'search' | 'saved' | 'recipes';
 
 export default function FoodSearchScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const theme = useTheme();
   const params = useLocalSearchParams<{ date?: string; pick?: string; mealType?: string; tab?: string }>();
@@ -194,6 +197,22 @@ export default function FoodSearchScreen() {
     });
   }
 
+  function handleSelectLocalFood(food: LocalFood) {
+    router.replace({
+      pathname: '/add-food-log',
+      params: {
+        date,
+        mealType,
+        name: localFoodDisplayName(food, i18n.language),
+        caloriesPer100g: String(food.caloriesPer100g),
+        proteinPer100g: String(food.proteinPer100g),
+        carbsPer100g: String(food.carbsPer100g),
+        fatPer100g: String(food.fatPer100g),
+        quantityG: String(food.defaultPortionG),
+      },
+    });
+  }
+
   function handleSelectRecipe(recipe: Recipe) {
     // Always exactly 1 portion here — same "no per100g, no quantity field"
     // idiom as a recent-food tap (see handleSelectRecent); adjusting the
@@ -283,8 +302,12 @@ export default function FoodSearchScreen() {
 
   const trimmedQuery = query.trim();
   const showIdle = trimmedQuery.length < 2;
-  const showEmpty = !showIdle && !isFetching && !error && (results?.length ?? 0) === 0;
   const recents = recentFoodsQuery.data ?? [];
+  // Offline/built-in, instant, independent of OFF's network state — shown
+  // regardless of whether the OFF search below is loading/offline/errored.
+  const localFoodMatches = isPickingIngredient ? [] : searchLocalFoods(trimmedQuery, i18n.language);
+  // "Nothing found" only when neither OFF nor the local catalogue matched.
+  const showEmpty = !showIdle && !isFetching && !error && (results?.length ?? 0) === 0 && localFoodMatches.length === 0;
 
   return (
     <SafeAreaView style={styles.safeArea}>
@@ -340,6 +363,17 @@ export default function FoodSearchScreen() {
               <ThemedText type="small" themeColor="danger">
                 {pickError}
               </ThemedText>
+            ) : null}
+
+            {!showIdle && localFoodMatches.length > 0 ? (
+              <View style={styles.listSection}>
+                <SectionHeader title={t('localFoods.sectionTitle')} />
+                <Card padded={false}>
+                  {localFoodMatches.map((food, index) => (
+                    <LocalFoodResultRow key={food.id} food={food} onPress={handleSelectLocalFood} divider={index < localFoodMatches.length - 1} />
+                  ))}
+                </Card>
+              </View>
             ) : null}
 
             {showIdle ? (

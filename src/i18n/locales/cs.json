@@ -231,6 +231,10 @@
     "tabSearch": "Hledat",
     "dataSource": "Data: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Ukrajinská jídla",
+    "approximateLabel": "přibližně"
+  },
   "barcodeScanner": {
     "checkingPermissions": "Kontrola oprávnění...",
     "permissionRequired": "Pro skenování čárových kódů je nutný přístup ke fotoaparátu.",

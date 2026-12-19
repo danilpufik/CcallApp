@@ -231,6 +231,10 @@
     "tabSearch": "Pesquisar",
     "dataSource": "Dados: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Pratos ucranianos",
+    "approximateLabel": "aproximado"
+  },
   "barcodeScanner": {
     "checkingPermissions": "A verificar permissões...",
     "permissionRequired": "É necessário acesso à câmara para digitalizar códigos de barras.",

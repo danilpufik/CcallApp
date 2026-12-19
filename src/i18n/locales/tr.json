@@ -231,6 +231,10 @@
     "tabSearch": "Ara",
     "dataSource": "Veri: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Ukrayna yemekleri",
+    "approximateLabel": "yaklaşık"
+  },
   "barcodeScanner": {
     "checkingPermissions": "İzinler kontrol ediliyor...",
     "permissionRequired": "Barkod taramak için kamera erişimi gereklidir.",

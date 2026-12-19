@@ -231,6 +231,10 @@
     "tabSearch": "Szukaj",
     "dataSource": "Dane: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Potrawy ukraińskie",
+    "approximateLabel": "przybliżone"
+  },
   "barcodeScanner": {
     "checkingPermissions": "Sprawdzanie uprawnień...",
     "permissionRequired": "Dostęp do aparatu jest wymagany do skanowania kodów kreskowych.",

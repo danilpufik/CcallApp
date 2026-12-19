@@ -61,6 +61,10 @@ export default function AddFoodLogScreen() {
     proteinPer100g?: string;
     carbsPer100g?: string;
     fatPer100g?: string;
+    /** Optional initial quantity (grams) for a per-100g entry — e.g. a local
+     * dish's typical portion. Absent/invalid falls back to 100g, same as
+     * before this param existed. */
+    quantityG?: string;
   }>();
 
   const date = asString(params.date) ?? getLocalDateString();
@@ -87,16 +91,22 @@ export default function AddFoodLogScreen() {
     return { calories, protein, carbs, fat };
   }, [params.caloriesPer100g, params.proteinPer100g, params.carbsPer100g, params.fatPer100g]);
 
+  // Only meaningful alongside per100g — defaults to 100 (unchanged
+  // behavior) when absent, invalid, or there's no per-100g reference at all.
+  const initialQuantityG = parseParamNumber(params.quantityG) ?? 100;
+  const scaledFromPer100g = (perValue: number | null | undefined): number | null =>
+    perValue != null ? (perValue * initialQuantityG) / 100 : null;
+
   const [name, setName] = useState(() => asString(params.name) ?? '');
   const [mealType, setMealType] = useState<MealType>(() => {
     const paramMealType = asString(params.mealType);
     return isMealType(paramMealType) ? paramMealType : 'breakfast';
   });
-  const [quantityText, setQuantityText] = useState('100');
-  const [caloriesText, setCaloriesText] = useState(() => textFor(per100g?.calories ?? parseParamNumber(params.calories)));
-  const [proteinText, setProteinText] = useState(() => textForDecimal1(per100g?.protein ?? parseParamNumber(params.protein)));
-  const [carbsText, setCarbsText] = useState(() => textForDecimal1(per100g?.carbs ?? parseParamNumber(params.carbs)));
-  const [fatText, setFatText] = useState(() => textForDecimal1(per100g?.fat ?? parseParamNumber(params.fat)));
+  const [quantityText, setQuantityText] = useState(() => (per100g ? String(initialQuantityG) : '100'));
+  const [caloriesText, setCaloriesText] = useState(() => textFor(scaledFromPer100g(per100g?.calories) ?? parseParamNumber(params.calories)));
+  const [proteinText, setProteinText] = useState(() => textForDecimal1(scaledFromPer100g(per100g?.protein) ?? parseParamNumber(params.protein)));
+  const [carbsText, setCarbsText] = useState(() => textForDecimal1(scaledFromPer100g(per100g?.carbs) ?? parseParamNumber(params.carbs)));
+  const [fatText, setFatText] = useState(() => textForDecimal1(scaledFromPer100g(per100g?.fat) ?? parseParamNumber(params.fat)));
   // Set the moment the user types into any of the "editManually" macro
   // fields directly — once true, a quantity change no longer overwrites
   // their edits (it still updates quantityText itself).

@@ -231,6 +231,10 @@
     "tabSearch": "Zoeken",
     "dataSource": "Gegevens: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Oekraïense gerechten",
+    "approximateLabel": "bij benadering"
+  },
   "barcodeScanner": {
     "checkingPermissions": "Machtigingen controleren...",
     "permissionRequired": "Cameratoegang is vereist om streepjescodes te scannen.",

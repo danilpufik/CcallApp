@@ -231,6 +231,10 @@
     "tabSearch": "Cerca",
     "dataSource": "Dati: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Piatti ucraini",
+    "approximateLabel": "approssimativo"
+  },
   "barcodeScanner": {
     "checkingPermissions": "Verifica dei permessi...",
     "permissionRequired": "È necessario l’accesso alla fotocamera per scansionare i codici a barre.",

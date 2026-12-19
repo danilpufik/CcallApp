@@ -231,6 +231,10 @@
     "tabSearch": "Recherche",
     "dataSource": "Données : Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Plats ukrainiens",
+    "approximateLabel": "approximatif"
+  },
   "barcodeScanner": {
     "checkingPermissions": "Vérification des autorisations...",
     "permissionRequired": "L'accès à la caméra est nécessaire pour scanner les codes-barres.",

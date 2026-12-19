@@ -231,6 +231,10 @@
     "tabSearch": "Suche",
     "dataSource": "Daten: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Ukrainische Gerichte",
+    "approximateLabel": "ungefähr"
+  },
   "barcodeScanner": {
     "checkingPermissions": "Berechtigungen werden geprüft...",
     "permissionRequired": "Für das Scannen von Barcodes wird Kamerazugriff benötigt.",

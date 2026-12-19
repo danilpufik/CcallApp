@@ -231,6 +231,10 @@
     "tabSearch": "Search",
     "dataSource": "Data: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Ukrainian dishes",
+    "approximateLabel": "approximate"
+  },
   "barcodeScanner": {
     "checkingPermissions": "Checking permissions...",
     "permissionRequired": "Camera access is required to scan barcodes.",

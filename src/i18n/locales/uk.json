@@ -231,6 +231,10 @@
     "tabSearch": "Пошук",
     "dataSource": "Дані: Open Food Facts"
   },
+  "localFoods": {
+    "sectionTitle": "Українські страви",
+    "approximateLabel": "орієнтовно"
+  },
   "barcodeScanner": {
     "checkingPermissions": "Перевірка дозволів...",
     "permissionRequired": "Потрібен дозвіл на використання камери для сканування штрихкодів.",
