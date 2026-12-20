@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring } from 'react-native-reanimated';
 
-import { NumberField } from '@/components/form/number-field';
+import { StepperField } from '@/components/form/stepper-field';
+import { stepValue } from '@/components/form/stepper-field-math';
+import { BmiCard } from '@/components/onboarding/bmi-card';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { ThemedText } from '@/components/themed-text';
 import { FormScreen, PillTabs, StepProgress } from '@/components/ui';
@@ -17,16 +19,19 @@ import type { Sex } from '@/lib/calorieMath';
 import { haptic } from '@/lib/haptics';
 import { cmToFeetInches, feetInchesToCm, kgToLb, lbToKg, type UnitsPreference } from '@/lib/units';
 
+const SEX_ICON_SIZE = 44;
+
 type SexButtonProps = {
   label: string;
+  symbol: string;
   selected: boolean;
   onPress: () => void;
 };
 
-/** One of the two "Стать" choices — separate bordered buttons (not
- * `SegmentedControl`'s single sliding track), per the D8 mockup. Scoped to
- * this screen only: the rest of the app keeps `SegmentedControl` as-is. */
-function SexButton({ label, selected, onPress }: SexButtonProps) {
+/** One of the two "Стать" choices — a bordered card (icon circle + label),
+ * not a plain text button, per the D37 mockup. Scoped to this screen only:
+ * the rest of the app has no equivalent control. */
+function SexButton({ label, symbol, selected, onPress }: SexButtonProps) {
   const theme = useTheme();
   const reduceMotion = useReducedMotion();
   const scale = useSharedValue(1);
@@ -52,6 +57,11 @@ function SexButton({ label, selected, onPress }: SexButtonProps) {
           { backgroundColor: selected ? theme.primarySoft : theme.backgroundElement, borderColor: selected ? `${theme.primary}99` : theme.border },
           popStyle,
         ]}>
+        <View style={[styles.sexIconCircle, { backgroundColor: selected ? `${theme.primary}22` : `${theme.textSecondary}1F` }]}>
+          <ThemedText type="default" themeColor={selected ? 'primary' : 'textSecondary'} style={styles.sexIconGlyph}>
+            {symbol}
+          </ThemedText>
+        </View>
         <ThemedText type="default" themeColor={selected ? 'onPrimarySoft' : 'textSecondary'} style={styles.sexButtonText}>
           {label}
         </ThemedText>
@@ -66,15 +76,28 @@ const MIN_HEIGHT_CM = 100;
 const MAX_HEIGHT_CM = 250;
 const MIN_WEIGHT_KG = 30;
 const MAX_WEIGHT_KG = 300;
+const MIN_FEET = 3;
+const MAX_FEET = 8;
+const MIN_INCHES = 0;
+const MAX_INCHES = 11;
+// Stepper defaults for an empty field — not validation bounds, just a
+// reasonable place to land on the very first "+"/"-" tap.
+const DEFAULT_AGE = 25;
+const DEFAULT_HEIGHT_CM = 170;
+const DEFAULT_WEIGHT_KG = 70;
+// `cmToFeetInches(DEFAULT_HEIGHT_CM)` — kept as literals so the imperial
+// defaults don't depend on evaluation order at module scope.
+const DEFAULT_FEET = 5;
+const DEFAULT_INCHES = 7;
 
 export default function OnboardingStep1() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const router = useRouter();
   const { state, updateOnboarding } = useOnboarding();
 
-  const SEX_OPTIONS: { value: Sex; label: string }[] = [
-    { value: 'female', label: t('onboarding.step1.sexFemale') },
-    { value: 'male', label: t('onboarding.step1.sexMale') },
+  const SEX_OPTIONS: { value: Sex; label: string; symbol: string }[] = [
+    { value: 'female', label: t('onboarding.step1.sexFemale'), symbol: '\u2640' },
+    { value: 'male', label: t('onboarding.step1.sexMale'), symbol: '\u2642' },
   ];
 
   const UNITS_OPTIONS: { value: UnitsPreference; label: string }[] = [
@@ -117,9 +140,26 @@ export default function OnboardingStep1() {
     setAgeText(text);
   }
 
+  function handleAgeStep(delta: 1 | -1) {
+    const current = parseInt(ageText, 10);
+    const next = stepValue(Number.isFinite(current) ? current : null, delta, {
+      step: 1,
+      min: MIN_AGE,
+      max: MAX_AGE,
+      decimals: 0,
+      defaultStart: DEFAULT_AGE,
+    });
+    handleAgeChange(String(next));
+  }
+
   function handleHeightCmChange(text: string) {
     setHeightCmText(text);
     setHeightCm(parseNumber(text));
+  }
+
+  function handleHeightCmStep(delta: 1 | -1) {
+    const next = stepValue(heightCm, delta, { step: 1, min: MIN_HEIGHT_CM, max: MAX_HEIGHT_CM, decimals: 0, defaultStart: DEFAULT_HEIGHT_CM });
+    handleHeightCmChange(String(next));
   }
 
   function handleFeetChange(text: string) {
@@ -129,6 +169,12 @@ export default function OnboardingStep1() {
     setHeightCm(Number.isFinite(feet) ? feetInchesToCm(feet, inches) : null);
   }
 
+  function handleFeetStep(delta: 1 | -1) {
+    const current = parseInt(heightFeetText, 10);
+    const next = stepValue(Number.isFinite(current) ? current : null, delta, { step: 1, min: MIN_FEET, max: MAX_FEET, decimals: 0, defaultStart: DEFAULT_FEET });
+    handleFeetChange(String(next));
+  }
+
   function handleInchesChange(text: string) {
     setHeightInchesText(text);
     const feet = parseInt(heightFeetText, 10) || 0;
@@ -136,10 +182,35 @@ export default function OnboardingStep1() {
     setHeightCm(Number.isFinite(inches) ? feetInchesToCm(feet, inches) : null);
   }
 
+  function handleInchesStep(delta: 1 | -1) {
+    const current = parseInt(heightInchesText, 10);
+    const next = stepValue(Number.isFinite(current) ? current : null, delta, {
+      step: 1,
+      min: MIN_INCHES,
+      max: MAX_INCHES,
+      decimals: 0,
+      defaultStart: DEFAULT_INCHES,
+    });
+    handleInchesChange(String(next));
+  }
+
   function handleWeightChange(text: string) {
     setWeightText(text);
     const parsed = parseNumber(text);
     setWeightKg(parsed === null ? null : unitsPreference === 'imperial' ? lbToKg(parsed) : parsed);
+  }
+
+  function handleWeightStep(delta: 1 | -1) {
+    const current = parseNumber(weightText);
+    const isImperial = unitsPreference === 'imperial';
+    const next = stepValue(current, delta, {
+      step: 1,
+      min: isImperial ? kgToLb(MIN_WEIGHT_KG) : MIN_WEIGHT_KG,
+      max: isImperial ? kgToLb(MAX_WEIGHT_KG) : MAX_WEIGHT_KG,
+      decimals: 1,
+      defaultStart: isImperial ? kgToLb(DEFAULT_WEIGHT_KG) : DEFAULT_WEIGHT_KG,
+    });
+    handleWeightChange(next.toFixed(1));
   }
 
   function handleUnitsChange(next: UnitsPreference) {
@@ -204,92 +275,123 @@ export default function OnboardingStep1() {
         </ThemedText>
         <View style={styles.row} accessibilityRole="radiogroup">
           {SEX_OPTIONS.map((option) => (
-            <SexButton key={option.value} label={option.label} selected={sex === option.value} onPress={() => setSex(option.value)} />
+            <SexButton
+              key={option.value}
+              label={option.label}
+              symbol={option.symbol}
+              selected={sex === option.value}
+              onPress={() => setSex(option.value)}
+            />
           ))}
         </View>
       </View>
 
       {unitsPreference === 'metric' ? (
         <View style={styles.row}>
-          <NumberField
+          <StepperField
+            layout="tile"
             label={t('onboarding.step1.ageLabel')}
             value={ageText}
             onChangeText={handleAgeChange}
+            onStep={handleAgeStep}
             suffix={t('onboarding.step1.ageSuffix')}
             keyboardType="number-pad"
-            style={styles.rowField}
-            display="large"
-            error={
-              ageText.length > 0 && !isAgeValid
-                ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE })
-                : undefined
-            }
+            style={styles.tileField}
+            decrementDisabled={isAgeValid && age <= MIN_AGE}
+            incrementDisabled={isAgeValid && age >= MAX_AGE}
+            error={ageText.length > 0 && !isAgeValid ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE }) : undefined}
           />
-          <NumberField
+          <StepperField
+            layout="tile"
             label={t('onboarding.step1.heightLabel')}
             value={heightCmText}
             onChangeText={handleHeightCmChange}
+            onStep={handleHeightCmStep}
             suffix={t('onboarding.step1.heightSuffix')}
-            style={styles.rowField}
-            display="large"
+            style={styles.tileField}
+            decrementDisabled={heightCm !== null && heightCm <= MIN_HEIGHT_CM}
+            incrementDisabled={heightCm !== null && heightCm >= MAX_HEIGHT_CM}
             error={heightCmText.length > 0 && !isHeightValid ? t('onboarding.step1.heightError') : undefined}
+          />
+          <StepperField
+            layout="tile"
+            label={t('onboarding.step1.currentWeightLabel')}
+            value={weightText}
+            onChangeText={handleWeightChange}
+            onStep={handleWeightStep}
+            suffix={t('common.kg')}
+            style={styles.tileField}
+            decrementDisabled={weightKg !== null && weightKg <= MIN_WEIGHT_KG}
+            incrementDisabled={weightKg !== null && weightKg >= MAX_WEIGHT_KG}
+            error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
           />
         </View>
       ) : (
         <>
-          <NumberField
-            label={t('onboarding.step1.ageLabel')}
-            value={ageText}
-            onChangeText={handleAgeChange}
-            suffix={t('onboarding.step1.ageSuffix')}
-            keyboardType="number-pad"
-            display="large"
-            error={
-              ageText.length > 0 && !isAgeValid
-                ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE })
-                : undefined
-            }
-          />
-          <View style={styles.row}>
-            <NumberField
+          <View style={styles.grid2x2}>
+            <StepperField
+              layout="tile"
+              label={t('onboarding.step1.ageLabel')}
+              value={ageText}
+              onChangeText={handleAgeChange}
+              onStep={handleAgeStep}
+              suffix={t('onboarding.step1.ageSuffix')}
+              keyboardType="number-pad"
+              style={styles.gridField}
+              decrementDisabled={isAgeValid && age <= MIN_AGE}
+              incrementDisabled={isAgeValid && age >= MAX_AGE}
+              error={ageText.length > 0 && !isAgeValid ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE }) : undefined}
+            />
+            <StepperField
+              layout="tile"
+              label={t('onboarding.step1.currentWeightLabel')}
+              value={weightText}
+              onChangeText={handleWeightChange}
+              onStep={handleWeightStep}
+              suffix="lb"
+              style={styles.gridField}
+              decrementDisabled={weightKg !== null && weightKg <= MIN_WEIGHT_KG}
+              incrementDisabled={weightKg !== null && weightKg >= MAX_WEIGHT_KG}
+              error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
+            />
+            <StepperField
+              layout="tile"
               label={t('onboarding.step1.heightFeetLabel')}
               value={heightFeetText}
               onChangeText={handleFeetChange}
+              onStep={handleFeetStep}
               suffix="ft"
               keyboardType="number-pad"
-              style={styles.rowField}
-              display="large"
+              style={styles.gridField}
               onFocusChange={setFeetFocused}
+              decrementDisabled={(parseInt(heightFeetText, 10) || 0) <= MIN_FEET && heightFeetText.length > 0}
+              incrementDisabled={(parseInt(heightFeetText, 10) || 0) >= MAX_FEET}
             />
-            <NumberField
+            <StepperField
+              layout="tile"
               label={t('onboarding.step1.heightInchesLabel')}
               value={heightInchesText}
               onChangeText={handleInchesChange}
+              onStep={handleInchesStep}
               suffix="in"
               keyboardType="number-pad"
-              style={styles.rowField}
-              display="large"
+              style={styles.gridField}
               onFocusChange={setInchesFocused}
+              decrementDisabled={heightInchesText.length > 0 && (parseInt(heightInchesText, 10) || 0) <= MIN_INCHES}
+              incrementDisabled={(parseInt(heightInchesText, 10) || 0) >= MAX_INCHES}
             />
           </View>
+          {imperialHeightError ? (
+            <ThemedText type="small" themeColor="danger">
+              {imperialHeightError}
+            </ThemedText>
+          ) : null}
         </>
       )}
-      {imperialHeightError ? (
-        <ThemedText type="small" themeColor="danger">
-          {imperialHeightError}
-        </ThemedText>
-      ) : null}
-
-      <NumberField
-        label={t('onboarding.step1.currentWeightLabel')}
-        value={weightText}
-        onChangeText={handleWeightChange}
-        suffix={unitsPreference === 'metric' ? t('common.kg') : 'lb'}
-        display="large"
-        error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
-      />
 
       <PillTabs options={UNITS_OPTIONS} value={unitsPreference} onChange={handleUnitsChange} />
+
+      <BmiCard weightKg={weightKg} heightCm={heightCm} age={isAgeValid ? age : null} language={i18n.language} />
     </FormScreen>
   );
 }
@@ -309,21 +411,42 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    gap: Spacing.three,
+    gap: Spacing.two,
   },
-  rowField: {
+  tileField: {
     flex: 1,
+  },
+  grid2x2: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+  },
+  gridField: {
+    flexBasis: '47%',
+    flexGrow: 1,
   },
   sexButtonTouch: {
     flex: 1,
   },
   sexButton: {
-    minHeight: 52,
+    minHeight: 108,
     borderWidth: 1.5,
     borderRadius: Radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
+    gap: Spacing.two,
+    paddingVertical: Spacing.three,
     paddingHorizontal: Spacing.two,
+  },
+  sexIconCircle: {
+    width: SEX_ICON_SIZE,
+    height: SEX_ICON_SIZE,
+    borderRadius: SEX_ICON_SIZE / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  sexIconGlyph: {
+    fontSize: 22,
   },
   sexButtonText: {
     ...interFont(600),

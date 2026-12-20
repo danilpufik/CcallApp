@@ -19,7 +19,9 @@ export const ACTIVITY_FACTORS: Record<ActivityLevel, number> = {
 };
 
 export const CALORIES_PER_KG = 7700;
-const MAX_SAFE_PACE_KG_PER_WEEK = 1;
+// Exported — `features/onboarding/pace-zone.ts`'s zone thresholds compare
+// against this same cap instead of duplicating the number.
+export const MAX_SAFE_PACE_KG_PER_WEEK = 1;
 const SAFETY_FLOOR_KCAL: Record<Sex, number> = { male: 1500, female: 1200 };
 
 /** The minimum safe daily calorie target for a sex — exported so the weekly

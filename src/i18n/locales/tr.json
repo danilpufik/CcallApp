@@ -50,6 +50,10 @@
     "expectedPace": "Beklenen hız",
     "kgPerWeek": "kg/hafta",
     "attentionTitle": "Dikkat",
+    "planTdeeLabel": "Günlük harcama",
+    "planDeficitLabel": "Hedef için açık",
+    "planSurplusLabel": "Hedef için fazla",
+    "planEstimateNote": "Bu bir tahmindir. Hedefinizi istediğiniz zaman ayarlardan değiştirebilirsiniz.",
     "saveChanges": "Değişiklikleri kaydet",
     "saved": "Kaydedildi",
     "signOut": "Çıkış yap",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Hedefiniz",
-      "subtitle": "Ne kadar kiloda olmak istediğiniz ve hangi sürede."
+      "subtitle": "Ne kadar kiloda olmak istediğiniz ve hangi sürede.",
+      "paceLabel": "Hız",
+      "paceSlow": "Yavaş",
+      "paceComfortable": "Rahat",
+      "paceFast": "Hızlı",
+      "paceBadgeSlow": "Yavaş",
+      "paceBadgeComfortable": "Rahat",
+      "paceBadgeFast": "Hızlı",
+      "paceBadgeCapped": "Çok hızlı",
+      "paceSummary": "{{delta}} · {{timeframe}}. Güvenli hız haftada en fazla 1 {{unit}}'dir.",
+      "paceCappedNote": "Hedefiniz güvenli bir hızla sınırlandırılacak.",
+      "paceMaintain": "Kiloyu korumak"
     },
     "step3": {
       "subtitle": "Tipik haftanızı en iyi tanımlayan seçeneği belirleyin."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Hesap oluştur",
       "subtitle": "İlerlemenizi kaydetmek ve diğer cihazlardan erişmek için.",
-      "skip": "Atla"
+      "skip": "Atla",
+      "benefit1": "İlerlemeniz bulutta saklanır",
+      "benefit2": "Tüm cihazlarınızdan erişim",
+      "benefit3": "Planınız zaten hazır — kaybolmayacak"
     },
     "step4": {
-      "userNotFoundError": "Kullanıcı tanımlanamadı. Uygulamayı yeniden başlatmayı deneyin."
+      "userNotFoundError": "Kullanıcı tanımlanamadı. Uygulamayı yeniden başlatmayı deneyin.",
+      "subtitle": "İşte böyle hesapladık."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Henüz bir şey planlanmadı",
     "recipesCount": "{{count}} tarif",
     "savedFoodsCount": "{{count}} kayıtlı",
-    "mealTemplatesCount": "{{count}} şablon"
+    "mealTemplatesCount": "{{count}} şablon",
+    "tileRecipesEmpty": "Henüz yok — ilkini oluşturun",
+    "tileSavedFoodsEmpty": "Henüz kendi ürününüz yok",
+    "tileTemplatesEmpty": "Bir öğünü kaydedin — tek dokunuşla ekleyin"
   },
   "profile": {
     "tabLabel": "Profil",

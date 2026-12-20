@@ -50,6 +50,10 @@
     "expectedPace": "Expected pace",
     "kgPerWeek": "kg/week",
     "attentionTitle": "Please note",
+    "planTdeeLabel": "Daily expenditure",
+    "planDeficitLabel": "Deficit for your goal",
+    "planSurplusLabel": "Surplus for your goal",
+    "planEstimateNote": "This is an estimate. You can change your target anytime in settings.",
     "saveChanges": "Save changes",
     "saved": "Saved",
     "signOut": "Sign out",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Your goal",
-      "subtitle": "How much you want to weigh and in what timeframe."
+      "subtitle": "How much you want to weigh and in what timeframe.",
+      "paceLabel": "Pace",
+      "paceSlow": "Slow",
+      "paceComfortable": "Comfortable",
+      "paceFast": "Fast",
+      "paceBadgeSlow": "Slow",
+      "paceBadgeComfortable": "Comfortable",
+      "paceBadgeFast": "Fast",
+      "paceBadgeCapped": "Too fast",
+      "paceSummary": "{{delta}} · {{timeframe}}. Safe pace is up to 1 {{unit}} a week.",
+      "paceCappedNote": "Your target will be capped to a safe pace.",
+      "paceMaintain": "Maintain weight"
     },
     "step3": {
       "subtitle": "Choose the option that best describes your typical week."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Create an account",
       "subtitle": "To save your progress and access it on other devices.",
-      "skip": "Skip"
+      "skip": "Skip",
+      "benefit1": "Your progress is saved in the cloud",
+      "benefit2": "Access from all your devices",
+      "benefit3": "Your plan is already ready — it won't disappear"
     },
     "step4": {
-      "userNotFoundError": "Could not identify the user. Try restarting the app."
+      "userNotFoundError": "Could not identify the user. Try restarting the app.",
+      "subtitle": "Here's how we calculated it."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Nothing planned yet",
     "recipesCount": "{{count}} recipes",
     "savedFoodsCount": "{{count}} saved",
-    "mealTemplatesCount": "{{count}} templates"
+    "mealTemplatesCount": "{{count}} templates",
+    "tileRecipesEmpty": "Nothing yet — create your first",
+    "tileSavedFoodsEmpty": "No saved foods yet",
+    "tileTemplatesEmpty": "Save a meal — add it in one tap"
   },
   "profile": {
     "tabLabel": "Profile",

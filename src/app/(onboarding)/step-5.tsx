@@ -1,12 +1,30 @@
+import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { LinkAccountForm } from '@/components/auth/link-account-form';
 import { ThemedText } from '@/components/themed-text';
-import { Button, FormScreen, StepProgress } from '@/components/ui';
-import { Layout, Spacing } from '@/constants/theme';
+import { Button, Card, FormScreen, StepProgress } from '@/components/ui';
+import { Layout, Radius, Spacing } from '@/constants/theme';
 import { ONBOARDING_TOTAL_STEPS } from '@/features/onboarding/onboarding-context';
 import { useAuth } from '@/features/auth/auth-context';
+import { useTheme } from '@/hooks/use-theme';
+
+const BENEFIT_DOT_SIZE = 22;
+
+function BenefitRow({ text }: { text: string }) {
+  const theme = useTheme();
+  return (
+    <View style={styles.benefitRow}>
+      <View style={[styles.benefitDot, { backgroundColor: theme.primarySoft }]}>
+        <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={13} tintColor={theme.onPrimarySoft} />
+      </View>
+      <ThemedText type="small" style={styles.benefitText}>
+        {text}
+      </ThemedText>
+    </View>
+  );
+}
 
 export default function OnboardingStep5() {
   const { t } = useTranslation();
@@ -30,6 +48,12 @@ export default function OnboardingStep5() {
       <ThemedText type="default" themeColor="textSecondary">
         {t('onboarding.step5.subtitle')}
       </ThemedText>
+
+      <Card padded="large" style={styles.benefitsCard}>
+        <BenefitRow text={t('onboarding.step5.benefit1')} />
+        <BenefitRow text={t('onboarding.step5.benefit2')} />
+        <BenefitRow text={t('onboarding.step5.benefit3')} />
+      </Card>
 
       <LinkAccountForm
         footer={
@@ -58,6 +82,24 @@ const styles = StyleSheet.create({
   headerSpacer: {
     width: Layout.minTouch,
     height: Layout.minTouch,
+  },
+  benefitsCard: {
+    gap: Spacing.two,
+  },
+  benefitRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.two,
+  },
+  benefitDot: {
+    width: BENEFIT_DOT_SIZE,
+    height: BENEFIT_DOT_SIZE,
+    borderRadius: Radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  benefitText: {
+    flex: 1,
   },
   skipRow: {
     alignItems: 'center',

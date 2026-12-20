@@ -117,6 +117,9 @@ export default function OnboardingStep4() {
       </View>
 
       <ThemedText type="title">{t('settings.planTitle')}</ThemedText>
+      <ThemedText type="default" themeColor="textSecondary">
+        {t('onboarding.step4.subtitle')}
+      </ThemedText>
 
       <PlanSummary result={result} language={i18n.language} />
 

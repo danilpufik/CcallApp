@@ -8,7 +8,7 @@ import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Button, EnterStagger, ListRow, ScreenGlow, Skeleton } from '@/components/ui';
+import { Button, EnterStagger, PressableScale, ScreenGlow, Skeleton } from '@/components/ui';
 import { Spring } from '@/constants/motion';
 import { BottomTabInset, interFont, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
 import { useMealPlan } from '@/features/meal-plan/use-meal-plan';
@@ -23,25 +23,30 @@ import { useTheme } from '@/hooks/use-theme';
 import { weekdayShort } from '@/lib/chart-geometry';
 import { getLocalDateString } from '@/lib/date';
 
-const PLAN_STRIP_DAYS = 5;
-
 function RowIcon({ name, tone }: { name: SymbolViewProps['name']; tone: 'fat' | 'carbs' | 'protein' | 'primary' }) {
   const theme = useTheme();
   const background = tone === 'primary' ? theme.primarySoft : theme[`${tone}Soft`];
   const color = tone === 'primary' ? theme.primary : theme[`on${tone.charAt(0).toUpperCase()}${tone.slice(1)}Soft` as 'onFatSoft' | 'onCarbsSoft' | 'onProteinSoft'];
   return (
     <View style={[styles.rowIcon, { backgroundColor: background }]}>
-      <SymbolView name={name} size={18} tintColor={color} />
+      <SymbolView name={name} size={22} tintColor={color} />
     </View>
   );
 }
 
-function ChevronRight() {
-  const theme = useTheme();
-  return <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={18} tintColor={theme.textSecondary} />;
-}
-
-function PlanDayPill({ date, label, calories, onPress }: { date: string; label: string; calories: number | null; onPress: () => void }) {
+function PlanDayPill({
+  date,
+  label,
+  calories,
+  isToday,
+  onPress,
+}: {
+  date: string;
+  label: string;
+  calories: number | null;
+  isToday: boolean;
+  onPress: () => void;
+}) {
   const { t } = useTranslation();
   const theme = useTheme();
   const hasPlan = calories !== null;
@@ -56,15 +61,57 @@ function PlanDayPill({ date, label, calories, onPress }: { date: string; label: 
         hasPlan
           ? { backgroundColor: theme.primarySoft, borderWidth: 1, borderColor: theme.primary }
           : { borderWidth: 1, borderColor: theme.border, borderStyle: 'dashed' },
+        // Today's pill always gets a solid 1.5pt primary border, whether or
+        // not it has a plan — overrides the dashed/soft-fill border above.
+        isToday && { borderWidth: 1.5, borderColor: theme.primary, borderStyle: 'solid' as const },
         pressed && styles.pressed,
       ]}>
-      <ThemedText type="caption" themeColor={hasPlan ? 'onPrimarySoft' : 'textSecondary'}>
+      <ThemedText
+        type="caption"
+        themeColor={isToday ? 'primary' : hasPlan ? 'onPrimarySoft' : 'textSecondary'}
+        style={isToday && styles.todayLabel}
+        numberOfLines={1}
+        maxFontSizeMultiplier={1.2}>
         {label}
       </ThemedText>
-      <ThemedText type="small" themeColor={hasPlan ? 'onPrimarySoft' : 'textSecondary'} numeric>
+      <ThemedText type="small" themeColor={hasPlan ? 'onPrimarySoft' : 'textSecondary'} numeric numberOfLines={1} maxFontSizeMultiplier={1.2}>
         {hasPlan ? calories : '+'}
       </ThemedText>
     </Pressable>
+  );
+}
+
+function KitchenTile({
+  icon,
+  tone,
+  title,
+  status,
+  onPress,
+}: {
+  icon: SymbolViewProps['name'];
+  tone: 'fat' | 'carbs' | 'protein' | 'primary';
+  title: string;
+  status?: string;
+  onPress: () => void;
+}) {
+  const theme = useTheme();
+
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={status ? `${title}. ${status}` : title}
+      style={({ pressed }) => [styles.tile, { borderColor: theme.border }, pressed && styles.pressed]}>
+      <RowIcon name={icon} tone={tone} />
+      <ThemedText type="default" style={styles.tileTitle} numberOfLines={2}>
+        {title}
+      </ThemedText>
+      {status ? (
+        <ThemedText type="caption" themeColor="textSecondary" numberOfLines={3}>
+          {status}
+        </ThemedText>
+      ) : null}
+    </PressableScale>
   );
 }
 
@@ -75,7 +122,8 @@ export default function KitchenScreen() {
 
   const { onScroll: onStickyScroll, style: stickyButtonStyle } = useStickyButtonMotion();
 
-  const weekStart = getWeekStart(getLocalDateString());
+  const today = getLocalDateString();
+  const weekStart = getWeekStart(today);
   const mealPlanQuery = useMealPlan(weekStart);
   const recipesQuery = useRecipes();
   const savedFoodsQuery = useSavedFoods();
@@ -93,7 +141,7 @@ export default function KitchenScreen() {
   const savedFoodsCount = savedFoodsQuery.data?.length ?? 0;
   const mealTemplatesCount = mealTemplatesQuery.data?.length ?? 0;
 
-  const planStripDates = weekDates(weekStart).slice(0, PLAN_STRIP_DAYS);
+  const planStripDates = weekDates(weekStart);
   const planDayTotals = computePlanDayTotals(planStripDates, mealPlanQuery.data ?? [], recipesQuery.data ?? []);
 
   function goToCreateRecipe() {
@@ -115,11 +163,13 @@ export default function KitchenScreen() {
 
           {isLoading ? (
             <>
-              <Skeleton height={80} />
-              <Skeleton height={64} />
-              <Skeleton height={64} />
-              <Skeleton height={64} />
-              <Skeleton height={64} />
+              <Skeleton height={96} />
+              <View style={styles.tilesGrid}>
+                <Skeleton width="47%" height={140} />
+                <Skeleton width="47%" height={140} />
+                <Skeleton width="47%" height={140} />
+                <Skeleton width="47%" height={140} />
+              </View>
             </>
           ) : loadError ? (
             <ThemedText type="small" themeColor="danger" style={styles.statusText}>
@@ -147,41 +197,39 @@ export default function KitchenScreen() {
                       date={date}
                       label={weekdayShort(date, i18n.language) ?? String(index + 1)}
                       calories={planDayTotals[index]?.calories ?? null}
+                      isToday={date === today}
                       onPress={() => router.push('/meal-plan')}
                     />
                   ))}
                 </View>
               </EnterStagger>
 
-              <EnterStagger index={1}>
-                <ListRow
+              <EnterStagger index={1} style={styles.tilesGrid}>
+                <KitchenTile
+                  icon={{ ios: 'fork.knife', android: 'restaurant', web: 'restaurant' }}
+                  tone="fat"
                   title={t('recipes.title')}
-                  subtitle={recipesCount > 0 ? t('kitchen.recipesCount', { count: recipesCount }) : t('recipes.emptyList')}
-                  left={<RowIcon name={{ ios: 'fork.knife', android: 'restaurant', web: 'restaurant' }} tone="fat" />}
-                  right={<ChevronRight />}
-                  divider
+                  status={recipesCount > 0 ? t('kitchen.recipesCount', { count: recipesCount }) : t('kitchen.tileRecipesEmpty')}
                   onPress={() => router.push('/recipes')}
                 />
-                <ListRow
+                <KitchenTile
+                  icon={{ ios: 'cart', android: 'shopping_cart', web: 'shopping_cart' }}
+                  tone="carbs"
                   title={t('shoppingList.title')}
-                  left={<RowIcon name={{ ios: 'cart', android: 'shopping_cart', web: 'shopping_cart' }} tone="carbs" />}
-                  right={<ChevronRight />}
-                  divider
                   onPress={() => router.push('/shopping-list')}
                 />
-                <ListRow
+                <KitchenTile
+                  icon={{ ios: 'star', android: 'star', web: 'star' }}
+                  tone="protein"
                   title={t('savedFoods.title')}
-                  subtitle={savedFoodsCount > 0 ? t('kitchen.savedFoodsCount', { count: savedFoodsCount }) : t('savedFoods.emptyList')}
-                  left={<RowIcon name={{ ios: 'star', android: 'star', web: 'star' }} tone="protein" />}
-                  right={<ChevronRight />}
-                  divider
+                  status={savedFoodsCount > 0 ? t('kitchen.savedFoodsCount', { count: savedFoodsCount }) : t('kitchen.tileSavedFoodsEmpty')}
                   onPress={() => router.push({ pathname: '/food-search', params: { tab: 'saved' } })}
                 />
-                <ListRow
+                <KitchenTile
+                  icon={{ ios: 'square.stack', android: 'content_copy', web: 'content_copy' }}
+                  tone="primary"
                   title={t('mealTemplates.title')}
-                  subtitle={mealTemplatesCount > 0 ? t('kitchen.mealTemplatesCount', { count: mealTemplatesCount }) : t('mealTemplates.emptyStateText')}
-                  left={<RowIcon name={{ ios: 'square.stack', android: 'content_copy', web: 'content_copy' }} tone="primary" />}
-                  right={<ChevronRight />}
+                  status={mealTemplatesCount > 0 ? t('kitchen.mealTemplatesCount', { count: mealTemplatesCount }) : t('kitchen.tileTemplatesEmpty')}
                   onPress={() => router.push('/meal-templates')}
                 />
               </EnterStagger>
@@ -272,7 +320,7 @@ const styles = StyleSheet.create({
   },
   planStripRow: {
     flexDirection: 'row',
-    gap: Spacing.two,
+    gap: Spacing.one,
   },
   planPill: {
     flex: 1,
@@ -280,15 +328,34 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: Spacing.half,
+    gap: Spacing.one,
     paddingVertical: Spacing.two,
   },
+  todayLabel: {
+    ...interFont(600),
+  },
   rowIcon: {
-    width: 36,
-    height: 36,
+    width: 44,
+    height: 44,
     borderRadius: Radius.md,
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  tilesGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: Spacing.two,
+  },
+  tile: {
+    flexBasis: '47%',
+    flexGrow: 1,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderRadius: Radius.lg,
+    padding: Spacing.three,
+    gap: Spacing.two,
+  },
+  tileTitle: {
+    ...interFont(600),
   },
   bottomButtonWrap: {
     paddingBottom: BottomTabInset + Spacing.three,

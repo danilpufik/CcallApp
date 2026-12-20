@@ -2,16 +2,31 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { AnimatedNumber, MacroChip } from '@/components/ui';
+import { AnimatedNumber } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
+import { macroKcalShares } from '@/features/plan/macro-shares';
 import { useTheme } from '@/hooks/use-theme';
 import type { CalorieMathResult } from '@/lib/calorieMath';
-import { formatDecimal, formatNumber } from '@/lib/format-number';
+import { formatDecimal, formatNumber, formatSignedDecimal } from '@/lib/format-number';
 
 type PlanSummaryProps = {
   result: CalorieMathResult;
   language: string;
 };
+
+function PlanDetailRow({ label, value, divider }: { label: string; value: string; divider: boolean }) {
+  const theme = useTheme();
+  return (
+    <View style={[styles.detailRow, divider && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.border }]}>
+      <ThemedText type="small" themeColor="textSecondary">
+        {label}
+      </ThemedText>
+      <ThemedText type="smallBold" numeric>
+        {value}
+      </ThemedText>
+    </View>
+  );
+}
 
 /** The calorie/macro preview shown at the end of both the onboarding plan
  * step and the settings plan form — same data (`calculateCalorieTargets`'s
@@ -20,11 +35,19 @@ export function PlanSummary({ result, language }: PlanSummaryProps) {
   const { t } = useTranslation();
   const theme = useTheme();
 
+  const shares = macroKcalShares(result.dailyProteinG, result.dailyCarbsG, result.dailyFatG);
   const macros = [
-    { key: 'protein' as const, labelKey: 'settings.protein', value: result.dailyProteinG },
-    { key: 'carbs' as const, labelKey: 'settings.carbs', value: result.dailyCarbsG },
-    { key: 'fat' as const, labelKey: 'settings.fat', value: result.dailyFatG },
+    { key: 'protein' as const, labelKey: 'settings.protein', value: result.dailyProteinG, share: shares.protein, color: theme.protein },
+    { key: 'carbs' as const, labelKey: 'settings.carbs', value: result.dailyCarbsG, share: shares.carbs, color: theme.carbs },
+    { key: 'fat' as const, labelKey: 'settings.fat', value: result.dailyFatG, share: shares.fat, color: theme.fat },
   ];
+
+  // Already reflects any safety-floor adjustment (`dailyCalorieTarget` is
+  // the post-floor value) — no separate note needed for that case.
+  const diff = result.dailyCalorieTarget - result.tdee;
+  const showDiffRow = Math.abs(diff) >= 1;
+  const diffLabel = diff < 0 ? t('settings.planDeficitLabel') : t('settings.planSurplusLabel');
+  const diffValue = `${formatSignedDecimal(diff, language, 0)} ${t('common.kcal')}`;
 
   return (
     <>
@@ -39,22 +62,37 @@ export function PlanSummary({ result, language }: PlanSummaryProps) {
           </ThemedText>
         </View>
 
-        <View style={styles.macroRow}>
+        <View style={styles.macroBarRow}>
           {macros.map((macro) => (
-            <MacroChip key={macro.key} variant={macro.key} label={`${t(macro.labelKey)} ${Math.round(macro.value)} ${t('common.grams')}`} />
+            <View key={macro.key} style={[styles.macroBarSegment, { flex: macro.share, backgroundColor: macro.color }]} />
           ))}
         </View>
 
-        <View style={[styles.divider, { backgroundColor: theme.border }]} />
-
-        <View style={styles.paceRow}>
-          <ThemedText type="caption" themeColor="textSecondary">
-            {t('settings.expectedPace')}
-          </ThemedText>
-          <ThemedText type="smallBold" numeric>
-            {formatDecimal(result.paceKgPerWeek, language, 2)} {t('settings.kgPerWeek')}
-          </ThemedText>
+        <View style={styles.macroColumnsRow}>
+          {macros.map((macro) => (
+            <View key={macro.key} style={styles.macroColumn}>
+              <View style={styles.macroHeaderRow}>
+                <View style={[styles.macroDot, { backgroundColor: macro.color }]} />
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {t(macro.labelKey)}
+                </ThemedText>
+              </View>
+              <ThemedText type="smallBold" numeric style={styles.macroGrams}>
+                {Math.round(macro.value)} {t('common.grams')}
+              </ThemedText>
+            </View>
+          ))}
         </View>
+      </View>
+
+      <View style={styles.detailsBlock}>
+        <PlanDetailRow label={t('settings.planTdeeLabel')} value={`${formatNumber(result.tdee, language)} ${t('common.kcal')}`} divider />
+        {showDiffRow ? <PlanDetailRow label={diffLabel} value={diffValue} divider /> : null}
+        <PlanDetailRow
+          label={t('settings.expectedPace')}
+          value={`${formatDecimal(result.paceKgPerWeek, language, 2)} ${t('settings.kgPerWeek')}`}
+          divider={false}
+        />
       </View>
 
       {result.warnings.length > 0 ? (
@@ -67,6 +105,10 @@ export function PlanSummary({ result, language }: PlanSummaryProps) {
           ))}
         </View>
       ) : null}
+
+      <ThemedText type="caption" themeColor="textSecondary">
+        {t('settings.planEstimateNote')}
+      </ThemedText>
     </>
   );
 }
@@ -74,6 +116,9 @@ export function PlanSummary({ result, language }: PlanSummaryProps) {
 const styles = StyleSheet.create({
   block: {
     gap: Spacing.three,
+  },
+  detailsBlock: {
+    gap: 0,
   },
   warningBlock: {
     borderRadius: Radius.lg,
@@ -84,17 +129,41 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
     gap: Spacing.two,
   },
-  macroRow: {
+  macroBarRow: {
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: Spacing.two,
+    height: 12,
+    gap: 3,
   },
-  divider: {
-    height: 1,
+  macroBarSegment: {
+    height: 12,
+    borderRadius: Radius.pill,
   },
-  paceRow: {
+  macroColumnsRow: {
+    flexDirection: 'row',
+    gap: Spacing.three,
+  },
+  macroColumn: {
+    flex: 1,
+    gap: Spacing.one,
+  },
+  macroHeaderRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.one,
+  },
+  macroDot: {
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  macroGrams: {
+    fontSize: 18,
+    letterSpacing: -0.2,
+  },
+  detailRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
+    paddingVertical: Spacing.two,
   },
 });

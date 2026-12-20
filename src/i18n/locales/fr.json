@@ -50,6 +50,10 @@
     "expectedPace": "Rythme prévu",
     "kgPerWeek": "kg/semaine",
     "attentionTitle": "À noter",
+    "planTdeeLabel": "Dépense quotidienne",
+    "planDeficitLabel": "Déficit pour l'objectif",
+    "planSurplusLabel": "Surplus pour l'objectif",
+    "planEstimateNote": "Ceci est une estimation. Vous pouvez modifier votre objectif à tout moment dans les réglages.",
     "saveChanges": "Enregistrer les modifications",
     "saved": "Enregistré",
     "signOut": "Se déconnecter",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Votre objectif",
-      "subtitle": "Combien vous voulez peser et en combien de temps."
+      "subtitle": "Combien vous voulez peser et en combien de temps.",
+      "paceLabel": "Rythme",
+      "paceSlow": "Lent",
+      "paceComfortable": "Confortable",
+      "paceFast": "Rapide",
+      "paceBadgeSlow": "Lent",
+      "paceBadgeComfortable": "Confortable",
+      "paceBadgeFast": "Rapide",
+      "paceBadgeCapped": "Trop rapide",
+      "paceSummary": "{{delta}} · {{timeframe}}. Le rythme sûr est de 1 {{unit}} par semaine maximum.",
+      "paceCappedNote": "Votre objectif sera limité à un rythme sûr.",
+      "paceMaintain": "Maintenir le poids"
     },
     "step3": {
       "subtitle": "Choisissez l'option qui décrit le mieux votre semaine type."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Créez un compte",
       "subtitle": "Pour enregistrer votre progression et y accéder depuis d'autres appareils.",
-      "skip": "Passer"
+      "skip": "Passer",
+      "benefit1": "Votre progression est enregistrée dans le cloud",
+      "benefit2": "Accès depuis tous vos appareils",
+      "benefit3": "Votre plan est déjà prêt — il ne disparaîtra pas"
     },
     "step4": {
-      "userNotFoundError": "Impossible d'identifier l'utilisateur. Essayez de redémarrer l'application."
+      "userNotFoundError": "Impossible d'identifier l'utilisateur. Essayez de redémarrer l'application.",
+      "subtitle": "Voici comment nous avons calculé."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Rien de prévu pour l'instant",
     "recipesCount": "{{count}} recettes",
     "savedFoodsCount": "{{count}} enregistrés",
-    "mealTemplatesCount": "{{count}} modèles"
+    "mealTemplatesCount": "{{count}} modèles",
+    "tileRecipesEmpty": "Aucune encore — créez la première",
+    "tileSavedFoodsEmpty": "Aucun aliment personnel pour l'instant",
+    "tileTemplatesEmpty": "Enregistrez un repas — ajoutez-le en un geste"
   },
   "profile": {
     "tabLabel": "Profil",

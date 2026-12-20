@@ -50,6 +50,10 @@
     "expectedPace": "Verwacht tempo",
     "kgPerWeek": "kg/week",
     "attentionTitle": "Let op",
+    "planTdeeLabel": "Dagelijks verbruik",
+    "planDeficitLabel": "Tekort voor je doel",
+    "planSurplusLabel": "Overschot voor je doel",
+    "planEstimateNote": "Dit is een schatting. Je kunt je doel altijd wijzigen in de instellingen.",
     "saveChanges": "Wijzigingen opslaan",
     "saved": "Opgeslagen",
     "signOut": "Uitloggen",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Jouw doel",
-      "subtitle": "Hoeveel je wilt wegen en in welke periode."
+      "subtitle": "Hoeveel je wilt wegen en in welke periode.",
+      "paceLabel": "Tempo",
+      "paceSlow": "Langzaam",
+      "paceComfortable": "Comfortabel",
+      "paceFast": "Snel",
+      "paceBadgeSlow": "Langzaam",
+      "paceBadgeComfortable": "Comfortabel",
+      "paceBadgeFast": "Snel",
+      "paceBadgeCapped": "Te snel",
+      "paceSummary": "{{delta}} · {{timeframe}}. Een veilig tempo is tot 1 {{unit}} per week.",
+      "paceCappedNote": "Je doel wordt beperkt tot een veilig tempo.",
+      "paceMaintain": "Gewicht behouden"
     },
     "step3": {
       "subtitle": "Kies de optie die jouw gebruikelijke week het beste beschrijft."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Account aanmaken",
       "subtitle": "Om je voortgang op te slaan en toegang te hebben op andere apparaten.",
-      "skip": "Overslaan"
+      "skip": "Overslaan",
+      "benefit1": "Je voortgang wordt in de cloud opgeslagen",
+      "benefit2": "Toegang vanaf al je apparaten",
+      "benefit3": "Je plan is al klaar — het verdwijnt niet"
     },
     "step4": {
-      "userNotFoundError": "De gebruiker kon niet worden geïdentificeerd. Probeer de app opnieuw te starten."
+      "userNotFoundError": "De gebruiker kon niet worden geïdentificeerd. Probeer de app opnieuw te starten.",
+      "subtitle": "Zo hebben we het berekend."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Nog niets gepland",
     "recipesCount": "{{count}} recepten",
     "savedFoodsCount": "{{count}} opgeslagen",
-    "mealTemplatesCount": "{{count}} sjablonen"
+    "mealTemplatesCount": "{{count}} sjablonen",
+    "tileRecipesEmpty": "Nog geen — maak de eerste",
+    "tileSavedFoodsEmpty": "Nog geen eigen producten",
+    "tileTemplatesEmpty": "Sla een maaltijd op — voeg toe met één tik"
   },
   "profile": {
     "tabLabel": "Profiel",

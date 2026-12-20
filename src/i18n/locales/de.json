@@ -50,6 +50,10 @@
     "expectedPace": "Erwartetes Tempo",
     "kgPerWeek": "kg/Woche",
     "attentionTitle": "Bitte beachten",
+    "planTdeeLabel": "Täglicher Verbrauch",
+    "planDeficitLabel": "Defizit für dein Ziel",
+    "planSurplusLabel": "Überschuss für dein Ziel",
+    "planEstimateNote": "Das ist eine Schätzung. Du kannst dein Ziel jederzeit in den Einstellungen ändern.",
     "saveChanges": "Änderungen speichern",
     "saved": "Gespeichert",
     "signOut": "Abmelden",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Dein Ziel",
-      "subtitle": "Wie viel du wiegen möchtest und in welchem Zeitraum."
+      "subtitle": "Wie viel du wiegen möchtest und in welchem Zeitraum.",
+      "paceLabel": "Tempo",
+      "paceSlow": "Langsam",
+      "paceComfortable": "Komfortabel",
+      "paceFast": "Schnell",
+      "paceBadgeSlow": "Langsam",
+      "paceBadgeComfortable": "Komfortabel",
+      "paceBadgeFast": "Schnell",
+      "paceBadgeCapped": "Zu schnell",
+      "paceSummary": "{{delta}} · {{timeframe}}. Sicheres Tempo sind bis zu 1 {{unit}} pro Woche.",
+      "paceCappedNote": "Dein Ziel wird auf ein sicheres Tempo begrenzt.",
+      "paceMaintain": "Gewicht halten"
     },
     "step3": {
       "subtitle": "Wähle die Option, die deine typische Woche am besten beschreibt."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Konto erstellen",
       "subtitle": "Um deinen Fortschritt zu speichern und auf anderen Geräten darauf zuzugreifen.",
-      "skip": "Überspringen"
+      "skip": "Überspringen",
+      "benefit1": "Dein Fortschritt wird in der Cloud gespeichert",
+      "benefit2": "Zugriff von all deinen Geräten",
+      "benefit3": "Dein Plan ist schon fertig — er verschwindet nicht"
     },
     "step4": {
-      "userNotFoundError": "Der Benutzer konnte nicht ermittelt werden. Starte die App neu."
+      "userNotFoundError": "Der Benutzer konnte nicht ermittelt werden. Starte die App neu.",
+      "subtitle": "So haben wir es berechnet."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Noch nichts geplant",
     "recipesCount": "{{count}} Rezepte",
     "savedFoodsCount": "{{count}} gespeichert",
-    "mealTemplatesCount": "{{count}} Vorlagen"
+    "mealTemplatesCount": "{{count}} Vorlagen",
+    "tileRecipesEmpty": "Noch keine — erstelle dein erstes",
+    "tileSavedFoodsEmpty": "Noch keine eigenen",
+    "tileTemplatesEmpty": "Mahlzeit speichern — mit einem Tipp hinzufügen"
   },
   "profile": {
     "tabLabel": "Profil",

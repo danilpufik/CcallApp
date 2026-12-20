@@ -3,9 +3,10 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
+import { ActivityCard } from '@/components/onboarding/activity-card';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
 import { ThemedText } from '@/components/themed-text';
-import { BackButton, FormScreen, SelectRow, StepProgress } from '@/components/ui';
+import { BackButton, FormScreen, StepProgress } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { ONBOARDING_TOTAL_STEPS, useOnboarding } from '@/features/onboarding/onboarding-context';
@@ -39,15 +40,15 @@ export default function OnboardingStep3() {
         {t('onboarding.step3.subtitle')}
       </ThemedText>
 
-      <View accessibilityRole="radiogroup">
+      <View accessibilityRole="radiogroup" style={styles.list}>
         {activityLevelOptions.map((option, index) => (
-          <SelectRow
+          <ActivityCard
             key={option.value}
+            levelIndex={index}
             title={option.label}
-            subtitle={option.description}
+            description={option.description}
             selected={option.value === activityLevel}
             onPress={() => setActivityLevel(option.value)}
-            divider={index < activityLevelOptions.length - 1}
           />
         ))}
       </View>
@@ -60,5 +61,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
+  },
+  list: {
+    gap: Spacing.two,
   },
 });

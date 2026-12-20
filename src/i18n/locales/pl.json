@@ -50,6 +50,10 @@
     "expectedPace": "Oczekiwane tempo",
     "kgPerWeek": "kg/tydzień",
     "attentionTitle": "Zwróć uwagę",
+    "planTdeeLabel": "Dzienny wydatek",
+    "planDeficitLabel": "Deficyt dla celu",
+    "planSurplusLabel": "Nadwyżka dla celu",
+    "planEstimateNote": "To jest szacunek. Cel możesz zmienić w dowolnym momencie w ustawieniach.",
     "saveChanges": "Zapisz zmiany",
     "saved": "Zapisano",
     "signOut": "Wyloguj się",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Twój cel",
-      "subtitle": "Ile chcesz ważyć i w jakim czasie."
+      "subtitle": "Ile chcesz ważyć i w jakim czasie.",
+      "paceLabel": "Tempo",
+      "paceSlow": "Wolno",
+      "paceComfortable": "Komfortowo",
+      "paceFast": "Szybko",
+      "paceBadgeSlow": "Wolne",
+      "paceBadgeComfortable": "Komfortowe",
+      "paceBadgeFast": "Szybkie",
+      "paceBadgeCapped": "Zbyt szybkie",
+      "paceSummary": "{{delta}} · {{timeframe}}. Bezpieczne tempo to do 1 {{unit}} tygodniowo.",
+      "paceCappedNote": "Twój cel zostanie ograniczony do bezpiecznego tempa.",
+      "paceMaintain": "Utrzymanie wagi"
     },
     "step3": {
       "subtitle": "Wybierz opcję, która najlepiej opisuje Twój typowy tydzień."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Utwórz konto",
       "subtitle": "Aby zapisać swój postęp i mieć dostęp z innych urządzeń.",
-      "skip": "Pomiń"
+      "skip": "Pomiń",
+      "benefit1": "Twój postęp jest zapisywany w chmurze",
+      "benefit2": "Dostęp ze wszystkich Twoich urządzeń",
+      "benefit3": "Twój plan jest już gotowy — nie zniknie"
     },
     "step4": {
-      "userNotFoundError": "Nie udało się zidentyfikować użytkownika. Spróbuj zrestartować aplikację."
+      "userNotFoundError": "Nie udało się zidentyfikować użytkownika. Spróbuj zrestartować aplikację.",
+      "subtitle": "Tak to obliczyliśmy."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Nic nie zaplanowano",
     "recipesCount": "{{count}} przepisów",
     "savedFoodsCount": "{{count}} zapisanych",
-    "mealTemplatesCount": "{{count}} szablonów"
+    "mealTemplatesCount": "{{count}} szablonów",
+    "tileRecipesEmpty": "Jeszcze żadnego — utwórz pierwszy",
+    "tileSavedFoodsEmpty": "Jeszcze brak własnych",
+    "tileTemplatesEmpty": "Zapisz posiłek — dodawaj jednym dotknięciem"
   },
   "profile": {
     "tabLabel": "Profil",

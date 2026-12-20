@@ -50,6 +50,10 @@
     "expectedPace": "Очікуваний темп",
     "kgPerWeek": "кг/тиждень",
     "attentionTitle": "Зверніть увагу",
+    "planTdeeLabel": "Витрати за день",
+    "planDeficitLabel": "Дефіцит для цілі",
+    "planSurplusLabel": "Профіцит для цілі",
+    "planEstimateNote": "Це оцінка. Норму можна змінити в налаштуваннях будь-коли.",
     "saveChanges": "Зберегти зміни",
     "saved": "Збережено",
     "signOut": "Вийти",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Ваша ціль",
-      "subtitle": "Скільки ви хочете важити і за який термін."
+      "subtitle": "Скільки ви хочете важити і за який термін.",
+      "paceLabel": "Темп",
+      "paceSlow": "Повільно",
+      "paceComfortable": "Комфортно",
+      "paceFast": "Швидко",
+      "paceBadgeSlow": "Повільний",
+      "paceBadgeComfortable": "Комфортний",
+      "paceBadgeFast": "Швидкий",
+      "paceBadgeCapped": "Надто швидкий",
+      "paceSummary": "{{delta}} · {{timeframe}}. Безпечний темп — до 1 {{unit}} на тиждень.",
+      "paceCappedNote": "Норму буде обмежено до безпечного темпу.",
+      "paceMaintain": "Підтримка ваги"
     },
     "step3": {
       "subtitle": "Оберіть варіант, що найкраще описує ваш звичайний тиждень."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Створіть акаунт",
       "subtitle": "Щоб зберегти прогрес і мати доступ з інших пристроїв.",
-      "skip": "Пропустити"
+      "skip": "Пропустити",
+      "benefit1": "Прогрес зберігається в хмарі",
+      "benefit2": "Доступ з усіх ваших пристроїв",
+      "benefit3": "Ваш план уже готовий — він не зникне"
     },
     "step4": {
-      "userNotFoundError": "Не вдалося визначити користувача. Спробуйте перезапустити застосунок."
+      "userNotFoundError": "Не вдалося визначити користувача. Спробуйте перезапустити застосунок.",
+      "subtitle": "Ось як ми порахували."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Нічого не заплановано",
     "recipesCount": "{{count}} рецептів",
     "savedFoodsCount": "{{count}} збережено",
-    "mealTemplatesCount": "{{count}} шаблонів"
+    "mealTemplatesCount": "{{count}} шаблонів",
+    "tileRecipesEmpty": "Ще немає — створіть перший",
+    "tileSavedFoodsEmpty": "Власних поки немає",
+    "tileTemplatesEmpty": "Збережіть прийом їжі — додавайте одним тапом"
   },
   "profile": {
     "tabLabel": "Профіль",

@@ -50,6 +50,10 @@
     "expectedPace": "Ritmo previsto",
     "kgPerWeek": "kg/semana",
     "attentionTitle": "Ten en cuenta",
+    "planTdeeLabel": "Gasto diario",
+    "planDeficitLabel": "Déficit para tu objetivo",
+    "planSurplusLabel": "Superávit para tu objetivo",
+    "planEstimateNote": "Esto es una estimación. Puedes cambiar tu objetivo cuando quieras en los ajustes.",
     "saveChanges": "Guardar cambios",
     "saved": "Guardado",
     "signOut": "Cerrar sesión",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Tu objetivo",
-      "subtitle": "Cuánto quieres pesar y en qué plazo."
+      "subtitle": "Cuánto quieres pesar y en qué plazo.",
+      "paceLabel": "Ritmo",
+      "paceSlow": "Lento",
+      "paceComfortable": "Cómodo",
+      "paceFast": "Rápido",
+      "paceBadgeSlow": "Lento",
+      "paceBadgeComfortable": "Cómodo",
+      "paceBadgeFast": "Rápido",
+      "paceBadgeCapped": "Demasiado rápido",
+      "paceSummary": "{{delta}} · {{timeframe}}. El ritmo seguro es de hasta 1 {{unit}} por semana.",
+      "paceCappedNote": "Tu objetivo se limitará a un ritmo seguro.",
+      "paceMaintain": "Mantener el peso"
     },
     "step3": {
       "subtitle": "Elige la opción que mejor describa tu semana habitual."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Crea una cuenta",
       "subtitle": "Para guardar tu progreso y acceder desde otros dispositivos.",
-      "skip": "Omitir"
+      "skip": "Omitir",
+      "benefit1": "Tu progreso se guarda en la nube",
+      "benefit2": "Acceso desde todos tus dispositivos",
+      "benefit3": "Tu plan ya está listo — no desaparecerá"
     },
     "step4": {
-      "userNotFoundError": "No se pudo identificar al usuario. Intenta reiniciar la aplicación."
+      "userNotFoundError": "No se pudo identificar al usuario. Intenta reiniciar la aplicación.",
+      "subtitle": "Así lo hemos calculado."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Nada planificado todavía",
     "recipesCount": "{{count}} recetas",
     "savedFoodsCount": "{{count}} guardados",
-    "mealTemplatesCount": "{{count}} plantillas"
+    "mealTemplatesCount": "{{count}} plantillas",
+    "tileRecipesEmpty": "Aún ninguna — crea la primera",
+    "tileSavedFoodsEmpty": "Aún no hay propios",
+    "tileTemplatesEmpty": "Guarda una comida y añádela con un toque"
   },
   "profile": {
     "tabLabel": "Perfil",

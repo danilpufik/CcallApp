@@ -50,6 +50,10 @@
     "expectedPace": "Očekávané tempo",
     "kgPerWeek": "kg/týden",
     "attentionTitle": "Upozornění",
+    "planTdeeLabel": "Denní výdej",
+    "planDeficitLabel": "Deficit pro cíl",
+    "planSurplusLabel": "Přebytek pro cíl",
+    "planEstimateNote": "Toto je odhad. Cíl můžete kdykoli změnit v nastavení.",
     "saveChanges": "Uložit změny",
     "saved": "Uloženo",
     "signOut": "Odhlásit se",
@@ -132,7 +136,18 @@
     },
     "step2": {
       "title": "Váš cíl",
-      "subtitle": "Kolik chcete vážit a za jak dlouho."
+      "subtitle": "Kolik chcete vážit a za jak dlouho.",
+      "paceLabel": "Tempo",
+      "paceSlow": "Pomalu",
+      "paceComfortable": "Komfortně",
+      "paceFast": "Rychle",
+      "paceBadgeSlow": "Pomalé",
+      "paceBadgeComfortable": "Komfortní",
+      "paceBadgeFast": "Rychlé",
+      "paceBadgeCapped": "Příliš rychlé",
+      "paceSummary": "{{delta}} · {{timeframe}}. Bezpečné tempo je do 1 {{unit}} týdně.",
+      "paceCappedNote": "Cíl bude omezen na bezpečné tempo.",
+      "paceMaintain": "Udržení váhy"
     },
     "step3": {
       "subtitle": "Vyberte možnost, která nejlépe popisuje váš typický týden."
@@ -140,10 +155,14 @@
     "step5": {
       "title": "Vytvořte účet",
       "subtitle": "Abyste si uložili svůj pokrok a měli k němu přístup z jiných zařízení.",
-      "skip": "Přeskočit"
+      "skip": "Přeskočit",
+      "benefit1": "Váš pokrok se ukládá v cloudu",
+      "benefit2": "Přístup ze všech vašich zařízení",
+      "benefit3": "Váš plán je už připravený — nezmizí"
     },
     "step4": {
-      "userNotFoundError": "Nepodařilo se identifikovat uživatele. Zkuste aplikaci restartovat."
+      "userNotFoundError": "Nepodařilo se identifikovat uživatele. Zkuste aplikaci restartovat.",
+      "subtitle": "Takhle jsme to spočítali."
     }
   },
   "today": {
@@ -609,7 +628,10 @@
     "nothingPlanned": "Zatím nic naplánováno",
     "recipesCount": "{{count}} receptů",
     "savedFoodsCount": "{{count}} uloženo",
-    "mealTemplatesCount": "{{count}} šablon"
+    "mealTemplatesCount": "{{count}} šablon",
+    "tileRecipesEmpty": "Zatím žádné — vytvořte první",
+    "tileSavedFoodsEmpty": "Zatím žádné vlastní",
+    "tileTemplatesEmpty": "Uložte jídlo — přidávejte jedním klepnutím"
   },
   "profile": {
     "tabLabel": "Profil",
