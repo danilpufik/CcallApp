@@ -7,6 +7,7 @@ describe('resolveMealAppearance', () => {
       softToken: 'carbsSoft',
       onSoftToken: 'onCarbsSoft',
       icon: { ios: 'sunrise.fill', android: 'wb_twilight', web: 'wb_twilight' },
+      accentToken: 'carbs',
     });
   });
 
@@ -15,6 +16,7 @@ describe('resolveMealAppearance', () => {
       softToken: 'fatSoft',
       onSoftToken: 'onFatSoft',
       icon: { ios: 'fork.knife', android: 'restaurant', web: 'restaurant' },
+      accentToken: 'fat',
     });
   });
 
@@ -23,6 +25,7 @@ describe('resolveMealAppearance', () => {
       softToken: 'proteinSoft',
       onSoftToken: 'onProteinSoft',
       icon: { ios: 'moon.fill', android: 'bedtime', web: 'bedtime' },
+      accentToken: 'protein',
     });
   });
 
@@ -31,6 +34,7 @@ describe('resolveMealAppearance', () => {
       softToken: 'primarySoft',
       onSoftToken: 'onPrimarySoft',
       icon: { ios: 'carrot.fill', android: 'nutrition', web: 'nutrition' },
+      accentToken: 'primary',
     });
   });
 
@@ -39,6 +43,7 @@ describe('resolveMealAppearance', () => {
       softToken: 'primarySoft',
       onSoftToken: 'onPrimarySoft',
       icon: { ios: 'circle.fill', android: 'circle', web: 'circle' },
+      accentToken: 'primary',
     });
   });
 });

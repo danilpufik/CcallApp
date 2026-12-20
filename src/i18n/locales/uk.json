@@ -164,6 +164,7 @@
     "overBy": "Перевищено на {{value}} {{unit}}",
     "overTargetShort": "Понад ціль",
     "ringAccessibilityLabel": "З'їдено {{consumed}} з {{target}} {{unit}}",
+    "ringEmptyHint": "Додайте першу страву",
     "mealEmpty": "Ще немає записів. Додайте першу страву.",
     "mealAddChip": "Додати",
     "mealTemplateChip": "Шаблон",

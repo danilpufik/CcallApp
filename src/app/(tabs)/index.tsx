@@ -7,9 +7,10 @@ import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion, SlideInU
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
-import { CalorieRing } from '@/components/today/calorie-ring';
+import { CalorieGauge } from '@/components/today/calorie-gauge';
 import { FastingCard } from '@/components/today/fasting-card';
 import { FoodLogRow } from '@/components/today/food-log-row';
+import { MacroBar } from '@/components/today/macro-bar';
 import { MealSection } from '@/components/today/meal-section';
 import { RemainingCard } from '@/components/today/remaining-card';
 import { StreakBadge } from '@/components/today/streak-badge';
@@ -18,7 +19,7 @@ import { WeekStrip } from '@/components/today/week-strip';
 import { ActivitySection, WorkoutListSection } from '@/components/today/workout-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { AnimatedNumber, Button, EnterStagger, MacroRing, ScreenGlow, Skeleton } from '@/components/ui';
+import { AnimatedNumber, Button, EnterStagger, ScreenGlow, Skeleton } from '@/components/ui';
 import { Duration, Spring } from '@/constants/motion';
 import { BottomTabInset, interFont, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
 import { useFastingState } from '@/features/fasting/fasting-store';
@@ -26,7 +27,7 @@ import { getCalorieSummary } from '@/features/food-log/calorie-summary';
 import { mapEntriesForCopy } from '@/features/food-log/copy-previous-day';
 import { groupByMeal } from '@/features/food-log/meal-sections';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
-import { useFoodLogs } from '@/features/food-log/use-today-food-logs';
+import { useFoodLogs, type MealType } from '@/features/food-log/use-today-food-logs';
 import { useWeekFoodLogDates } from '@/features/food-log/use-week-food-log-dates';
 import { hasRecordsByDay, weekDays } from '@/features/food-log/week-strip';
 import { resolveMacroTargets } from '@/features/profile/macro-targets';
@@ -109,6 +110,7 @@ export default function TodayScreen() {
   const groupedMeals = groupByMeal(entries ?? []);
   const hasEntries = (entries ?? []).length > 0;
   const canCopyFromPreviousDay = !hasEntries && (previousDayEntries ?? []).length > 0;
+  const caloriesByMeal = Object.fromEntries(groupedMeals.map((section) => [section.meal, section.calories])) as Record<MealType, number>;
 
   const macroTargets = profileQuery.data ? resolveMacroTargets(profileQuery.data) : null;
   const macros = [
@@ -217,7 +219,13 @@ export default function TodayScreen() {
 
               {calorieSummary.state !== 'none' ? (
                 <>
-                  <CalorieRing consumed={totals.calories} target={calorieTarget} />
+                  <CalorieGauge
+                    consumed={totals.calories}
+                    target={calorieTarget}
+                    caloriesByMeal={caloriesByMeal}
+                    hasEntries={hasEntries}
+                    onAddFood={() => router.push({ pathname: '/food-search', params: { date: selectedDate } })}
+                  />
                   <View style={styles.calorieStatsRow}>
                     <View style={styles.calorieStatCol}>
                       <ThemedText type="default" numeric style={styles.calorieStatValue}>
@@ -264,14 +272,7 @@ export default function TodayScreen() {
 
               <View style={styles.macroRow}>
                 {macros.map((macro) => (
-                  <MacroRing
-                    key={macro.key}
-                    variant={macro.key}
-                    label={t(macro.labelKey)}
-                    consumed={macro.value}
-                    target={macro.target}
-                    valueText={`${formatNumber(Math.round(macro.value), i18n.language)} / ${formatNumber(Math.round(macro.target), i18n.language)} ${t('common.grams')}`}
-                  />
+                  <MacroBar key={macro.key} variant={macro.key} label={t(macro.labelKey)} consumed={macro.value} target={macro.target} />
                 ))}
               </View>
             </EnterStagger>
@@ -427,9 +428,16 @@ const styles = StyleSheet.create({
   },
   scroll: {
     flex: 1,
+    // Cancels `safeArea`'s own `paddingHorizontal` so the ScrollView spans
+    // its full width — otherwise iOS draws the scroll indicator 18pt deep
+    // into the content (at the ScrollView's own edge), on top of chips/text,
+    // instead of at the screen edge. The content keeps its inset via
+    // `scrollContent.paddingHorizontal` below.
+    marginHorizontal: -Layout.screenPadding,
   },
   scrollContent: {
     gap: Layout.cardGap,
+    paddingHorizontal: Layout.screenPadding,
     paddingBottom: BottomTabInset + Spacing.four,
   },
   heroSection: {

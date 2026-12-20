@@ -164,6 +164,7 @@
     "overBy": "Dépassé de {{value}} {{unit}}",
     "overTargetShort": "Au-delà de l'objectif",
     "ringAccessibilityLabel": "Consommé {{consumed}} sur {{target}} {{unit}}",
+    "ringEmptyHint": "Ajoutez votre premier plat",
     "mealEmpty": "Pas encore d'entrées. Ajoutez votre premier plat.",
     "mealAddChip": "Ajouter",
     "mealTemplateChip": "Modèle",

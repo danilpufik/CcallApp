@@ -21,11 +21,6 @@ const ROOT = path.resolve(__dirname, '../..');
  */
 const WORKLET_CALLED_HELPERS = [
   { file: 'src/constants/motion.ts', name: 'resolveDuration' },
-  // `ringProgress` (same file) is deliberately NOT here — every call site
-  // runs in plain JS (a component's render body), feeding a `useSharedValue`
-  // that the worklet later reads via `.get()`; only `computeRing` itself is
-  // called from inside the `useAnimatedProps` worklet.
-  { file: 'src/lib/ring-geometry.ts', name: 'computeRing' },
   { file: 'src/lib/safe-number.ts', name: 'safeNumber' },
   // `resolveStickyVisible` (scroll-hide.ts) is deliberately NOT here anymore
   // — `useStickyButtonMotion`'s `onScroll` moved off `useAnimatedScrollHandler`

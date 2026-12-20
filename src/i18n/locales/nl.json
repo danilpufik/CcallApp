@@ -164,6 +164,7 @@
     "overBy": "{{value}} {{unit}} overschreden",
     "overTargetShort": "Boven doel",
     "ringAccessibilityLabel": "Verbruikt: {{consumed}} van {{target}} {{unit}}",
+    "ringEmptyHint": "Voeg je eerste gerecht toe",
     "mealEmpty": "Nog geen items. Voeg je eerste gerecht toe.",
     "mealAddChip": "Toevoegen",
     "mealTemplateChip": "Sjabloon",

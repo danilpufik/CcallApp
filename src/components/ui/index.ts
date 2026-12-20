@@ -13,7 +13,6 @@ export { EnterStagger } from './enter-stagger';
 export { FormScreen } from './form-screen';
 export { ListRow } from './list-row';
 export { MacroChip } from './macro-chip';
-export { MacroRing } from './macro-ring';
 export { PillTabs } from './pill-tabs';
 export { PressableScale } from './pressable-scale';
 export { ScreenFadeIn } from './screen-fade-in';

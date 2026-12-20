@@ -18,6 +18,11 @@ type ProgressTrackProps = {
   widthPercent: number;
   color: string;
   thickness?: ProgressBarThickness;
+  /** Track background — defaults to `theme.muted` (every existing call
+   * site's look, unchanged). The macro bars on "Сьогодні" pass a macro's own
+   * `*Soft` token instead, so the track itself reads as "this macro's lane"
+   * even at 0%, rather than a neutral gray groove. */
+  trackColor?: string;
 };
 
 /** The bare track + fill, no label — used where a caller builds its own
@@ -27,7 +32,7 @@ type ProgressTrackProps = {
  * The fill's color is applied directly (no transition — an instant color
  * swap at the moment the bar crosses over target reads clearly as "you're
  * over now", a fade there would only blur that signal). */
-export function ProgressTrack({ widthPercent, color, thickness = 'regular' }: ProgressTrackProps) {
+export function ProgressTrack({ widthPercent, color, thickness = 'regular', trackColor }: ProgressTrackProps) {
   const theme = useTheme();
   const reduceMotion = useReducedMotion();
   const width = useSharedValue(0);
@@ -46,7 +51,7 @@ export function ProgressTrack({ widthPercent, color, thickness = 'regular' }: Pr
   }));
 
   return (
-    <View style={[styles.track, { backgroundColor: theme.muted, height: THICKNESS_PX[thickness] }]}>
+    <View style={[styles.track, { backgroundColor: trackColor ?? theme.muted, height: THICKNESS_PX[thickness] }]}>
       <Animated.View style={[styles.fill, { backgroundColor: color }, animatedStyle]} />
     </View>
   );

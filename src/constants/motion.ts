@@ -41,10 +41,10 @@ export const STAGGER_MAX_ITEMS = 8;
 
 /** `reduceMotion` collapses any duration to 0 — the value still changes,
  * just without a visible transition. Marked `worklet` (like
- * `ring-geometry.ts`'s `computeRing`/`safe-number.ts`'s `safeNumber`) so it
- * can also be called directly from a UI-thread worklet body, not just from
- * plain JS inside a `useEffect` — every current call site is plain JS, but
- * the directive is kept in case a future one isn't. */
+ * `safe-number.ts`'s `safeNumber`) so it can also be called directly from a
+ * UI-thread worklet body, not just from plain JS inside a `useEffect` —
+ * every current call site is plain JS, but the directive is kept in case a
+ * future one isn't. */
 export function resolveDuration(ms: number, reduceMotion: boolean): number {
   'worklet';
   return reduceMotion ? 0 : ms;

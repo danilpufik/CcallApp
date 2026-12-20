@@ -164,6 +164,7 @@
     "overBy": "Překročeno o {{value}} {{unit}}",
     "overTargetShort": "Nad cílem",
     "ringAccessibilityLabel": "Spotřebováno {{consumed}} z {{target}} {{unit}}",
+    "ringEmptyHint": "Přidejte první jídlo",
     "mealEmpty": "Zatím žádné záznamy. Přidejte první jídlo.",
     "mealAddChip": "Přidat",
     "mealTemplateChip": "Šablona",

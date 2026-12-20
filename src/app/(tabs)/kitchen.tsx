@@ -105,7 +105,7 @@ export default function KitchenScreen() {
     <ThemedView style={styles.container}>
       <ScreenGlow />
       <SafeAreaView style={styles.safeArea}>
-        <Animated.ScrollView contentContainerStyle={styles.content} onScroll={onStickyScroll} scrollEventThrottle={16}>
+        <Animated.ScrollView style={styles.scroll} contentContainerStyle={styles.content} onScroll={onStickyScroll} scrollEventThrottle={16}>
           <View style={styles.header}>
             <ThemedText type="title">{t('kitchen.title')}</ThemedText>
             <ThemedText type="caption" themeColor="textSecondary">
@@ -243,8 +243,16 @@ const styles = StyleSheet.create({
     paddingTop: Spacing.three + TopTabInset,
     paddingBottom: Layout.cardGap,
   },
+  // Cancels `safeArea`'s own `paddingHorizontal` so the ScrollView spans its
+  // full width — otherwise iOS draws the scroll indicator deep into the
+  // content, over chips/text, instead of at the screen edge. `content`'s own
+  // `paddingHorizontal` below restores every child's prior inset.
+  scroll: {
+    marginHorizontal: -Layout.screenPadding,
+  },
   content: {
     gap: Layout.cardGap,
+    paddingHorizontal: Layout.screenPadding,
     paddingBottom: BottomTabInset + Spacing.six,
   },
   statusText: {

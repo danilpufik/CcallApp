@@ -104,7 +104,7 @@ export default function ProfileScreen() {
     <ThemedView style={styles.container}>
       <ScreenGlow />
       <SafeAreaView style={styles.safeArea}>
-        <ScrollView contentContainerStyle={styles.content}>
+        <ScrollView style={styles.scroll} contentContainerStyle={styles.content}>
           <View style={styles.header}>
             <ThemedText type="title">{t('profile.title')}</ThemedText>
             <Pressable
@@ -269,8 +269,16 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.8,
   },
+  // Cancels `safeArea`'s own `paddingHorizontal` so the ScrollView spans its
+  // full width — otherwise iOS draws the scroll indicator deep into the
+  // content, over chips/text, instead of at the screen edge. `content`'s own
+  // `paddingHorizontal` below restores every child's prior inset.
+  scroll: {
+    marginHorizontal: -Layout.screenPadding,
+  },
   content: {
     gap: Layout.cardGap,
+    paddingHorizontal: Layout.screenPadding,
     paddingBottom: BottomTabInset + Spacing.four,
   },
   statusText: {

@@ -164,6 +164,7 @@
     "overBy": "{{value}} {{unit}} aşıldı",
     "overTargetShort": "Hedefin üzerinde",
     "ringAccessibilityLabel": "{{target}} {{unit}} içinden {{consumed}} tüketildi",
+    "ringEmptyHint": "İlk yemeğini ekle",
     "mealEmpty": "Henüz kayıt yok. İlk yemeğini ekle.",
     "mealAddChip": "Ekle",
     "mealTemplateChip": "Şablon",
