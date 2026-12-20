@@ -158,7 +158,11 @@
     "overBy": "Překročeno o {{value}} {{unit}}",
     "overTargetShort": "Nad cílem",
     "ringAccessibilityLabel": "Spotřebováno {{consumed}} z {{target}} {{unit}}",
-    "mealEmpty": "Zatím žádné záznamy. Přidejte první jídlo."
+    "mealEmpty": "Zatím žádné záznamy. Přidejte první jídlo.",
+    "mealAddChip": "Přidat",
+    "mealTemplateChip": "Šablona",
+    "mealAddDish": "Přidat jídlo",
+    "mealAddAccessibilityLabel": "Přidat do: {{meal}}"
   },
   "progress": {
     "title": "Pokrok",

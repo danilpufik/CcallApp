@@ -158,7 +158,11 @@
     "overBy": "Перевищено на {{value}} {{unit}}",
     "overTargetShort": "Понад ціль",
     "ringAccessibilityLabel": "З'їдено {{consumed}} з {{target}} {{unit}}",
-    "mealEmpty": "Ще немає записів. Додайте першу страву."
+    "mealEmpty": "Ще немає записів. Додайте першу страву.",
+    "mealAddChip": "Додати",
+    "mealTemplateChip": "Шаблон",
+    "mealAddDish": "Додати страву",
+    "mealAddAccessibilityLabel": "Додати до: {{meal}}"
   },
   "progress": {
     "title": "Прогрес",

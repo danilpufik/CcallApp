@@ -158,7 +158,11 @@
     "overBy": "{{value}} {{unit}} overschreden",
     "overTargetShort": "Boven doel",
     "ringAccessibilityLabel": "Verbruikt: {{consumed}} van {{target}} {{unit}}",
-    "mealEmpty": "Nog geen items. Voeg je eerste gerecht toe."
+    "mealEmpty": "Nog geen items. Voeg je eerste gerecht toe.",
+    "mealAddChip": "Toevoegen",
+    "mealTemplateChip": "Sjabloon",
+    "mealAddDish": "Gerecht toevoegen",
+    "mealAddAccessibilityLabel": "Toevoegen aan: {{meal}}"
   },
   "progress": {
     "title": "Voortgang",

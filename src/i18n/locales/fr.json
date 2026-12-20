@@ -158,7 +158,11 @@
     "overBy": "Dépassé de {{value}} {{unit}}",
     "overTargetShort": "Au-delà de l'objectif",
     "ringAccessibilityLabel": "Consommé {{consumed}} sur {{target}} {{unit}}",
-    "mealEmpty": "Pas encore d'entrées. Ajoutez votre premier plat."
+    "mealEmpty": "Pas encore d'entrées. Ajoutez votre premier plat.",
+    "mealAddChip": "Ajouter",
+    "mealTemplateChip": "Modèle",
+    "mealAddDish": "Ajouter un plat",
+    "mealAddAccessibilityLabel": "Ajouter à : {{meal}}"
   },
   "progress": {
     "title": "Progrès",

@@ -158,7 +158,11 @@
     "overBy": "Over by {{value}} {{unit}}",
     "overTargetShort": "Over target",
     "ringAccessibilityLabel": "Eaten {{consumed}} of {{target}} {{unit}}",
-    "mealEmpty": "No entries yet. Add your first dish."
+    "mealEmpty": "No entries yet. Add your first dish.",
+    "mealAddChip": "Add",
+    "mealTemplateChip": "Template",
+    "mealAddDish": "Add a dish",
+    "mealAddAccessibilityLabel": "Add to: {{meal}}"
   },
   "progress": {
     "title": "Progress",

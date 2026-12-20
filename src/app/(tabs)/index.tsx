@@ -10,6 +10,7 @@ import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 import { CalorieRing } from '@/components/today/calorie-ring';
 import { FastingCard } from '@/components/today/fasting-card';
 import { FoodLogRow } from '@/components/today/food-log-row';
+import { MealSection } from '@/components/today/meal-section';
 import { RemainingCard } from '@/components/today/remaining-card';
 import { StreakBadge } from '@/components/today/streak-badge';
 import { WaterRow } from '@/components/today/water-row';
@@ -301,56 +302,28 @@ export default function TodayScreen() {
             {groupedMeals.map((section, sectionIndex) => {
               const label = mealTypeOptions.find((option) => option.value === section.meal)?.label ?? section.meal;
               return (
-                <EnterStagger key={section.meal} index={5 + sectionIndex} style={styles.mealSection}>
-                  <View style={styles.mealHeaderRow}>
-                    <View style={styles.mealTitleBlock}>
-                      <ThemedText type="headline" accessibilityRole="header">
-                        {label}
-                      </ThemedText>
-                      <ThemedText type="caption" themeColor="textSecondary">
-                        {section.entries.length > 0 ? `${section.calories} ${t('common.kcal')}` : t('today.mealEmpty')}
-                      </ThemedText>
-                    </View>
-                    <Pressable
-                      onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate, mealType: section.meal } })}
-                      hitSlop={8}
-                      accessibilityRole="button"
-                      accessibilityLabel={t('modals.addFood')}
-                      style={({ pressed }) => [styles.mealAddButton, { backgroundColor: theme.primarySoft }, pressed && styles.pressed]}>
-                      <SymbolView name={{ ios: 'plus', android: 'add', web: 'add' }} size={18} tintColor={theme.primary} />
-                    </Pressable>
-                  </View>
-                  {section.entries.length > 0 ? (
-                    <View>
-                      {section.entries.map((entry, index) => (
-                        <Animated.View
-                          key={entry.id}
-                          entering={ready ? FadeInDown.duration(Duration.base).reduceMotion(ReduceMotion.System) : undefined}
-                          exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                          layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
-                          <FoodLogRow entry={entry} divider={index < section.entries.length - 1} />
-                        </Animated.View>
-                      ))}
-                    </View>
-                  ) : null}
-                  <View style={styles.mealTemplateActions}>
-                    {section.entries.length > 0 ? (
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        onPress={() =>
-                          router.push({ pathname: '/meal-template-save', params: { date: selectedDate, mealType: section.meal } })
-                        }>
-                        {t('mealTemplates.saveAsTemplateAction')}
-                      </Button>
-                    ) : null}
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onPress={() => router.push({ pathname: '/meal-templates', params: { date: selectedDate, mealType: section.meal } })}>
-                      {t('mealTemplates.addTemplateAction')}
-                    </Button>
-                  </View>
+                <EnterStagger key={section.meal} index={5 + sectionIndex}>
+                  <MealSection
+                    meal={section.meal}
+                    label={label}
+                    entries={section.entries}
+                    calories={section.calories}
+                    language={i18n.language}
+                    onAdd={() => router.push({ pathname: '/food-search', params: { date: selectedDate, mealType: section.meal } })}
+                    onOpenTemplates={() => router.push({ pathname: '/meal-templates', params: { date: selectedDate, mealType: section.meal } })}
+                    onSaveTemplate={() =>
+                      router.push({ pathname: '/meal-template-save', params: { date: selectedDate, mealType: section.meal } })
+                    }>
+                    {section.entries.map((entry, index) => (
+                      <Animated.View
+                        key={entry.id}
+                        entering={ready ? FadeInDown.duration(Duration.base).reduceMotion(ReduceMotion.System) : undefined}
+                        exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                        layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
+                        <FoodLogRow entry={entry} divider={index < section.entries.length - 1} />
+                      </Animated.View>
+                    ))}
+                  </MealSection>
                 </EnterStagger>
               );
             })}
@@ -496,29 +469,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Layout.cardGap,
     alignSelf: 'stretch',
-  },
-  mealSection: {
-    gap: Spacing.two,
-  },
-  mealHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.two,
-  },
-  mealTitleBlock: {
-    flex: 1,
-    gap: Spacing.half,
-  },
-  mealAddButton: {
-    width: Layout.minTouch,
-    height: Layout.minTouch,
-    borderRadius: Radius.pill,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  mealTemplateActions: {
-    flexDirection: 'row',
-    gap: Spacing.two,
   },
   bottomButtonWrap: {
     paddingBottom: BottomTabInset + Spacing.three,

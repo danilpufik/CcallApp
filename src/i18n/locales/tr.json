@@ -158,7 +158,11 @@
     "overBy": "{{value}} {{unit}} aşıldı",
     "overTargetShort": "Hedefin üzerinde",
     "ringAccessibilityLabel": "{{target}} {{unit}} içinden {{consumed}} tüketildi",
-    "mealEmpty": "Henüz kayıt yok. İlk yemeğini ekle."
+    "mealEmpty": "Henüz kayıt yok. İlk yemeğini ekle.",
+    "mealAddChip": "Ekle",
+    "mealTemplateChip": "Şablon",
+    "mealAddDish": "Yemek ekle",
+    "mealAddAccessibilityLabel": "Şuna ekle: {{meal}}"
   },
   "progress": {
     "title": "İlerleme",

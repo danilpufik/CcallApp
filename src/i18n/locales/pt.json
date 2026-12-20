@@ -158,7 +158,11 @@
     "overBy": "Excedido em {{value}} {{unit}}",
     "overTargetShort": "Acima da meta",
     "ringAccessibilityLabel": "Consumido {{consumed}} de {{target}} {{unit}}",
-    "mealEmpty": "Ainda não há registos. Adicione o seu primeiro prato."
+    "mealEmpty": "Ainda não há registos. Adicione o seu primeiro prato.",
+    "mealAddChip": "Adicionar",
+    "mealTemplateChip": "Modelo",
+    "mealAddDish": "Adicionar prato",
+    "mealAddAccessibilityLabel": "Adicionar a: {{meal}}"
   },
   "progress": {
     "title": "Progresso",
