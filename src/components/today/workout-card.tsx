@@ -1,25 +1,34 @@
 import { useRouter } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, ListRow, SectionHeader, useConfirmDialog, useUndoToast } from '@/components/ui';
-import { Spacing } from '@/constants/theme';
+import { ThemedView } from '@/components/themed-view';
+import { ListRow, PressableScale, SectionHeader, useConfirmDialog, useUndoToast } from '@/components/ui';
+import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { summarizeWorkouts } from '@/features/workouts/workout-summary';
 import { useIsWorkoutLogSyncing } from '@/features/workouts/workout-mutations';
 import { useWorkoutLogs } from '@/features/workouts/use-workout-logs';
+import { useTheme } from '@/hooks/use-theme';
+
+const ICON_TILE_SIZE = 34;
+const ICON_GLYPH_SIZE = 18;
+const ADD_BUTTON_SIZE = 44;
+const MAX_FONT_SCALE = 1.2;
 
 type ActivityCardProps = {
   date: string;
 };
 
-/** Flat "Тренування" section on "Сьогодні" — same data/mutations as the
- * old `ActivityCard`, just without the surrounding `Card` chrome (the new
- * design keeps `Card` only for standalone forms/actions). */
+/** Compact one-row "Активність" card on "Сьогодні" — same data/mutations as
+ * before, just a single hairline-card row instead of the old stacked
+ * title/subtitle/button layout. */
 export function ActivitySection({ date }: ActivityCardProps) {
   const { t } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
   const { session } = useAuth();
   const userId = session?.user.id ?? '';
   const { data: logs, isLoading, error, fetchStatus } = useWorkoutLogs(date);
@@ -43,32 +52,41 @@ export function ActivitySection({ date }: ActivityCardProps) {
   }
 
   const { burned, first, extraCount } = summarizeWorkouts(logs ?? []);
+  const subtitle = isSyncing
+    ? t('sync.notSynced')
+    : first
+      ? `${t(`workouts.activity.${first.activityKey}`, { defaultValue: first.activityKey })} · ${first.durationMin} ${t('common.min')}${
+          extraCount > 0 ? ` · ${t('workouts.moreCount', { count: extraCount })}` : ''
+        } · ${t('workouts.estimateNote')}`
+      : t('workouts.emptyShort');
 
   return (
-    <View style={styles.section}>
-      <View style={styles.sectionHeaderRow}>
-        <ThemedText type="default">{t('workouts.title')}</ThemedText>
-        <ThemedText type="default" numeric>
-          {burned}
-          <ThemedText type="caption" themeColor="textSecondary"> {t('common.kcal')}</ThemedText>
+    <ThemedView type="backgroundElement" style={[styles.card, { borderColor: theme.border }]}>
+      <View style={[styles.iconTile, { backgroundColor: theme.fatSoft }]}>
+        <SymbolView name={{ ios: 'bolt', android: 'bolt', web: 'bolt' }} size={ICON_GLYPH_SIZE} tintColor={theme.onFatSoft} />
+      </View>
+      <View style={styles.center}>
+        <ThemedText style={styles.title} numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_SCALE}>
+          {t('workouts.title')}
+        </ThemedText>
+        <ThemedText type="caption" themeColor="textSecondary" numberOfLines={1} maxFontSizeMultiplier={MAX_FONT_SCALE}>
+          {subtitle}
         </ThemedText>
       </View>
-      <ThemedText type="caption" themeColor="textSecondary">
-        {first
-          ? `${t(`workouts.activity.${first.activityKey}`, { defaultValue: first.activityKey })} · ${first.durationMin} ${t('common.min')}${
-              extraCount > 0 ? ` · ${t('workouts.moreCount', { count: extraCount })}` : ''
-            } · ${t('workouts.estimateNote')}`
-          : t('workouts.emptyShort')}
-      </ThemedText>
-      {isSyncing ? (
+      <ThemedText numeric numberOfLines={1} style={styles.burnedNumber} maxFontSizeMultiplier={MAX_FONT_SCALE}>
+        {burned}
         <ThemedText type="caption" themeColor="textSecondary">
-          {t('sync.notSynced')}
+          {` ${t('common.kcal')}`}
         </ThemedText>
-      ) : null}
-      <Button variant="soft" size="sm" fullWidth onPress={() => router.push({ pathname: '/workout-add', params: { date } })}>
-        {t('workouts.addShort')}
-      </Button>
-    </View>
+      </ThemedText>
+      <PressableScale
+        onPress={() => router.push({ pathname: '/workout-add', params: { date } })}
+        accessibilityRole="button"
+        accessibilityLabel={t('workouts.addTitle')}
+        style={[styles.addButton, { backgroundColor: theme.primarySoft }]}>
+        <SymbolView name={{ ios: 'plus', android: 'add', web: 'add' }} size={20} tintColor={theme.onPrimarySoft} />
+      </PressableScale>
+    </ThemedView>
   );
 }
 
@@ -163,12 +181,45 @@ export function WorkoutListSection({ date }: WorkoutListSectionProps) {
 }
 
 const styles = StyleSheet.create({
-  section: {
-    gap: Spacing.two,
-  },
-  sectionHeaderRow: {
+  card: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
+    gap: Spacing.three,
+    minHeight: 56,
+    borderWidth: 1,
+    borderRadius: Radius.xl,
+    padding: Layout.cardPadding,
+  },
+  iconTile: {
+    width: ICON_TILE_SIZE,
+    height: ICON_TILE_SIZE,
+    flexShrink: 0,
+    borderRadius: Radius.md,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  center: {
+    flex: 1,
+    minWidth: 0,
+    gap: Spacing.half,
+  },
+  title: {
+    fontSize: 15,
+    lineHeight: 20,
+    ...interFont(600),
+  },
+  burnedNumber: {
+    flexShrink: 0,
+    fontSize: 17,
+    lineHeight: 22,
+    ...interFont(600),
+  },
+  addButton: {
+    width: ADD_BUTTON_SIZE,
+    height: ADD_BUTTON_SIZE,
+    flexShrink: 0,
+    borderRadius: ADD_BUTTON_SIZE / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });
