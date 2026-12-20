@@ -681,10 +681,16 @@
     "graceExplanation": "Freier Tag: 1 pro Woche — {{status}}",
     "graceStatusAvailable": "verfügbar",
     "graceStatusUsed": "genutzt am {{date}}",
-    "listTitle": "Alle Erfolge",
     "unlockedLabel": "Freigeschaltet",
     "lockedLabel": "Gesperrt",
     "progressLabel": "{{current}} von {{target}}",
+    "nextTitle": "Nächste Belohnung",
+    "nextBadge": "Nächstes",
+    "nextOfTarget": "von {{target}}",
+    "remaining": "noch {{days}}",
+    "streakSummary": "Serie {{current}} · Rekord {{longest}}",
+    "allUnlockedTitle": "Alle Erfolge freigeschaltet",
+    "listTitleCount": "Alle Erfolge · {{unlocked}} von {{total}}",
     "firstLog": {
       "title": "Erster Eintrag",
       "description": "Füge deinen ersten Ernährungseintrag hinzu"

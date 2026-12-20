@@ -681,10 +681,16 @@
     "graceExplanation": "Пільговий день: 1 на тиждень — {{status}}",
     "graceStatusAvailable": "доступний",
     "graceStatusUsed": "використано {{date}}",
-    "listTitle": "Усі досягнення",
     "unlockedLabel": "Відкрито",
     "lockedLabel": "Закрито",
     "progressLabel": "{{current}} з {{target}}",
+    "nextTitle": "Наступна нагорода",
+    "nextBadge": "Наступна",
+    "nextOfTarget": "з {{target}}",
+    "remaining": "ще {{days}}",
+    "streakSummary": "Серія {{current}} · рекорд {{longest}}",
+    "allUnlockedTitle": "Усі досягнення відкрито",
+    "listTitleCount": "Усі досягнення · {{unlocked}} з {{total}}",
     "firstLog": {
       "title": "Перший запис",
       "description": "Додайте свій перший запис їжі"

@@ -681,10 +681,16 @@
     "graceExplanation": "Vrije dag: 1 per week — {{status}}",
     "graceStatusAvailable": "beschikbaar",
     "graceStatusUsed": "gebruikt op {{date}}",
-    "listTitle": "Alle prestaties",
     "unlockedLabel": "Ontgrendeld",
     "lockedLabel": "Vergrendeld",
     "progressLabel": "{{current}} van {{target}}",
+    "nextTitle": "Volgende prestatie",
+    "nextBadge": "Volgende",
+    "nextOfTarget": "van {{target}}",
+    "remaining": "nog {{days}}",
+    "streakSummary": "Reeks {{current}} · record {{longest}}",
+    "allUnlockedTitle": "Alle prestaties ontgrendeld",
+    "listTitleCount": "Alle prestaties · {{unlocked}} van {{total}}",
     "firstLog": {
       "title": "Eerste registratie",
       "description": "Voeg je eerste maaltijd toe"

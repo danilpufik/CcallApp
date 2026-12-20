@@ -681,10 +681,16 @@
     "graceExplanation": "Jour de grâce : 1 par semaine — {{status}}",
     "graceStatusAvailable": "disponible",
     "graceStatusUsed": "utilisé le {{date}}",
-    "listTitle": "Tous les succès",
     "unlockedLabel": "Débloqué",
     "lockedLabel": "Verrouillé",
     "progressLabel": "{{current}} sur {{target}}",
+    "nextTitle": "Prochaine récompense",
+    "nextBadge": "Suivant",
+    "nextOfTarget": "sur {{target}}",
+    "remaining": "encore {{days}}",
+    "streakSummary": "Série {{current}} · record {{longest}}",
+    "allUnlockedTitle": "Tous les succès débloqués",
+    "listTitleCount": "Tous les succès · {{unlocked}} sur {{total}}",
     "firstLog": {
       "title": "Première entrée",
       "description": "Ajoutez votre premier repas"

@@ -681,10 +681,16 @@
     "graceExplanation": "Dzień wolny: 1 w tygodniu — {{status}}",
     "graceStatusAvailable": "dostępny",
     "graceStatusUsed": "wykorzystano {{date}}",
-    "listTitle": "Wszystkie osiągnięcia",
     "unlockedLabel": "Odblokowane",
     "lockedLabel": "Zablokowane",
     "progressLabel": "{{current}} z {{target}}",
+    "nextTitle": "Następne osiągnięcie",
+    "nextBadge": "Następne",
+    "nextOfTarget": "z {{target}}",
+    "remaining": "jeszcze {{days}}",
+    "streakSummary": "Seria {{current}} · rekord {{longest}}",
+    "allUnlockedTitle": "Wszystkie osiągnięcia odblokowane",
+    "listTitleCount": "Wszystkie osiągnięcia · {{unlocked}} z {{total}}",
     "firstLog": {
       "title": "Pierwszy wpis",
       "description": "Dodaj swój pierwszy posiłek"

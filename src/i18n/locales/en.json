@@ -681,10 +681,16 @@
     "graceExplanation": "Grace day: 1 per week — {{status}}",
     "graceStatusAvailable": "available",
     "graceStatusUsed": "used on {{date}}",
-    "listTitle": "All achievements",
     "unlockedLabel": "Unlocked",
     "lockedLabel": "Locked",
     "progressLabel": "{{current}} of {{target}}",
+    "nextTitle": "Next reward",
+    "nextBadge": "Next",
+    "nextOfTarget": "of {{target}}",
+    "remaining": "{{days}} left",
+    "streakSummary": "Streak {{current}} · best {{longest}}",
+    "allUnlockedTitle": "All achievements unlocked",
+    "listTitleCount": "All achievements · {{unlocked}} of {{total}}",
     "firstLog": {
       "title": "First entry",
       "description": "Add your first food log"

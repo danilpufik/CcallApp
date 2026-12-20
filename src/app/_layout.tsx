@@ -219,10 +219,6 @@ function RootNavigator() {
           <Stack.Protected guard={status === 'ready'}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen
-              name="achievements"
-              options={{ ...MODAL_SCREEN_OPTIONS, title: t('achievements.screenTitle') }}
-            />
-            <Stack.Screen
               name="food-search"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('modals.addFood') }}
             />
@@ -243,6 +239,7 @@ function RootNavigator() {
                 header, so `headerShown: false` here (the `Stack`'s own
                 default) is correct as-is — matches `(auth)`/`(onboarding)`. */}
             <Stack.Screen name="settings" />
+            <Stack.Screen name="achievements" />
             <Stack.Screen name="settings-plan" />
             <Stack.Screen name="settings-macros" />
             <Stack.Screen name="settings-water" />

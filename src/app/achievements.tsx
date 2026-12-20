@@ -1,74 +1,43 @@
-import { SymbolView } from 'expo-symbols';
+import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { ReduceMotion, ZoomIn, useAnimatedStyle } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { AchievementMedalCard } from '@/components/achievements/achievement-medal-card';
+import { NextAchievementCard } from '@/components/achievements/next-achievement-card';
 import { ThemedText } from '@/components/themed-text';
-import { ProgressTrack } from '@/components/today/progress-bar';
-import { AnimatedNumber, CenteredColumn, EnterStagger, ListRow, ScreenGlow, SectionHeader, Skeleton, UnlockFlash } from '@/components/ui';
-import { Spring } from '@/constants/motion';
+import { CenteredColumn, EnterStagger, ScreenGlow, ScreenHeader, SectionHeader, Skeleton } from '@/components/ui';
 import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
-import { ACHIEVEMENTS, type AchievementProgress } from '@/features/achievements/achievements';
-import { useAchievementStats } from '@/features/achievements/use-achievement-stats';
+import { ACHIEVEMENTS, type AchievementDefinition, type AchievementProgress } from '@/features/achievements/achievements';
 import { computeNewlyUnlocked } from '@/features/achievements/newly-unlocked';
+import { pickNextAchievement } from '@/features/achievements/next-achievement';
 import { loadSeenAchievements, saveSeenAchievements } from '@/features/achievements/seen-achievements-store';
+import { useAchievementStats } from '@/features/achievements/use-achievement-stats';
 import { useAuth } from '@/features/auth/auth-context';
 import { useStreak } from '@/features/streak/use-streak';
-import { useBreathingScale } from '@/hooks/use-breathing-scale';
 import { useTheme } from '@/hooks/use-theme';
+import { goBackOr } from '@/lib/navigation';
 import { useIsOnline } from '@/lib/network';
 
-const HERO_FLAME_BREATH_SCALE = 1.06;
-const HERO_FLAME_BREATH_HALF_MS = 1200;
 // Highest first — if more than one unlocks at once, only the biggest gets
 // a celebration line.
 const MILESTONE_IDS = ['streak_30', 'streak_7', 'streak_3'] as const;
 
-/** Unlocked = filled primary circle + checkmark; locked = outlined ring +
- * lock — the per-achievement `icon` from `achievements.ts` is no longer
- * shown here (unlocked/locked state itself is the signal, per the new
- * flat-row design), but the data module still carries it for any future
- * per-type use. `justUnlocked` adds a one-time checkmark pop + particle
- * flash, for the first render after this achievement unlocked. */
-function AchievementIcon({ unlocked, justUnlocked }: { unlocked: boolean; justUnlocked: boolean }) {
-  const theme = useTheme();
-  return (
-    <View style={[styles.iconWrap, unlocked ? { backgroundColor: theme.primary } : { borderWidth: 2, borderColor: theme.border }]}>
-      {justUnlocked ? <UnlockFlash /> : null}
-      {unlocked ? (
-        <Animated.View
-          entering={
-            justUnlocked
-              ? ZoomIn.springify().damping(Spring.pop.damping).stiffness(Spring.pop.stiffness).mass(Spring.pop.mass).reduceMotion(ReduceMotion.System)
-              : undefined
-          }>
-          <SymbolView name={{ ios: 'checkmark', android: 'check', web: 'check' }} size={18} tintColor={theme.onPrimary} />
-        </Animated.View>
-      ) : (
-        <SymbolView name={{ ios: 'lock.fill', android: 'lock', web: 'lock' }} size={16} tintColor={theme.textSecondary} />
-      )}
-    </View>
-  );
-}
-
-function StatPill({ label, value }: { label: string; value: string }) {
-  const theme = useTheme();
-  return (
-    <View style={[styles.statPill, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
-      <ThemedText type="caption" themeColor="textSecondary">
-        {label}
-      </ThemedText>
-      <ThemedText type="default" style={styles.statPillValue} numeric>
-        {value}
-      </ThemedText>
-    </View>
-  );
+/** Splits the (stable, never-reordered) achievement list into 2-wide rows
+ * for the medal grid — the last row's spacer keeps an odd final card from
+ * stretching to fill the whole row. */
+function chunkPairs(items: AchievementDefinition[]): AchievementDefinition[][] {
+  const pairs: AchievementDefinition[][] = [];
+  for (let i = 0; i < items.length; i += 2) {
+    pairs.push(items.slice(i, i + 2));
+  }
+  return pairs;
 }
 
 export default function AchievementsScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const router = useRouter();
   const theme = useTheme();
   const isOnline = useIsOnline();
   const { session } = useAuth();
@@ -106,23 +75,34 @@ export default function AchievementsScreen() {
   const milestoneId = newlyUnlocked ? MILESTONE_IDS.find((id) => newlyUnlocked.includes(id)) : undefined;
   const milestoneAchievement = milestoneId ? ACHIEVEMENTS.find((item) => item.id === milestoneId) : undefined;
 
-  const heroFlameBreathScale = useBreathingScale(streak.state === 'active-logged', HERO_FLAME_BREATH_SCALE, HERO_FLAME_BREATH_HALF_MS);
-  const heroFlameAnimatedStyle = useAnimatedStyle(() => ({
-    transform: [{ scale: heroFlameBreathScale.get() }],
-  }));
+  const nextProgress = pickNextAchievement(achievements);
+  const nextDefinition = nextProgress ? (ACHIEVEMENTS.find((item) => item.id === nextProgress.id) ?? null) : null;
+  const next = nextProgress && nextDefinition ? { definition: nextDefinition, progress: nextProgress } : null;
+  const unlockedCount = achievements.filter((item) => item.unlocked).length;
+  const medalPairs = chunkPairs(ACHIEVEMENTS);
 
   return (
     <View style={styles.flex}>
       <ScreenGlow />
       <SafeAreaView style={styles.safeArea}>
         <CenteredColumn>
+          <ScreenHeader title={t('achievements.screenTitle')} onBack={() => goBackOr(router)} />
           <ScrollView contentContainerStyle={styles.content}>
             {isLoading ? (
               <>
-                <Skeleton height={140} />
-                <Skeleton height={64} />
-                <Skeleton height={64} />
-                <Skeleton height={64} />
+                <Skeleton height={190} />
+                <View style={styles.chipsRow}>
+                  <Skeleton width={130} height={32} />
+                  <Skeleton width={160} height={32} />
+                </View>
+                <View style={styles.gridRow}>
+                  <Skeleton height={150} style={styles.flexOne} />
+                  <Skeleton height={150} style={styles.flexOne} />
+                </View>
+                <View style={styles.gridRow}>
+                  <Skeleton height={150} style={styles.flexOne} />
+                  <Skeleton height={150} style={styles.flexOne} />
+                </View>
               </>
             ) : isPausedWithoutData && !isOnline ? (
               <ThemedText type="small" themeColor="textSecondary" style={styles.statusText}>
@@ -130,77 +110,62 @@ export default function AchievementsScreen() {
               </ThemedText>
             ) : (
               <>
-                <EnterStagger index={0} style={styles.heroSection}>
-                  <Animated.View style={heroFlameAnimatedStyle}>
-                    <SymbolView
-                      name={{ ios: 'flame.fill', android: 'local_fire_department', web: 'local_fire_department' }}
-                      size={40}
-                      tintColor={theme.primary}
-                    />
-                  </Animated.View>
-                  <AnimatedNumber value={streak.current} format={(n) => String(Math.round(n))} style={styles.heroNumber} maxFontSizeMultiplier={1.2} />
-                  <ThemedText type="small" themeColor="textSecondary">
-                    {t('streak.daysCount', { count: streak.current })}
-                  </ThemedText>
-                </EnterStagger>
-
-                <EnterStagger index={1} style={styles.statPillSection}>
-                  <View style={styles.statPillRow}>
-                    <StatPill label={t('achievements.longestStreakLabel')} value={t('streak.daysCount', { count: stats.longestStreak })} />
-                    <StatPill label={t('achievements.graceStatusLabel')} value={graceStatus} />
-                  </View>
-                  <ThemedText type="small" themeColor="textSecondary" style={styles.graceCaption}>
-                    {t('achievements.graceExplanation', { status: graceStatus })}
-                  </ThemedText>
-                </EnterStagger>
-
                 {milestoneAchievement ? (
                   <ThemedText type="small" style={[styles.milestoneBanner, { color: theme.primary }]}>
                     {t('achievements.milestoneCelebration', { title: t(milestoneAchievement.titleKey) })}
                   </ThemedText>
                 ) : null}
 
-                <SectionHeader title={t('achievements.listTitle')} />
-                <EnterStagger index={2}>
-                  {ACHIEVEMENTS.map((achievement, index) => {
-                    const progress = progressById.get(achievement.id);
-                    const unlocked = progress?.unlocked ?? false;
-                    const title = t(achievement.titleKey);
-                    const description = t(achievement.descriptionKey);
-                    const current = progress?.progress ?? 0;
-                    const statusLabel = unlocked ? t('achievements.unlockedLabel') : t('achievements.lockedLabel');
-                    const progressLabel = t('achievements.progressLabel', { current, target: achievement.target });
-                    const widthPercent = Math.min(100, (current / achievement.target) * 100);
-                    const justUnlocked = newlyUnlocked?.includes(achievement.id) ?? false;
+                <EnterStagger index={0}>
+                  <NextAchievementCard next={next} streakCurrent={streak.current} streakLongest={stats.longestStreak} language={i18n.language} />
+                </EnterStagger>
 
-                    return (
-                      <View key={achievement.id} style={styles.achievementRow}>
-                        <ListRow
-                          divider={index < ACHIEVEMENTS.length - 1 && unlocked}
-                          left={<AchievementIcon unlocked={unlocked} justUnlocked={justUnlocked} />}
-                          title={title}
-                          subtitle={description}
-                          right={
-                            unlocked ? (
-                              <ThemedText type="caption" style={{ color: theme.primary }}>
-                                {statusLabel}
-                              </ThemedText>
-                            ) : (
-                              <ThemedText type="caption" themeColor="textSecondary" numeric>
-                                {progressLabel}
-                              </ThemedText>
-                            )
-                          }
-                          accessibilityLabel={`${title}, ${description}, ${statusLabel}, ${progressLabel}`}
-                        />
-                        {!unlocked ? (
-                          <View style={[styles.lockedProgressTrack, index < ACHIEVEMENTS.length - 1 && { borderBottomWidth: 1, borderBottomColor: theme.border }]}>
-                            <ProgressTrack widthPercent={widthPercent} color={theme.primary} thickness="thin" />
-                          </View>
-                        ) : null}
-                      </View>
-                    );
-                  })}
+                <EnterStagger index={1} style={styles.chipsSection}>
+                  <View style={styles.chipsRow}>
+                    <View
+                      style={[
+                        styles.pill,
+                        streak.graceAvailable
+                          ? { backgroundColor: theme.primarySoft, borderColor: `${theme.primary}66` }
+                          : { backgroundColor: theme.backgroundElement, borderColor: theme.border },
+                      ]}>
+                      <ThemedText type="small" themeColor={streak.graceAvailable ? 'onPrimarySoft' : 'text'}>
+                        {`${t('achievements.graceStatusLabel')}: ${graceStatus}`}
+                      </ThemedText>
+                    </View>
+                    <View style={[styles.pill, { backgroundColor: theme.backgroundElement, borderColor: theme.border }]}>
+                      <ThemedText type="small">
+                        {`${t('achievements.longestStreakLabel')}: ${t('streak.daysCount', { count: stats.longestStreak })}`}
+                      </ThemedText>
+                    </View>
+                  </View>
+                  <ThemedText type="small" themeColor="textSecondary" style={styles.graceCaption}>
+                    {t('achievements.graceExplanation', { status: graceStatus })}
+                  </ThemedText>
+                </EnterStagger>
+
+                <SectionHeader variant="eyebrow" title={t('achievements.listTitleCount', { unlocked: unlockedCount, total: ACHIEVEMENTS.length })} />
+                <EnterStagger index={2} style={styles.grid}>
+                  {medalPairs.map((pair) => (
+                    <View key={pair[0]!.id} style={styles.gridRow}>
+                      {pair.map((definition) => {
+                        const progress = progressById.get(definition.id);
+                        if (!progress) {
+                          return null;
+                        }
+                        return (
+                          <AchievementMedalCard
+                            key={definition.id}
+                            definition={definition}
+                            progress={progress}
+                            isNext={next !== null && next.definition.id === definition.id}
+                            justUnlocked={newlyUnlocked?.includes(definition.id) ?? false}
+                          />
+                        );
+                      })}
+                      {pair.length === 1 ? <View style={styles.flexOne} /> : null}
+                    </View>
+                  ))}
                 </EnterStagger>
               </>
             )}
@@ -226,51 +191,34 @@ const styles = StyleSheet.create({
     paddingVertical: Spacing.four,
     textAlign: 'center',
   },
-  heroSection: {
-    alignItems: 'center',
-    gap: Spacing.two,
-    paddingVertical: Spacing.four,
-  },
-  heroNumber: {
-    fontSize: 64,
-    letterSpacing: -1.5,
+  milestoneBanner: {
     ...interFont(600),
   },
-  statPillSection: {
+  chipsSection: {
     gap: Spacing.two,
   },
-  statPillRow: {
+  chipsRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: Spacing.two,
   },
-  statPill: {
-    flex: 1,
+  pill: {
     borderWidth: 1,
-    borderRadius: Radius.lg,
-    paddingHorizontal: Spacing.three,
+    borderRadius: Radius.pill,
+    paddingHorizontal: Layout.cardPadding,
     paddingVertical: Spacing.two,
-    gap: Spacing.half,
-  },
-  statPillValue: {
-    ...interFont(600),
   },
   graceCaption: {
     marginTop: -Spacing.one,
   },
-  milestoneBanner: {
-    ...interFont(600),
+  grid: {
+    gap: Spacing.three,
   },
-  iconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
+  gridRow: {
+    flexDirection: 'row',
+    gap: Spacing.three,
   },
-  achievementRow: {
-    gap: 0,
-  },
-  lockedProgressTrack: {
-    paddingBottom: Spacing.two,
+  flexOne: {
+    flex: 1,
   },
 });

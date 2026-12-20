@@ -1,3 +1,5 @@
+import type { AndroidSymbol, SFSymbol } from 'expo-symbols';
+
 // No achievement here is tied to weight, calorie amount, or "perfect" days —
 // only to the habit of using the app (see D25's "Філософія"). Streak
 // thresholds reward `longestStreak` (ever reached), not the live streak, so
@@ -6,7 +8,7 @@ export interface AchievementDefinition {
   id: string;
   titleKey: string;
   descriptionKey: string;
-  icon: { ios: string; android: string; web: string };
+  icon: { ios: SFSymbol; android: AndroidSymbol; web: AndroidSymbol };
   target: number;
 }
 
@@ -121,6 +123,13 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
 ];
 
 const STREAK_ACHIEVEMENT_IDS = new Set(['streak_3', 'streak_7', 'streak_14', 'streak_30', 'streak_100']);
+
+/** Streak achievements show their target number on the medal instead of an
+ * icon (so 3/7/14/30/100 stay visually distinct) and get a streak-specific
+ * footer ("Streak N · best M") — everything else is a plain one-off. */
+export function isStreakAchievement(id: string): boolean {
+  return STREAK_ACHIEVEMENT_IDS.has(id);
+}
 
 function progressFor(achievement: AchievementDefinition, stats: AchievementStats): number {
   if (STREAK_ACHIEVEMENT_IDS.has(achievement.id)) {

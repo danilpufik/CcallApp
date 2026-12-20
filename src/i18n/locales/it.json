@@ -681,10 +681,16 @@
     "graceExplanation": "Giorno di grazia: 1 a settimana — {{status}}",
     "graceStatusAvailable": "disponibile",
     "graceStatusUsed": "usato il {{date}}",
-    "listTitle": "Tutti gli obiettivi",
     "unlockedLabel": "Sbloccato",
     "lockedLabel": "Bloccato",
     "progressLabel": "{{current}} di {{target}}",
+    "nextTitle": "Prossimo obiettivo",
+    "nextBadge": "Prossimo",
+    "nextOfTarget": "di {{target}}",
+    "remaining": "ancora {{days}}",
+    "streakSummary": "Serie {{current}} · record {{longest}}",
+    "allUnlockedTitle": "Tutti gli obiettivi sbloccati",
+    "listTitleCount": "Tutti gli obiettivi · {{unlocked}} di {{total}}",
     "firstLog": {
       "title": "Primo registro",
       "description": "Aggiungi il tuo primo pasto"

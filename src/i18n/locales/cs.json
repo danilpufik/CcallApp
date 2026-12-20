@@ -681,10 +681,16 @@
     "graceExplanation": "Volný den: 1 týdně — {{status}}",
     "graceStatusAvailable": "k dispozici",
     "graceStatusUsed": "využito {{date}}",
-    "listTitle": "Všechny úspěchy",
     "unlockedLabel": "Odemčeno",
     "lockedLabel": "Zamčeno",
     "progressLabel": "{{current}} z {{target}}",
+    "nextTitle": "Další úspěch",
+    "nextBadge": "Další",
+    "nextOfTarget": "z {{target}}",
+    "remaining": "ještě {{days}}",
+    "streakSummary": "Série {{current}} · rekord {{longest}}",
+    "allUnlockedTitle": "Všechny úspěchy odemčeny",
+    "listTitleCount": "Všechny úspěchy · {{unlocked}} z {{total}}",
     "firstLog": {
       "title": "První záznam",
       "description": "Přidejte svůj první záznam jídla"

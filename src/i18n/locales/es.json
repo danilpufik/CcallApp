@@ -681,10 +681,16 @@
     "graceExplanation": "Día de gracia: 1 por semana — {{status}}",
     "graceStatusAvailable": "disponible",
     "graceStatusUsed": "usado el {{date}}",
-    "listTitle": "Todos los logros",
     "unlockedLabel": "Desbloqueado",
     "lockedLabel": "Bloqueado",
     "progressLabel": "{{current}} de {{target}}",
+    "nextTitle": "Próxima recompensa",
+    "nextBadge": "Siguiente",
+    "nextOfTarget": "de {{target}}",
+    "remaining": "quedan {{days}}",
+    "streakSummary": "Racha {{current}} · récord {{longest}}",
+    "allUnlockedTitle": "Todos los logros desbloqueados",
+    "listTitleCount": "Todos los logros · {{unlocked}} de {{total}}",
     "firstLog": {
       "title": "Primer registro",
       "description": "Añade tu primer registro de comida"

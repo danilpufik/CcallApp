@@ -681,10 +681,16 @@
     "graceExplanation": "Muafiyet günü: haftada 1 — {{status}}",
     "graceStatusAvailable": "kullanılabilir",
     "graceStatusUsed": "{{date}} tarihinde kullanıldı",
-    "listTitle": "Tüm başarılar",
     "unlockedLabel": "Açıldı",
     "lockedLabel": "Kilitli",
     "progressLabel": "{{target}} üzerinden {{current}}",
+    "nextTitle": "Sıradaki başarı",
+    "nextBadge": "Sıradaki",
+    "nextOfTarget": "{{target}} üzerinden",
+    "remaining": "{{days}} kaldı",
+    "streakSummary": "Seri {{current}} · rekor {{longest}}",
+    "allUnlockedTitle": "Tüm başarılar açıldı",
+    "listTitleCount": "Tüm başarılar · {{total}} üzerinden {{unlocked}}",
     "firstLog": {
       "title": "İlk kayıt",
       "description": "İlk yemek kaydını ekleyin"

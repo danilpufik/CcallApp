@@ -681,10 +681,16 @@
     "graceExplanation": "Dia de tolerância: 1 por semana — {{status}}",
     "graceStatusAvailable": "disponível",
     "graceStatusUsed": "usado em {{date}}",
-    "listTitle": "Todas as conquistas",
     "unlockedLabel": "Desbloqueado",
     "lockedLabel": "Bloqueado",
     "progressLabel": "{{current}} de {{target}}",
+    "nextTitle": "Próxima conquista",
+    "nextBadge": "Próximo",
+    "nextOfTarget": "de {{target}}",
+    "remaining": "faltam {{days}}",
+    "streakSummary": "Sequência {{current}} · recorde {{longest}}",
+    "allUnlockedTitle": "Todas as conquistas desbloqueadas",
+    "listTitleCount": "Todas as conquistas · {{unlocked}} de {{total}}",
     "firstLog": {
       "title": "Primeiro registo",
       "description": "Adicione a sua primeira refeição"
