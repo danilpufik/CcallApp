@@ -7,6 +7,7 @@ import Animated from 'react-native-reanimated';
 import { ThemedText } from '@/components/themed-text';
 import { NO_FOCUS_OUTLINE } from '@/components/form/web-input-style';
 import { interFont, Radius, Spacing } from '@/constants/theme';
+import { useFieldErrorVisibility } from '@/hooks/use-field-error-visibility';
 import { useFieldFocusBorder } from '@/hooks/use-field-focus-border';
 import { useShakeOnError } from '@/hooks/use-shake-on-error';
 import { useTheme } from '@/hooks/use-theme';
@@ -40,8 +41,10 @@ export function AuthField({
   const { t } = useTranslation();
   const theme = useTheme();
   const [revealed, setRevealed] = useState(false);
-  const { onFocus, onBlur, baseBorderColor, focusBorderColor, overlayStyle } = useFieldFocusBorder(!!error);
-  const shakeStyle = useShakeOnError(!!error);
+  const [isFocused, setIsFocused] = useState(false);
+  const { visibleError } = useFieldErrorVisibility(error, isFocused);
+  const { baseBorderColor, focusBorderColor, overlayStyle } = useFieldFocusBorder(!!visibleError, isFocused);
+  const shakeStyle = useShakeOnError(!!visibleError);
 
   return (
     <View style={styles.container}>
@@ -54,8 +57,8 @@ export function AuthField({
         <TextInput
           value={value}
           onChangeText={onChangeText}
-          onFocus={onFocus}
-          onBlur={onBlur}
+          onFocus={() => setIsFocused(true)}
+          onBlur={() => setIsFocused(false)}
           secureTextEntry={secureTextEntry && !revealed}
           autoCapitalize={autoCapitalize}
           autoCorrect={false}
@@ -85,9 +88,9 @@ export function AuthField({
           </Pressable>
         ) : null}
       </Animated.View>
-      {error ? (
+      {visibleError ? (
         <ThemedText type="small" themeColor="danger">
-          {error}
+          {visibleError}
         </ThemedText>
       ) : null}
     </View>

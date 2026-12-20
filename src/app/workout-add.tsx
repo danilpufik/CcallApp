@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, CenteredColumn, Chip, ScreenFadeIn, ScreenGlow } from '@/components/ui';
+import { Button, CenteredColumn, Chip, ScreenFadeIn, ScreenGlow, StableReveal } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
@@ -130,13 +130,13 @@ export default function WorkoutAddScreen() {
           </View>
         </View>
 
-        {estimatedCalories !== null ? (
+        <StableReveal visible={estimatedCalories !== null}>
           <View style={[styles.estimateBlock, { backgroundColor: theme.primarySoft }]}>
             <ThemedText type="headline" themeColor="onPrimarySoft" numeric>
-              {t('workouts.estimatedCaloriesText', { value: estimatedCalories })}
+              {t('workouts.estimatedCaloriesText', { value: estimatedCalories ?? 0 })}
             </ThemedText>
           </View>
-        ) : null}
+        </StableReveal>
 
         <Button variant="ghost" size="sm" onPress={() => setManualOverride((prev) => !prev)}>
           {manualOverride ? t('workouts.useEstimateButton') : t('workouts.manualCaloriesButton')}

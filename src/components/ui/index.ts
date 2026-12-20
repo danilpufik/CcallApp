@@ -21,6 +21,7 @@ export { ScreenGlow } from './screen-glow';
 export { ScreenHeader } from './screen-header';
 export { SectionHeader } from './section-header';
 export { SelectRow } from './select-row';
+export { StableReveal } from './stable-reveal';
 export { StatRow } from './stat-row';
 export { Skeleton } from './skeleton';
 export { StepProgress } from './step-progress';

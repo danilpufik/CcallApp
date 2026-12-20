@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, FormScreen, ScreenHeader } from '@/components/ui';
+import { Button, FormScreen, ScreenHeader, StableReveal } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { macroKcalMismatch, parseMacroTarget } from '@/features/profile/macro-targets';
 import { useProfile, useUpdateProfile } from '@/features/profile/use-profile';
@@ -155,11 +155,11 @@ export default function SettingsMacrosScreen() {
             {t('settings.macroTargetAutoHint', { value: profile.daily_fat_g, unit: t('common.grams') })}
           </ThemedText>
 
-          {isMacroTargetsFormValid && Math.abs(macroTargetsMismatchPercent) > 10 ? (
+          <StableReveal visible={isMacroTargetsFormValid && Math.abs(macroTargetsMismatchPercent) > 10}>
             <ThemedText type="caption" themeColor="danger">
               {t('settings.macroTargetsMismatchWarning', { percent: Math.round(Math.abs(macroTargetsMismatchPercent)) })}
             </ThemedText>
-          ) : null}
+          </StableReveal>
 
           {macroTargetsError ? (
             <ThemedText type="small" themeColor="danger">

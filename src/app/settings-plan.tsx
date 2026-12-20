@@ -7,7 +7,7 @@ import { NumberField } from '@/components/form/number-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
-import { Button, DashedNote, FormScreen, ScreenHeader, SelectRow } from '@/components/ui';
+import { Button, DashedNote, FormScreen, ScreenHeader, SelectRow, StableReveal } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { useProfile, useUpdateProfile } from '@/features/profile/use-profile';
@@ -210,7 +210,9 @@ export default function SettingsPlanScreen() {
             </View>
           </View>
 
-          {planPreview ? <PlanSummary result={planPreview} language={i18n.language} /> : null}
+          <StableReveal visible={planPreview !== null}>
+            {planPreview ? <PlanSummary result={planPreview} language={i18n.language} /> : null}
+          </StableReveal>
 
           {planError ? (
             <ThemedText type="small" themeColor="danger">

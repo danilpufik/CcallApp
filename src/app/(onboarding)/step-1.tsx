@@ -11,6 +11,7 @@ import { FormScreen, PillTabs, StepProgress } from '@/components/ui';
 import { Spring } from '@/constants/motion';
 import { Layout, Radius, Spacing, interFont } from '@/constants/theme';
 import { ONBOARDING_TOTAL_STEPS, useOnboarding } from '@/features/onboarding/onboarding-context';
+import { useFieldErrorVisibility } from '@/hooks/use-field-error-visibility';
 import { useTheme } from '@/hooks/use-theme';
 import type { Sex } from '@/lib/calorieMath';
 import { haptic } from '@/lib/haptics';
@@ -94,6 +95,9 @@ export default function OnboardingStep1() {
   const [heightInchesText, setHeightInchesText] = useState(
     initialFeetInches ? String(initialFeetInches.inches) : ''
   );
+  const [feetFocused, setFeetFocused] = useState(false);
+  const [inchesFocused, setInchesFocused] = useState(false);
+  const isFeetOrInchesFocused = feetFocused || inchesFocused;
 
   const [weightKg, setWeightKg] = useState<number | null>(state.weightKg);
   const [weightText, setWeightText] = useState(
@@ -159,6 +163,15 @@ export default function OnboardingStep1() {
   const isHeightValid = heightCm !== null && heightCm >= MIN_HEIGHT_CM && heightCm <= MAX_HEIGHT_CM;
   const isWeightValid = weightKg !== null && weightKg >= MIN_WEIGHT_KG && weightKg <= MAX_WEIGHT_KG;
   const isValid = isAgeValid && sex !== null && isHeightValid && isWeightValid;
+
+  // The imperial feet+inches error is rendered below both fields (it
+  // validates their combined value), not through either field's own
+  // `error` prop, so it needs its own freeze-while-focused wiring.
+  const isImperialHeightError = unitsPreference === 'imperial' && heightFeetText.length > 0 && !isHeightValid;
+  const { visibleError: imperialHeightError } = useFieldErrorVisibility(
+    isImperialHeightError ? t('onboarding.step1.heightError') : undefined,
+    isFeetOrInchesFocused
+  );
 
   function handleNext() {
     if (!isValid || sex === null || heightCm === null || weightKg === null) {
@@ -246,6 +259,7 @@ export default function OnboardingStep1() {
               keyboardType="number-pad"
               style={styles.rowField}
               display="large"
+              onFocusChange={setFeetFocused}
             />
             <NumberField
               label={t('onboarding.step1.heightInchesLabel')}
@@ -255,13 +269,14 @@ export default function OnboardingStep1() {
               keyboardType="number-pad"
               style={styles.rowField}
               display="large"
+              onFocusChange={setInchesFocused}
             />
           </View>
         </>
       )}
-      {unitsPreference === 'imperial' && heightFeetText.length > 0 && !isHeightValid ? (
+      {imperialHeightError ? (
         <ThemedText type="small" themeColor="danger">
-          {t('onboarding.step1.heightError')}
+          {imperialHeightError}
         </ThemedText>
       ) : null}
 
