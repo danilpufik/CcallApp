@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Zapisz posiłek — dodawaj jednym dotknięciem"
   },
   "profile": {
-    "tabLabel": "Profil",
-    "title": "Profil",
+    "tabLabel": "Ja",
+    "title": "Ja",
     "myPlanTitle": "Mój plan",
     "calorieTargetLabel": "Cel kaloryczny",
     "weightToGoalLabel": "Waga → cel",
-    "myMonthTitle": "Mój miesiąc",
-    "monthGridAccessibilityLabel": "Zarejestrowano {{logged}} z {{total}} dni"
+    "monthGridAccessibilityLabel": "Zarejestrowano {{logged}} z {{total}} dni",
+    "monthOf": "z {{total}}",
+    "monthAverageLabel": "Średnia na dzień z wpisem",
+    "monthEmptyHint": "Zapisz pierwszy posiłek — a dzień zaświeci się w kalendarzu"
   },
   "fasting": {
     "sectionTitle": "Post",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Seria {{count}} dni",
     "badgePendingA11y": "Seria {{count}} dni, zapisz dziś posiłek, aby kontynuować",
     "badgeNoneA11y": "Jeszcze brak serii",
-    "daysCount": "{{count}} dni",
-    "rowLabel": "Seria"
+    "daysCount": "{{count}} dni"
   },
   "achievements": {
     "screenTitle": "Osiągnięcia",

@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Збережіть прийом їжі — додавайте одним тапом"
   },
   "profile": {
-    "tabLabel": "Профіль",
-    "title": "Профіль",
+    "tabLabel": "Я",
+    "title": "Я",
     "myPlanTitle": "Мій план",
     "calorieTargetLabel": "Ціль калорій",
     "weightToGoalLabel": "Вага → ціль",
-    "myMonthTitle": "Мій місяць",
-    "monthGridAccessibilityLabel": "Записано {{logged}} з {{total}} днів"
+    "monthGridAccessibilityLabel": "Записано {{logged}} з {{total}} днів",
+    "monthOf": "з {{total}}",
+    "monthAverageLabel": "Середнє за день запису",
+    "monthEmptyHint": "Запиши першу страву — і день у календарі засвітиться"
   },
   "fasting": {
     "sectionTitle": "Голодування",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Серія {{count}} днів",
     "badgePendingA11y": "Серія {{count}} днів, запишіть їжу сьогодні, щоб продовжити",
     "badgeNoneA11y": "Серія ще не почалась",
-    "daysCount": "{{count}} днів",
-    "rowLabel": "Серія"
+    "daysCount": "{{count}} днів"
   },
   "achievements": {
     "screenTitle": "Досягнення",

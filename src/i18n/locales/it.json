@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Salva un pasto — aggiungilo con un tocco"
   },
   "profile": {
-    "tabLabel": "Profilo",
-    "title": "Profilo",
+    "tabLabel": "Io",
+    "title": "Io",
     "myPlanTitle": "Il mio piano",
     "calorieTargetLabel": "Obiettivo calorico",
     "weightToGoalLabel": "Peso → obiettivo",
-    "myMonthTitle": "Il mio mese",
-    "monthGridAccessibilityLabel": "Registrati {{logged}} di {{total}} giorni"
+    "monthGridAccessibilityLabel": "Registrati {{logged}} di {{total}} giorni",
+    "monthOf": "su {{total}}",
+    "monthAverageLabel": "Media per giorno registrato",
+    "monthEmptyHint": "Registra il tuo primo pasto e il giorno si illuminerà nel calendario"
   },
   "fasting": {
     "sectionTitle": "Digiuno",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Serie di {{count}} giorni",
     "badgePendingA11y": "Serie di {{count}} giorni, registra un pasto oggi per continuare",
     "badgeNoneA11y": "Nessuna serie ancora",
-    "daysCount": "{{count}} giorni",
-    "rowLabel": "Serie"
+    "daysCount": "{{count}} giorni"
   },
   "achievements": {
     "screenTitle": "Obiettivi raggiunti",

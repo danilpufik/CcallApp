@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Guarde uma refeição — adicione com um toque"
   },
   "profile": {
-    "tabLabel": "Perfil",
-    "title": "Perfil",
+    "tabLabel": "Eu",
+    "title": "Eu",
     "myPlanTitle": "O meu plano",
     "calorieTargetLabel": "Meta calórica",
     "weightToGoalLabel": "Peso → meta",
-    "myMonthTitle": "O meu mês",
-    "monthGridAccessibilityLabel": "Registrado {{logged}} de {{total}} dias"
+    "monthGridAccessibilityLabel": "Registrado {{logged}} de {{total}} dias",
+    "monthOf": "de {{total}}",
+    "monthAverageLabel": "Média por dia registado",
+    "monthEmptyHint": "Registe a sua primeira refeição — e o dia vai acender no calendário"
   },
   "fasting": {
     "sectionTitle": "Jejum",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Sequência de {{count}} dias",
     "badgePendingA11y": "Sequência de {{count}} dias, registe uma refeição hoje para continuar",
     "badgeNoneA11y": "Ainda sem sequência",
-    "daysCount": "{{count}} dias",
-    "rowLabel": "Sequência"
+    "daysCount": "{{count}} dias"
   },
   "achievements": {
     "screenTitle": "Conquistas",

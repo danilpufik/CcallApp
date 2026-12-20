@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Mahlzeit speichern — mit einem Tipp hinzufügen"
   },
   "profile": {
-    "tabLabel": "Profil",
-    "title": "Profil",
+    "tabLabel": "Ich",
+    "title": "Ich",
     "myPlanTitle": "Mein Plan",
     "calorieTargetLabel": "Kalorienziel",
     "weightToGoalLabel": "Gewicht → Ziel",
-    "myMonthTitle": "Mein Monat",
-    "monthGridAccessibilityLabel": "{{logged}} von {{total}} Tagen protokolliert"
+    "monthGridAccessibilityLabel": "{{logged}} von {{total}} Tagen protokolliert",
+    "monthOf": "von {{total}}",
+    "monthAverageLabel": "Durchschnitt pro erfasstem Tag",
+    "monthEmptyHint": "Trage deine erste Mahlzeit ein — und der Tag leuchtet im Kalender auf"
   },
   "fasting": {
     "sectionTitle": "Fasten",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Serie {{count}} Tage",
     "badgePendingA11y": "Serie {{count}} Tage, trage heute eine Mahlzeit ein, um sie fortzusetzen",
     "badgeNoneA11y": "Noch keine Serie",
-    "daysCount": "{{count}} Tage",
-    "rowLabel": "Serie"
+    "daysCount": "{{count}} Tage"
   },
   "achievements": {
     "screenTitle": "Erfolge",

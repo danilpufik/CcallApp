@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Enregistrez un repas — ajoutez-le en un geste"
   },
   "profile": {
-    "tabLabel": "Profil",
-    "title": "Profil",
+    "tabLabel": "Moi",
+    "title": "Moi",
     "myPlanTitle": "Mon plan",
     "calorieTargetLabel": "Objectif calorique",
     "weightToGoalLabel": "Poids → objectif",
-    "myMonthTitle": "Mon mois",
-    "monthGridAccessibilityLabel": "{{logged}} jours sur {{total}} enregistrés"
+    "monthGridAccessibilityLabel": "{{logged}} jours sur {{total}} enregistrés",
+    "monthOf": "sur {{total}}",
+    "monthAverageLabel": "Moyenne par jour enregistré",
+    "monthEmptyHint": "Enregistrez votre premier repas et le jour s'illuminera dans le calendrier"
   },
   "fasting": {
     "sectionTitle": "Jeûne",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Série de {{count}} jours",
     "badgePendingA11y": "Série de {{count}} jours, enregistrez un repas aujourd'hui pour continuer",
     "badgeNoneA11y": "Pas encore de série",
-    "daysCount": "{{count}} jours",
-    "rowLabel": "Série"
+    "daysCount": "{{count}} jours"
   },
   "achievements": {
     "screenTitle": "Succès",

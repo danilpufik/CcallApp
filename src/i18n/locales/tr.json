@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Bir öğünü kaydedin — tek dokunuşla ekleyin"
   },
   "profile": {
-    "tabLabel": "Profil",
-    "title": "Profil",
+    "tabLabel": "Ben",
+    "title": "Ben",
     "myPlanTitle": "Planım",
     "calorieTargetLabel": "Kalori hedefi",
     "weightToGoalLabel": "Kilo → hedef",
-    "myMonthTitle": "Ayım",
-    "monthGridAccessibilityLabel": "{{total}} günün {{logged}} günü kaydedildi"
+    "monthGridAccessibilityLabel": "{{total}} günün {{logged}} günü kaydedildi",
+    "monthOf": "{{total}} gün içinden",
+    "monthAverageLabel": "Kayıt yapılan gün başına ortalama",
+    "monthEmptyHint": "İlk öğününüzü kaydedin — gün takvimde parlasın"
   },
   "fasting": {
     "sectionTitle": "Oruç",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "{{count}} günlük seri",
     "badgePendingA11y": "{{count}} günlük seri, devam etmek için bugün bir öğün kaydedin",
     "badgeNoneA11y": "Henüz seri yok",
-    "daysCount": "{{count}} gün",
-    "rowLabel": "Seri"
+    "daysCount": "{{count}} gün"
   },
   "achievements": {
     "screenTitle": "Başarılar",

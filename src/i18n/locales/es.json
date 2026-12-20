@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Guarda una comida y añádela con un toque"
   },
   "profile": {
-    "tabLabel": "Perfil",
-    "title": "Perfil",
+    "tabLabel": "Yo",
+    "title": "Yo",
     "myPlanTitle": "Mi plan",
     "calorieTargetLabel": "Objetivo calórico",
     "weightToGoalLabel": "Peso → objetivo",
-    "myMonthTitle": "Mi mes",
-    "monthGridAccessibilityLabel": "Registrado {{logged}} de {{total}} días"
+    "monthGridAccessibilityLabel": "Registrado {{logged}} de {{total}} días",
+    "monthOf": "de {{total}}",
+    "monthAverageLabel": "Promedio por día registrado",
+    "monthEmptyHint": "Registra tu primera comida y el día se iluminará en el calendario"
   },
   "fasting": {
     "sectionTitle": "Ayuno",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Racha de {{count}} días",
     "badgePendingA11y": "Racha de {{count}} días, registra una comida hoy para continuar",
     "badgeNoneA11y": "Aún sin racha",
-    "daysCount": "{{count}} días",
-    "rowLabel": "Racha"
+    "daysCount": "{{count}} días"
   },
   "achievements": {
     "screenTitle": "Logros",

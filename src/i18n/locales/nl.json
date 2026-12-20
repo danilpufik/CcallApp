@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Sla een maaltijd op — voeg toe met één tik"
   },
   "profile": {
-    "tabLabel": "Profiel",
-    "title": "Profiel",
+    "tabLabel": "Ik",
+    "title": "Ik",
     "myPlanTitle": "Mijn plan",
     "calorieTargetLabel": "Caloriedoel",
     "weightToGoalLabel": "Gewicht → doel",
-    "myMonthTitle": "Mijn maand",
-    "monthGridAccessibilityLabel": "{{logged}} van {{total}} dagen vastgelegd"
+    "monthGridAccessibilityLabel": "{{logged}} van {{total}} dagen vastgelegd",
+    "monthOf": "van {{total}}",
+    "monthAverageLabel": "Gemiddelde per geregistreerde dag",
+    "monthEmptyHint": "Log je eerste maaltijd — en de dag licht op in de kalender"
   },
   "fasting": {
     "sectionTitle": "Vasten",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Reeks van {{count}} dagen",
     "badgePendingA11y": "Reeks van {{count}} dagen, log vandaag een maaltijd om door te gaan",
     "badgeNoneA11y": "Nog geen reeks",
-    "daysCount": "{{count}} dagen",
-    "rowLabel": "Reeks"
+    "daysCount": "{{count}} dagen"
   },
   "achievements": {
     "screenTitle": "Prestaties",

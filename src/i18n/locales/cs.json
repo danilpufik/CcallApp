@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Uložte jídlo — přidávejte jedním klepnutím"
   },
   "profile": {
-    "tabLabel": "Profil",
-    "title": "Profil",
+    "tabLabel": "Já",
+    "title": "Já",
     "myPlanTitle": "Můj plán",
     "calorieTargetLabel": "Kalorický cíl",
     "weightToGoalLabel": "Váha → cíl",
-    "myMonthTitle": "Můj měsíc",
-    "monthGridAccessibilityLabel": "Zaznamenáno {{logged}} z {{total}} dní"
+    "monthGridAccessibilityLabel": "Zaznamenáno {{logged}} z {{total}} dní",
+    "monthOf": "z {{total}}",
+    "monthAverageLabel": "Průměr za den se záznamem",
+    "monthEmptyHint": "Zapište si první jídlo — a den se v kalendáři rozsvítí"
   },
   "fasting": {
     "sectionTitle": "Půst",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Série {{count}} dní",
     "badgePendingA11y": "Série {{count}} dní, zapište si dnes jídlo, abyste pokračovali",
     "badgeNoneA11y": "Zatím žádná série",
-    "daysCount": "{{count}} dní",
-    "rowLabel": "Série"
+    "daysCount": "{{count}} dní"
   },
   "achievements": {
     "screenTitle": "Úspěchy",

@@ -634,13 +634,15 @@
     "tileTemplatesEmpty": "Save a meal — add it in one tap"
   },
   "profile": {
-    "tabLabel": "Profile",
-    "title": "Profile",
+    "tabLabel": "Me",
+    "title": "Me",
     "myPlanTitle": "My plan",
     "calorieTargetLabel": "Calorie target",
     "weightToGoalLabel": "Weight → goal",
-    "myMonthTitle": "My month",
-    "monthGridAccessibilityLabel": "Logged {{logged}} of {{total}} days"
+    "monthGridAccessibilityLabel": "Logged {{logged}} of {{total}} days",
+    "monthOf": "of {{total}}",
+    "monthAverageLabel": "Average per logged day",
+    "monthEmptyHint": "Log your first meal — and the day will light up on the calendar"
   },
   "fasting": {
     "sectionTitle": "Fasting",
@@ -704,8 +706,7 @@
     "badgeLoggedA11y": "Streak {{count}} days",
     "badgePendingA11y": "Streak {{count}} days, log food today to keep it going",
     "badgeNoneA11y": "No streak yet",
-    "daysCount": "{{count}} days",
-    "rowLabel": "Streak"
+    "daysCount": "{{count}} days"
   },
   "achievements": {
     "screenTitle": "Achievements",
