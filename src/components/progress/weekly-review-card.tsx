@@ -34,7 +34,7 @@ export function WeeklyReviewCard() {
     return <Skeleton height={160} />;
   }
   const profile = profileQuery.data;
-  if (isUnavailable || result === null || !profile) {
+  if (isUnavailable || result === null || !profile || result.status === 'insufficient') {
     return null;
   }
 
@@ -81,60 +81,52 @@ export function WeeklyReviewCard() {
     <View style={styles.card}>
       <SectionHeader title={t('weeklyReview.title')} caption={rangeLabel} />
 
-      {result.status === 'insufficient' ? (
-        <ThemedText type="small" themeColor="textSecondary">
-          {t('weeklyReview.insufficientLine', { count: Math.max(0, 3 - result.loggedDays) })}
-        </ThemedText>
-      ) : (
+      <ThemedText type="headline">{daysOnTargetLabel}</ThemedText>
+
+      <View style={styles.dotsRow} accessible accessibilityLabel={daysOnTargetLabel}>
+        {dayStatuses.map((status, index) => (
+          <View key={index} style={[styles.dot, dotColor(status, theme)]} />
+        ))}
+      </View>
+
+      {result.avgKcal !== null && result.avgProteinG !== null ? (
         <>
-          <ThemedText type="headline">{daysOnTargetLabel}</ThemedText>
-
-          <View style={styles.dotsRow} accessible accessibilityLabel={daysOnTargetLabel}>
-            {dayStatuses.map((status, index) => (
-              <View key={index} style={[styles.dot, dotColor(status, theme)]} />
-            ))}
+          <View style={styles.row}>
+            <ThemedText type="default" style={styles.rowLabel}>
+              {t('weeklyReview.avgCaloriesLabel')}
+            </ThemedText>
+            <ThemedText type="default" themeColor="textSecondary" numeric>
+              {formatNumber(result.avgKcal, i18n.language)} / {formatNumber(calorieTarget, i18n.language)} {t('common.kcal')}
+            </ThemedText>
           </View>
-
-          {result.avgKcal !== null && result.avgProteinG !== null ? (
-            <>
-              <View style={styles.row}>
-                <ThemedText type="default" style={styles.rowLabel}>
-                  {t('weeklyReview.avgCaloriesLabel')}
-                </ThemedText>
-                <ThemedText type="default" themeColor="textSecondary" numeric>
-                  {formatNumber(result.avgKcal, i18n.language)} / {formatNumber(calorieTarget, i18n.language)} {t('common.kcal')}
-                </ThemedText>
-              </View>
-              <View style={styles.row}>
-                <ThemedText type="default" style={styles.rowLabel}>
-                  {t('weeklyReview.avgProteinLabel')}
-                </ThemedText>
-                <ThemedText type="default" themeColor="textSecondary" numeric>
-                  {formatNumber(result.avgProteinG, i18n.language)} / {formatNumber(macroTargets.proteinG, i18n.language)} {t('common.grams')}
-                </ThemedText>
-              </View>
-            </>
-          ) : null}
-
-          {result.weightChangeKg !== null ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('progress.changeShort', { value: `${formatSignedDecimal(toDisplayWeight(result.weightChangeKg), i18n.language)} ${weightUnit}` })}
+          <View style={styles.row}>
+            <ThemedText type="default" style={styles.rowLabel}>
+              {t('weeklyReview.avgProteinLabel')}
             </ThemedText>
-          ) : null}
-
-          {result.etaDate !== null ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('weeklyReview.etaLine', { date: formatDisplayDate(result.etaDate, t) })}
+            <ThemedText type="default" themeColor="textSecondary" numeric>
+              {formatNumber(result.avgProteinG, i18n.language)} / {formatNumber(macroTargets.proteinG, i18n.language)} {t('common.grams')}
             </ThemedText>
-          ) : null}
-
-          {Platform.OS !== 'web' ? (
-            <Button variant="secondary" onPress={handleShare}>
-              {t('weeklyReview.shareButton')}
-            </Button>
-          ) : null}
+          </View>
         </>
-      )}
+      ) : null}
+
+      {result.weightChangeKg !== null ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          {t('progress.changeShort', { value: `${formatSignedDecimal(toDisplayWeight(result.weightChangeKg), i18n.language)} ${weightUnit}` })}
+        </ThemedText>
+      ) : null}
+
+      {result.etaDate !== null ? (
+        <ThemedText type="small" themeColor="textSecondary">
+          {t('weeklyReview.etaLine', { date: formatDisplayDate(result.etaDate, t) })}
+        </ThemedText>
+      ) : null}
+
+      {Platform.OS !== 'web' ? (
+        <Button variant="secondary" onPress={handleShare}>
+          {t('weeklyReview.shareButton')}
+        </Button>
+      ) : null}
     </View>
   );
 }

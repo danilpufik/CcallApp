@@ -246,6 +246,7 @@ function RootNavigator() {
             <Stack.Screen name="settings-activity" />
             <Stack.Screen name="settings-account" />
             <Stack.Screen name="reminders" />
+            <Stack.Screen name="log-weight" />
             <Stack.Screen
               name="recipes"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('recipes.title') }}

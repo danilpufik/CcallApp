@@ -3,8 +3,10 @@ import { CALORIES_PER_KG, calculateSignedDailyAdjustment, safetyFloorKcal, type 
 export const ADAPTIVE_WINDOW_DAYS = 21;
 
 const MIN_WINDOW_DAYS = 14;
-const MIN_FOOD_LOG_DAYS = 10;
-const MIN_WEIGHT_ENTRIES = 4;
+// Exported — `InsightsWarmupCard`'s two progress bars read these directly
+// instead of hard-coding "10"/"4" a second time.
+export const MIN_FOOD_LOG_DAYS = 10;
+export const MIN_WEIGHT_ENTRIES = 4;
 const MIN_WEIGHT_SPAN_DAYS = 10;
 const MAX_ADJUSTMENT_PER_CHECKIN_KCAL = 250;
 const ON_TRACK_THRESHOLD_KCAL = 50;

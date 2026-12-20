@@ -32,7 +32,7 @@ export function AdaptiveCheckInCard() {
   if (isLoading) {
     return <Skeleton height={120} />;
   }
-  if (isUnavailable || result === null || profile === null || isDismissed) {
+  if (isUnavailable || result === null || profile === null || isDismissed || result.status === 'insufficient') {
     return null;
   }
 
@@ -86,25 +86,7 @@ export function AdaptiveCheckInCard() {
     <View style={styles.card}>
       <SectionHeader title={t('adaptive.cardTitle')} />
 
-      {result.status === 'insufficient' ? (
-        <>
-          {result.missing.foodLogDays > 0 ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('adaptive.insufficientFoodLog', { count: result.missing.foodLogDays })}
-            </ThemedText>
-          ) : null}
-          {result.missing.weightEntries > 0 ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('adaptive.insufficientWeighIns', { count: result.missing.weightEntries })}
-            </ThemedText>
-          ) : null}
-          {result.missing.foodLogDays === 0 && result.missing.weightEntries === 0 ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('adaptive.insufficientGeneric')}
-            </ThemedText>
-          ) : null}
-        </>
-      ) : result.status === 'on-track' ? (
+      {result.status === 'on-track' ? (
         <>
           <ThemedText type="small" themeColor="textSecondary">
             {t('adaptive.onTrackMessage')}

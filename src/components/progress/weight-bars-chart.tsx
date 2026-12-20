@@ -5,8 +5,8 @@ import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, w
 import { Line, Svg } from 'react-native-svg';
 
 import { AnimatedBar } from '@/components/progress/animated-bar';
+import { GhostBars } from '@/components/progress/ghost-bars';
 import { ThemedText } from '@/components/themed-text';
-import { DashedNote } from '@/components/ui';
 import { Duration, resolveDuration, staggerDelay } from '@/constants/motion';
 import { useTheme } from '@/hooks/use-theme';
 import { computeWeightBars, groupChartPoints, MIN_CHART_WIDTH, pickEvenlySpaced, resolveChartWidth } from '@/lib/chart-geometry';
@@ -93,11 +93,11 @@ export function WeightBarsChart({
   }));
 
   if (entries.length === 0) {
-    return <DashedNote label={emptyLabel ?? t('progress.noWeightEntries')} />;
+    return <GhostBars label={emptyLabel ?? t('progress.noWeightEntries')} />;
   }
 
   if (entries.length === 1) {
-    return <DashedNote label={needMoreLabel ?? t('progress.needMoreEntries')} />;
+    return <GhostBars label={needMoreLabel ?? t('progress.needMoreEntries')} />;
   }
 
   const { bars, goalY } = computeWeightBars(values, goal, { width: chartWidth, height: VIEW_HEIGHT, padX: PAD_X, padY: PAD_Y });

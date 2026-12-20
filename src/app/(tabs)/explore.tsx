@@ -1,24 +1,25 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
+import { StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, ReduceMotion, SlideInUp } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { Defs, LinearGradient, Rect, Stop, Svg } from 'react-native-svg';
 
 import { AdaptiveCheckInCard } from '@/components/progress/adaptive-check-in-card';
 import { BodyMeasurementsSection } from '@/components/progress/body-measurements-section';
 import { CaloriesBarChart } from '@/components/progress/calories-bar-chart';
-import { DatePresetPicker } from '@/components/progress/date-preset-picker';
+import { InsightsWarmupCard } from '@/components/progress/insights-warmup-card';
 import { MacroTrendChart } from '@/components/progress/macro-trend-chart';
 import { ProgressPhotosSection } from '@/components/progress/progress-photos-section';
 import { WeightBarsChart } from '@/components/progress/weight-bars-chart';
-import { WeightEntryCard } from '@/components/progress/weight-entry-card';
 import { WeightHeroCard } from '@/components/progress/weight-hero-card';
 import { WeeklyReviewCard } from '@/components/progress/weekly-review-card';
 import { ProgressBar } from '@/components/today/progress-bar';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Badge, DashedNote, EnterStagger, ListRow, PillTabs, ScreenGlow, SectionHeader, Skeleton } from '@/components/ui';
-import { Duration } from '@/constants/motion';
+import { Badge, Button, DashedNote, EnterStagger, ListRow, PillTabs, ScreenGlow, SectionHeader, Skeleton } from '@/components/ui';
+import { Duration, Spring } from '@/constants/motion';
 import { BottomTabInset, Layout, MaxContentWidth, Spacing, TopTabInset } from '@/constants/theme';
 import { bucketSeries } from '@/features/food-log/bucket-series';
 import { useDailyTotals } from '@/features/food-log/use-daily-totals';
@@ -26,27 +27,25 @@ import { averageCalories, averageMacro, bucketMacroTrend, daysOnTargetCount } fr
 import { resolveMacroTargets } from '@/features/profile/macro-targets';
 import { useProfile } from '@/features/profile/use-profile';
 import { useStreak } from '@/features/streak/use-streak';
-import { getGoalProgress } from '@/features/weight-log/goal-progress';
+import { getGoalFraction, getGoalProgress } from '@/features/weight-log/goal-progress';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
+import { useStickyButtonMotion } from '@/hooks/use-sticky-button-motion';
+import { useTheme } from '@/hooks/use-theme';
 import { calculateBmi, getBmiCategory } from '@/lib/bmi';
 import { formatChartLabel } from '@/lib/chart-label';
-import { formatDisplayDate, getLocalDateString, resolveWeightLogDate, type WeightLogDatePreset } from '@/lib/date';
-import { haptic } from '@/lib/haptics';
 import { formatSignedDecimal } from '@/lib/format-number';
-import { parseWeightKg } from '@/lib/parsers';
-import { kgToLb, lbToKg } from '@/lib/units';
+import { kgToLb } from '@/lib/units';
 
 type Period = '7' | '30' | '90' | '365';
 type Tab = 'weight' | 'calories' | 'macros' | 'body' | 'photos';
 
 const ON_TARGET_TOLERANCE_PERCENT = 10;
 
-function formatWeightText(kg: number, isImperial: boolean): string {
-  return (isImperial ? kgToLb(kg) : kg).toFixed(1);
-}
-
 export default function ProgressScreen() {
   const { t, i18n } = useTranslation();
+  const router = useRouter();
+  const theme = useTheme();
+  const { onScroll: onStickyScroll, style: stickyButtonStyle } = useStickyButtonMotion();
   const profileQuery = useProfile();
   const macroTargets = profileQuery.data ? resolveMacroTargets(profileQuery.data) : null;
 
@@ -73,7 +72,6 @@ export default function ProgressScreen() {
     isLoading: logsLoading,
     error: logsError,
     fetchStatus: logsFetchStatus,
-    addOrUpdateWeightLog,
   } = useWeightLogs(periodDays);
 
   // Independent of the selected period/tab — the calorie/macro analytics
@@ -90,62 +88,33 @@ export default function ProgressScreen() {
   const unit = isImperial ? 'lb' : t('common.kg');
   const toDisplay = (kg: number) => (isImperial ? kgToLb(kg) : kg);
 
-  const today = getLocalDateString();
   const isLoading = profileQuery.isLoading || logsLoading;
   // Same "paused, first launch offline, nothing cached" case as today's screen.
   const isPausedWithoutData =
     (profileQuery.fetchStatus === 'paused' && profileQuery.data === undefined) ||
     (logsFetchStatus === 'paused' && weightLogs === undefined);
 
-  const [datePreset, setDatePreset] = useState<WeightLogDatePreset>('today');
-  const [customDateText, setCustomDateText] = useState('');
-  const selectedDate = resolveWeightLogDate(datePreset, customDateText, today);
-  const selectedEntry = selectedDate !== null ? weightLogs?.find((log) => log.date === selectedDate) ?? null : null;
-
-  const [weightText, setWeightText] = useState('');
-  const [syncedForDate, setSyncedForDate] = useState<string | null>(null);
-
-  // Seed the field from the server whenever the selected date changes
-  // (including the very first time, since `syncedForDate` starts null),
-  // without an Effect: adjusting state during render is React's documented
-  // pattern for this ("sync state to a value that just became available/
-  // changed"). Gating on `isLoading` (not just `logsLoading`) matters
-  // because `isImperial` comes from the profile query, which can resolve
-  // after the weight-logs query — seeding earlier would format the initial
-  // value in the wrong unit and never re-sync.
-  if (!isLoading && selectedDate !== null && selectedDate !== syncedForDate) {
-    setSyncedForDate(selectedDate);
-    setWeightText(selectedEntry ? formatWeightText(selectedEntry.weight_kg, isImperial) : '');
-  }
-
-  const parsedWeight = parseWeightKg(weightText);
-  const isValid = parsedWeight !== null && selectedDate !== null;
-  const entryCaption =
-    datePreset === 'today' ? t('progress.weightToday') : t('progress.weightForDate', { date: formatDisplayDate(selectedDate ?? today, t) });
-
-  function handleSave() {
-    if (parsedWeight === null || selectedDate === null) {
-      return;
-    }
-    const weightKg = isImperial ? lbToKg(parsedWeight) : parsedWeight;
-    haptic.success();
-    addOrUpdateWeightLog.mutate(weightKg, selectedDate);
-  }
-
   const loadError = profileQuery.error ?? logsError;
 
   const latestEntry = weightLogs && weightLogs.length > 0 ? weightLogs[weightLogs.length - 1] : null;
   const currentWeightKg = latestEntry?.weight_kg ?? profileQuery.data?.weight_kg ?? null;
+  // Always `profile.weight_kg` (the onboarding weight) — unlike
+  // `currentWeightKg`, this is never the latest logged entry, so the "start"
+  // anchor of the goal progress bar never moves once a user starts logging.
+  const startWeightKg = profileQuery.data?.weight_kg ?? null;
   const goalWeightKg = profileQuery.data?.goal_weight_kg ?? null;
   const goalProgress = getGoalProgress(currentWeightKg, goalWeightKg);
   const goalDisplay = goalWeightKg !== null ? toDisplay(goalWeightKg) : null;
   const remainingDisplay = goalProgress.state === 'remaining' ? toDisplay(goalProgress.valueKg) : null;
+  const progressFraction = getGoalFraction(startWeightKg, currentWeightKg, goalWeightKg);
+  const startDisplay = startWeightKg !== null ? toDisplay(startWeightKg) : null;
 
   const heightCm = profileQuery.data?.height_cm ?? null;
   const bmi = currentWeightKg !== null && heightCm !== null ? calculateBmi(currentWeightKg, heightCm) : null;
   // Category is only meaningful with adult reference ranges; under-18 gets
   // the raw value without a category label (see lib/bmi.ts).
   const showBmiCategory = (profileQuery.data?.age ?? 0) >= 18;
+  const bmiLabel = bmi !== null ? (showBmiCategory ? `${t('bmi.title')} ${bmi.toFixed(1)} · ${t(`bmi.${getBmiCategory(bmi)}`)}` : `${t('bmi.title')} ${bmi.toFixed(1)}`) : null;
 
   // Weight tab: bucketed to keep 90-day/1-year charts readable (see
   // bucket-series.ts) — days without an entry are gaps, never zero-filled.
@@ -223,18 +192,15 @@ export default function ProgressScreen() {
     <ThemedView style={styles.container}>
       <ScreenGlow />
       <SafeAreaView style={styles.safeArea}>
-        <ScrollView contentContainerStyle={styles.content}>
+        <Animated.ScrollView
+          style={styles.scroll}
+          contentContainerStyle={[styles.content, tab === 'weight' ? styles.contentWithStickyButton : null]}
+          onScroll={onStickyScroll}
+          scrollEventThrottle={16}>
           <View style={styles.header}>
             <ThemedText type="title">{t('progress.title')}</ThemedText>
             {!streak.isLoading && streak.current > 0 ? <Badge label={t('progress.streakLabel', { count: streak.current })} /> : null}
           </View>
-
-          <EnterStagger index={0}>
-            <WeeklyReviewCard />
-          </EnterStagger>
-          <EnterStagger index={1}>
-            <AdaptiveCheckInCard />
-          </EnterStagger>
 
           {isLoading ? (
             <>
@@ -258,7 +224,7 @@ export default function ProgressScreen() {
             </ThemedText>
           ) : (
             <>
-              <EnterStagger index={2}>
+              <EnterStagger index={0}>
                 <WeightHeroCard
                   displayWeight={currentWeightKg !== null ? toDisplay(currentWeightKg) : null}
                   unit={unit}
@@ -268,10 +234,13 @@ export default function ProgressScreen() {
                   remainingDisplay={remainingDisplay}
                   changeLabel={tab === 'weight' ? changeLabel : null}
                   changeValue={weightChangeKg !== null ? toDisplay(weightChangeKg) : null}
+                  startDisplay={startDisplay}
+                  progressFraction={progressFraction}
+                  bmiLabel={bmiLabel}
                 />
               </EnterStagger>
 
-              <EnterStagger index={3} style={styles.tabsSection}>
+              <EnterStagger index={1} style={styles.tabsSection}>
                 <PillTabs options={TAB_OPTIONS} value={tab} onChange={setTab} />
                 {tab !== 'photos' ? <PillTabs options={PERIOD_OPTIONS} value={period} onChange={setPeriod} tone="soft" /> : null}
               </EnterStagger>
@@ -282,44 +251,16 @@ export default function ProgressScreen() {
                 exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
                 style={styles.tabContentSection}>
               {tab === 'weight' ? (
-                <>
-                  <View style={styles.chartSection}>
-                    <WeightBarsChart
-                      entries={weightChartEntries}
-                      goal={goalDisplay}
-                      unit={unit}
-                      language={i18n.language}
-                      accessibilityLabel={weightChartLabel}
-                      periodLabel={weightChartPeriodLabel}
-                    />
-                  </View>
-
-                  <WeightEntryCard
-                    caption={entryCaption}
-                    value={weightText}
-                    onChangeText={setWeightText}
-                    suffix={unit}
-                    isValid={isValid}
-                    isPending={addOrUpdateWeightLog.isPending}
-                    hasError={!!addOrUpdateWeightLog.error}
-                    onSave={handleSave}>
-                    <DatePresetPicker
-                      preset={datePreset}
-                      onPresetChange={setDatePreset}
-                      customDateText={customDateText}
-                      onCustomDateChange={setCustomDateText}
-                      selectedDate={selectedDate}
-                    />
-                  </WeightEntryCard>
-
-                  {bmi !== null ? (
-                    <ListRow
-                      title={t('bmi.title')}
-                      subtitle={t('bmi.note')}
-                      value={showBmiCategory ? `${bmi.toFixed(1)} · ${t(`bmi.${getBmiCategory(bmi)}`)}` : bmi.toFixed(1)}
-                    />
-                  ) : null}
-                </>
+                <View style={styles.chartSection}>
+                  <WeightBarsChart
+                    entries={weightChartEntries}
+                    goal={goalDisplay}
+                    unit={unit}
+                    language={i18n.language}
+                    accessibilityLabel={weightChartLabel}
+                    periodLabel={weightChartPeriodLabel}
+                  />
+                </View>
               ) : null}
 
               {tab === 'body' ? (
@@ -397,18 +338,58 @@ export default function ProgressScreen() {
                 )
               ) : null}
               </Animated.View>
+
+              <EnterStagger index={2}>
+                <InsightsWarmupCard />
+              </EnterStagger>
+              <EnterStagger index={3}>
+                <WeeklyReviewCard />
+              </EnterStagger>
+              <EnterStagger index={4}>
+                <AdaptiveCheckInCard />
+              </EnterStagger>
             </>
           )}
-        </ScrollView>
+        </Animated.ScrollView>
+
+        {tab === 'weight' && !isLoading && !loadError && !isPausedWithoutData ? (
+          // Two separate Animated.View nodes, not one with both props: the
+          // outer only ever plays its one-shot `entering` (first mount), the
+          // inner only ever carries the ongoing scroll-driven
+          // `useAnimatedStyle` — mixing a declarative entering transition and
+          // a continuously-updating worklet style on the same node is the
+          // kind of pattern that's crashed natively elsewhere in this
+          // redesign (see motion-worklet-safety.test.ts's sibling fix).
+          <Animated.View
+            entering={SlideInUp.springify()
+              .damping(Spring.pop.damping)
+              .stiffness(Spring.pop.stiffness)
+              .mass(Spring.pop.mass)
+              .reduceMotion(ReduceMotion.System)}>
+            <Animated.View style={[styles.bottomButtonWrap, stickyButtonStyle]} pointerEvents="box-none">
+              <Svg width="100%" height={28} style={styles.bottomFade} pointerEvents="none">
+                <Defs>
+                  <LinearGradient id="progressBottomFade" x1="0" y1="0" x2="0" y2="1">
+                    <Stop offset="0%" stopColor={theme.background} stopOpacity={0} />
+                    <Stop offset="100%" stopColor={theme.background} stopOpacity={1} />
+                  </LinearGradient>
+                </Defs>
+                <Rect x={0} y={0} width="100%" height={28} fill="url(#progressBottomFade)" />
+              </Svg>
+              <View style={[styles.bottomButtonInner, { backgroundColor: theme.background }]}>
+                <Button variant="primary" size="md" fullWidth pill onPress={() => router.push('/log-weight')}>
+                  {`+ ${t('progress.logWeightCta')}`}
+                </Button>
+              </View>
+            </Animated.View>
+          </Animated.View>
+        ) : null}
       </SafeAreaView>
     </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
-  dateRow: {
-    gap: Spacing.two,
-  },
   container: {
     flex: 1,
     alignItems: 'center',
@@ -416,6 +397,9 @@ const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
     alignSelf: 'stretch',
+  },
+  scroll: {
+    flex: 1,
   },
   content: {
     padding: Layout.screenPadding,
@@ -425,6 +409,11 @@ const styles = StyleSheet.create({
     alignSelf: 'center',
     width: '100%',
     maxWidth: MaxContentWidth,
+  },
+  // Extra clearance under the "Вага" tab's content so the last card never
+  // sits behind the sticky "+ Записати вагу" button + tab bar.
+  contentWithStickyButton: {
+    paddingBottom: BottomTabInset + Spacing.six,
   },
   header: {
     flexDirection: 'row',
@@ -451,5 +440,21 @@ const styles = StyleSheet.create({
   },
   macroSection: {
     gap: Spacing.three,
+  },
+  bottomButtonWrap: {
+    alignSelf: 'center',
+    width: '100%',
+    maxWidth: MaxContentWidth,
+    paddingHorizontal: Layout.screenPadding,
+    paddingBottom: BottomTabInset + Spacing.three,
+  },
+  bottomFade: {
+    position: 'absolute',
+    bottom: '100%',
+    left: 0,
+    right: 0,
+  },
+  bottomButtonInner: {
+    paddingTop: Spacing.two,
   },
 });

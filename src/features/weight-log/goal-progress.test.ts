@@ -1,4 +1,4 @@
-import { getGoalProgress } from './goal-progress';
+import { getGoalFraction, getGoalProgress } from './goal-progress';
 
 describe('getGoalProgress', () => {
   it('returns "none" when current is null', () => {
@@ -37,5 +37,43 @@ describe('getGoalProgress', () => {
 
   it('returns "remaining" with the absolute distance when current is above goal (a gain target)', () => {
     expect(getGoalProgress(75, 70)).toEqual({ state: 'remaining', valueKg: 5 });
+  });
+});
+
+describe('getGoalFraction', () => {
+  it('computes progress for a weight-loss goal', () => {
+    expect(getGoalFraction(100, 95, 90)).toBeCloseTo(0.5, 9);
+  });
+
+  it('computes progress for a weight-gain goal (mirrored automatically)', () => {
+    expect(getGoalFraction(60, 65, 70)).toBeCloseTo(0.5, 9);
+  });
+
+  it('returns 1 when the goal is reached (within tolerance)', () => {
+    expect(getGoalFraction(100, 90.02, 90)).toBe(1);
+  });
+
+  it('clamps to 1 when the current weight overshot the goal', () => {
+    expect(getGoalFraction(100, 80, 90)).toBe(1);
+  });
+
+  it('returns 0 when start equals goal and current has not reached it', () => {
+    expect(getGoalFraction(70, 75, 70)).toBe(0);
+  });
+
+  it('returns 1 when start equals goal and current already matches it', () => {
+    expect(getGoalFraction(70, 70, 70)).toBe(1);
+  });
+
+  it('returns 0 when any value is missing', () => {
+    expect(getGoalFraction(null, 95, 90)).toBe(0);
+    expect(getGoalFraction(100, null, 90)).toBe(0);
+    expect(getGoalFraction(100, 95, null)).toBe(0);
+  });
+
+  it('returns 0 for non-finite input', () => {
+    expect(getGoalFraction(NaN, 95, 90)).toBe(0);
+    expect(getGoalFraction(100, Infinity, 90)).toBe(0);
+    expect(getGoalFraction(100, 95, -Infinity)).toBe(0);
   });
 });
