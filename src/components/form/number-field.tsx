@@ -1,4 +1,5 @@
-import { Platform, StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import { useRef } from 'react';
+import { Platform, Pressable, StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
@@ -48,6 +49,7 @@ export function NumberField({
   const { onFocus, onBlur, baseBorderColor, focusBorderColor, overlayStyle } = useFieldFocusBorder(!!error);
   const shakeStyle = useShakeOnError(!!error);
   const isLarge = display === 'large';
+  const inputRef = useRef<TextInput>(null);
 
   return (
     <View style={[styles.container, style]}>
@@ -56,6 +58,10 @@ export function NumberField({
           {label}
         </ThemedText>
       ) : null}
+      {/* The whole cell focuses the input: in the 'large' display the
+       * TextInput is content-width (flex: 0), so an empty one is nearly
+       * zero-wide and almost impossible to tap on its own. */}
+      <Pressable onPress={() => inputRef.current?.focus()} accessible={false}>
       <Animated.View
         style={[
           styles.inputRow,
@@ -68,6 +74,7 @@ export function NumberField({
           style={[styles.focusOverlay, { borderColor: focusBorderColor }, isLarge && styles.focusOverlayLarge, overlayStyle]}
         />
         <TextInput
+          ref={inputRef}
           value={value}
           onChangeText={onChangeText}
           onFocus={onFocus}
@@ -78,6 +85,8 @@ export function NumberField({
           cursorColor={theme.primary}
           style={[styles.input, isLarge && styles.inputLarge, NO_FOCUS_OUTLINE, { color: theme.text, includeFontPadding: false }]}
           textAlignVertical="center"
+          placeholder={isLarge ? '0' : undefined}
+          placeholderTextColor={`${theme.textSecondary}66`}
           maxFontSizeMultiplier={isLarge ? LARGE_MAX_FONT_SIZE_MULTIPLIER : undefined}
         />
         {suffix ? (
@@ -90,6 +99,7 @@ export function NumberField({
           </ThemedText>
         ) : null}
       </Animated.View>
+      </Pressable>
       {error ? (
         <ThemedText type="small" themeColor="danger">
           {error}
@@ -139,6 +149,7 @@ const styles = StyleSheet.create({
   inputLarge: {
     flex: 0,
     flexShrink: 1,
+    minWidth: 32,
     fontSize: LARGE_FONT_SIZE,
     letterSpacing: -1,
     textAlign: 'center',
