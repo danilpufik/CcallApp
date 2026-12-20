@@ -358,33 +358,40 @@ export default function TodayScreen() {
           </Animated.ScrollView>
         )}
 
+        {/* Two separate Animated.View nodes, not one with both props: the
+            outer only ever plays its one-shot `entering` (first mount), the
+            inner only ever carries the ongoing scroll-driven
+            `useAnimatedStyle` — mixing a declarative entering transition and
+            a continuously-updating worklet style on the same node is the
+            kind of pattern that's crashed natively elsewhere in this
+            redesign (see motion-worklet-safety.test.ts's sibling fix). */}
         <Animated.View
-          style={[styles.bottomButtonWrap, stickyButtonStyle]}
           entering={SlideInUp.springify()
             .damping(Spring.pop.damping)
             .stiffness(Spring.pop.stiffness)
             .mass(Spring.pop.mass)
-            .reduceMotion(ReduceMotion.System)}
-          pointerEvents="box-none">
-          <Svg width="100%" height={28} style={styles.bottomFade} pointerEvents="none">
-            <Defs>
-              <LinearGradient id="todayBottomFade" x1="0" y1="0" x2="0" y2="1">
-                <Stop offset="0%" stopColor={theme.background} stopOpacity={0} />
-                <Stop offset="100%" stopColor={theme.background} stopOpacity={1} />
-              </LinearGradient>
-            </Defs>
-            <Rect x={0} y={0} width="100%" height={28} fill="url(#todayBottomFade)" />
-          </Svg>
-          <View style={[styles.bottomButtonInner, { backgroundColor: theme.background }]}>
-            <Button
-              variant="primary"
-              size="md"
-              fullWidth
-              pill
-              onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate } })}>
-              {t('modals.addFood')}
-            </Button>
-          </View>
+            .reduceMotion(ReduceMotion.System)}>
+          <Animated.View style={[styles.bottomButtonWrap, stickyButtonStyle]} pointerEvents="box-none">
+            <Svg width="100%" height={28} style={styles.bottomFade} pointerEvents="none">
+              <Defs>
+                <LinearGradient id="todayBottomFade" x1="0" y1="0" x2="0" y2="1">
+                  <Stop offset="0%" stopColor={theme.background} stopOpacity={0} />
+                  <Stop offset="100%" stopColor={theme.background} stopOpacity={1} />
+                </LinearGradient>
+              </Defs>
+              <Rect x={0} y={0} width="100%" height={28} fill="url(#todayBottomFade)" />
+            </Svg>
+            <View style={[styles.bottomButtonInner, { backgroundColor: theme.background }]}>
+              <Button
+                variant="primary"
+                size="md"
+                fullWidth
+                pill
+                onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate } })}>
+                {t('modals.addFood')}
+              </Button>
+            </View>
+          </Animated.View>
         </Animated.View>
       </SafeAreaView>
     </ThemedView>

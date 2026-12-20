@@ -40,8 +40,13 @@ export const STAGGER_STEP_MS = 40;
 export const STAGGER_MAX_ITEMS = 8;
 
 /** `reduceMotion` collapses any duration to 0 — the value still changes,
- * just without a visible transition. */
+ * just without a visible transition. Marked `worklet` (like
+ * `ring-geometry.ts`'s `computeRing`/`safe-number.ts`'s `safeNumber`) so it
+ * can also be called directly from a UI-thread worklet body (e.g.
+ * `use-sticky-button-motion.ts`'s `useAnimatedScrollHandler` callback), not
+ * just from plain JS inside a `useEffect`. */
 export function resolveDuration(ms: number, reduceMotion: boolean): number {
+  'worklet';
   return reduceMotion ? 0 : ms;
 }
 
