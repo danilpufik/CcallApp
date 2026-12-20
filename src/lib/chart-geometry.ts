@@ -1,3 +1,5 @@
+import { safeNumber } from './safe-number';
+
 export interface ChartBox {
   width: number;
   height: number;
@@ -120,6 +122,116 @@ export function computeBarChart(values: number[], target: number, box: ChartBox)
   const targetY = target > 0 ? padY + plotHeight - (target / maxValue) * plotHeight : null;
 
   return { bars, targetY, maxValue };
+}
+
+export interface WeightBar {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
+export interface WeightBarsResult {
+  bars: WeightBar[];
+  goalY: number | null;
+}
+
+const WEIGHT_DOMAIN_PADDING_BELOW_RATIO = 0.35;
+const WEIGHT_DOMAIN_PADDING_ABOVE_RATIO = 0.05;
+const WEIGHT_BAR_WIDTH_RATIO = 0.58;
+const WEIGHT_MIN_BAR_WIDTH = 1;
+const WEIGHT_MAX_BAR_WIDTH = 48;
+/** The shortest bar is never shorter than this, so the lowest value in a
+ * series is always a visible sliver, never an invisible 0px line — in
+ * practice the 35%-below-min domain padding already keeps every bar well
+ * above this floor; it only matters for a maximally degenerate input. */
+const WEIGHT_MIN_BAR_HEIGHT = 3;
+
+/** Pure geometry for a bar chart whose values are NOT zero-based (e.g.
+ * body weight) — unlike `computeBarChart`, the Y domain is a cropped band
+ * around the data (and `goal`, so a goal outside the data range is never
+ * clipped), not [0, max]. A flat series (every value, and `goal` if given,
+ * identical) falls back to +/-0.5 padding, same as `computeLineChart`, and
+ * every bar renders at the same height. Every returned number is passed
+ * through `safeNumber` — this is the last stop before these become native
+ * SVG props, so a NaN/Infinity anywhere upstream (bad data, a degenerate
+ * domain) can never reach them. */
+export function computeWeightBars(values: number[], goal: number | null, box: ChartBox): WeightBarsResult {
+  const domainValues = goal !== null ? [...values, goal] : values;
+  const rawMin = Math.min(...domainValues);
+  const rawMax = Math.max(...domainValues);
+  const span = rawMax - rawMin;
+  const domainMin = span === 0 ? rawMin - FLAT_DOMAIN_PADDING : rawMin - span * WEIGHT_DOMAIN_PADDING_BELOW_RATIO;
+  const domainMax = span === 0 ? rawMax + FLAT_DOMAIN_PADDING : rawMax + span * WEIGHT_DOMAIN_PADDING_ABOVE_RATIO;
+
+  const { width, height, padX, padY } = box;
+  const plotTop = padY;
+  const plotBottom = height - padY;
+  const plotWidth = width - padX * 2;
+  const n = values.length;
+  const barSlot = n > 0 ? plotWidth / n : plotWidth;
+  const barWidth = Math.min(WEIGHT_MAX_BAR_WIDTH, Math.max(WEIGHT_MIN_BAR_WIDTH, barSlot * WEIGHT_BAR_WIDTH_RATIO));
+  const effectiveSlot = Math.min(barSlot, barWidth / WEIGHT_BAR_WIDTH_RATIO);
+  const groupWidth = n * effectiveSlot;
+  const groupOffsetX = Math.max(0, (plotWidth - groupWidth) / 2);
+
+  const bars = values.map((value, index) => {
+    const x = padX + groupOffsetX + index * effectiveSlot + (effectiveSlot - barWidth) / 2;
+    const rawY = scaleLinear(value, domainMin, domainMax, plotBottom, plotTop);
+    const barHeight = Math.max(WEIGHT_MIN_BAR_HEIGHT, plotBottom - rawY);
+    const y = plotBottom - barHeight;
+    return { x: safeNumber(x), y: safeNumber(y), width: safeNumber(barWidth), height: safeNumber(barHeight) };
+  });
+
+  const goalY = goal !== null ? safeNumber(scaleLinear(goal, domainMin, domainMax, plotBottom, plotTop)) : null;
+
+  return { bars, goalY };
+}
+
+export interface GroupableChartPoint {
+  key: string;
+  value: number;
+}
+
+/** Compresses `points` down to at most `maxCount` (nearly) equal-sized,
+ * left-to-right groups when there are more than that many — e.g. a 30-day
+ * period's one-bucket-per-day weight series would otherwise render 30
+ * slivers. Each group's value is the mean of its members; its `key` is its
+ * last (most recent) member's, since that's what date labels read off of.
+ * Deterministic index-range splitting, never date arithmetic, so it works
+ * for any bucket size (daily/weekly/monthly) the same way. */
+export function groupChartPoints(points: GroupableChartPoint[], maxCount: number): GroupableChartPoint[] {
+  if (points.length <= maxCount || maxCount <= 0) {
+    return points;
+  }
+  const groups: GroupableChartPoint[] = [];
+  for (let i = 0; i < maxCount; i++) {
+    const start = Math.floor((i * points.length) / maxCount);
+    const end = Math.floor(((i + 1) * points.length) / maxCount);
+    const slice = points.slice(start, end);
+    const average = slice.reduce((sum, point) => sum + point.value, 0) / slice.length;
+    groups.push({ key: slice[slice.length - 1]!.key, value: average });
+  }
+  return groups;
+}
+
+/** Picks up to `count` items evenly spread across `items`, always including
+ * the first and last — e.g. choosing which of 14 bars get a date label
+ * underneath. Returns fewer than `count` only when evenly-spaced indices
+ * collide (a short list), never a duplicate. */
+export function pickEvenlySpaced<T>(items: T[], count: number): T[] {
+  if (count <= 0 || items.length === 0) {
+    return [];
+  }
+  if (items.length <= count) {
+    return items;
+  }
+  const indices = new Set<number>();
+  for (let i = 0; i < count; i++) {
+    const index = count === 1 ? items.length - 1 : Math.round((i * (items.length - 1)) / (count - 1));
+    indices.add(index);
+  }
+  return [...indices].sort((a, b) => a - b).map((index) => items[index]!);
 }
 
 /** Total length of the polyline through `points` — the sum of each

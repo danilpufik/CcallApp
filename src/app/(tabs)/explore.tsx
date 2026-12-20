@@ -10,7 +10,7 @@ import { CaloriesBarChart } from '@/components/progress/calories-bar-chart';
 import { DatePresetPicker } from '@/components/progress/date-preset-picker';
 import { MacroTrendChart } from '@/components/progress/macro-trend-chart';
 import { ProgressPhotosSection } from '@/components/progress/progress-photos-section';
-import { WeightChart } from '@/components/progress/weight-chart';
+import { WeightBarsChart } from '@/components/progress/weight-bars-chart';
 import { WeightEntryCard } from '@/components/progress/weight-entry-card';
 import { WeightHeroCard } from '@/components/progress/weight-hero-card';
 import { WeeklyReviewCard } from '@/components/progress/weekly-review-card';
@@ -170,6 +170,18 @@ export default function ProgressScreen() {
           unit,
         })
       : '';
+  // Composing "За {{period}}" + an existing period7/30/90/365 label reads
+  // grammatically wrong in at least German/Ukrainian for the 365-day case
+  // ("Letzte 1 Jahr" / "За 1 рік" as a composed phrase, vs. "Letztes
+  // Jahr"/"За останній рік" as its own fully-formed string) — so this is 4
+  // dedicated, independently-worded keys instead of one with interpolation.
+  const WEIGHT_CHART_PERIOD_LABELS: Record<Period, string> = {
+    '7': t('progress.chartPeriod7'),
+    '30': t('progress.chartPeriod30'),
+    '90': t('progress.chartPeriod90'),
+    '365': t('progress.chartPeriod365'),
+  };
+  const weightChartPeriodLabel = WEIGHT_CHART_PERIOD_LABELS[period];
 
   // Calories/macros tabs: both driven by the same dailyTotalsQuery.
   const dailyTotals = dailyTotalsQuery.data ?? [];
@@ -272,7 +284,14 @@ export default function ProgressScreen() {
               {tab === 'weight' ? (
                 <>
                   <View style={styles.chartSection}>
-                    <WeightChart entries={weightChartEntries} goal={goalDisplay} unit={unit} language={i18n.language} accessibilityLabel={weightChartLabel} changeLabel={changeLabel} />
+                    <WeightBarsChart
+                      entries={weightChartEntries}
+                      goal={goalDisplay}
+                      unit={unit}
+                      language={i18n.language}
+                      accessibilityLabel={weightChartLabel}
+                      periodLabel={weightChartPeriodLabel}
+                    />
                   </View>
 
                   <WeightEntryCard

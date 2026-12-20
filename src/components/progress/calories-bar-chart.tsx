@@ -2,53 +2,19 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
 import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withDelay, withTiming } from 'react-native-reanimated';
-import { Line, Rect, Svg } from 'react-native-svg';
+import { Line, Svg } from 'react-native-svg';
 
+import { AnimatedBar } from '@/components/progress/animated-bar';
 import { ThemedText } from '@/components/themed-text';
 import { DashedNote } from '@/components/ui';
 import { Duration, resolveDuration, staggerDelay } from '@/constants/motion';
 import { interFont } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
-import { computeBarChart, MIN_CHART_WIDTH, resolveChartWidth, weekdayShort, type BarChartBar } from '@/lib/chart-geometry';
+import { computeBarChart, MIN_CHART_WIDTH, resolveChartWidth, weekdayShort } from '@/lib/chart-geometry';
 import { formatChartLabel } from '@/lib/chart-label';
 import { formatNumber } from '@/lib/format-number';
 
-const AnimatedRect = Animated.createAnimatedComponent(Rect);
 const AnimatedLine = Animated.createAnimatedComponent(Line);
-
-type AnimatedBarProps = {
-  bar: BarChartBar;
-  fill: string;
-  fillOpacity: number;
-  delayMs: number;
-  reduceMotion: boolean;
-};
-
-/** Grows a single bar from its baseline (height 0) up to its full height,
- * starting `delayMs` after mount/dataset-change — staggered per bar so a
- * row of bars fills in left-to-right rather than popping in at once. */
-function AnimatedBar({ bar, fill, fillOpacity, delayMs, reduceMotion }: AnimatedBarProps) {
-  const progress = useSharedValue(0);
-
-  useEffect(() => {
-    const ms = resolveDuration(Duration.chart, reduceMotion);
-    if (ms <= 0) {
-      progress.set(1);
-      return;
-    }
-    progress.set(0);
-    progress.set(withDelay(delayMs, withTiming(1, { duration: ms, easing: Easing.out(Easing.cubic) })));
-  }, [bar.height, bar.y, delayMs, reduceMotion, progress]);
-
-  const animatedProps = useAnimatedProps(() => {
-    const height = bar.height * progress.get();
-    return { height, y: bar.y + bar.height - height };
-  });
-
-  return (
-    <AnimatedRect x={bar.x} width={bar.width} fill={fill} fillOpacity={fillOpacity} rx={Math.min(9, bar.width / 2)} animatedProps={animatedProps} />
-  );
-}
 
 type CaloriesBarChartPoint = {
   key: string;
