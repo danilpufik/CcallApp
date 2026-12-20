@@ -1,3 +1,4 @@
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -5,12 +6,13 @@ import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, CenteredColumn, Chip, DashedNote, ScreenFadeIn, ScreenGlow, SectionHeader, SelectRow } from '@/components/ui';
+import { Button, CenteredColumn, Chip, DashedNote, ScreenFadeIn, ScreenGlow, ScreenHeader, SectionHeader, SelectRow } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { Layout, Spacing } from '@/constants/theme';
 import type { DataExportDatasetId } from '@/features/data-export/export-datasets';
 import type { DateRangePreset } from '@/features/data-export/export-file';
 import { useDataExport } from '@/features/data-export/use-data-export';
+import { goBackOr } from '@/lib/navigation';
 
 const DATASET_IDS: DataExportDatasetId[] = ['foodLogs', 'weightLogs', 'waterLogs', 'bodyMeasurements', 'workoutLogs'];
 
@@ -31,6 +33,7 @@ const RANGE_PRESETS: { value: DateRangePreset; labelKey: string }[] = [
 
 export default function ExportDataScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
   const { exporting, error, emptyDataset, isOnline, exportCsv, exportBackup } = useDataExport();
   const [datasetId, setDatasetId] = useState<DataExportDatasetId>('foodLogs');
   const [range, setRange] = useState<DateRangePreset>('all');
@@ -66,6 +69,7 @@ export default function ExportDataScreen() {
       <SafeAreaView style={styles.safeArea}>
       <ScreenFadeIn>
       <CenteredColumn>
+        <ScreenHeader title={t('dataExport.title')} onBack={() => goBackOr(router)} />
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.section}>
             <SectionHeader title={t('dataExport.csvSectionTitle')} />

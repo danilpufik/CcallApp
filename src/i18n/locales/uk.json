@@ -7,6 +7,7 @@
   },
   "settings": {
     "linkAccountTitle": "Прив'яжіть акаунт",
+    "linkAccountRowLabel": "Прив'язати акаунт",
     "linkAccountSubtitle": "Зараз ваш акаунт анонімний. Додайте email і пароль, щоб не втратити прогрес.",
     "linkedTitle": "Акаунт прив'язано!",
     "linkedSubtitle": "Тепер ви можете увійти з цим email на будь-якому пристрої.",
@@ -19,6 +20,7 @@
     "sendCode": "Надіслати код",
     "confirm": "Підтвердити",
     "accountTitle": "Акаунт",
+    "appTitle": "Застосунок",
     "planTitle": "Ваш план",
     "unitsLabel": "Одиниці виміру",
     "unitsMetric": "Кг / см",

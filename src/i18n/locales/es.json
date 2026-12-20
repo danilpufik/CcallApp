@@ -7,6 +7,7 @@
   },
   "settings": {
     "linkAccountTitle": "Vincula tu cuenta",
+    "linkAccountRowLabel": "Vincular cuenta",
     "linkAccountSubtitle": "Tu cuenta es actualmente anónima. Añade un email y una contraseña para no perder tu progreso.",
     "linkedTitle": "¡Cuenta vinculada!",
     "linkedSubtitle": "Ahora puedes iniciar sesión con este email en cualquier dispositivo.",
@@ -19,6 +20,7 @@
     "sendCode": "Enviar código",
     "confirm": "Confirmar",
     "accountTitle": "Cuenta",
+    "appTitle": "Aplicación",
     "planTitle": "Tu plan",
     "unitsLabel": "Unidades",
     "unitsMetric": "kg / cm",

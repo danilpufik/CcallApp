@@ -1,4 +1,4 @@
-import { Stack } from 'expo-router';
+import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Linking, Platform, ScrollView, StyleSheet, View } from 'react-native';
@@ -7,13 +7,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { TimeStepper } from '@/components/reminders/time-stepper';
 import { ThemedText } from '@/components/themed-text';
-import { Button, CenteredColumn, Chip, ScreenFadeIn, ScreenGlow, SectionHeader, Toggle } from '@/components/ui';
+import { Button, CenteredColumn, Chip, ScreenFadeIn, ScreenGlow, ScreenHeader, SectionHeader, Toggle } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { ensureNotificationPermission } from '@/features/reminders/reminder-permissions';
 import { useReminderSettings, setReminderSettings } from '@/features/reminders/reminder-store';
 import type { ReminderWeekday } from '@/features/reminders/reminder-settings';
 import { syncReminders } from '@/features/reminders/reminder-scheduler';
 import { useTheme } from '@/hooks/use-theme';
+import { goBackOr } from '@/lib/navigation';
 
 const WEEKDAYS: ReminderWeekday[] = [1, 2, 3, 4, 5, 6, 7];
 const MEAL_KEYS = ['breakfast', 'lunch', 'dinner'] as const;
@@ -25,6 +26,7 @@ function toMinutes(time: { hour: number; minute: number }): number {
 export default function RemindersScreen() {
   const { t } = useTranslation();
   const theme = useTheme();
+  const router = useRouter();
   const settings = useReminderSettings();
   const [syncError, setSyncError] = useState<string | null>(null);
   const [permissionDenied, setPermissionDenied] = useState(false);
@@ -70,8 +72,8 @@ export default function RemindersScreen() {
       <>
         <ScreenGlow />
         <SafeAreaView style={styles.safeArea}>
-          <Stack.Screen options={{ title: t('reminders.title') }} />
           <CenteredColumn>
+            <ScreenHeader title={t('reminders.title')} onBack={() => goBackOr(router)} />
             <View style={styles.content}>
               <ThemedText type="small" themeColor="textSecondary">
                 {t('reminders.webUnavailable')}
@@ -87,9 +89,9 @@ export default function RemindersScreen() {
     <>
       <ScreenGlow />
       <SafeAreaView style={styles.safeArea}>
-      <Stack.Screen options={{ title: t('reminders.title') }} />
       <ScreenFadeIn>
       <CenteredColumn>
+      <ScreenHeader title={t('reminders.title')} onBack={() => goBackOr(router)} />
       <ScrollView contentContainerStyle={styles.content}>
         {permissionDenied ? (
           <View style={styles.cardGap}>

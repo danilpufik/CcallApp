@@ -7,6 +7,7 @@
   },
   "settings": {
     "linkAccountTitle": "Połącz swoje konto",
+    "linkAccountRowLabel": "Połącz konto",
     "linkAccountSubtitle": "Twoje konto jest obecnie anonimowe. Dodaj email i hasło, aby nie stracić postępów.",
     "linkedTitle": "Konto połączone!",
     "linkedSubtitle": "Możesz teraz zalogować się tym adresem email na dowolnym urządzeniu.",
@@ -19,6 +20,7 @@
     "sendCode": "Wyślij kod",
     "confirm": "Potwierdź",
     "accountTitle": "Konto",
+    "appTitle": "Aplikacja",
     "planTitle": "Twój plan",
     "unitsLabel": "Jednostki",
     "unitsMetric": "kg / cm",

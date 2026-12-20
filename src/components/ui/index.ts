@@ -18,6 +18,7 @@ export { PillTabs } from './pill-tabs';
 export { PressableScale } from './pressable-scale';
 export { ScreenFadeIn } from './screen-fade-in';
 export { ScreenGlow } from './screen-glow';
+export { ScreenHeader } from './screen-header';
 export { SectionHeader } from './section-header';
 export { SelectRow } from './select-row';
 export { StatRow } from './stat-row';

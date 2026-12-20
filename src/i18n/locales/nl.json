@@ -7,6 +7,7 @@
   },
   "settings": {
     "linkAccountTitle": "Koppel je account",
+    "linkAccountRowLabel": "Account koppelen",
     "linkAccountSubtitle": "Je account is momenteel anoniem. Voeg een e-mailadres en wachtwoord toe zodat je je voortgang niet verliest.",
     "linkedTitle": "Account gekoppeld!",
     "linkedSubtitle": "Je kunt nu met dit e-mailadres op elk apparaat inloggen.",
@@ -19,6 +20,7 @@
     "sendCode": "Code versturen",
     "confirm": "Bevestigen",
     "accountTitle": "Account",
+    "appTitle": "App",
     "planTitle": "Jouw plan",
     "unitsLabel": "Eenheden",
     "unitsMetric": "kg / cm",

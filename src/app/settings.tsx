@@ -3,55 +3,43 @@ import { useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, ScrollView, StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { LinkAccountForm } from '@/components/auth/link-account-form';
 import { LanguagePicker } from '@/components/form/language-picker';
-import { NumberField } from '@/components/form/number-field';
-import { SegmentedControl } from '@/components/form/segmented-control';
-import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
-import { Button, CenteredColumn, DashedNote, ListRow, ScreenGlow, SectionHeader, SelectRow, Toggle, useConfirmDialog } from '@/components/ui';
+import { DashedNote, EnterStagger, FormScreen, ListRow, PillTabs, PressableScale, ScreenHeader, SectionHeader, Toggle, useConfirmDialog } from '@/components/ui';
 import { Duration } from '@/constants/motion';
-import { Layout, Spacing } from '@/constants/theme';
+import { Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
-import { deleteAccountConfirm, signOutConfirm } from '@/features/auth/confirm-messages';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
-import { macroKcalMismatch, parseMacroTarget } from '@/features/profile/macro-targets';
+import { deleteAccountConfirm, signOutConfirm } from '@/features/auth/confirm-messages';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
-import { useIsProfileSyncPending } from '@/features/profile/profile-mutations';
-import { useProfile, useUpdateProfile } from '@/features/profile/use-profile';
-import type { CalorieLimitShare } from '@/features/workouts/activity-settings';
-import { setActivitySettings, useActivitySettings } from '@/features/workouts/activity-settings-store';
+import { resolveMacroTargets } from '@/features/profile/macro-targets';
+import { useProfile } from '@/features/profile/use-profile';
 import { useTheme } from '@/hooks/use-theme';
 import { changeAppLanguage } from '@/i18n';
 import { SUPPORTED_LANGUAGES, type LanguageCode } from '@/i18n/languages';
-import { AppError } from '@/lib/app-error';
-import { calculateCalorieTargets, type ActivityLevel } from '@/lib/calorieMath';
 import { getEdgeFunctionErrorMessage } from '@/lib/edge-function-error';
-import { haptic } from '@/lib/haptics';
+import { formatNumber } from '@/lib/format-number';
 import { setHapticsEnabled, useHapticsEnabled } from '@/lib/haptics-store';
-import { useIsOnline } from '@/lib/network';
-import { parseNonNegativeInt } from '@/lib/parsers';
+import { goBackOr } from '@/lib/navigation';
 import { supabase } from '@/lib/supabase';
 import type { ThemePreference } from '@/lib/theme-preference';
 import { setThemePreference, useThemePreference } from '@/lib/theme-store';
-import { flOzToMl, kgToLb, lbToKg, mlToFlOz, type UnitsPreference } from '@/lib/units';
-import { getDefaultWaterGoalMl } from '@/lib/water';
+import { kgToLb } from '@/lib/units';
 
-const MIN_WEIGHT_KG = 30;
-const MAX_WEIGHT_KG = 300;
-const MIN_TIMEFRAME_WEEKS = 1;
-const MAX_TIMEFRAME_WEEKS = 104;
-
+/** The redesigned (D10) Settings screen: flat summary rows only, grouped
+ * under three eyebrow sections — every field that used to be edited inline
+ * here now lives on its own push screen (`settings-plan`, `settings-macros`,
+ * `settings-water`, `settings-activity`, `settings-account`), reached by
+ * tapping a row. This screen only ever reads `useProfile()` — it never
+ * mutates it — so its rows simply reflect whatever the subpages last saved. */
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const router = useRouter();
   const { session } = useAuth();
-  const [linkedSuccessfully, setLinkedSuccessfully] = useState(false);
   const [languageOpen, setLanguageOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -59,20 +47,8 @@ export default function SettingsScreen() {
   const [signOutError, setSignOutError] = useState<string | null>(null);
 
   const profileQuery = useProfile();
-  const updateProfile = useUpdateProfile();
   const profile = profileQuery.data;
-  const isOnline = useIsOnline();
-  const isProfileSyncPending = useIsProfileSyncPending();
   const pendingMutationCount = useIsMutating();
-
-  const [hasSyncedPlan, setHasSyncedPlan] = useState(false);
-  const [planUnitsPreference, setPlanUnitsPreference] = useState<UnitsPreference>('metric');
-  const [goalWeightKg, setGoalWeightKg] = useState<number | null>(null);
-  const [goalWeightText, setGoalWeightText] = useState('');
-  const [timeframeText, setTimeframeText] = useState('');
-  const [activityLevel, setActivityLevel] = useState<ActivityLevel | null>(null);
-  const [planError, setPlanError] = useState<string | null>(null);
-  const [planSaved, setPlanSaved] = useState(false);
 
   const themePreference = useThemePreference();
   const hapticsEnabled = useHapticsEnabled();
@@ -82,256 +58,7 @@ export default function SettingsScreen() {
     { value: 'dark', label: t('theme.dark') },
   ];
   const currentLanguage = SUPPORTED_LANGUAGES.find((lang) => lang.code === i18n.language);
-
-  const [hasSyncedWaterGoal, setHasSyncedWaterGoal] = useState(false);
-  const [waterGoalText, setWaterGoalText] = useState('');
-  const [waterGoalError, setWaterGoalError] = useState<string | null>(null);
-  const [waterGoalSaved, setWaterGoalSaved] = useState(false);
-  const isWaterImperial = profile?.units_preference === 'imperial';
-
-  // Same "adjust state during render, once" pattern as the plan form above.
-  if (profile && !hasSyncedWaterGoal) {
-    setHasSyncedWaterGoal(true);
-    if (profile.water_goal_ml !== null && profile.water_goal_ml !== undefined) {
-      setWaterGoalText(
-        isWaterImperial
-          ? String(Math.round(mlToFlOz(profile.water_goal_ml)))
-          : String(profile.water_goal_ml)
-      );
-    }
-  }
-
-  const [hasSyncedMacroTargets, setHasSyncedMacroTargets] = useState(false);
-  const [proteinTargetText, setProteinTargetText] = useState('');
-  const [carbsTargetText, setCarbsTargetText] = useState('');
-  const [fatTargetText, setFatTargetText] = useState('');
-  const [macroTargetsError, setMacroTargetsError] = useState<string | null>(null);
-  const [macroTargetsSaved, setMacroTargetsSaved] = useState(false);
-
-  // Same "adjust state during render, once" pattern as the water goal field above.
-  if (profile && !hasSyncedMacroTargets) {
-    setHasSyncedMacroTargets(true);
-    setProteinTargetText(profile.protein_target_g != null ? String(profile.protein_target_g) : '');
-    setCarbsTargetText(profile.carbs_target_g != null ? String(profile.carbs_target_g) : '');
-    setFatTargetText(profile.fat_target_g != null ? String(profile.fat_target_g) : '');
-  }
-
-  const proteinTargetParsed = parseMacroTarget(proteinTargetText);
-  const carbsTargetParsed = parseMacroTarget(carbsTargetText);
-  const fatTargetParsed = parseMacroTarget(fatTargetText);
-  const isMacroTargetsFormValid = proteinTargetParsed.ok && carbsTargetParsed.ok && fatTargetParsed.ok;
-  const macroTargetsMismatchPercent =
-    profile && isMacroTargetsFormValid && proteinTargetParsed.ok && carbsTargetParsed.ok && fatTargetParsed.ok
-      ? macroKcalMismatch(
-          {
-            proteinG: proteinTargetParsed.value ?? profile.daily_protein_g,
-            carbsG: carbsTargetParsed.value ?? profile.daily_carbs_g,
-            fatG: fatTargetParsed.value ?? profile.daily_fat_g,
-          },
-          profile.daily_calorie_target
-        )
-      : 0;
-
-  async function handleSaveMacroTargets() {
-    setMacroTargetsSaved(false);
-    if (!proteinTargetParsed.ok || !carbsTargetParsed.ok || !fatTargetParsed.ok) {
-      setMacroTargetsError(t('settings.invalidMacroTarget'));
-      return;
-    }
-    setMacroTargetsError(null);
-    const patch = {
-      protein_target_g: proteinTargetParsed.value,
-      carbs_target_g: carbsTargetParsed.value,
-      fat_target_g: fatTargetParsed.value,
-    };
-    if (!isOnline) {
-      updateProfile.mutate(patch);
-      haptic.success();
-      setMacroTargetsSaved(true);
-      return;
-    }
-    try {
-      await updateProfile.mutateAsync(patch);
-      haptic.success();
-      setMacroTargetsSaved(true);
-    } catch (e) {
-      setMacroTargetsError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
-    }
-  }
-
-  async function handleResetMacroTargetsToAuto() {
-    setMacroTargetsSaved(false);
-    setMacroTargetsError(null);
-    setProteinTargetText('');
-    setCarbsTargetText('');
-    setFatTargetText('');
-    const patch = { protein_target_g: null, carbs_target_g: null, fat_target_g: null };
-    if (!isOnline) {
-      updateProfile.mutate(patch);
-      haptic.success();
-      setMacroTargetsSaved(true);
-      return;
-    }
-    try {
-      await updateProfile.mutateAsync(patch);
-      haptic.success();
-      setMacroTargetsSaved(true);
-    } catch (e) {
-      setMacroTargetsError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
-    }
-  }
-
-  const defaultWaterGoalMl = profile ? getDefaultWaterGoalMl(profile.weight_kg) : null;
-  const defaultWaterGoalText =
-    defaultWaterGoalMl !== null
-      ? isWaterImperial
-        ? String(Math.round(mlToFlOz(defaultWaterGoalMl)))
-        : String(defaultWaterGoalMl)
-      : undefined;
-
-  async function handleSaveWaterGoal() {
-    setWaterGoalSaved(false);
-    let waterGoalMl: number | null;
-    if (waterGoalText.trim() === '') {
-      waterGoalMl = null;
-    } else {
-      const parsed = parseNonNegativeInt(waterGoalText);
-      const ml = parsed !== null ? (isWaterImperial ? Math.round(flOzToMl(parsed)) : parsed) : null;
-      if (ml === null || ml < 500 || ml > 10000) {
-        setWaterGoalError(t('settings.invalidWaterGoal'));
-        return;
-      }
-      waterGoalMl = ml;
-    }
-    setWaterGoalError(null);
-    if (!isOnline) {
-      updateProfile.mutate({ water_goal_ml: waterGoalMl });
-      haptic.success();
-      setWaterGoalSaved(true);
-      return;
-    }
-    try {
-      await updateProfile.mutateAsync({ water_goal_ml: waterGoalMl });
-      haptic.success();
-      setWaterGoalSaved(true);
-    } catch (e) {
-      setWaterGoalError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
-    }
-  }
-
-  const UNITS_OPTIONS: { value: UnitsPreference; label: string }[] = [
-    { value: 'metric', label: t('settings.unitsMetric') },
-    { value: 'imperial', label: t('settings.unitsImperial') },
-  ];
-
-  const activitySettings = useActivitySettings();
-  const ACTIVITY_SHARE_OPTIONS: { value: '0.5' | '1'; label: string }[] = [
-    { value: '0.5', label: t('workouts.share50') },
-    { value: '1', label: t('workouts.share100') },
-  ];
   const activityLevelOptions = useMemo(() => getActivityLevelOptions(t), [t]);
-
-  // Seed the plan form from the server once the profile has loaded, using the
-  // same "adjust state during render" pattern as explore.tsx's weight field
-  // (no Effect) — the `hasSyncedPlan` guard makes it fire exactly once.
-  if (profile && !hasSyncedPlan) {
-    setHasSyncedPlan(true);
-    setPlanUnitsPreference(profile.units_preference);
-    setGoalWeightKg(profile.goal_weight_kg);
-    setGoalWeightText(
-      profile.units_preference === 'imperial'
-        ? kgToLb(profile.goal_weight_kg).toFixed(1)
-        : String(profile.goal_weight_kg)
-    );
-    setTimeframeText(String(profile.timeframe_weeks));
-    setActivityLevel(profile.activity_level);
-  }
-
-  function handleGoalWeightChange(text: string) {
-    setPlanSaved(false);
-    setGoalWeightText(text);
-    const parsed = parseFloat(text.replace(',', '.'));
-    if (!Number.isFinite(parsed)) {
-      setGoalWeightKg(null);
-      return;
-    }
-    setGoalWeightKg(planUnitsPreference === 'imperial' ? lbToKg(parsed) : parsed);
-  }
-
-  function handleTimeframeChange(text: string) {
-    setPlanSaved(false);
-    setTimeframeText(text);
-  }
-
-  function handleActivityLevelChange(next: ActivityLevel) {
-    setPlanSaved(false);
-    setActivityLevel(next);
-  }
-
-  function handlePlanUnitsChange(next: UnitsPreference) {
-    setPlanSaved(false);
-    setPlanUnitsPreference(next);
-    if (goalWeightKg !== null) {
-      setGoalWeightText(next === 'imperial' ? kgToLb(goalWeightKg).toFixed(1) : goalWeightKg.toFixed(1));
-    }
-  }
-
-  const timeframeWeeks = parseInt(timeframeText, 10);
-  const isGoalWeightValid =
-    goalWeightKg !== null && goalWeightKg >= MIN_WEIGHT_KG && goalWeightKg <= MAX_WEIGHT_KG;
-  const isTimeframeValid =
-    Number.isInteger(timeframeWeeks) &&
-    timeframeWeeks >= MIN_TIMEFRAME_WEEKS &&
-    timeframeWeeks <= MAX_TIMEFRAME_WEEKS;
-  const isPlanFormValid = isGoalWeightValid && isTimeframeValid && activityLevel !== null;
-
-  const planPreview = useMemo(() => {
-    if (!profile || !isPlanFormValid || goalWeightKg === null || activityLevel === null) {
-      return null;
-    }
-    return calculateCalorieTargets({
-      age: profile.age,
-      sex: profile.sex,
-      heightCm: profile.height_cm,
-      weightKg: profile.weight_kg,
-      goalWeightKg,
-      timeframeWeeks,
-      activityLevel,
-    });
-  }, [profile, isPlanFormValid, goalWeightKg, timeframeWeeks, activityLevel]);
-
-  async function handleSavePlan() {
-    if (!isPlanFormValid || goalWeightKg === null || activityLevel === null || planPreview === null) {
-      return;
-    }
-    setPlanError(null);
-    const patch = {
-      goal_weight_kg: goalWeightKg,
-      timeframe_weeks: timeframeWeeks,
-      activity_level: activityLevel,
-      units_preference: planUnitsPreference,
-      daily_calorie_target: planPreview.dailyCalorieTarget,
-      daily_protein_g: planPreview.dailyProteinG,
-      daily_carbs_g: planPreview.dailyCarbsG,
-      daily_fat_g: planPreview.dailyFatG,
-    };
-    if (!isOnline) {
-      // Queued (see profile-mutations.ts): the optimistic update already
-      // landed, and there's no server round-trip to wait for right now —
-      // the "pending sync" badge below covers the rest.
-      updateProfile.mutate(patch);
-      haptic.success();
-      setPlanSaved(true);
-      return;
-    }
-    try {
-      await updateProfile.mutateAsync(patch);
-      haptic.success();
-      setPlanSaved(true);
-    } catch (e) {
-      setPlanError(e instanceof AppError ? t(e.i18nKey) : e instanceof Error ? e.message : t('common.genericError'));
-    }
-  }
 
   const isAnonymous = session?.user.is_anonymous === true;
 
@@ -421,46 +148,89 @@ export default function SettingsScreen() {
     return null;
   }
 
-  return (
-    <>
-      <ScreenGlow />
-      <SafeAreaView style={styles.safeArea}>
-      <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
-        {isAnonymous ? (
-          linkedSuccessfully ? (
-            <View style={styles.section}>
-              <ThemedText type="smallBold">{t('settings.linkedTitle')}</ThemedText>
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('settings.linkedSubtitle')}
-              </ThemedText>
-            </View>
-          ) : (
-            <View style={styles.section}>
-              <SectionHeader title={t('settings.linkAccountTitle')} />
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('settings.linkAccountSubtitle')}
-              </ThemedText>
-              <LinkAccountForm onLinked={() => setLinkedSuccessfully(true)} />
-            </View>
-          )
-        ) : (
-          <View style={styles.section}>
-            <SectionHeader title={t('settings.accountTitle')} />
-            <ThemedText type="default">{session.user.email}</ThemedText>
-          </View>
-        )}
+  const activityLevelLabel = profile ? activityLevelOptions.find((option) => option.value === profile.activity_level)?.label : undefined;
+  const goalWeightValue = profile
+    ? profile.units_preference === 'imperial'
+      ? `${kgToLb(profile.goal_weight_kg).toFixed(1)} lb`
+      : `${profile.goal_weight_kg} ${t('common.kg')}`
+    : undefined;
+  const unitsValueLabel = profile ? (profile.units_preference === 'imperial' ? t('settings.unitsImperial') : t('settings.unitsMetric')) : undefined;
+  const macroTargets = profile ? resolveMacroTargets(profile) : null;
 
-        <View style={styles.section}>
-          <SectionHeader title={t('theme.title')} />
-          <SegmentedControl options={THEME_OPTIONS} value={themePreference} onChange={setThemePreference} />
+  return (
+    <FormScreen header={<ScreenHeader title={t('modals.settings')} onBack={() => goBackOr(router)} />}>
+      <EnterStagger index={0} style={styles.section}>
+        <SectionHeader title={t('settings.planTitle')} variant="eyebrow" />
+        {profileQuery.isLoading ? (
+          <ThemedText type="small" themeColor="textSecondary">
+            {t('common.loading')}
+          </ThemedText>
+        ) : profileQuery.fetchStatus === 'paused' && profile === undefined ? (
+          <DashedNote label={t('offline.noCachedData')} />
+        ) : profile && macroTargets ? (
+          <View>
+            <ListRow
+              title={t('settings.dailyCalorieTarget')}
+              value={`${formatNumber(profile.daily_calorie_target, i18n.language)} ${t('common.kcal')}`}
+              onPress={() => router.push('/settings-plan')}
+              divider
+            />
+            <ListRow title={t('settings.goalWeightLabel')} value={goalWeightValue} onPress={() => router.push('/settings-plan')} divider />
+            <ListRow
+              title={t('settings.activityLevelLabel')}
+              onPress={() => router.push('/settings-plan')}
+              right={
+                <View style={styles.valueChevronRow}>
+                  <ThemedText type="default" themeColor="textSecondary" numberOfLines={1}>
+                    {activityLevelLabel}
+                  </ThemedText>
+                  <ChevronRight />
+                </View>
+              }
+              divider
+            />
+            <ListRow
+              title={t('settings.macroTargetsTitle')}
+              onPress={() => router.push('/settings-macros')}
+              right={
+                <View style={styles.valueChevronRow}>
+                  <MacroTargetsValue
+                    proteinG={macroTargets.proteinG}
+                    carbsG={macroTargets.carbsG}
+                    fatG={macroTargets.fatG}
+                    language={i18n.language}
+                  />
+                  <ChevronRight />
+                </View>
+              }
+            />
+          </View>
+        ) : null}
+      </EnterStagger>
+
+      <EnterStagger index={1} style={styles.section}>
+        <SectionHeader title={t('settings.appTitle')} variant="eyebrow" />
+        <View>
+          <ListRow
+            title={t('settings.unitsLabel')}
+            onPress={() => router.push('/settings-plan')}
+            right={
+              <View style={styles.valueChevronRow}>
+                <ThemedText type="default" themeColor="textSecondary">
+                  {unitsValueLabel}
+                </ThemedText>
+                <ChevronRight />
+              </View>
+            }
+            divider
+          />
 
           <ListRow
             title={t('settings.language')}
             onPress={() => setLanguageOpen((prev) => !prev)}
             divider={languageOpen || Platform.OS !== 'web'}
             right={
-              <View style={styles.languageRight}>
+              <View style={styles.valueChevronRow}>
                 <ThemedText type="default" themeColor="textSecondary" numeric>
                   {currentLanguage?.nativeLabel}
                 </ThemedText>
@@ -490,272 +260,42 @@ export default function SettingsScreen() {
             </Animated.View>
           ) : null}
 
+          <View style={[styles.pillRow, styles.pillRowDivider, { borderBottomColor: theme.border }]}>
+            <ThemedText type="default">{t('theme.title')}</ThemedText>
+            <PillTabs options={THEME_OPTIONS} value={themePreference} onChange={setThemePreference} />
+          </View>
+
           {Platform.OS !== 'web' ? (
             <ListRow
               title={t('settings.hapticsLabel')}
               onPress={() => setHapticsEnabled(!hapticsEnabled)}
               action={<Toggle value={hapticsEnabled} onValueChange={setHapticsEnabled} accessibilityLabel={t('settings.hapticsLabel')} />}
+              divider
             />
           ) : null}
+
+          <ListRow title={t('reminders.title')} onPress={() => router.push('/reminders')} right={<ChevronRight />} divider />
+          <ListRow title={t('dataExport.settingsLink')} onPress={() => router.push('/export-data')} right={<ChevronRight />} divider />
+          <ListRow title={t('water.title')} onPress={() => router.push('/settings-water')} right={<ChevronRight />} divider />
+          <ListRow title={t('workouts.title')} onPress={() => router.push('/settings-activity')} right={<ChevronRight />} />
         </View>
+      </EnterStagger>
 
-        <View style={styles.section}>
-          <SectionHeader title={t('settings.planTitle')} />
-
-          {profileQuery.isLoading ? (
-            <ThemedText type="small" themeColor="textSecondary">
-              {t('common.loading')}
-            </ThemedText>
-          ) : profileQuery.fetchStatus === 'paused' && profile === undefined ? (
-            <DashedNote label={t('offline.noCachedData')} />
-          ) : profile ? (
-            <>
-              <View style={styles.field}>
-                <ThemedText type="caption" themeColor="textSecondary">
-                  {t('settings.unitsLabel')}
+      <EnterStagger index={2} style={styles.section}>
+        <SectionHeader title={t('settings.accountTitle')} variant="eyebrow" />
+        <View>
+          <ListRow
+            title={t('settings.linkAccountRowLabel')}
+            onPress={() => router.push('/settings-account')}
+            right={
+              <View style={styles.valueChevronRow}>
+                <ThemedText type="default" themeColor="textSecondary">
+                  {isAnonymous ? t('settings.emailLabel') : session.user.email}
                 </ThemedText>
-                <SegmentedControl options={UNITS_OPTIONS} value={planUnitsPreference} onChange={handlePlanUnitsChange} />
+                <ChevronRight />
               </View>
-
-              <NumberField
-                label={t('settings.goalWeightLabel')}
-                value={goalWeightText}
-                onChangeText={handleGoalWeightChange}
-                suffix={planUnitsPreference === 'imperial' ? 'lb' : t('common.kg')}
-                error={goalWeightText.length > 0 && !isGoalWeightValid ? t('settings.invalidWeight') : undefined}
-              />
-
-              <NumberField
-                label={t('settings.timeframeLabel')}
-                value={timeframeText}
-                onChangeText={handleTimeframeChange}
-                suffix={t('settings.weeksSuffix')}
-                keyboardType="number-pad"
-                error={
-                  timeframeText.length > 0 && !isTimeframeValid
-                    ? t('settings.invalidTimeframe', { min: MIN_TIMEFRAME_WEEKS, max: MAX_TIMEFRAME_WEEKS })
-                    : undefined
-                }
-              />
-
-              <View style={styles.field}>
-                <ThemedText type="caption" themeColor="textSecondary">
-                  {t('settings.activityLevelLabel')}
-                </ThemedText>
-                <View>
-                  {activityLevelOptions.map((option, index) => (
-                    <SelectRow
-                      key={option.value}
-                      title={option.label}
-                      subtitle={option.description}
-                      selected={option.value === activityLevel}
-                      onPress={() => handleActivityLevelChange(option.value)}
-                      divider={index < activityLevelOptions.length - 1}
-                    />
-                  ))}
-                </View>
-              </View>
-
-              {planPreview ? <PlanSummary result={planPreview} language={i18n.language} /> : null}
-
-              {planError ? (
-                <Animated.View
-                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                  <ThemedText type="small" themeColor="danger">
-                    {planError}
-                  </ThemedText>
-                </Animated.View>
-              ) : null}
-
-              {planSaved ? (
-                <Animated.View
-                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                  <ThemedText type="small" themeColor="primary">
-                    {t('settings.saved')}
-                    {isProfileSyncPending ? ` · ${t('sync.pendingBadge')}` : ''}
-                  </ThemedText>
-                </Animated.View>
-              ) : null}
-
-              <Button variant="primary" fullWidth loading={updateProfile.isPending} disabled={!isPlanFormValid} onPress={handleSavePlan}>
-                {t('settings.saveChanges')}
-              </Button>
-            </>
-          ) : null}
-        </View>
-
-        {profile ? (
-          <View style={styles.section}>
-            <SectionHeader title={t('settings.macroTargetsTitle')} />
-            <View style={styles.cardGap}>
-              <NumberField
-                label={t('settings.protein')}
-                value={proteinTargetText}
-                onChangeText={(text) => {
-                  setMacroTargetsSaved(false);
-                  setProteinTargetText(text);
-                }}
-                suffix={t('common.grams')}
-                keyboardType="decimal-pad"
-                error={!proteinTargetParsed.ok ? t('settings.invalidMacroTarget') : undefined}
-              />
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('settings.macroTargetAutoHint', { value: profile.daily_protein_g, unit: t('common.grams') })}
-              </ThemedText>
-
-              <NumberField
-                label={t('settings.carbs')}
-                value={carbsTargetText}
-                onChangeText={(text) => {
-                  setMacroTargetsSaved(false);
-                  setCarbsTargetText(text);
-                }}
-                suffix={t('common.grams')}
-                keyboardType="decimal-pad"
-                error={!carbsTargetParsed.ok ? t('settings.invalidMacroTarget') : undefined}
-              />
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('settings.macroTargetAutoHint', { value: profile.daily_carbs_g, unit: t('common.grams') })}
-              </ThemedText>
-
-              <NumberField
-                label={t('settings.fat')}
-                value={fatTargetText}
-                onChangeText={(text) => {
-                  setMacroTargetsSaved(false);
-                  setFatTargetText(text);
-                }}
-                suffix={t('common.grams')}
-                keyboardType="decimal-pad"
-                error={!fatTargetParsed.ok ? t('settings.invalidMacroTarget') : undefined}
-              />
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('settings.macroTargetAutoHint', { value: profile.daily_fat_g, unit: t('common.grams') })}
-              </ThemedText>
-
-              {isMacroTargetsFormValid && Math.abs(macroTargetsMismatchPercent) > 10 ? (
-                <ThemedText type="caption" themeColor="danger">
-                  {t('settings.macroTargetsMismatchWarning', { percent: Math.round(Math.abs(macroTargetsMismatchPercent)) })}
-                </ThemedText>
-              ) : null}
-
-              {macroTargetsError ? (
-                <Animated.View
-                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                  <ThemedText type="small" themeColor="danger">
-                    {macroTargetsError}
-                  </ThemedText>
-                </Animated.View>
-              ) : null}
-
-              {macroTargetsSaved ? (
-                <Animated.View
-                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                  <ThemedText type="small" themeColor="primary">
-                    {t('settings.saved')}
-                    {isProfileSyncPending ? ` · ${t('sync.pendingBadge')}` : ''}
-                  </ThemedText>
-                </Animated.View>
-              ) : null}
-
-              <Button variant="primary" fullWidth loading={updateProfile.isPending} disabled={!isMacroTargetsFormValid} onPress={handleSaveMacroTargets}>
-                {t('settings.saveChanges')}
-              </Button>
-              <Button variant="secondary" fullWidth onPress={handleResetMacroTargetsToAuto}>
-                {t('settings.resetMacroTargetsToAuto')}
-              </Button>
-            </View>
-          </View>
-        ) : null}
-
-        {profile ? (
-          <View style={styles.section}>
-            <SectionHeader title={t('water.title')} />
-            <View style={styles.cardGap}>
-              <NumberField
-                label={t('water.dailyGoalLabel')}
-                value={waterGoalText}
-                onChangeText={(text) => {
-                  setWaterGoalSaved(false);
-                  setWaterGoalText(text);
-                }}
-                suffix={isWaterImperial ? 'fl oz' : t('common.ml')}
-                keyboardType="number-pad"
-                error={waterGoalError ?? undefined}
-              />
-              <ThemedText type="caption" themeColor="textSecondary">
-                {defaultWaterGoalText !== undefined
-                  ? t('water.autoGoalHintValue', { value: defaultWaterGoalText, unit: isWaterImperial ? 'fl oz' : t('common.ml') })
-                  : t('water.autoGoalHint')}
-              </ThemedText>
-
-              {waterGoalSaved ? (
-                <Animated.View
-                  entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                  <ThemedText type="small" themeColor="primary">
-                    {t('settings.saved')}
-                    {isProfileSyncPending ? ` · ${t('sync.pendingBadge')}` : ''}
-                  </ThemedText>
-                </Animated.View>
-              ) : null}
-
-              <Button variant="primary" fullWidth loading={updateProfile.isPending} onPress={handleSaveWaterGoal}>
-                {t('settings.saveChanges')}
-              </Button>
-            </View>
-          </View>
-        ) : null}
-
-        <View style={styles.section}>
-          <SectionHeader title={t('workouts.title')} />
-          <View style={styles.cardGap}>
-            <ListRow
-              title={t('workouts.addBurnedToLimitLabel')}
-              onPress={() => setActivitySettings({ ...activitySettings, addBurnedToLimit: !activitySettings.addBurnedToLimit })}
-              action={
-                <Toggle
-                  value={activitySettings.addBurnedToLimit}
-                  accessibilityLabel={t('workouts.addBurnedToLimitLabel')}
-                  onValueChange={(value) => setActivitySettings({ ...activitySettings, addBurnedToLimit: value })}
-                />
-              }
-            />
-            {activitySettings.addBurnedToLimit ? (
-              <Animated.View
-                entering={FadeIn.duration(Duration.base).reduceMotion(ReduceMotion.System)}
-                exiting={FadeOut.duration(Duration.base).reduceMotion(ReduceMotion.System)}
-                style={styles.field}>
-                <ThemedText type="caption" themeColor="textSecondary">
-                  {t('workouts.shareLabel')}
-                </ThemedText>
-                <SegmentedControl
-                  options={ACTIVITY_SHARE_OPTIONS}
-                  value={String(activitySettings.limitShare) as '0.5' | '1'}
-                  onChange={(value) =>
-                    setActivitySettings({ ...activitySettings, limitShare: (value === '1' ? 1 : 0.5) as CalorieLimitShare })
-                  }
-                />
-              </Animated.View>
-            ) : null}
-            <ThemedText type="caption" themeColor="textSecondary">
-              {t('workouts.addBurnedHint')}
-            </ThemedText>
-          </View>
-        </View>
-
-        <View style={styles.section}>
-          <SectionHeader title={t('reminders.title')} />
-          <ListRow title={t('reminders.title')} onPress={() => router.push('/reminders')} right={<ChevronRight />} />
-        </View>
-
-        <View style={styles.section}>
-          <SectionHeader title={t('settings.dataTitle')} />
-          <ListRow title={t('dataExport.settingsLink')} onPress={() => router.push('/export-data')} right={<ExportIcon />} />
+            }
+          />
         </View>
 
         <View style={styles.dangerSection}>
@@ -764,13 +304,8 @@ export default function SettingsScreen() {
               {signOutError}
             </ThemedText>
           ) : null}
-          <Button variant="danger" fullWidth loading={signingOut} onPress={handleSignOutPress}>
-            {t('settings.signOut')}
-          </Button>
+          <DangerRow label={t('settings.signOut')} loading={signingOut} onPress={handleSignOutPress} divider />
 
-          <ThemedText type="caption" themeColor="textSecondary">
-            {t('settings.deleteAccountDescription')}
-          </ThemedText>
           {deleteError ? (
             <Animated.View
               entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
@@ -780,20 +315,46 @@ export default function SettingsScreen() {
               </ThemedText>
             </Animated.View>
           ) : null}
-          <Button variant="danger" fullWidth loading={deleting} onPress={handleDeleteAccountPress}>
-            {t('settings.deleteAccountTitle')}
-          </Button>
+          <DangerRow label={t('settings.deleteAccountTitle')} loading={deleting} onPress={handleDeleteAccountPress} />
         </View>
-      </ScrollView>
-      </CenteredColumn>
-      </SafeAreaView>
-    </>
+      </EnterStagger>
+    </FormScreen>
   );
 }
 
-function ExportIcon() {
+function MacroTargetsValue({ proteinG, carbsG, fatG, language }: { proteinG: number; carbsG: number; fatG: number; language: string }) {
+  const { t } = useTranslation();
   const theme = useTheme();
-  return <SymbolView name={{ ios: 'square.and.arrow.up', android: 'ios_share', web: 'ios_share' }} size={18} tintColor={theme.textSecondary} />;
+  return (
+    <View style={styles.macroValueRow}>
+      <ThemedText type="small" numeric style={{ color: theme.protein }}>
+        {t('today.proteinShort')} {formatNumber(Math.round(proteinG), language)}
+      </ThemedText>
+      <ThemedText type="small" numeric style={{ color: theme.carbs }}>
+        {t('today.carbsShort')} {formatNumber(Math.round(carbsG), language)}
+      </ThemedText>
+      <ThemedText type="small" numeric style={{ color: theme.fat }}>
+        {t('today.fatShort')} {formatNumber(Math.round(fatG), language)}
+      </ThemedText>
+    </View>
+  );
+}
+
+function DangerRow({ label, loading, onPress, divider = false }: { label: string; loading: boolean; onPress: () => void; divider?: boolean }) {
+  const theme = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      disabled={loading}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: loading }}
+      style={[styles.dangerRow, divider && { borderBottomWidth: 1, borderBottomColor: theme.border }]}>
+      <ThemedText type="default" themeColor="danger">
+        {loading ? '...' : label}
+      </ThemedText>
+    </PressableScale>
+  );
 }
 
 function ChevronRight() {
@@ -802,26 +363,33 @@ function ChevronRight() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-  },
-  content: {
-    padding: Layout.screenPadding,
-    gap: Layout.cardGap + Spacing.two,
-  },
   section: {
     gap: Spacing.two,
   },
-  field: {
-    gap: Spacing.two,
-  },
-  cardGap: {
-    gap: Spacing.three,
-  },
-  languageRight: {
+  valueChevronRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.one,
+  },
+  macroValueRow: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+  },
+  pillRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: Spacing.three,
+    minHeight: 48,
+    paddingVertical: Spacing.two,
+  },
+  pillRowDivider: {
+    borderBottomWidth: 1,
+  },
+  dangerRow: {
+    minHeight: 48,
+    justifyContent: 'center',
+    paddingVertical: Spacing.two,
   },
   dangerSection: {
     gap: Spacing.two,

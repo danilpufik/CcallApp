@@ -7,6 +7,7 @@
   },
   "settings": {
     "linkAccountTitle": "Link your account",
+    "linkAccountRowLabel": "Link account",
     "linkAccountSubtitle": "Your account is currently anonymous. Add an email and password so you don't lose your progress.",
     "linkedTitle": "Account linked!",
     "linkedSubtitle": "You can now sign in with this email on any device.",
@@ -19,6 +20,7 @@
     "sendCode": "Send code",
     "confirm": "Confirm",
     "accountTitle": "Account",
+    "appTitle": "App",
     "planTitle": "Your plan",
     "unitsLabel": "Units",
     "unitsMetric": "kg / cm",

@@ -18,13 +18,16 @@ type FormScreenProps = PropsWithChildren<{
   /** Pinned bottom zone (usually the primary CTA button) — fades the
    * content out behind it, same gradient technique as Today/Kitchen. */
   footer?: ReactNode;
+  /** Fixed zone above the `ScrollView` (usually a `ScreenHeader`) — stays
+   * put while `children` scrolls, instead of scrolling away with it. */
+  header?: ReactNode;
   contentStyle?: StyleProp<ViewStyle>;
 }>;
 
 /** `ScreenGlow` + `SafeAreaView` + `KeyboardAvoidingView` + `ScrollView` +
  * an optional pinned bottom zone — the shared shell for login, onboarding,
  * and every full-screen form in the redesign. */
-export function FormScreen({ footer, contentStyle, children }: FormScreenProps) {
+export function FormScreen({ header, footer, contentStyle, children }: FormScreenProps) {
   const theme = useTheme();
 
   return (
@@ -32,6 +35,7 @@ export function FormScreen({ footer, contentStyle, children }: FormScreenProps) 
       <ScreenGlow />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <CenteredColumn>
+          {header}
           <ScrollView
             contentContainerStyle={[styles.content, footer ? styles.contentWithFooter : null, contentStyle]}
             keyboardDismissMode="on-drag"

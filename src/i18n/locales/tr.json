@@ -7,6 +7,7 @@
   },
   "settings": {
     "linkAccountTitle": "Hesabınızı bağlayın",
+    "linkAccountRowLabel": "Hesabı bağla",
     "linkAccountSubtitle": "Hesabınız şu anda anonim. İlerlemenizi kaybetmemek için bir e-posta ve şifre ekleyin.",
     "linkedTitle": "Hesap bağlandı!",
     "linkedSubtitle": "Artık bu e-posta ile herhangi bir cihazda oturum açabilirsiniz.",
@@ -19,6 +20,7 @@
     "sendCode": "Kodu gönder",
     "confirm": "Onayla",
     "accountTitle": "Hesap",
+    "appTitle": "Uygulama",
     "planTitle": "Planınız",
     "unitsLabel": "Birimler",
     "unitsMetric": "kg / cm",

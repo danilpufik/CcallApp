@@ -7,6 +7,7 @@
   },
   "settings": {
     "linkAccountTitle": "Konto verknüpfen",
+    "linkAccountRowLabel": "Konto verknüpfen",
     "linkAccountSubtitle": "Dein Konto ist derzeit anonym. Füge eine E-Mail-Adresse und ein Passwort hinzu, damit dein Fortschritt nicht verloren geht.",
     "linkedTitle": "Konto verknüpft!",
     "linkedSubtitle": "Du kannst dich jetzt mit dieser E-Mail-Adresse auf jedem Gerät anmelden.",
@@ -19,6 +20,7 @@
     "sendCode": "Code senden",
     "confirm": "Bestätigen",
     "accountTitle": "Konto",
+    "appTitle": "App",
     "planTitle": "Dein Plan",
     "unitsLabel": "Einheiten",
     "unitsMetric": "kg / cm",

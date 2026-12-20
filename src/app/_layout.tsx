@@ -238,14 +238,17 @@ function RootNavigator() {
               name="custom-food"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('savedFoods.createTitle') }}
             />
-            <Stack.Screen
-              name="settings"
-              options={{ ...MODAL_SCREEN_OPTIONS, title: t('modals.settings') }}
-            />
-            <Stack.Screen
-              name="reminders"
-              options={{ ...MODAL_SCREEN_OPTIONS, title: t('reminders.title') }}
-            />
+            {/* Push screens, not modals: each renders its own in-content
+                `ScreenHeader` (BackButton + title) instead of a native
+                header, so `headerShown: false` here (the `Stack`'s own
+                default) is correct as-is — matches `(auth)`/`(onboarding)`. */}
+            <Stack.Screen name="settings" />
+            <Stack.Screen name="settings-plan" />
+            <Stack.Screen name="settings-macros" />
+            <Stack.Screen name="settings-water" />
+            <Stack.Screen name="settings-activity" />
+            <Stack.Screen name="settings-account" />
+            <Stack.Screen name="reminders" />
             <Stack.Screen
               name="recipes"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('recipes.title') }}
@@ -270,10 +273,7 @@ function RootNavigator() {
               name="shopping-list"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('shoppingList.title') }}
             />
-            <Stack.Screen
-              name="export-data"
-              options={{ ...MODAL_SCREEN_OPTIONS, title: t('dataExport.title') }}
-            />
+            <Stack.Screen name="export-data" />
             <Stack.Screen
               name="meal-template-save"
               options={{ ...MODAL_SCREEN_OPTIONS, title: t('mealTemplates.saveScreenTitle') }}

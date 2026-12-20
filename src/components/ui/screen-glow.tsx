@@ -1,15 +1,12 @@
 import { useIsFocused } from 'expo-router';
 import { useEffect } from 'react';
 import { AppState, StyleSheet, useWindowDimensions } from 'react-native';
-import Animated, { Easing, useAnimatedProps, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, useAnimatedStyle, useReducedMotion, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import { Defs, RadialGradient, Rect, Svg, Stop } from 'react-native-svg';
 
 import { GLOW_BREATH_MS, GLOW_BREATH_RANGE } from '@/constants/motion';
 import { useEffectiveColorScheme } from '@/hooks/use-effective-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
-import { safeNumber } from '@/lib/safe-number';
-
-const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
 // Scaled off `width`, not `max(width, height)` — on a typical phone the
 // gradient's 0%-opacity edge then lands around 55-60% down the screen
@@ -38,7 +35,13 @@ type ScreenGlowProps = {
  * for this redesign). Idly "breathes" (opacity drifts a little) while the
  * screen is focused and the app is in the foreground; holds still under
  * reduce-motion or whenever neither of those is true — a screen scrolled
- * away from, or the app backgrounded, never keeps an animation looping. */
+ * away from, or the app backgrounded, never keeps an animation looping.
+ *
+ * The `Svg` itself is drawn exactly once (static gradient, `fillOpacity={1}`
+ * — `react-native-svg` rasterizes it on the CPU via Core Graphics on iOS, so
+ * re-issuing that draw every frame is what was costing most of a long
+ * scroll's frame budget). Only the wrapping `Animated.View`'s `opacity`
+ * breathes, which is a plain GPU compositing property — no SVG repaint. */
 export function ScreenGlow({ cx = 0.5, cy = 0.08 }: ScreenGlowProps) {
   const { width, height } = useWindowDimensions();
   const theme = useTheme();
@@ -83,25 +86,27 @@ export function ScreenGlow({ cx = 0.5, cy = 0.08 }: ScreenGlowProps) {
     return () => subscription.remove();
   }, [isFocused, reduceMotion, baseOpacity, opacity]);
 
-  const animatedProps = useAnimatedProps(() => ({
-    fillOpacity: safeNumber(opacity.get(), baseOpacity),
+  const containerStyle = useAnimatedStyle(() => ({
+    opacity: opacity.get(),
   }));
 
   return (
-    <Svg
-      style={StyleSheet.absoluteFill}
-      width={width}
-      height={height}
+    <Animated.View
+      style={[StyleSheet.absoluteFill, containerStyle]}
       pointerEvents="none"
       accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants">
-      <Defs>
-        <RadialGradient id="screenGlow" cx={width * cx} cy={height * cy} r={width * RADIUS_RATIO} gradientUnits="userSpaceOnUse">
-          <Stop offset="0%" stopColor={theme.primary} stopOpacity={1} />
-          <Stop offset="100%" stopColor={theme.primary} stopOpacity={0} />
-        </RadialGradient>
-      </Defs>
-      <AnimatedRect x={0} y={0} width={width} height={height} fill="url(#screenGlow)" animatedProps={animatedProps} />
-    </Svg>
+      importantForAccessibility="no-hide-descendants"
+      shouldRasterizeIOS
+      renderToHardwareTextureAndroid>
+      <Svg width={width} height={height}>
+        <Defs>
+          <RadialGradient id="screenGlow" cx={width * cx} cy={height * cy} r={width * RADIUS_RATIO} gradientUnits="userSpaceOnUse">
+            <Stop offset="0%" stopColor={theme.primary} stopOpacity={1} />
+            <Stop offset="100%" stopColor={theme.primary} stopOpacity={0} />
+          </RadialGradient>
+        </Defs>
+        <Rect x={0} y={0} width={width} height={height} fill="url(#screenGlow)" fillOpacity={1} />
+      </Svg>
+    </Animated.View>
   );
 }
