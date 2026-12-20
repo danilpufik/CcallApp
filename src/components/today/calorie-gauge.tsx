@@ -28,12 +28,18 @@ import { safeNumber } from '@/lib/safe-number';
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 
 const STROKE_WIDTH = 18;
-// Small visual breathing room between adjacent meal arcs — in the same
-// angle units as the arcs themselves (radians along the half-circle).
-const GAP_RAD = 0.045;
+// Visual breathing room between adjacent meal arcs, in px along the arc
+// centerline. Round caps stick out `STROKE_WIDTH / 2` past each arc's end, so
+// the end points must sit `STROKE_WIDTH + CAP_GAP_PX` apart or two caps
+// overlap into a darker blob (translucent tracks double up there). Converted
+// to radians per render from the measured radius.
+const CAP_GAP_PX = 5;
 const MIN_WIDTH = 220;
 const MAX_WIDTH = 320;
-const ARC_AREA_HEIGHT = 190;
+// Row under the arc's two ends for the "0" / target labels — below the round
+// caps, never on top of them.
+const END_LABEL_ROW = 22;
+const ARC_AREA_HEIGHT = 196;
 const PILL_HEIGHT = 38;
 const PILL_HIT_SLOP = Math.ceil((Layout.minTouch - PILL_HEIGHT) / 2);
 
@@ -99,7 +105,14 @@ export function CalorieGauge({ consumed, target, caloriesByMeal, hasEntries, onA
   const progress = useSharedValue(0);
   const mealTypeOptions = useMemo(() => getMealTypeOptions(t), [t]);
 
-  const arcs = computeMealArcs({ caloriesByMeal, target, gapRad: GAP_RAD });
+  const width = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, measuredWidth));
+  const cx = width / 2;
+  const r = Math.max(1, (width - STROKE_WIDTH) / 2);
+  const cy = r + STROKE_WIDTH / 2;
+  const svgHeight = cy + STROKE_WIDTH / 2;
+
+  const gapRad = (STROKE_WIDTH + CAP_GAP_PX) / r;
+  const arcs = computeMealArcs({ caloriesByMeal, target, gapRad });
   const fillKey = arcs.map((arc) => arc.fillFraction).join(',');
 
   useEffect(() => {
@@ -116,12 +129,6 @@ export function CalorieGauge({ consumed, target, caloriesByMeal, hasEntries, onA
     setMeasuredWidth(event.nativeEvent.layout.width);
   }
 
-  const width = Math.max(MIN_WIDTH, Math.min(MAX_WIDTH, measuredWidth));
-  const cx = width / 2;
-  const r = Math.max(0, (width - STROKE_WIDTH) / 2);
-  const cy = r + STROKE_WIDTH / 2;
-  const svgHeight = cy + STROKE_WIDTH / 2;
-
   const summary = getCalorieSummary(consumed, target);
   const isOver = summary.state === 'over';
 
@@ -135,7 +142,7 @@ export function CalorieGauge({ consumed, target, caloriesByMeal, hasEntries, onA
     <View style={styles.wrapper} onLayout={handleLayout}>
       <View style={[styles.arcArea, { height: ARC_AREA_HEIGHT }]}>
         <View
-          style={{ width, height: svgHeight }}
+          style={{ width, height: svgHeight + END_LABEL_ROW }}
           accessible
           accessibilityRole="progressbar"
           accessibilityLabel={accessibilityLabel}
@@ -203,18 +210,14 @@ export function CalorieGauge({ consumed, target, caloriesByMeal, hasEntries, onA
               <ThemedText type="caption" themeColor="textSecondary" numberOfLines={2} style={styles.legendLabel}>
                 {label}
               </ThemedText>
-              <ThemedText type="caption" themeColor="textSecondary" numeric>
-                {arc.eatenKcal > 0 ? (
+              {hasEntries ? (
+                <ThemedText type="caption" themeColor="textSecondary" numeric>
                   <ThemedText type="caption" numeric style={styles.legendValueBold}>
                     {formatNumber(Math.round(arc.eatenKcal), i18n.language)}
                   </ThemedText>
-                ) : (
-                  <ThemedText type="caption" numeric style={styles.legendValueBold}>
-                    {formatNumber(arc.plannedKcal, i18n.language)}
-                  </ThemedText>
-                )}
-                {arc.eatenKcal > 0 ? ` / ${formatNumber(arc.plannedKcal, i18n.language)}` : null}
-              </ThemedText>
+                  {` / ${formatNumber(arc.plannedKcal, i18n.language)}`}
+                </ThemedText>
+              ) : null}
             </View>
           );
         })}
@@ -238,11 +241,14 @@ const styles = StyleSheet.create({
     position: 'absolute',
     left: 0,
     right: 0,
-    bottom: Spacing.four,
+    bottom: END_LABEL_ROW + Spacing.four,
     alignItems: 'center',
   },
   centerNumber: {
     fontSize: 48,
+    // The `ThemedText` default line height is smaller than 48px, and iOS
+    // clips the top of glyphs taller than their line box — set one that fits.
+    lineHeight: 56,
     letterSpacing: -0.5,
     ...interFont(600),
   },
@@ -277,7 +283,7 @@ const styles = StyleSheet.create({
   legendItem: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: Spacing.half,
+    gap: Spacing.one,
     maxWidth: '100%',
   },
   legendDot: {
