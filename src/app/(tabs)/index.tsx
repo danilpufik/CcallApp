@@ -17,7 +17,7 @@ import { WeekStrip } from '@/components/today/week-strip';
 import { ActivitySection, WorkoutListSection } from '@/components/today/workout-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { AnimatedNumber, Button, EnterStagger, MacroRing, ScreenGlow, SectionHeader, Skeleton } from '@/components/ui';
+import { AnimatedNumber, Button, EnterStagger, MacroRing, ScreenGlow, Skeleton } from '@/components/ui';
 import { Duration, Spring } from '@/constants/motion';
 import { BottomTabInset, interFont, Layout, MaxContentWidth, Radius, Spacing, TopTabInset } from '@/constants/theme';
 import { useFastingState } from '@/features/fasting/fasting-store';
@@ -303,11 +303,14 @@ export default function TodayScreen() {
               return (
                 <EnterStagger key={section.meal} index={5 + sectionIndex} style={styles.mealSection}>
                   <View style={styles.mealHeaderRow}>
-                    <SectionHeader
-                      title={label}
-                      caption={section.entries.length > 0 ? `${section.calories} ${t('common.kcal')}` : t('today.mealEmpty')}
-                      style={styles.flexOne}
-                    />
+                    <View style={styles.mealTitleBlock}>
+                      <ThemedText type="headline" accessibilityRole="header">
+                        {label}
+                      </ThemedText>
+                      <ThemedText type="caption" themeColor="textSecondary">
+                        {section.entries.length > 0 ? `${section.calories} ${t('common.kcal')}` : t('today.mealEmpty')}
+                      </ThemedText>
+                    </View>
                     <Pressable
                       onPress={() => router.push({ pathname: '/food-search', params: { date: selectedDate, mealType: section.meal } })}
                       hitSlop={8}
@@ -501,6 +504,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
+  },
+  mealTitleBlock: {
+    flex: 1,
+    gap: Spacing.half,
   },
   mealAddButton: {
     width: Layout.minTouch,

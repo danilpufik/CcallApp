@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useRef, type ComponentRef } from 'react';
 import { Platform, Pressable, StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
 import Animated from 'react-native-reanimated';
 
@@ -49,7 +49,7 @@ export function NumberField({
   const { onFocus, onBlur, baseBorderColor, focusBorderColor, overlayStyle } = useFieldFocusBorder(!!error);
   const shakeStyle = useShakeOnError(!!error);
   const isLarge = display === 'large';
-  const inputRef = useRef<TextInput>(null);
+  const inputRef = useRef<ComponentRef<typeof TextInput>>(null);
 
   return (
     <View style={[styles.container, style]}>

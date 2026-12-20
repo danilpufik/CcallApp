@@ -27,7 +27,10 @@ const WORKLET_CALLED_HELPERS = [
   // called from inside the `useAnimatedProps` worklet.
   { file: 'src/lib/ring-geometry.ts', name: 'computeRing' },
   { file: 'src/lib/safe-number.ts', name: 'safeNumber' },
-  { file: 'src/lib/scroll-hide.ts', name: 'resolveStickyVisible' },
+  // `resolveStickyVisible` (scroll-hide.ts) is deliberately NOT here anymore
+  // — `useStickyButtonMotion`'s `onScroll` moved off `useAnimatedScrollHandler`
+  // onto a plain JS-thread handler (the worklet version crashed natively on
+  // iOS), so this helper is now only ever called from plain JS.
 ];
 
 function extractFunctionBody(source: string, name: string): string {
