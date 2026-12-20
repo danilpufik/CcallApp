@@ -24,6 +24,14 @@ describe('computeProgressRatio', () => {
   it('is not over for a negative target (treated the same as no target)', () => {
     expect(computeProgressRatio(100, -50)).toEqual({ widthPercent: 0, isOver: false });
   });
+
+  it('treats a NaN consumed value as 0, never producing a NaN width', () => {
+    expect(computeProgressRatio(NaN, 2000)).toEqual({ widthPercent: 0, isOver: false });
+  });
+
+  it('treats an Infinity consumed value as 0, not an unclamped width', () => {
+    expect(computeProgressRatio(Infinity, 2000)).toEqual({ widthPercent: 0, isOver: false });
+  });
 });
 
 describe('resolveFillColorKey', () => {

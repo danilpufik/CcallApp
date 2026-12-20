@@ -2,15 +2,15 @@ import { Stack, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
-import Animated, { FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
+import Animated, { FadeIn, FadeInDown, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, DashedNote, ListRow, SectionHeader, Stepper, useConfirmDialog } from '@/components/ui';
+import { Button, CenteredColumn, DashedNote, ListRow, ScreenFadeIn, ScreenGlow, SectionHeader, Stepper, useConfirmDialog } from '@/components/ui';
 import { Duration } from '@/constants/motion';
-import { interFont, Layout, Spacing } from '@/constants/theme';
+import { Layout, Spacing } from '@/constants/theme';
 import { buildRecipePayload, isValidNotes, isValidRecipeForm, isValidRecipeName } from '@/features/recipes/recipe-form';
 import { ingredientNutrition, perServing, portionForLog, recipeTotals } from '@/features/recipes/recipe-nutrition';
 import {
@@ -75,7 +75,6 @@ function IngredientRow({ ingredient, onRemove, divider }: { ingredient: RecipeIn
         subtitle={quantityLabel}
         onPress={() => setEditing((prev) => !prev)}
         divider={divider}
-        style={styles.ingredientRow}
         right={
           <Pressable onPress={pressRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('recipes.removeIngredientAction')}>
             <ThemedText type="small" themeColor="textSecondary">
@@ -85,14 +84,17 @@ function IngredientRow({ ingredient, onRemove, divider }: { ingredient: RecipeIn
         }
       />
       {editing ? (
-        <View style={styles.ingredientQuantityField}>
+        <Animated.View
+          entering={FadeIn.duration(Duration.base).reduceMotion(ReduceMotion.System)}
+          exiting={FadeOut.duration(Duration.base).reduceMotion(ReduceMotion.System)}
+          style={styles.ingredientQuantityField}>
           <NumberField
             label={ingredient.unit === 'g' ? t('recipes.gramsLabel') : t('recipes.piecesLabel')}
             value={quantityText}
             onChangeText={commitQuantity}
             suffix={ingredient.unit === 'g' ? t('common.grams') : undefined}
           />
-        </View>
+        </Animated.View>
       ) : null}
     </View>
   );
@@ -209,146 +211,154 @@ export default function RecipeEditScreen() {
 
   if (!draft) {
     return (
-      <SafeAreaView style={styles.safeArea}>
-        <Stack.Screen options={{ title: t('recipes.createTitle') }} />
-      </SafeAreaView>
+      <>
+        <ScreenGlow />
+        <SafeAreaView style={styles.safeArea}>
+          <Stack.Screen options={{ title: t('recipes.createTitle') }} />
+        </SafeAreaView>
+      </>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <Stack.Screen options={{ title: isEditing ? t('recipes.editTitle') : t('recipes.createTitle') }} />
-      <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
-        <AuthField
-          label={t('recipes.nameLabel')}
-          value={name}
-          onChangeText={(value) => updateDraft({ name: value })}
-          autoCapitalize="sentences"
-          error={name.length > 0 && !isNameValid ? t('recipes.nameError') : undefined}
-        />
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
+        <Stack.Screen options={{ title: isEditing ? t('recipes.editTitle') : t('recipes.createTitle') }} />
+        <ScreenFadeIn>
+        <CenteredColumn>
+          <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
+            <AuthField
+              label={t('recipes.nameLabel')}
+              value={name}
+              onChangeText={(value) => updateDraft({ name: value })}
+              autoCapitalize="sentences"
+              error={name.length > 0 && !isNameValid ? t('recipes.nameError') : undefined}
+            />
 
-        <Card style={styles.row}>
-          <ThemedText type="default" style={styles.rowLabel}>
-            {t('recipes.servingsLabel')}
-          </ThemedText>
-          <Stepper
-            display={String(servings)}
-            onDecrement={() => updateDraft({ servings: stepValue(servings, -1, MIN_SERVINGS, MAX_SERVINGS) })}
-            onIncrement={() => updateDraft({ servings: stepValue(servings, 1, MIN_SERVINGS, MAX_SERVINGS) })}
-            decrementLabel={t('common.decrease')}
-            incrementLabel={t('common.increase')}
-          />
-        </Card>
+            <ListRow
+              title={t('recipes.servingsLabel')}
+              action={
+                <Stepper
+                  display={String(servings)}
+                  onDecrement={() => updateDraft({ servings: stepValue(servings, -1, MIN_SERVINGS, MAX_SERVINGS) })}
+                  onIncrement={() => updateDraft({ servings: stepValue(servings, 1, MIN_SERVINGS, MAX_SERVINGS) })}
+                  decrementLabel={t('common.decrease')}
+                  incrementLabel={t('common.increase')}
+                />
+              }
+            />
 
-        <AuthField
-          label={t('recipes.notesLabel')}
-          value={notes}
-          onChangeText={(value) => updateDraft({ notes: value })}
-          autoCapitalize="sentences"
-          multiline
-          error={!isNotesValid ? t('recipes.notesError') : undefined}
-        />
+            <AuthField
+              label={t('recipes.notesLabel')}
+              value={notes}
+              onChangeText={(value) => updateDraft({ notes: value })}
+              autoCapitalize="sentences"
+              multiline
+              error={!isNotesValid ? t('recipes.notesError') : undefined}
+            />
 
-        <View style={styles.field}>
-          <SectionHeader title={t('recipes.ingredientsTitle')} />
-          {ingredients.length > 0 ? (
-            <Card padded={false}>
-              {ingredients.map((ingredient, index) => (
-                <Animated.View
-                  key={ingredient.id}
-                  entering={ready ? FadeInDown.duration(Duration.base).reduceMotion(ReduceMotion.System) : undefined}
-                  exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-                  layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
-                  <IngredientRow
-                    ingredient={ingredient}
-                    onRemove={() => removeIngredient(ingredient.id)}
-                    divider={index < ingredients.length - 1}
-                  />
-                </Animated.View>
-              ))}
-            </Card>
-          ) : (
-            <DashedNote label={t('recipes.emptyIngredients')} />
-          )}
-          {ingredients.length >= 50 ? (
-            <ThemedText type="caption" themeColor="textSecondary">
-              {t('recipes.ingredientsLimitReached')}
-            </ThemedText>
-          ) : (
-            <Button variant="soft" fullWidth onPress={goToAddIngredient}>
-              {t('recipes.addIngredientButton')}
-            </Button>
-          )}
-        </View>
-
-        {ingredients.length > 0 ? (
-          <Card padded="large" style={styles.summary}>
-            <View style={styles.summaryBlock}>
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('recipes.totalLabel')}
-              </ThemedText>
-              <ThemedText type="headline" numeric>
-                {Math.round(totalCalories)} {t('common.kcal')}
-              </ThemedText>
-              <ThemedText type="caption" themeColor="textSecondary">
-                {roundForDisplay(totals.protein)} {t('common.grams')} {t('today.proteinShort')} ·{' '}
-                {roundForDisplay(totals.carbs)} {t('common.grams')} {t('today.carbsShort')} ·{' '}
-                {roundForDisplay(totals.fat)} {t('common.grams')} {t('today.fatShort')}
-              </ThemedText>
+            <View style={styles.field}>
+              <SectionHeader title={t('recipes.ingredientsTitle')} />
+              {ingredients.length > 0 ? (
+                <View>
+                  {ingredients.map((ingredient, index) => (
+                    <Animated.View
+                      key={ingredient.id}
+                      entering={ready ? FadeInDown.duration(Duration.base).reduceMotion(ReduceMotion.System) : undefined}
+                      exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+                      layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
+                      <IngredientRow
+                        ingredient={ingredient}
+                        onRemove={() => removeIngredient(ingredient.id)}
+                        divider={index < ingredients.length - 1}
+                      />
+                    </Animated.View>
+                  ))}
+                </View>
+              ) : (
+                <DashedNote label={t('recipes.emptyIngredients')} />
+              )}
+              {ingredients.length >= 50 ? (
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {t('recipes.ingredientsLimitReached')}
+                </ThemedText>
+              ) : (
+                <Button variant="soft" fullWidth onPress={goToAddIngredient}>
+                  {t('recipes.addIngredientButton')}
+                </Button>
+              )}
             </View>
-            <View style={styles.summaryBlock}>
-              <ThemedText type="caption" themeColor="textSecondary">
-                {t('recipes.perServingLabel')}
-              </ThemedText>
-              <ThemedText type="headline" numeric>
-                {Math.round(perServingValues.calories)} {t('common.kcal')}
-              </ThemedText>
-              <ThemedText type="caption" themeColor="textSecondary">
-                {roundForDisplay(perServingValues.protein)} {t('common.grams')} {t('today.proteinShort')} ·{' '}
-                {roundForDisplay(perServingValues.carbs)} {t('common.grams')} {t('today.carbsShort')} ·{' '}
-                {roundForDisplay(perServingValues.fat)} {t('common.grams')} {t('today.fatShort')}
-              </ThemedText>
-            </View>
-          </Card>
-        ) : null}
 
-        {activeMutation.error ? (
-          <ThemedText type="small" themeColor="danger">
-            {activeMutation.error instanceof AppError ? t(activeMutation.error.i18nKey) : t('common.genericError')}
-          </ThemedText>
-        ) : null}
+            {ingredients.length > 0 ? (
+              <View style={styles.summary}>
+                <View style={styles.summaryBlock}>
+                  <ThemedText type="caption" themeColor="textSecondary">
+                    {t('recipes.totalLabel')}
+                  </ThemedText>
+                  <ThemedText type="headline" numeric>
+                    {Math.round(totalCalories)} {t('common.kcal')}
+                  </ThemedText>
+                  <ThemedText type="caption" themeColor="textSecondary">
+                    {roundForDisplay(totals.protein)} {t('common.grams')} {t('today.proteinShort')} ·{' '}
+                    {roundForDisplay(totals.carbs)} {t('common.grams')} {t('today.carbsShort')} ·{' '}
+                    {roundForDisplay(totals.fat)} {t('common.grams')} {t('today.fatShort')}
+                  </ThemedText>
+                </View>
+                <View style={styles.summaryBlock}>
+                  <ThemedText type="caption" themeColor="textSecondary">
+                    {t('recipes.perServingLabel')}
+                  </ThemedText>
+                  <ThemedText type="headline" numeric>
+                    {Math.round(perServingValues.calories)} {t('common.kcal')}
+                  </ThemedText>
+                  <ThemedText type="caption" themeColor="textSecondary">
+                    {roundForDisplay(perServingValues.protein)} {t('common.grams')} {t('today.proteinShort')} ·{' '}
+                    {roundForDisplay(perServingValues.carbs)} {t('common.grams')} {t('today.carbsShort')} ·{' '}
+                    {roundForDisplay(perServingValues.fat)} {t('common.grams')} {t('today.fatShort')}
+                  </ThemedText>
+                </View>
+              </View>
+            ) : null}
 
-        <Button variant="primary" size="md" fullWidth disabled={!isValid} loading={activeMutation.isPending} onPress={handleSubmit}>
-          {isEditing ? t('settings.saveChanges') : t('common.save')}
-        </Button>
-
-        {isEditing ? (
-          <>
-            <Card style={styles.row}>
-              <ThemedText type="default" style={styles.rowLabel}>
-                {t('recipes.portionsLabel')}
+            {activeMutation.error ? (
+              <ThemedText type="small" themeColor="danger">
+                {activeMutation.error instanceof AppError ? t(activeMutation.error.i18nKey) : t('common.genericError')}
               </ThemedText>
-              <Stepper
-                display={String(portions)}
-                onDecrement={() => setPortions((prev) => stepValue(prev, -PORTIONS_STEP, MIN_PORTIONS, MAX_PORTIONS))}
-                onIncrement={() => setPortions((prev) => stepValue(prev, PORTIONS_STEP, MIN_PORTIONS, MAX_PORTIONS))}
-                decrementLabel={t('common.decrease')}
-                incrementLabel={t('common.increase')}
-              />
-            </Card>
-            <Button variant="soft" fullWidth onPress={handleAddToLog}>
-              {t('recipes.addToLogButton')}
+            ) : null}
+
+            <Button variant="primary" size="md" fullWidth disabled={!isValid} loading={activeMutation.isPending} onPress={handleSubmit}>
+              {isEditing ? t('settings.saveChanges') : t('common.save')}
             </Button>
 
-            <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
-              {deleting ? '...' : t('recipes.deleteRecipeButton')}
-            </Button>
-          </>
-        ) : null}
-      </ScrollView>
-      </CenteredColumn>
-    </SafeAreaView>
+            {isEditing ? (
+              <>
+                <ListRow
+                  title={t('recipes.portionsLabel')}
+                  action={
+                    <Stepper
+                      display={String(portions)}
+                      onDecrement={() => setPortions((prev) => stepValue(prev, -PORTIONS_STEP, MIN_PORTIONS, MAX_PORTIONS))}
+                      onIncrement={() => setPortions((prev) => stepValue(prev, PORTIONS_STEP, MIN_PORTIONS, MAX_PORTIONS))}
+                      decrementLabel={t('common.decrease')}
+                      incrementLabel={t('common.increase')}
+                    />
+                  }
+                />
+                <Button variant="soft" fullWidth onPress={handleAddToLog}>
+                  {t('recipes.addToLogButton')}
+                </Button>
+
+                <Button variant="danger" fullWidth disabled={deleting} onPress={handleDeletePress}>
+                  {deleting ? '...' : t('recipes.deleteRecipeButton')}
+                </Button>
+              </>
+            ) : null}
+          </ScrollView>
+        </CenteredColumn>
+        </ScreenFadeIn>
+      </SafeAreaView>
+    </>
   );
 }
 
@@ -363,19 +373,7 @@ const styles = StyleSheet.create({
   field: {
     gap: Spacing.two,
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  rowLabel: {
-    ...interFont(600),
-  },
-  ingredientRow: {
-    paddingHorizontal: Layout.cardPadding,
-  },
   ingredientQuantityField: {
-    paddingHorizontal: Layout.cardPadding,
     paddingBottom: Spacing.three,
   },
   summary: {

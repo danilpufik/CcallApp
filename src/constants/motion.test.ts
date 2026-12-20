@@ -1,4 +1,4 @@
-import { ENTER_OFFSET, GLOW_BREATH_MS, GLOW_BREATH_RANGE, resolveDuration, Spring, staggerDelay, STAGGER_MAX_ITEMS } from './motion';
+import { ENTER_OFFSET, GLOW_BREATH_MS, GLOW_BREATH_RANGE, resolveDuration, SHAKE_OFFSET, Spring, staggerDelay, STAGGER_MAX_ITEMS } from './motion';
 
 describe('resolveDuration', () => {
   it('returns the duration unchanged when motion is not reduced', () => {
@@ -66,5 +66,12 @@ describe('ENTER_OFFSET', () => {
   it('is a small positive pixel offset', () => {
     expect(ENTER_OFFSET).toBeGreaterThan(0);
     expect(ENTER_OFFSET).toBeLessThan(40);
+  });
+});
+
+describe('SHAKE_OFFSET', () => {
+  it('is a small positive pixel offset', () => {
+    expect(SHAKE_OFFSET).toBeGreaterThan(0);
+    expect(SHAKE_OFFSET).toBeLessThan(20);
   });
 });

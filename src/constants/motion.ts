@@ -26,6 +26,9 @@ export const Spring = {
 
 /** How far (px) an entering section slides up while it fades in. */
 export const ENTER_OFFSET = 12;
+/** How far (px) a field shakes left/right when a validation error first
+ * appears — two full oscillations, settling back to 0. */
+export const SHAKE_OFFSET = 6;
 /** One full breathe-in/breathe-out cycle for `ScreenGlow`'s idle pulse. */
 export const GLOW_BREATH_MS = 6000;
 /** How far the glow's opacity drifts up/down around its base value. */

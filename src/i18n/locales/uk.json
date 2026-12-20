@@ -296,6 +296,7 @@
     "getStarted": "Почати",
     "signIn": "Увійти",
     "loginTitle": "Вхід",
+    "loginSubtitle": "З поверненням у Mera. Продовжимо з того місця, де ви зупинилися.",
     "forgotPassword": "Забули пароль?",
     "forgotPasswordTitle": "Відновити пароль",
     "forgotPasswordIntro": "Введіть email — надішлемо код підтвердження.",
@@ -361,7 +362,8 @@
     "title": "Тема",
     "system": "Системна",
     "light": "Світла",
-    "dark": "Темна"
+    "dark": "Темна",
+    "toggleButtonLabel": "Перемкнути тему"
   },
   "savedFoods": {
     "title": "Мої продукти",

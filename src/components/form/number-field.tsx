@@ -1,12 +1,19 @@
-import { useState } from 'react';
 import { Platform, StyleSheet, TextInput, View, type KeyboardTypeOptions } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
-import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
+import { interFont, Radius, Spacing } from '@/constants/theme';
+import { useFieldFocusBorder } from '@/hooks/use-field-focus-border';
+import { useShakeOnError } from '@/hooks/use-shake-on-error';
 import { useTheme } from '@/hooks/use-theme';
 
 import { NUMERIC_KEYBOARD_ACCESSORY_ID } from './numeric-keyboard-accessory';
 import { NO_FOCUS_OUTLINE } from './web-input-style';
+
+const FIELD_MIN_HEIGHT = 52;
+const LARGE_FIELD_MIN_HEIGHT = 72;
+const LARGE_FONT_SIZE = 40;
+const LARGE_MAX_FONT_SIZE_MULTIPLIER = 1.2;
 
 type NumberFieldProps = {
   /** Omit (or pass `undefined`) to skip the caption row entirely — for a
@@ -18,6 +25,13 @@ type NumberFieldProps = {
   error?: string;
   keyboardType?: KeyboardTypeOptions;
   style?: object;
+  /** 'compact' (default) is the existing small left-aligned field used
+   * everywhere. 'large' is onboarding step 1's big-centered-number cell
+   * (age/height/weight) — same value/validation/error wiring, just a
+   * different shell: bigger centered digits, a `backgroundElement` cell
+   * instead of `background`, the unit sitting right after the number
+   * instead of pinned to the row's far edge. */
+  display?: 'compact' | 'large';
 };
 
 export function NumberField({
@@ -28,11 +42,12 @@ export function NumberField({
   error,
   keyboardType = 'decimal-pad',
   style,
+  display = 'compact',
 }: NumberFieldProps) {
   const theme = useTheme();
-  const [focused, setFocused] = useState(false);
-
-  const borderColor = error ? theme.danger : focused ? theme.primary : theme.border;
+  const { onFocus, onBlur, baseBorderColor, focusBorderColor, overlayStyle } = useFieldFocusBorder(!!error);
+  const shakeStyle = useShakeOnError(!!error);
+  const isLarge = display === 'large';
 
   return (
     <View style={[styles.container, style]}>
@@ -41,25 +56,40 @@ export function NumberField({
           {label}
         </ThemedText>
       ) : null}
-      <View style={[styles.inputRow, { backgroundColor: theme.background, borderColor }]}>
+      <Animated.View
+        style={[
+          styles.inputRow,
+          { backgroundColor: isLarge ? theme.backgroundElement : theme.background, borderColor: baseBorderColor },
+          isLarge && styles.inputRowLarge,
+          shakeStyle,
+        ]}>
+        <Animated.View
+          pointerEvents="none"
+          style={[styles.focusOverlay, { borderColor: focusBorderColor }, isLarge && styles.focusOverlayLarge, overlayStyle]}
+        />
         <TextInput
           value={value}
           onChangeText={onChangeText}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onFocus={onFocus}
+          onBlur={onBlur}
           keyboardType={keyboardType}
           inputAccessoryViewID={Platform.OS === 'ios' ? NUMERIC_KEYBOARD_ACCESSORY_ID : undefined}
           selectionColor={theme.primary}
           cursorColor={theme.primary}
-          style={[styles.input, NO_FOCUS_OUTLINE, { color: theme.text, includeFontPadding: false }]}
+          style={[styles.input, isLarge && styles.inputLarge, NO_FOCUS_OUTLINE, { color: theme.text, includeFontPadding: false }]}
           textAlignVertical="center"
+          maxFontSizeMultiplier={isLarge ? LARGE_MAX_FONT_SIZE_MULTIPLIER : undefined}
         />
         {suffix ? (
-          <ThemedText type="small" themeColor="textSecondary">
+          <ThemedText
+            type={isLarge ? 'default' : 'small'}
+            themeColor="textSecondary"
+            style={isLarge && styles.suffixLarge}
+            maxFontSizeMultiplier={isLarge ? LARGE_MAX_FONT_SIZE_MULTIPLIER : undefined}>
             {suffix}
           </ThemedText>
         ) : null}
-      </View>
+      </Animated.View>
       {error ? (
         <ThemedText type="small" themeColor="danger">
           {error}
@@ -77,15 +107,44 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
-    height: Layout.controlHeight,
+    minHeight: FIELD_MIN_HEIGHT,
     borderWidth: 1,
-    borderRadius: Radius.md,
+    borderRadius: Radius.lg,
     paddingHorizontal: 14,
+  },
+  inputRowLarge: {
+    minHeight: LARGE_FIELD_MIN_HEIGHT,
+    borderRadius: Radius.xl,
+    justifyContent: 'center',
+    alignItems: 'flex-end',
+  },
+  focusOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    borderWidth: 1,
+    borderRadius: Radius.lg,
+  },
+  focusOverlayLarge: {
+    borderRadius: Radius.xl,
   },
   input: {
     flex: 1,
     fontSize: 16,
     ...interFont(500),
     padding: 0,
+  },
+  inputLarge: {
+    flex: 0,
+    flexShrink: 1,
+    fontSize: LARGE_FONT_SIZE,
+    letterSpacing: -1,
+    textAlign: 'center',
+    ...interFont(600),
+  },
+  suffixLarge: {
+    marginBottom: 6,
   },
 });

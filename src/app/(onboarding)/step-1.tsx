@@ -1,19 +1,63 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, { useAnimatedStyle, useReducedMotion, useSharedValue, withSequence, withSpring } from 'react-native-reanimated';
 
 import { NumberField } from '@/components/form/number-field';
-import { SegmentedControl } from '@/components/form/segmented-control';
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
-import { OnboardingStepHeader } from '@/components/onboarding/onboarding-step-header';
 import { ThemedText } from '@/components/themed-text';
-import { Card, CenteredColumn } from '@/components/ui';
-import { Layout, Spacing } from '@/constants/theme';
-import { useOnboarding } from '@/features/onboarding/onboarding-context';
+import { FormScreen, PillTabs, StepProgress } from '@/components/ui';
+import { Spring } from '@/constants/motion';
+import { Layout, Radius, Spacing, interFont } from '@/constants/theme';
+import { ONBOARDING_TOTAL_STEPS, useOnboarding } from '@/features/onboarding/onboarding-context';
+import { useTheme } from '@/hooks/use-theme';
 import type { Sex } from '@/lib/calorieMath';
+import { haptic } from '@/lib/haptics';
 import { cmToFeetInches, feetInchesToCm, kgToLb, lbToKg, type UnitsPreference } from '@/lib/units';
+
+type SexButtonProps = {
+  label: string;
+  selected: boolean;
+  onPress: () => void;
+};
+
+/** One of the two "Стать" choices — separate bordered buttons (not
+ * `SegmentedControl`'s single sliding track), per the D8 mockup. Scoped to
+ * this screen only: the rest of the app keeps `SegmentedControl` as-is. */
+function SexButton({ label, selected, onPress }: SexButtonProps) {
+  const theme = useTheme();
+  const reduceMotion = useReducedMotion();
+  const scale = useSharedValue(1);
+
+  function handlePress() {
+    if (selected) {
+      return;
+    }
+    haptic.selection();
+    if (!reduceMotion) {
+      scale.set(withSequence(withSpring(1.05, Spring.pop), withSpring(1, Spring.pop)));
+    }
+    onPress();
+  }
+
+  const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+
+  return (
+    <Pressable onPress={handlePress} accessibilityRole="radio" accessibilityState={{ selected }} style={styles.sexButtonTouch}>
+      <Animated.View
+        style={[
+          styles.sexButton,
+          { backgroundColor: selected ? theme.primarySoft : theme.backgroundElement, borderColor: selected ? `${theme.primary}99` : theme.border },
+          popStyle,
+        ]}>
+        <ThemedText type="default" themeColor={selected ? 'onPrimarySoft' : 'textSecondary'} style={styles.sexButtonText}>
+          {label}
+        </ThemedText>
+      </Animated.View>
+    </Pressable>
+  );
+}
 
 const MIN_AGE = 13;
 const MAX_AGE = 100;
@@ -125,100 +169,125 @@ export default function OnboardingStep1() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
-        <OnboardingStepHeader step={1} totalSteps={4} />
-        <ThemedText type="title">{t('onboarding.step1.title')}</ThemedText>
-        <ThemedText type="default" themeColor="textSecondary">
-          {t('onboarding.step1.subtitle')}
+    <FormScreen footer={<OnboardingFooter onNext={handleNext} nextDisabled={!isValid} />}>
+      {/* No `BackButton` here — the original flow never offered a way back
+       * out of onboarding's first step either (no `onBack` was ever wired
+       * to its footer) — a same-size invisible spacer keeps this header row
+       * the same 44pt height as steps 2-4's (BackButton + StepProgress) row,
+       * so the step indicator doesn't jump up/down between steps. */}
+      <View style={styles.headerRow}>
+        <View style={styles.headerSpacer} />
+        <StepProgress current={1} total={ONBOARDING_TOTAL_STEPS} />
+      </View>
+
+      <ThemedText type="title">{t('onboarding.step1.title')}</ThemedText>
+      <ThemedText type="default" themeColor="textSecondary">
+        {t('onboarding.step1.subtitle')}
+      </ThemedText>
+
+      <View style={styles.field}>
+        <ThemedText type="caption" themeColor="textSecondary">
+          {t('onboarding.step1.sexLabel')}
         </ThemedText>
+        <View style={styles.row} accessibilityRole="radiogroup">
+          {SEX_OPTIONS.map((option) => (
+            <SexButton key={option.value} label={option.label} selected={sex === option.value} onPress={() => setSex(option.value)} />
+          ))}
+        </View>
+      </View>
 
-        <SegmentedControl options={UNITS_OPTIONS} value={unitsPreference} onChange={handleUnitsChange} />
-
-        <Card padded="large" style={styles.card}>
+      {unitsPreference === 'metric' ? (
+        <View style={styles.row}>
           <NumberField
             label={t('onboarding.step1.ageLabel')}
             value={ageText}
             onChangeText={handleAgeChange}
             suffix={t('onboarding.step1.ageSuffix')}
             keyboardType="number-pad"
+            style={styles.rowField}
+            display="large"
             error={
               ageText.length > 0 && !isAgeValid
                 ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE })
                 : undefined
             }
           />
-
-          <View style={styles.field}>
-            <ThemedText type="caption" themeColor="textSecondary">
-              {t('onboarding.step1.sexLabel')}
-            </ThemedText>
-            <SegmentedControl options={SEX_OPTIONS} value={sex} onChange={setSex} />
-          </View>
-
-          {unitsPreference === 'metric' ? (
-            <NumberField
-              label={t('onboarding.step1.heightLabel')}
-              value={heightCmText}
-              onChangeText={handleHeightCmChange}
-              suffix={t('onboarding.step1.heightSuffix')}
-              error={heightCmText.length > 0 && !isHeightValid ? t('onboarding.step1.heightError') : undefined}
-            />
-          ) : (
-            <View style={styles.row}>
-              <NumberField
-                label={t('onboarding.step1.heightFeetLabel')}
-                value={heightFeetText}
-                onChangeText={handleFeetChange}
-                suffix="ft"
-                keyboardType="number-pad"
-                style={styles.rowField}
-              />
-              <NumberField
-                label={t('onboarding.step1.heightInchesLabel')}
-                value={heightInchesText}
-                onChangeText={handleInchesChange}
-                suffix="in"
-                keyboardType="number-pad"
-                style={styles.rowField}
-              />
-            </View>
-          )}
-          {unitsPreference === 'imperial' && heightFeetText.length > 0 && !isHeightValid ? (
-            <ThemedText type="small" themeColor="danger">
-              {t('onboarding.step1.heightError')}
-            </ThemedText>
-          ) : null}
-
           <NumberField
-            label={t('onboarding.step1.currentWeightLabel')}
-            value={weightText}
-            onChangeText={handleWeightChange}
-            suffix={unitsPreference === 'metric' ? t('common.kg') : 'lb'}
-            error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
+            label={t('onboarding.step1.heightLabel')}
+            value={heightCmText}
+            onChangeText={handleHeightCmChange}
+            suffix={t('onboarding.step1.heightSuffix')}
+            style={styles.rowField}
+            display="large"
+            error={heightCmText.length > 0 && !isHeightValid ? t('onboarding.step1.heightError') : undefined}
           />
-        </Card>
-      </ScrollView>
+        </View>
+      ) : (
+        <>
+          <NumberField
+            label={t('onboarding.step1.ageLabel')}
+            value={ageText}
+            onChangeText={handleAgeChange}
+            suffix={t('onboarding.step1.ageSuffix')}
+            keyboardType="number-pad"
+            display="large"
+            error={
+              ageText.length > 0 && !isAgeValid
+                ? t('onboarding.step1.ageError', { min: MIN_AGE, max: MAX_AGE })
+                : undefined
+            }
+          />
+          <View style={styles.row}>
+            <NumberField
+              label={t('onboarding.step1.heightFeetLabel')}
+              value={heightFeetText}
+              onChangeText={handleFeetChange}
+              suffix="ft"
+              keyboardType="number-pad"
+              style={styles.rowField}
+              display="large"
+            />
+            <NumberField
+              label={t('onboarding.step1.heightInchesLabel')}
+              value={heightInchesText}
+              onChangeText={handleInchesChange}
+              suffix="in"
+              keyboardType="number-pad"
+              style={styles.rowField}
+              display="large"
+            />
+          </View>
+        </>
+      )}
+      {unitsPreference === 'imperial' && heightFeetText.length > 0 && !isHeightValid ? (
+        <ThemedText type="small" themeColor="danger">
+          {t('onboarding.step1.heightError')}
+        </ThemedText>
+      ) : null}
 
-      <View style={styles.footer}>
-        <OnboardingFooter step={1} totalSteps={4} onNext={handleNext} nextDisabled={!isValid} />
-      </View>
-      </CenteredColumn>
-    </SafeAreaView>
+      <NumberField
+        label={t('onboarding.step1.currentWeightLabel')}
+        value={weightText}
+        onChangeText={handleWeightChange}
+        suffix={unitsPreference === 'metric' ? t('common.kg') : 'lb'}
+        display="large"
+        error={weightText.length > 0 && !isWeightValid ? t('settings.invalidWeight') : undefined}
+      />
+
+      <PillTabs options={UNITS_OPTIONS} value={unitsPreference} onChange={handleUnitsChange} />
+    </FormScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
   },
-  content: {
-    padding: Layout.screenPadding,
-    gap: Layout.cardGap,
-  },
-  card: {
-    gap: Spacing.four,
+  headerSpacer: {
+    width: Layout.minTouch,
+    height: Layout.minTouch,
   },
   field: {
     gap: Spacing.two,
@@ -230,8 +299,18 @@ const styles = StyleSheet.create({
   rowField: {
     flex: 1,
   },
-  footer: {
-    paddingHorizontal: Layout.screenPadding,
-    paddingBottom: Spacing.three,
+  sexButtonTouch: {
+    flex: 1,
+  },
+  sexButton: {
+    minHeight: 52,
+    borderWidth: 1.5,
+    borderRadius: Radius.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: Spacing.two,
+  },
+  sexButtonText: {
+    ...interFont(600),
   },
 });

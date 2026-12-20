@@ -296,6 +296,7 @@
     "getStarted": "Inizia",
     "signIn": "Accedi",
     "loginTitle": "Accesso",
+    "loginSubtitle": "Di nuovo su Mera. Riprendiamo da dove avevi lasciato.",
     "forgotPassword": "Password dimenticata?",
     "forgotPasswordTitle": "Reimposta password",
     "forgotPasswordIntro": "Inserisci la tua email — ti invieremo un codice di verifica.",
@@ -361,7 +362,8 @@
     "title": "Tema",
     "system": "Sistema",
     "light": "Chiaro",
-    "dark": "Scuro"
+    "dark": "Scuro",
+    "toggleButtonLabel": "Cambia tema"
   },
   "savedFoods": {
     "title": "I miei alimenti",

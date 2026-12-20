@@ -7,12 +7,22 @@ import { Defs, RadialGradient, Rect, Svg, Stop } from 'react-native-svg';
 import { GLOW_BREATH_MS, GLOW_BREATH_RANGE } from '@/constants/motion';
 import { useEffectiveColorScheme } from '@/hooks/use-effective-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
+import { safeNumber } from '@/lib/safe-number';
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
+// Scaled off `width`, not `max(width, height)` — on a typical phone the
+// gradient's 0%-opacity edge then lands around 55-60% down the screen
+// (matches the D8 mockup's "dark lower half"), instead of washing the
+// entire screen in the glow color.
 const RADIUS_RATIO = 1.1;
-const DARK_OPACITY = 0.26;
-const LIGHT_OPACITY = 0.2;
+// Lowered from 0.26/0.2 — at the gradient's dead center (its highest
+// possible local opacity), `textSecondary` over the breathing peak
+// (`* (1 + GLOW_BREATH_RANGE)`) must still clear the 4.5:1 WCAG AA
+// threshold; these values clear it with a margin (~4.9:1 dark, ~4.6:1
+// light) rather than landing right at the edge of passing.
+const DARK_OPACITY = 0.22;
+const LIGHT_OPACITY = 0.15;
 
 type ScreenGlowProps = {
   /** Center x/y as a fraction of the window's width/height — defaults put
@@ -46,7 +56,7 @@ export function ScreenGlow({ cx = 0.5, cy = 0.08 }: ScreenGlowProps) {
     function start() {
       opacity.set(
         withRepeat(
-          withTiming(baseOpacity + GLOW_BREATH_RANGE, { duration: GLOW_BREATH_MS / 2, easing: Easing.inOut(Easing.sin) }),
+          withTiming(baseOpacity * (1 + GLOW_BREATH_RANGE), { duration: GLOW_BREATH_MS / 2, easing: Easing.inOut(Easing.sin) }),
           -1,
           true
         )
@@ -74,7 +84,7 @@ export function ScreenGlow({ cx = 0.5, cy = 0.08 }: ScreenGlowProps) {
   }, [isFocused, reduceMotion, baseOpacity, opacity]);
 
   const animatedProps = useAnimatedProps(() => ({
-    fillOpacity: opacity.get(),
+    fillOpacity: safeNumber(opacity.get(), baseOpacity),
   }));
 
   return (
@@ -86,7 +96,7 @@ export function ScreenGlow({ cx = 0.5, cy = 0.08 }: ScreenGlowProps) {
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants">
       <Defs>
-        <RadialGradient id="screenGlow" cx={width * cx} cy={height * cy} r={Math.max(width, height) * RADIUS_RATIO} gradientUnits="userSpaceOnUse">
+        <RadialGradient id="screenGlow" cx={width * cx} cy={height * cy} r={width * RADIUS_RATIO} gradientUnits="userSpaceOnUse">
           <Stop offset="0%" stopColor={theme.primary} stopOpacity={1} />
           <Stop offset="100%" stopColor={theme.primary} stopOpacity={0} />
         </RadialGradient>

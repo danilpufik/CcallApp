@@ -22,6 +22,11 @@ describe('ringProgress', () => {
     expect(ringProgress(100, NaN)).toBe(0);
   });
 
+  it('is 0 for an Infinity input', () => {
+    expect(ringProgress(Infinity, 200)).toBe(0);
+    expect(ringProgress(100, Infinity)).toBe(0);
+  });
+
   it('can exceed 1 when over target', () => {
     expect(ringProgress(300, 200)).toBeCloseTo(1.5);
   });
@@ -60,6 +65,13 @@ describe('computeRing', () => {
     const ring = computeRing(NaN, SIZE, STROKE);
     expect(ring.dashOffset).toBeCloseTo(ring.circumference);
     expect(ring.isOver).toBe(false);
+  });
+
+  it('treats Infinity as 0 progress, never an Infinity dashOffset', () => {
+    const ring = computeRing(Infinity, SIZE, STROKE);
+    expect(ring.dashOffset).toBeCloseTo(ring.circumference);
+    expect(ring.isOver).toBe(false);
+    expect(Number.isFinite(ring.dashOffset)).toBe(true);
   });
 
   it('treats a negative progress as 0', () => {

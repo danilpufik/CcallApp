@@ -2,11 +2,11 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { ThemedText } from '@/components/themed-text';
-import { AnimatedNumber, Card } from '@/components/ui';
-import { Layout, Radius, Spacing } from '@/constants/theme';
+import { AnimatedNumber, MacroChip } from '@/components/ui';
+import { Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import type { CalorieMathResult } from '@/lib/calorieMath';
 import { formatDecimal, formatNumber } from '@/lib/format-number';
-import { useTheme } from '@/hooks/use-theme';
 
 type PlanSummaryProps = {
   result: CalorieMathResult;
@@ -28,7 +28,7 @@ export function PlanSummary({ result, language }: PlanSummaryProps) {
 
   return (
     <>
-      <Card padded="large" style={styles.card}>
+      <View style={styles.block}>
         <ThemedText type="caption" themeColor="textSecondary">
           {t('settings.dailyCalorieTarget')}
         </ThemedText>
@@ -41,17 +41,7 @@ export function PlanSummary({ result, language }: PlanSummaryProps) {
 
         <View style={styles.macroRow}>
           {macros.map((macro) => (
-            <View key={macro.key} style={styles.macroCol}>
-              <View style={styles.macroLabelRow}>
-                <View style={[styles.dot, { backgroundColor: theme[macro.key] }]} />
-                <ThemedText type="caption" themeColor="textSecondary">
-                  {t(macro.labelKey)}
-                </ThemedText>
-              </View>
-              <ThemedText type="headline" numeric>
-                {macro.value} {t('common.grams')}
-              </ThemedText>
-            </View>
+            <MacroChip key={macro.key} variant={macro.key} label={`${t(macro.labelKey)} ${Math.round(macro.value)} ${t('common.grams')}`} />
           ))}
         </View>
 
@@ -65,25 +55,29 @@ export function PlanSummary({ result, language }: PlanSummaryProps) {
             {formatDecimal(result.paceKgPerWeek, language, 2)} {t('settings.kgPerWeek')}
           </ThemedText>
         </View>
-      </Card>
+      </View>
 
       {result.warnings.length > 0 ? (
-        <Card padded="large" style={[styles.card, { backgroundColor: theme.muted }]}>
+        <View style={[styles.block, styles.warningBlock, { backgroundColor: theme.muted }]}>
           <ThemedText type="smallBold">{t('settings.attentionTitle')}</ThemedText>
           {result.warnings.map((warning) => (
             <ThemedText key={warning.key} type="small">
               {t(warning.key, warning.params)}
             </ThemedText>
           ))}
-        </Card>
+        </View>
       ) : null}
     </>
   );
 }
 
 const styles = StyleSheet.create({
-  card: {
+  block: {
     gap: Spacing.three,
+  },
+  warningBlock: {
+    borderRadius: Radius.lg,
+    padding: Spacing.three,
   },
   baselineRow: {
     flexDirection: 'row',
@@ -92,21 +86,8 @@ const styles = StyleSheet.create({
   },
   macroRow: {
     flexDirection: 'row',
-    gap: Layout.cardGap,
-  },
-  macroCol: {
-    flex: 1,
-    gap: Spacing.one,
-  },
-  macroLabelRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: Spacing.one,
-  },
-  dot: {
-    width: 8,
-    height: 8,
-    borderRadius: Radius.pill,
+    flexWrap: 'wrap',
+    gap: Spacing.two,
   },
   divider: {
     height: 1,

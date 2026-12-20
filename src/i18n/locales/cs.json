@@ -296,6 +296,7 @@
     "getStarted": "Začít",
     "signIn": "Přihlásit se",
     "loginTitle": "Přihlášení",
+    "loginSubtitle": "Vítejte zpět v Mera. Navažme tam, kde jste skončili.",
     "forgotPassword": "Zapomněli jste heslo?",
     "forgotPasswordTitle": "Obnovit heslo",
     "forgotPasswordIntro": "Zadejte svůj email — zašleme vám ověřovací kód.",
@@ -361,7 +362,8 @@
     "title": "Vzhled",
     "system": "Systémový",
     "light": "Světlý",
-    "dark": "Tmavý"
+    "dark": "Tmavý",
+    "toggleButtonLabel": "Přepnout motiv"
   },
   "savedFoods": {
     "title": "Moje potraviny",

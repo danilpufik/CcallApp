@@ -2,12 +2,14 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Chip, useConfirmDialog, useUndoToast } from '@/components/ui';
+import { Button, CenteredColumn, Chip, ScreenFadeIn, ScreenGlow, useConfirmDialog, useUndoToast } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { Layout, Spacing } from '@/constants/theme';
 import { parsePortions, scaleFoodLogMacros } from '@/features/food-log/food-log-scaling';
 import { getMealTypeOptions } from '@/features/food-log/meal-types';
@@ -303,9 +305,12 @@ export default function AddFoodLogScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('modals.editFood') : t('modals.addFood') }} />
       <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <ScreenFadeIn>
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <View style={styles.field}>
@@ -346,7 +351,7 @@ export default function AddFoodLogScreen() {
               </View>
             </View>
 
-            <Card padded="large" style={styles.summaryCard}>
+            <View style={styles.summaryCard}>
               <ThemedText type="display" numeric style={styles.summaryCalories}>
                 {caloriesText || '0'}{' '}
                 <ThemedText type="caption" themeColor="textSecondary">
@@ -368,10 +373,13 @@ export default function AddFoodLogScreen() {
                   {t('addFoodLog.editManually')}
                 </ThemedText>
               </Pressable>
-            </Card>
+            </View>
 
             {manualEditOpen ? (
-              <Card padded="large" style={styles.nutritionCard}>
+              <Animated.View
+                entering={FadeIn.duration(Duration.base).reduceMotion(ReduceMotion.System)}
+                exiting={FadeOut.duration(Duration.base).reduceMotion(ReduceMotion.System)}
+                style={styles.nutritionCard}>
                 <NumberField
                   label={t('today.calories')}
                   value={caloriesText}
@@ -400,11 +408,11 @@ export default function AddFoodLogScreen() {
                   suffix={t('common.grams')}
                   keyboardType="decimal-pad"
                 />
-              </Card>
+              </Animated.View>
             ) : null}
           </>
         ) : (
-          <Card padded="large" style={styles.nutritionCard}>
+          <View style={styles.nutritionCard}>
             {showPortions ? (
               <NumberField
                 label={t('addFoodLog.portionsLabel')}
@@ -443,7 +451,7 @@ export default function AddFoodLogScreen() {
               suffix={t('common.grams')}
               keyboardType="decimal-pad"
             />
-          </Card>
+          </View>
         )}
 
         <View style={styles.field}>
@@ -504,8 +512,10 @@ export default function AddFoodLogScreen() {
         </Button>
       </View>
       </CenteredColumn>
+      </ScreenFadeIn>
       </KeyboardAvoidingView>
-    </SafeAreaView>
+      </SafeAreaView>
+    </>
   );
 }
 

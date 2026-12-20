@@ -1,22 +1,27 @@
+import { useRouter } from 'expo-router';
+import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button } from '@/components/ui';
-import { Layout, MaxContentWidth, Spacing } from '@/constants/theme';
+import { BackButton, Button, FormScreen } from '@/components/ui';
+import { Radius, Spacing } from '@/constants/theme';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
+import { useTheme } from '@/hooks/use-theme';
 import { supabase } from '@/lib/supabase';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 6;
+const CONFIRM_ICON_SIZE = 56;
 
 type Phase = 'email' | 'verify';
 
 export default function ForgotPasswordScreen() {
   const { t } = useTranslation();
+  const router = useRouter();
+  const theme = useTheme();
   const [phase, setPhase] = useState<Phase>('email');
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -79,77 +84,99 @@ export default function ForgotPasswordScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.centerWrap}>
-          {phase === 'email' ? (
-            <>
-              <ThemedText type="default" themeColor="textSecondary">
-                {t('auth.forgotPasswordIntro')}
-              </ThemedText>
-              <AuthField
-                label={t('settings.emailLabel')}
-                value={email}
-                onChangeText={setEmail}
-                keyboardType="email-address"
-                autoComplete="email"
-                error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
-              />
-            </>
-          ) : (
-            <>
-              <ThemedText type="small">{t('auth.codeSentWithNewPassword', { email })}</ThemedText>
-              <AuthField
-                label={t('settings.codeLabel')}
-                value={code}
-                onChangeText={setCode}
-                keyboardType="number-pad"
-                autoComplete="one-time-code"
-              />
-              <AuthField
-                label={t('auth.newPasswordLabel')}
-                value={newPassword}
-                onChangeText={setNewPassword}
-                secureTextEntry
-                autoComplete="new-password"
-                error={
-                  newPassword.length > 0 && !isPasswordValid
-                    ? t('settings.minPasswordLength', { min: MIN_PASSWORD_LENGTH })
-                    : undefined
-                }
-              />
-            </>
-          )}
+    <FormScreen
+      footer={
+        <Button
+          variant="primary"
+          fullWidth
+          pill
+          loading={submitting}
+          disabled={primaryDisabled}
+          onPress={phase === 'email' ? handleSendCode : handleSetPassword}>
+          {phase === 'email' ? t('settings.sendCode') : t('auth.setPassword')}
+        </Button>
+      }>
+      <BackButton onPress={() => router.back()} />
 
-          {error ? (
-            <ThemedText type="caption" themeColor="danger" accessibilityLiveRegion="polite">
-              {error}
+      <ThemedText type="title" style={styles.title}>
+        {t('auth.forgotPasswordTitle')}
+      </ThemedText>
+
+      {phase === 'email' ? (
+        <>
+          <ThemedText type="default" themeColor="textSecondary">
+            {t('auth.forgotPasswordIntro')}
+          </ThemedText>
+          <AuthField
+            label={t('settings.emailLabel')}
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
+            autoComplete="email"
+            error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
+          />
+        </>
+      ) : (
+        <>
+          {/* The mockup's "plain confirmation block" (icon + text + a dead-end
+           * "back to login" button) doesn't fit this flow as-is: after the
+           * code is sent, the user still has to enter that code + a new
+           * password right here — there's no separate "nothing left to do"
+           * state. This keeps the confirmation's visual language (icon in a
+           * `primarySoft` circle) but pairs it with the still-required
+           * fields below, instead of a dead end. */}
+          <View style={styles.confirmRow}>
+            <View style={[styles.confirmIcon, { backgroundColor: theme.primarySoft }]}>
+              <SymbolView name={{ ios: 'envelope.fill', android: 'mail', web: 'mail' }} size={24} tintColor={theme.onPrimarySoft} />
+            </View>
+            <ThemedText type="small" style={styles.confirmText}>
+              {t('auth.codeSentWithNewPassword', { email })}
             </ThemedText>
-          ) : null}
+          </View>
+          <AuthField
+            label={t('settings.codeLabel')}
+            value={code}
+            onChangeText={setCode}
+            keyboardType="number-pad"
+            autoComplete="one-time-code"
+          />
+          <AuthField
+            label={t('auth.newPasswordLabel')}
+            value={newPassword}
+            onChangeText={setNewPassword}
+            secureTextEntry
+            autoComplete="new-password"
+            error={newPassword.length > 0 && !isPasswordValid ? t('settings.minPasswordLength', { min: MIN_PASSWORD_LENGTH }) : undefined}
+          />
+        </>
+      )}
 
-          <Button variant="primary" fullWidth loading={submitting} disabled={primaryDisabled} onPress={phase === 'email' ? handleSendCode : handleSetPassword}>
-            {phase === 'email' ? t('settings.sendCode') : t('auth.setPassword')}
-          </Button>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+      {error ? (
+        <ThemedText type="caption" themeColor="danger" accessibilityLiveRegion="polite">
+          {error}
+        </ThemedText>
+      ) : null}
+    </FormScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
+  title: {
+    marginTop: Spacing.four,
   },
-  content: {
-    flexGrow: 1,
-    justifyContent: 'center',
+  confirmRow: {
+    flexDirection: 'row',
     alignItems: 'center',
-    padding: Layout.screenPadding,
-  },
-  centerWrap: {
-    width: '100%',
-    maxWidth: MaxContentWidth,
-    alignSelf: 'center',
     gap: Spacing.three,
+  },
+  confirmIcon: {
+    width: CONFIRM_ICON_SIZE,
+    height: CONFIRM_ICON_SIZE,
+    borderRadius: Radius.pill,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  confirmText: {
+    flex: 1,
   },
 });

@@ -1,14 +1,14 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn } from '@/components/ui';
+import { Button, CenteredColumn, ScreenFadeIn, ScreenGlow } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { addIngredient } from '@/features/recipes/recipe-draft-store';
 import {
@@ -108,10 +108,13 @@ export default function RecipeIngredientScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <Stack.Screen options={{ title: t('recipes.ingredientTitle') }} />
-      <CenteredColumn>
-      <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
+        <Stack.Screen options={{ title: t('recipes.ingredientTitle') }} />
+        <ScreenFadeIn>
+        <CenteredColumn>
+          <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         {/* Editable for manual entry, and as a safety net whenever an imported
             name turns out invalid (e.g. empty) — otherwise the user is stuck. */}
         {isManual || !isNameValid ? (
@@ -131,7 +134,7 @@ export default function RecipeIngredientScreen() {
             {t('recipes.recentPortionLabel')}: {params.calories} {t('common.kcal')}
           </ThemedText>
         ) : (
-          <Card padded="large" style={styles.card}>
+          <View style={styles.card}>
             {isManual ? (
               <>
                 <NumberField
@@ -196,15 +199,17 @@ export default function RecipeIngredientScreen() {
                 />
               </>
             )}
-          </Card>
+          </View>
         )}
 
-        <Button variant="primary" size="md" fullWidth disabled={!isValid} onPress={handleSave}>
-          {t('recipes.saveIngredientButton')}
-        </Button>
-      </ScrollView>
-      </CenteredColumn>
-    </SafeAreaView>
+            <Button variant="primary" size="md" fullWidth disabled={!isValid} onPress={handleSave}>
+              {t('recipes.saveIngredientButton')}
+            </Button>
+          </ScrollView>
+        </CenteredColumn>
+        </ScreenFadeIn>
+      </SafeAreaView>
+    </>
   );
 }
 

@@ -11,10 +11,9 @@ import { LinkAccountForm } from '@/components/auth/link-account-form';
 import { LanguagePicker } from '@/components/form/language-picker';
 import { NumberField } from '@/components/form/number-field';
 import { SegmentedControl } from '@/components/form/segmented-control';
-import { OptionList } from '@/components/onboarding/option-list';
 import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, DashedNote, ListRow, SectionHeader, Toggle, useConfirmDialog } from '@/components/ui';
+import { Button, CenteredColumn, DashedNote, ListRow, ScreenGlow, SectionHeader, SelectRow, Toggle, useConfirmDialog } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
@@ -423,48 +422,43 @@ export default function SettingsScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         {isAnonymous ? (
           linkedSuccessfully ? (
-            <Card padded="large" style={styles.cardGap}>
+            <View style={styles.section}>
               <ThemedText type="smallBold">{t('settings.linkedTitle')}</ThemedText>
               <ThemedText type="caption" themeColor="textSecondary">
                 {t('settings.linkedSubtitle')}
               </ThemedText>
-            </Card>
+            </View>
           ) : (
             <View style={styles.section}>
               <SectionHeader title={t('settings.linkAccountTitle')} />
               <ThemedText type="caption" themeColor="textSecondary">
                 {t('settings.linkAccountSubtitle')}
               </ThemedText>
-              <Card padded="large">
-                <LinkAccountForm onLinked={() => setLinkedSuccessfully(true)} />
-              </Card>
+              <LinkAccountForm onLinked={() => setLinkedSuccessfully(true)} />
             </View>
           )
         ) : (
-          <Card padded="large" style={styles.cardGap}>
-            <ThemedText type="caption" themeColor="textSecondary">
-              {t('settings.accountTitle')}
-            </ThemedText>
+          <View style={styles.section}>
+            <SectionHeader title={t('settings.accountTitle')} />
             <ThemedText type="default">{session.user.email}</ThemedText>
-          </Card>
+          </View>
         )}
 
-        <Card padded="large" style={styles.cardGap}>
-          <ThemedText type="caption" themeColor="textSecondary">
-            {t('theme.title')}
-          </ThemedText>
+        <View style={styles.section}>
+          <SectionHeader title={t('theme.title')} />
           <SegmentedControl options={THEME_OPTIONS} value={themePreference} onChange={setThemePreference} />
-
-          <View style={[styles.divider, { backgroundColor: theme.border }]} />
 
           <ListRow
             title={t('settings.language')}
             onPress={() => setLanguageOpen((prev) => !prev)}
+            divider={languageOpen || Platform.OS !== 'web'}
             right={
               <View style={styles.languageRight}>
                 <ThemedText type="default" themeColor="textSecondary" numeric>
@@ -497,17 +491,13 @@ export default function SettingsScreen() {
           ) : null}
 
           {Platform.OS !== 'web' ? (
-            <>
-              <View style={[styles.divider, { backgroundColor: theme.border }]} />
-              <View style={styles.row}>
-                <ThemedText type="default" style={styles.rowLabel}>
-                  {t('settings.hapticsLabel')}
-                </ThemedText>
-                <Toggle value={hapticsEnabled} onValueChange={setHapticsEnabled} accessibilityLabel={t('settings.hapticsLabel')} />
-              </View>
-            </>
+            <ListRow
+              title={t('settings.hapticsLabel')}
+              onPress={() => setHapticsEnabled(!hapticsEnabled)}
+              action={<Toggle value={hapticsEnabled} onValueChange={setHapticsEnabled} accessibilityLabel={t('settings.hapticsLabel')} />}
+            />
           ) : null}
-        </Card>
+        </View>
 
         <View style={styles.section}>
           <SectionHeader title={t('settings.planTitle')} />
@@ -520,42 +510,51 @@ export default function SettingsScreen() {
             <DashedNote label={t('offline.noCachedData')} />
           ) : profile ? (
             <>
-              <Card padded="large" style={styles.cardGapLarge}>
-                <View style={styles.field}>
-                  <ThemedText type="caption" themeColor="textSecondary">
-                    {t('settings.unitsLabel')}
-                  </ThemedText>
-                  <SegmentedControl options={UNITS_OPTIONS} value={planUnitsPreference} onChange={handlePlanUnitsChange} />
+              <View style={styles.field}>
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {t('settings.unitsLabel')}
+                </ThemedText>
+                <SegmentedControl options={UNITS_OPTIONS} value={planUnitsPreference} onChange={handlePlanUnitsChange} />
+              </View>
+
+              <NumberField
+                label={t('settings.goalWeightLabel')}
+                value={goalWeightText}
+                onChangeText={handleGoalWeightChange}
+                suffix={planUnitsPreference === 'imperial' ? 'lb' : t('common.kg')}
+                error={goalWeightText.length > 0 && !isGoalWeightValid ? t('settings.invalidWeight') : undefined}
+              />
+
+              <NumberField
+                label={t('settings.timeframeLabel')}
+                value={timeframeText}
+                onChangeText={handleTimeframeChange}
+                suffix={t('settings.weeksSuffix')}
+                keyboardType="number-pad"
+                error={
+                  timeframeText.length > 0 && !isTimeframeValid
+                    ? t('settings.invalidTimeframe', { min: MIN_TIMEFRAME_WEEKS, max: MAX_TIMEFRAME_WEEKS })
+                    : undefined
+                }
+              />
+
+              <View style={styles.field}>
+                <ThemedText type="caption" themeColor="textSecondary">
+                  {t('settings.activityLevelLabel')}
+                </ThemedText>
+                <View>
+                  {activityLevelOptions.map((option, index) => (
+                    <SelectRow
+                      key={option.value}
+                      title={option.label}
+                      subtitle={option.description}
+                      selected={option.value === activityLevel}
+                      onPress={() => handleActivityLevelChange(option.value)}
+                      divider={index < activityLevelOptions.length - 1}
+                    />
+                  ))}
                 </View>
-
-                <NumberField
-                  label={t('settings.goalWeightLabel')}
-                  value={goalWeightText}
-                  onChangeText={handleGoalWeightChange}
-                  suffix={planUnitsPreference === 'imperial' ? 'lb' : t('common.kg')}
-                  error={goalWeightText.length > 0 && !isGoalWeightValid ? t('settings.invalidWeight') : undefined}
-                />
-
-                <NumberField
-                  label={t('settings.timeframeLabel')}
-                  value={timeframeText}
-                  onChangeText={handleTimeframeChange}
-                  suffix={t('settings.weeksSuffix')}
-                  keyboardType="number-pad"
-                  error={
-                    timeframeText.length > 0 && !isTimeframeValid
-                      ? t('settings.invalidTimeframe', { min: MIN_TIMEFRAME_WEEKS, max: MAX_TIMEFRAME_WEEKS })
-                      : undefined
-                  }
-                />
-
-                <View style={styles.field}>
-                  <ThemedText type="caption" themeColor="textSecondary">
-                    {t('settings.activityLevelLabel')}
-                  </ThemedText>
-                  <OptionList options={activityLevelOptions} value={activityLevel} onChange={handleActivityLevelChange} />
-                </View>
-              </Card>
+              </View>
 
               {planPreview ? <PlanSummary result={planPreview} language={i18n.language} /> : null}
 
@@ -590,7 +589,7 @@ export default function SettingsScreen() {
         {profile ? (
           <View style={styles.section}>
             <SectionHeader title={t('settings.macroTargetsTitle')} />
-            <Card padded="large" style={styles.cardGap}>
+            <View style={styles.cardGap}>
               <NumberField
                 label={t('settings.protein')}
                 value={proteinTargetText}
@@ -669,14 +668,14 @@ export default function SettingsScreen() {
               <Button variant="secondary" fullWidth onPress={handleResetMacroTargetsToAuto}>
                 {t('settings.resetMacroTargetsToAuto')}
               </Button>
-            </Card>
+            </View>
           </View>
         ) : null}
 
         {profile ? (
           <View style={styles.section}>
             <SectionHeader title={t('water.title')} />
-            <Card padded="large" style={styles.cardGap}>
+            <View style={styles.cardGap}>
               <NumberField
                 label={t('water.dailyGoalLabel')}
                 value={waterGoalText}
@@ -708,25 +707,29 @@ export default function SettingsScreen() {
               <Button variant="primary" fullWidth loading={updateProfile.isPending} onPress={handleSaveWaterGoal}>
                 {t('settings.saveChanges')}
               </Button>
-            </Card>
+            </View>
           </View>
         ) : null}
 
         <View style={styles.section}>
           <SectionHeader title={t('workouts.title')} />
-          <Card padded="large" style={styles.cardGap}>
-            <View style={styles.row}>
-              <ThemedText type="default" style={styles.rowLabel}>
-                {t('workouts.addBurnedToLimitLabel')}
-              </ThemedText>
-              <Toggle
-                value={activitySettings.addBurnedToLimit}
-                accessibilityLabel={t('workouts.addBurnedToLimitLabel')}
-                onValueChange={(value) => setActivitySettings({ ...activitySettings, addBurnedToLimit: value })}
-              />
-            </View>
+          <View style={styles.cardGap}>
+            <ListRow
+              title={t('workouts.addBurnedToLimitLabel')}
+              onPress={() => setActivitySettings({ ...activitySettings, addBurnedToLimit: !activitySettings.addBurnedToLimit })}
+              action={
+                <Toggle
+                  value={activitySettings.addBurnedToLimit}
+                  accessibilityLabel={t('workouts.addBurnedToLimitLabel')}
+                  onValueChange={(value) => setActivitySettings({ ...activitySettings, addBurnedToLimit: value })}
+                />
+              }
+            />
             {activitySettings.addBurnedToLimit ? (
-              <View style={styles.field}>
+              <Animated.View
+                entering={FadeIn.duration(Duration.base).reduceMotion(ReduceMotion.System)}
+                exiting={FadeOut.duration(Duration.base).reduceMotion(ReduceMotion.System)}
+                style={styles.field}>
                 <ThemedText type="caption" themeColor="textSecondary">
                   {t('workouts.shareLabel')}
                 </ThemedText>
@@ -737,38 +740,37 @@ export default function SettingsScreen() {
                     setActivitySettings({ ...activitySettings, limitShare: (value === '1' ? 1 : 0.5) as CalorieLimitShare })
                   }
                 />
-              </View>
+              </Animated.View>
             ) : null}
             <ThemedText type="caption" themeColor="textSecondary">
               {t('workouts.addBurnedHint')}
             </ThemedText>
-          </Card>
+          </View>
+        </View>
+
+        <View style={styles.section}>
+          <SectionHeader title={t('reminders.title')} />
+          <ListRow title={t('reminders.title')} onPress={() => router.push('/reminders')} right={<ChevronRight />} />
         </View>
 
         <View style={styles.section}>
           <SectionHeader title={t('settings.dataTitle')} />
-          <Card padded={false}>
-            <ListRow title={t('dataExport.settingsLink')} style={styles.row2} onPress={() => router.push('/export-data')} right={<ExportIcon />} />
-          </Card>
+          <ListRow title={t('dataExport.settingsLink')} onPress={() => router.push('/export-data')} right={<ExportIcon />} />
         </View>
 
-        <View style={styles.signOutSection}>
+        <View style={styles.dangerSection}>
           {signOutError ? (
             <ThemedText type="small" themeColor="danger">
               {signOutError}
             </ThemedText>
           ) : null}
-          <Button variant="secondary" fullWidth loading={signingOut} onPress={handleSignOutPress}>
+          <Button variant="danger" fullWidth loading={signingOut} onPress={handleSignOutPress}>
             {t('settings.signOut')}
           </Button>
-        </View>
 
-        <Card style={styles.cardGap}>
-          <ThemedText type="smallBold">{t('settings.deleteAccountTitle')}</ThemedText>
           <ThemedText type="caption" themeColor="textSecondary">
             {t('settings.deleteAccountDescription')}
           </ThemedText>
-
           {deleteError ? (
             <Animated.View
               entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
@@ -778,20 +780,25 @@ export default function SettingsScreen() {
               </ThemedText>
             </Animated.View>
           ) : null}
-
           <Button variant="danger" fullWidth loading={deleting} onPress={handleDeleteAccountPress}>
             {t('settings.deleteAccountTitle')}
           </Button>
-        </Card>
+        </View>
       </ScrollView>
       </CenteredColumn>
-    </SafeAreaView>
+      </SafeAreaView>
+    </>
   );
 }
 
 function ExportIcon() {
   const theme = useTheme();
   return <SymbolView name={{ ios: 'square.and.arrow.up', android: 'ios_share', web: 'ios_share' }} size={18} tintColor={theme.textSecondary} />;
+}
+
+function ChevronRight() {
+  const theme = useTheme();
+  return <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={18} tintColor={theme.textSecondary} />;
 }
 
 const styles = StyleSheet.create({
@@ -808,33 +815,15 @@ const styles = StyleSheet.create({
   field: {
     gap: Spacing.two,
   },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: Spacing.three,
-  },
-  rowLabel: {
-    flex: 1,
-  },
-  row2: {
-    paddingHorizontal: Layout.cardPadding,
-  },
   cardGap: {
     gap: Spacing.three,
-  },
-  cardGapLarge: {
-    gap: Spacing.four,
-  },
-  divider: {
-    height: 1,
   },
   languageRight: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.one,
   },
-  signOutSection: {
+  dangerSection: {
     gap: Spacing.two,
   },
 });

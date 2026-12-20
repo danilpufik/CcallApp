@@ -1,6 +1,8 @@
 import { StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
+import { Duration } from '@/constants/motion';
 import { Layout, Radius } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { haptic } from '@/lib/haptics';
@@ -32,9 +34,13 @@ export function Checkbox({ checked, onToggle, label }: CheckboxProps) {
         },
       ]}>
       {checked ? (
-        <ThemedText type="label" themeColor="onPrimary">
-          ✓
-        </ThemedText>
+        <Animated.View
+          entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+          exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+          <ThemedText type="label" themeColor="onPrimary">
+            ✓
+          </ThemedText>
+        </Animated.View>
       ) : null}
     </View>
   );

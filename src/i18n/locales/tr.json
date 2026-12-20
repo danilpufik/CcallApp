@@ -296,6 +296,7 @@
     "getStarted": "Başla",
     "signIn": "Giriş yap",
     "loginTitle": "Giriş",
+    "loginSubtitle": "Mera'ya tekrar hoş geldiniz. Kaldığınız yerden devam edelim.",
     "forgotPassword": "Şifrenizi mi unuttunuz?",
     "forgotPasswordTitle": "Şifreyi sıfırla",
     "forgotPasswordIntro": "E-postanızı girin — size bir doğrulama kodu gönderelim.",
@@ -361,7 +362,8 @@
     "title": "Tema",
     "system": "Sistem",
     "light": "Açık",
-    "dark": "Koyu"
+    "dark": "Koyu",
+    "toggleButtonLabel": "Temayı değiştir"
   },
   "savedFoods": {
     "title": "Yiyeceklerim",

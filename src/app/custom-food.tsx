@@ -1,13 +1,13 @@
 import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, useConfirmDialog } from '@/components/ui';
+import { Button, CenteredColumn, ScreenFadeIn, ScreenGlow, useConfirmDialog } from '@/components/ui';
 import { Layout } from '@/constants/theme';
 import { isValidFoodName, parseCaloriesPer100g, parseMacroPer100g } from '@/features/saved-foods/custom-food-form';
 import { useSavedFoods } from '@/features/saved-foods/use-saved-foods';
@@ -117,8 +117,11 @@ export default function CustomFoodScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: isEditing ? t('savedFoods.editTitle') : t('savedFoods.createTitle') }} />
+      <ScreenFadeIn>
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <AuthField
@@ -129,7 +132,7 @@ export default function CustomFoodScreen() {
           error={name.length === 0 ? undefined : !isNameValid ? t('addFoodLog.nameError') : undefined}
         />
 
-        <Card padded="large" style={styles.nutritionCard}>
+        <View style={styles.nutritionCard}>
           <NumberField
             label={t('savedFoods.caloriesPer100gLabel')}
             value={caloriesText}
@@ -158,7 +161,7 @@ export default function CustomFoodScreen() {
             suffix={t('common.grams')}
             error={fatText.length > 0 && fat === null ? t('savedFoods.macroError') : undefined}
           />
-        </Card>
+        </View>
 
         {activeMutation.error ? (
           <ThemedText type="small" themeColor="danger">
@@ -181,7 +184,9 @@ export default function CustomFoodScreen() {
         ) : null}
       </ScrollView>
       </CenteredColumn>
-    </SafeAreaView>
+      </ScreenFadeIn>
+      </SafeAreaView>
+    </>
   );
 }
 

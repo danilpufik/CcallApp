@@ -2,11 +2,16 @@ import { SymbolView } from 'expo-symbols';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, TextInput, View, type KeyboardTypeOptions, type TextInputProps } from 'react-native';
+import Animated from 'react-native-reanimated';
 
 import { ThemedText } from '@/components/themed-text';
-import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
 import { NO_FOCUS_OUTLINE } from '@/components/form/web-input-style';
+import { interFont, Radius, Spacing } from '@/constants/theme';
+import { useFieldFocusBorder } from '@/hooks/use-field-focus-border';
+import { useShakeOnError } from '@/hooks/use-shake-on-error';
 import { useTheme } from '@/hooks/use-theme';
+
+const FIELD_MIN_HEIGHT = 52;
 
 type AuthFieldProps = {
   label: string;
@@ -34,22 +39,23 @@ export function AuthField({
 }: AuthFieldProps) {
   const { t } = useTranslation();
   const theme = useTheme();
-  const [focused, setFocused] = useState(false);
   const [revealed, setRevealed] = useState(false);
-
-  const borderColor = error ? theme.danger : focused ? theme.primary : theme.border;
+  const { onFocus, onBlur, baseBorderColor, focusBorderColor, overlayStyle } = useFieldFocusBorder(!!error);
+  const shakeStyle = useShakeOnError(!!error);
 
   return (
     <View style={styles.container}>
       <ThemedText type="caption" themeColor="textSecondary">
         {label}
       </ThemedText>
-      <View style={[styles.inputRow, { backgroundColor: theme.background, borderColor }, multiline && styles.multilineRow]}>
+      <Animated.View
+        style={[styles.inputRow, { backgroundColor: theme.background, borderColor: baseBorderColor }, multiline && styles.multilineRow, shakeStyle]}>
+        <Animated.View pointerEvents="none" style={[styles.focusOverlay, { borderColor: focusBorderColor }, overlayStyle]} />
         <TextInput
           value={value}
           onChangeText={onChangeText}
-          onFocus={() => setFocused(true)}
-          onBlur={() => setFocused(false)}
+          onFocus={onFocus}
+          onBlur={onBlur}
           secureTextEntry={secureTextEntry && !revealed}
           autoCapitalize={autoCapitalize}
           autoCorrect={false}
@@ -64,7 +70,7 @@ export function AuthField({
         {secureTextEntry ? (
           <Pressable
             onPress={() => setRevealed((prev) => !prev)}
-            hitSlop={8}
+            hitSlop={12}
             accessibilityRole="button"
             accessibilityLabel={revealed ? t('auth.hidePassword') : t('auth.showPassword')}>
             <SymbolView
@@ -78,7 +84,7 @@ export function AuthField({
             />
           </Pressable>
         ) : null}
-      </View>
+      </Animated.View>
       {error ? (
         <ThemedText type="small" themeColor="danger">
           {error}
@@ -96,14 +102,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.two,
-    height: Layout.controlHeight,
+    minHeight: FIELD_MIN_HEIGHT,
     justifyContent: 'center',
     borderWidth: 1,
-    borderRadius: Radius.md,
+    borderRadius: Radius.lg,
     paddingHorizontal: 14,
   },
+  focusOverlay: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    borderWidth: 1,
+    borderRadius: Radius.lg,
+  },
   multilineRow: {
-    height: undefined,
     paddingVertical: Spacing.two,
   },
   input: {

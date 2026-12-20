@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProgressBar } from '@/components/today/progress-bar';
 import { NumberField } from '@/components/form/number-field';
-import { Button, Card, CenteredColumn, Chip, useUndoToast } from '@/components/ui';
+import { Button, CenteredColumn, Chip, ScreenFadeIn, ScreenGlow, useUndoToast } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
 import { useProfile } from '@/features/profile/use-profile';
@@ -65,11 +65,14 @@ export default function WaterAddScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('water.title') }} />
+      <ScreenFadeIn>
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
-        <Card padded="large" style={styles.card}>
+        <View style={styles.card}>
           <ProgressBar
             label={t('water.title')}
             consumed={view.consumedDisplay}
@@ -78,7 +81,7 @@ export default function WaterAddScreen() {
             variant="protein"
             overTargetDanger={false}
           />
-        </Card>
+        </View>
 
         <View style={styles.chipRow}>
           {view.quickAmounts.map((amount) => (
@@ -125,7 +128,9 @@ export default function WaterAddScreen() {
         </Button>
       </ScrollView>
       </CenteredColumn>
-    </SafeAreaView>
+      </ScreenFadeIn>
+      </SafeAreaView>
+    </>
   );
 }
 

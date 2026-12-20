@@ -296,6 +296,7 @@
     "getStarted": "Beginnen",
     "signIn": "Inloggen",
     "loginTitle": "Inloggen",
+    "loginSubtitle": "Welkom terug bij Mera. Laten we verdergaan waar je gebleven was.",
     "forgotPassword": "Wachtwoord vergeten?",
     "forgotPasswordTitle": "Wachtwoord opnieuw instellen",
     "forgotPasswordIntro": "Voer je e-mailadres in — we sturen je een verificatiecode.",
@@ -361,7 +362,8 @@
     "title": "Thema",
     "system": "Systeem",
     "light": "Licht",
-    "dark": "Donker"
+    "dark": "Donker",
+    "toggleButtonLabel": "Thema wisselen"
   },
   "savedFoods": {
     "title": "Mijn voeding",

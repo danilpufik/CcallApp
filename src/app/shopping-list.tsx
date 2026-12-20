@@ -3,14 +3,25 @@ import type { TFunction } from 'i18next';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, Share, StyleSheet, View } from 'react-native';
-import Animated, { FadeIn, FadeOut, LinearTransition, ReduceMotion } from 'react-native-reanimated';
+import Animated, {
+  FadeIn,
+  FadeInDown,
+  FadeOut,
+  LinearTransition,
+  ReduceMotion,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ProgressTrack } from '@/components/today/progress-bar';
 import { computeProgressRatio } from '@/components/today/progress-ratio';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Checkbox, Chip, DashedNote, useConfirmDialog } from '@/components/ui';
-import { Duration } from '@/constants/motion';
+import { Button, CenteredColumn, Checkbox, Chip, DashedNote, ScreenGlow, useConfirmDialog } from '@/components/ui';
+import { Duration, staggerDelay } from '@/constants/motion';
 import { Layout, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
@@ -21,6 +32,7 @@ import { buildShoppingList, type ShoppingItem } from '@/features/shopping-list/a
 import { loadChecked, saveChecked } from '@/features/shopping-list/checked-store';
 import { formatAmount } from '@/features/shopping-list/format-amount';
 import { buildShareText } from '@/features/shopping-list/share-text';
+import { useListFirstReveal } from '@/hooks/use-list-first-reveal';
 import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
@@ -49,6 +61,18 @@ function ShoppingItemRow({
   t: TFunction;
 }) {
   const theme = useTheme();
+  const reduceMotion = useReducedMotion();
+  const wasChecked = useRef(checked);
+  const fade = useSharedValue(1);
+
+  useEffect(() => {
+    if (checked !== wasChecked.current && !reduceMotion) {
+      fade.set(withSequence(withTiming(0.4, { duration: Duration.base / 2 }), withTiming(1, { duration: Duration.base / 2 })));
+    }
+    wasChecked.current = checked;
+  }, [checked, reduceMotion, fade]);
+
+  const fadeStyle = useAnimatedStyle(() => ({ opacity: fade.get() }));
 
   return (
     <Pressable
@@ -57,7 +81,7 @@ function ShoppingItemRow({
       accessibilityState={{ checked }}
       accessibilityLabel={item.name}
       style={({ pressed }) => pressed && styles.pressed}>
-      <View style={[styles.itemRow, divider ? { borderBottomWidth: 1, borderBottomColor: theme.border } : null]}>
+      <Animated.View style={[styles.itemRow, divider ? { borderBottomWidth: 1, borderBottomColor: theme.border } : null, fadeStyle]}>
         <Checkbox checked={checked} />
         <ThemedText
           type="default"
@@ -69,7 +93,7 @@ function ShoppingItemRow({
         <ThemedText type="caption" themeColor="textSecondary" numeric>
           {formatAmount(item, t)}
         </ThemedText>
-      </View>
+      </Animated.View>
     </Pressable>
   );
 }
@@ -134,6 +158,8 @@ export default function ShoppingListScreen() {
   const checkedItems = items.filter((item) => checkedSet.has(item.key));
   const orderedItems = [...uncheckedItems, ...checkedItems];
   const checkedRatio = computeProgressRatio(checkedItems.length, items.length);
+  const revealItems = useListFirstReveal(orderedItems.length);
+  const reduceMotion = useReducedMotion();
 
   function toggleItem(key: string) {
     const next = new Set(checkedSet);
@@ -212,7 +238,9 @@ export default function ShoppingListScreen() {
   const loadError = recipesQuery.error ?? planQuery.error;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('shoppingList.title') }} />
       <CenteredColumn>
       <View style={styles.header}>
@@ -262,9 +290,16 @@ export default function ShoppingListScreen() {
             </View>
             <ProgressTrack widthPercent={checkedRatio.widthPercent} color={theme.primary} thickness="thin" />
 
-            <Card padded={false}>
+            <View>
               {orderedItems.map((item, index) => (
-                <Animated.View key={item.key} layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
+                <Animated.View
+                  key={item.key}
+                  entering={
+                    revealItems
+                      ? FadeInDown.duration(Duration.slow).delay(staggerDelay(index, reduceMotion)).reduceMotion(ReduceMotion.System)
+                      : undefined
+                  }
+                  layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
                   <ShoppingItemRow
                     item={item}
                     checked={checkedSet.has(item.key)}
@@ -274,7 +309,7 @@ export default function ShoppingListScreen() {
                   />
                 </Animated.View>
               ))}
-            </Card>
+            </View>
           </ScrollView>
 
           <View style={styles.footer}>
@@ -299,7 +334,8 @@ export default function ShoppingListScreen() {
         </>
       )}
       </CenteredColumn>
-    </SafeAreaView>
+      </SafeAreaView>
+    </>
   );
 }
 
@@ -336,7 +372,6 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: Spacing.three,
-    paddingHorizontal: Layout.cardPadding,
     paddingVertical: Spacing.three,
   },
   itemName: {

@@ -7,9 +7,13 @@ export interface ProgressRatio {
 }
 
 export function computeProgressRatio(consumed: number, target: number): ProgressRatio {
-  const ratio = target > 0 ? consumed / target : 0;
+  // A non-finite `consumed` (NaN/Infinity — e.g. a value derived from data
+  // that hasn't loaded yet) must not reach `width: "${NaN}%"`, a string a
+  // native layout engine can crash on rather than just render wrong.
+  const safeConsumed = Number.isFinite(consumed) ? consumed : 0;
+  const ratio = target > 0 ? safeConsumed / target : 0;
   const widthPercent = Math.max(0, Math.min(100, ratio * 100));
-  const isOver = target > 0 && consumed > target;
+  const isOver = target > 0 && safeConsumed > target;
   return { widthPercent, isOver };
 }
 

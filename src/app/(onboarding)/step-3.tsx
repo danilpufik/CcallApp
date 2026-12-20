@@ -1,17 +1,14 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
-import { OnboardingStepHeader } from '@/components/onboarding/onboarding-step-header';
-import { OptionList } from '@/components/onboarding/option-list';
 import { ThemedText } from '@/components/themed-text';
-import { CenteredColumn } from '@/components/ui';
-import { Layout, Spacing } from '@/constants/theme';
+import { BackButton, FormScreen, SelectRow, StepProgress } from '@/components/ui';
+import { Spacing } from '@/constants/theme';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
-import { useOnboarding } from '@/features/onboarding/onboarding-context';
+import { ONBOARDING_TOTAL_STEPS, useOnboarding } from '@/features/onboarding/onboarding-context';
 import type { ActivityLevel } from '@/lib/calorieMath';
 import { goBackOr } from '@/lib/navigation';
 
@@ -31,42 +28,37 @@ export default function OnboardingStep3() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <CenteredColumn>
-        <ScrollView contentContainerStyle={styles.content}>
-          <OnboardingStepHeader step={3} totalSteps={4} />
-          <ThemedText type="title">{t('settings.activityLevelLabel')}</ThemedText>
-          <ThemedText type="default" themeColor="textSecondary">
-            {t('onboarding.step3.subtitle')}
-          </ThemedText>
+    <FormScreen footer={<OnboardingFooter onNext={handleNext} nextDisabled={activityLevel === null} />}>
+      <View style={styles.headerRow}>
+        <BackButton onPress={() => goBackOr(router)} />
+        <StepProgress current={3} total={ONBOARDING_TOTAL_STEPS} />
+      </View>
 
-          <OptionList options={activityLevelOptions} value={activityLevel} onChange={setActivityLevel} />
-        </ScrollView>
+      <ThemedText type="title">{t('settings.activityLevelLabel')}</ThemedText>
+      <ThemedText type="default" themeColor="textSecondary">
+        {t('onboarding.step3.subtitle')}
+      </ThemedText>
 
-        <View style={styles.footer}>
-          <OnboardingFooter
-            step={3}
-            totalSteps={4}
-            onBack={() => goBackOr(router)}
-            onNext={handleNext}
-            nextDisabled={activityLevel === null}
+      <View accessibilityRole="radiogroup">
+        {activityLevelOptions.map((option, index) => (
+          <SelectRow
+            key={option.value}
+            title={option.label}
+            subtitle={option.description}
+            selected={option.value === activityLevel}
+            onPress={() => setActivityLevel(option.value)}
+            divider={index < activityLevelOptions.length - 1}
           />
-        </View>
-      </CenteredColumn>
-    </SafeAreaView>
+        ))}
+      </View>
+    </FormScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-  },
-  content: {
-    padding: Layout.screenPadding,
-    gap: Layout.cardGap,
-  },
-  footer: {
-    paddingHorizontal: Layout.screenPadding,
-    paddingBottom: Spacing.three,
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
   },
 });

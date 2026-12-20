@@ -1,17 +1,15 @@
 import { useRouter } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 
 import { OnboardingFooter } from '@/components/onboarding/onboarding-footer';
-import { OnboardingStepHeader } from '@/components/onboarding/onboarding-step-header';
 import { PlanSummary } from '@/components/plan/plan-summary';
 import { ThemedText } from '@/components/themed-text';
-import { CenteredColumn } from '@/components/ui';
-import { Layout, Spacing } from '@/constants/theme';
+import { BackButton, FormScreen, StepProgress } from '@/components/ui';
+import { Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
-import { useOnboarding, type ProfileInsert } from '@/features/onboarding/onboarding-context';
+import { ONBOARDING_TOTAL_STEPS, useOnboarding, type ProfileInsert } from '@/features/onboarding/onboarding-context';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
 import { calculateCalorieTargets } from '@/lib/calorieMath';
 import { goBackOr } from '@/lib/navigation';
@@ -109,46 +107,32 @@ export default function OnboardingStep4() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <CenteredColumn>
-        <ScrollView contentContainerStyle={styles.content}>
-          <OnboardingStepHeader step={4} totalSteps={4} />
-          <ThemedText type="title">{t('settings.planTitle')}</ThemedText>
+    <FormScreen
+      footer={
+        <OnboardingFooter onNext={handleConfirm} nextLabel={t('settings.confirm')} nextLoading={submitting} />
+      }>
+      <View style={styles.headerRow}>
+        <BackButton onPress={() => goBackOr(router)} />
+        <StepProgress current={4} total={ONBOARDING_TOTAL_STEPS} />
+      </View>
 
-          <PlanSummary result={result} language={i18n.language} />
+      <ThemedText type="title">{t('settings.planTitle')}</ThemedText>
 
-          {error ? (
-            <ThemedText type="small" themeColor="danger">
-              {error}
-            </ThemedText>
-          ) : null}
-        </ScrollView>
+      <PlanSummary result={result} language={i18n.language} />
 
-        <View style={styles.footer}>
-          <OnboardingFooter
-            step={4}
-            totalSteps={4}
-            onBack={() => goBackOr(router)}
-            onNext={handleConfirm}
-            nextLabel={t('settings.confirm')}
-            nextLoading={submitting}
-          />
-        </View>
-      </CenteredColumn>
-    </SafeAreaView>
+      {error ? (
+        <ThemedText type="small" themeColor="danger">
+          {error}
+        </ThemedText>
+      ) : null}
+    </FormScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-  },
-  content: {
-    padding: Layout.screenPadding,
-    gap: Layout.cardGap,
-  },
-  footer: {
-    paddingHorizontal: Layout.screenPadding,
-    paddingBottom: Spacing.three,
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
   },
 });

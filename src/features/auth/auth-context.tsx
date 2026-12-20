@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Platform } from 'react-native';
 
 import { clearAdaptiveDismissed } from '@/features/adaptive/adaptive-dismissed-store';
+import { clearSeenAchievements } from '@/features/achievements/seen-achievements-store';
 import { clearFastingState } from '@/features/fasting/fasting-store';
 import { cancelAllReminders } from '@/features/reminders/reminder-scheduler';
 import { clearReminderSettings } from '@/features/reminders/reminder-store';
@@ -50,6 +51,7 @@ function wipeLocalUserState(previousUserId: string | null): void {
     () => clearActivitySettings(),
     () => clearFastingState(),
     () => clearAdaptiveDismissed(),
+    () => clearSeenAchievements(),
   ];
   for (const step of steps) {
     try {

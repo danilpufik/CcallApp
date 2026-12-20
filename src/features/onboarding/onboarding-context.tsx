@@ -3,6 +3,11 @@ import { createContext, useContext, useMemo, useState, type PropsWithChildren } 
 import type { ActivityLevel, Sex } from '@/lib/calorieMath';
 import type { UnitsPreference } from '@/lib/units';
 
+/** 4 data-collection steps (step-1..step-4) + the post-plan account-linking
+ * step (step-5) — shown together as one 5-step `StepProgress` in every
+ * onboarding screen's header. */
+export const ONBOARDING_TOTAL_STEPS = 5;
+
 export interface OnboardingState {
   age: number | null;
   sex: Sex | null;

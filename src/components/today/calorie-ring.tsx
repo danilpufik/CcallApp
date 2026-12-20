@@ -11,6 +11,7 @@ import { getCalorieSummary } from '@/features/food-log/calorie-summary';
 import { useTheme } from '@/hooks/use-theme';
 import { formatNumber } from '@/lib/format-number';
 import { computeRing, ringProgress } from '@/lib/ring-geometry';
+import { safeNumber } from '@/lib/safe-number';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -53,7 +54,7 @@ export function CalorieRing({ consumed, target }: CalorieRingProps) {
   const strokeColor = isOver ? theme.danger : theme.primary;
 
   const animatedProps = useAnimatedProps(() => ({
-    strokeDashoffset: computeRing(animatedProgress.get(), size, STROKE_WIDTH).dashOffset,
+    strokeDashoffset: safeNumber(computeRing(animatedProgress.get(), size, STROKE_WIDTH).dashOffset),
   }));
 
   const accessibilityLabel = t('today.ringAccessibilityLabel', {

@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
@@ -18,9 +18,11 @@ import { computeMonthStats } from '@/features/profile/month-stats';
 import { useProfile } from '@/features/profile/use-profile';
 import { useStreak } from '@/features/streak/use-streak';
 import { useWeightLogs } from '@/features/weight-log/use-weight-logs';
+import { useEffectiveColorScheme } from '@/hooks/use-effective-color-scheme';
 import { useTheme } from '@/hooks/use-theme';
 import { getLocalDateString } from '@/lib/date';
 import { formatNumber, formatSignedDecimal } from '@/lib/format-number';
+import { setThemePreference } from '@/lib/theme-store';
 import { kgToLb } from '@/lib/units';
 
 const MONTH_LOOKBACK_DAYS = 30;
@@ -61,6 +63,8 @@ function MonthGrid({ cells }: { cells: { date: string; status: 'logged' | 'empty
 export default function ProfileScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
+  const theme = useTheme();
+  const colorScheme = useEffectiveColorScheme();
   const profileQuery = useProfile();
   const fastingState = useFastingState();
   const weightLogsQuery = useWeightLogs(MONTH_LOOKBACK_DAYS);
@@ -70,7 +74,6 @@ export default function ProfileScreen() {
   const streak = useStreak();
 
   const adaptiveCheckIn = useAdaptiveCheckIn();
-  const theme = useTheme();
 
   const profile = profileQuery.data;
   const isLoading = profileQuery.isLoading || weightLogsQuery.isLoading || monthTotalsQuery.isLoading;
@@ -104,6 +107,22 @@ export default function ProfileScreen() {
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.header}>
             <ThemedText type="title">{t('profile.title')}</ThemedText>
+            <Pressable
+              onPress={() => setThemePreference(colorScheme === 'dark' ? 'light' : 'dark')}
+              hitSlop={8}
+              accessibilityRole="button"
+              accessibilityLabel={t('theme.toggleButtonLabel')}
+              style={({ pressed }) => [styles.themeButton, { backgroundColor: theme.backgroundElement }, pressed && styles.pressed]}>
+              <SymbolView
+                name={{
+                  ios: colorScheme === 'dark' ? 'sun.max' : 'moon',
+                  android: colorScheme === 'dark' ? 'light_mode' : 'dark_mode',
+                  web: colorScheme === 'dark' ? 'light_mode' : 'dark_mode',
+                }}
+                size={20}
+                tintColor={theme.text}
+              />
+            </Pressable>
           </View>
 
           {isLoading ? (
@@ -234,8 +253,21 @@ const styles = StyleSheet.create({
     maxWidth: MaxContentWidth,
   },
   header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
     paddingTop: Spacing.three + TopTabInset,
     paddingBottom: Layout.cardGap,
+  },
+  themeButton: {
+    width: Layout.minTouch,
+    height: Layout.minTouch,
+    borderRadius: Layout.minTouch / 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pressed: {
+    opacity: 0.8,
   },
   content: {
     gap: Layout.cardGap,

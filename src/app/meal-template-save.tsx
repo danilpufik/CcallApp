@@ -6,7 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Toggle } from '@/components/ui';
+import { Button, CenteredColumn, ScreenFadeIn, ScreenGlow, Toggle } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { defaultMealTypeForHour } from '@/features/food-log/default-meal';
 import { getMealTypeOptions, parseMealTypeParam } from '@/features/food-log/meal-types';
@@ -76,56 +76,61 @@ export default function MealTemplateSaveScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <CenteredColumn>
-        <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
-          <AuthField label={t('mealTemplates.nameLabel')} value={name} onChangeText={setName} autoCapitalize="sentences" />
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
+        <ScreenFadeIn>
+        <CenteredColumn>
+          <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
+            <AuthField label={t('mealTemplates.nameLabel')} value={name} onChangeText={setName} autoCapitalize="sentences" />
 
-          <View style={styles.field}>
-            <ThemedText type="caption" themeColor="textSecondary">
-              {t('mealTemplates.itemsSectionLabel')}
-            </ThemedText>
-            <Card padded={false}>
-              {mealEntries.map((entry, index) => (
-                <View
-                  key={entry.id}
-                  style={[styles.itemRow, index < mealEntries.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.border }]}>
-                  <View style={styles.itemTexts}>
-                    <ThemedText type="default" numberOfLines={1}>
-                      {entry.name}
-                    </ThemedText>
-                    <ThemedText type="caption" themeColor="textSecondary">
-                      {formatNumber(entry.calories, i18n.language)} {t('common.kcal')}
-                    </ThemedText>
+            <View style={styles.field}>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('mealTemplates.itemsSectionLabel')}
+              </ThemedText>
+              <View>
+                {mealEntries.map((entry, index) => (
+                  <View
+                    key={entry.id}
+                    style={[styles.itemRow, index < mealEntries.length - 1 && { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: theme.border }]}>
+                    <View style={styles.itemTexts}>
+                      <ThemedText type="default" numberOfLines={1}>
+                        {entry.name}
+                      </ThemedText>
+                      <ThemedText type="caption" themeColor="textSecondary">
+                        {formatNumber(entry.calories, i18n.language)} {t('common.kcal')}
+                      </ThemedText>
+                    </View>
+                    <Toggle value={!excludedIds.has(entry.id)} onValueChange={() => toggleIncluded(entry.id)} accessibilityLabel={entry.name} />
                   </View>
-                  <Toggle value={!excludedIds.has(entry.id)} onValueChange={() => toggleIncluded(entry.id)} accessibilityLabel={entry.name} />
-                </View>
-              ))}
-            </Card>
+                ))}
+              </View>
+            </View>
+
+            <View style={styles.totalsCard}>
+              <ThemedText type="default">{t('mealTemplates.totalLabel', { kcal: formatNumber(totals.calories, i18n.language) })}</ThemedText>
+              <ThemedText type="caption" themeColor="textSecondary">
+                {t('today.proteinShort')} {formatDecimal(totals.proteinG, i18n.language, 1)} · {t('today.carbsShort')}{' '}
+                {formatDecimal(totals.carbsG, i18n.language, 1)} · {t('today.fatShort')} {formatDecimal(totals.fatG, i18n.language, 1)}
+              </ThemedText>
+            </View>
+
+            {addMealTemplate.error ? (
+              <ThemedText type="small" themeColor="danger" accessibilityLiveRegion="polite">
+                {addMealTemplate.error instanceof AppError ? t(addMealTemplate.error.i18nKey) : t('common.genericError')}
+              </ThemedText>
+            ) : null}
+          </ScrollView>
+
+          <View style={[styles.bottomButtonWrap, { backgroundColor: theme.background, borderTopColor: theme.border }]}>
+            <Button variant="primary" size="md" fullWidth disabled={!canSave} loading={addMealTemplate.isPending} onPress={handleSave}>
+              {t('mealTemplates.saveButton')}
+            </Button>
           </View>
-
-          <Card padded="large" style={styles.totalsCard}>
-            <ThemedText type="default">{t('mealTemplates.totalLabel', { kcal: formatNumber(totals.calories, i18n.language) })}</ThemedText>
-            <ThemedText type="caption" themeColor="textSecondary">
-              {t('today.proteinShort')} {formatDecimal(totals.proteinG, i18n.language, 1)} · {t('today.carbsShort')}{' '}
-              {formatDecimal(totals.carbsG, i18n.language, 1)} · {t('today.fatShort')} {formatDecimal(totals.fatG, i18n.language, 1)}
-            </ThemedText>
-          </Card>
-
-          {addMealTemplate.error ? (
-            <ThemedText type="small" themeColor="danger" accessibilityLiveRegion="polite">
-              {addMealTemplate.error instanceof AppError ? t(addMealTemplate.error.i18nKey) : t('common.genericError')}
-            </ThemedText>
-          ) : null}
-        </ScrollView>
-
-        <View style={[styles.bottomButtonWrap, { backgroundColor: theme.background, borderTopColor: theme.border }]}>
-          <Button variant="primary" size="md" fullWidth disabled={!canSave} loading={addMealTemplate.isPending} onPress={handleSave}>
-            {t('mealTemplates.saveButton')}
-          </Button>
-        </View>
-      </CenteredColumn>
-    </SafeAreaView>
+        </CenteredColumn>
+        </ScreenFadeIn>
+      </SafeAreaView>
+    </>
   );
 }
 
@@ -146,7 +151,6 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: Spacing.three,
     minHeight: Layout.minTouch,
-    paddingHorizontal: Layout.cardPadding,
     paddingVertical: Spacing.two,
   },
   itemTexts: {

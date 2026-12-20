@@ -2,11 +2,13 @@ import { Stack, useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { NumberField } from '@/components/form/number-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Chip } from '@/components/ui';
+import { Button, CenteredColumn, Chip, ScreenFadeIn, ScreenGlow } from '@/components/ui';
+import { Duration } from '@/constants/motion';
 import { Layout, Radius, Spacing } from '@/constants/theme';
 import { isValidPlanDate } from '@/features/meal-plan/plan-form';
 import { useProfile } from '@/features/profile/use-profile';
@@ -83,8 +85,11 @@ export default function WorkoutAddScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('workouts.addTitle') }} />
+      <ScreenFadeIn>
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content} keyboardDismissMode="on-drag" keyboardShouldPersistTaps="handled">
         <View style={styles.field}>
@@ -104,7 +109,7 @@ export default function WorkoutAddScreen() {
           </View>
         </View>
 
-        <Card padded="large" style={styles.field}>
+        <View style={styles.field}>
           <NumberField
             label={t('workouts.durationLabel')}
             value={durationText}
@@ -123,7 +128,7 @@ export default function WorkoutAddScreen() {
               />
             ))}
           </View>
-        </Card>
+        </View>
 
         {estimatedCalories !== null ? (
           <View style={[styles.estimateBlock, { backgroundColor: theme.primarySoft }]}>
@@ -138,7 +143,9 @@ export default function WorkoutAddScreen() {
         </Button>
 
         {manualOverride ? (
-          <Card padded="large">
+          <Animated.View
+            entering={FadeIn.duration(Duration.base).reduceMotion(ReduceMotion.System)}
+            exiting={FadeOut.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
             <NumberField
               label={t('workouts.caloriesLabel')}
               value={manualCaloriesText}
@@ -147,7 +154,7 @@ export default function WorkoutAddScreen() {
               keyboardType="number-pad"
               error={manualCaloriesText.length > 0 && !manualCaloriesValid ? t('workouts.caloriesError') : undefined}
             />
-          </Card>
+          </Animated.View>
         ) : null}
 
         <Button variant="primary" size="md" fullWidth disabled={!isValid} onPress={handleSave}>
@@ -155,7 +162,9 @@ export default function WorkoutAddScreen() {
         </Button>
       </ScrollView>
       </CenteredColumn>
-    </SafeAreaView>
+      </ScreenFadeIn>
+      </SafeAreaView>
+    </>
   );
 }
 

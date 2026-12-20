@@ -42,4 +42,8 @@ export const haptic = {
   warning(): void {
     safeCall(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning));
   },
+  /** A field just started showing a validation error. */
+  error(): void {
+    safeCall(() => Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error));
+  },
 };

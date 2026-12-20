@@ -9,7 +9,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ProgressTrack } from '@/components/today/progress-bar';
 import { computeProgressRatio, resolveFillColorKey } from '@/components/today/progress-ratio';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Stepper, useConfirmDialog } from '@/components/ui';
+import { Button, CenteredColumn, ListRow, ScreenGlow, Stepper, useConfirmDialog } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { interFont, Layout, Radius, Spacing } from '@/constants/theme';
 import type { MealType } from '@/features/food-log/use-today-food-logs';
@@ -60,7 +60,6 @@ function PlanEntryRow({
   onRemove: () => void;
 }) {
   const { t, i18n } = useTranslation();
-  const theme = useTheme();
   const [expanded, setExpanded] = useState(false);
   const { confirm } = useConfirmDialog();
 
@@ -75,16 +74,16 @@ function PlanEntryRow({
 
   if (!recipe) {
     return (
-      <View style={[styles.entryRow, { backgroundColor: theme.background }]}>
-        <ThemedText type="small" themeColor="textSecondary">
-          {t('mealPlan.recipeUnavailable')}
-        </ThemedText>
-        <Pressable onPress={pressRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('common.delete')}>
-          <ThemedText type="small" themeColor="textSecondary">
-            {t('common.delete')}
-          </ThemedText>
-        </Pressable>
-      </View>
+      <ListRow
+        title={t('mealPlan.recipeUnavailable')}
+        action={
+          <Pressable onPress={pressRemove} hitSlop={8} accessibilityRole="button" accessibilityLabel={t('common.delete')}>
+            <ThemedText type="small" themeColor="textSecondary">
+              {t('common.delete')}
+            </ThemedText>
+          </Pressable>
+        }
+      />
     );
   }
 
@@ -92,19 +91,12 @@ function PlanEntryRow({
 
   return (
     <Animated.View style={styles.entryWrapper} layout={LinearTransition.duration(Duration.base).reduceMotion(ReduceMotion.System)}>
-      <Pressable onPress={() => setExpanded((prev) => !prev)} style={({ pressed }) => pressed && styles.pressed}>
-        <View style={[styles.entryRow, { backgroundColor: theme.background }]}>
-          <View style={styles.entryInfo}>
-            <ThemedText type="smallBold">{recipe.name}</ThemedText>
-            <ThemedText type="caption" themeColor="textSecondary">
-              {formatCompactDecimal(entry.servings, i18n.language)} {t('mealPlan.servingsShort')}
-            </ThemedText>
-          </View>
-          <ThemedText type="smallBold" numeric>
-            {calories}
-          </ThemedText>
-        </View>
-      </Pressable>
+      <ListRow
+        title={recipe.name}
+        subtitle={`${formatCompactDecimal(entry.servings, i18n.language)} ${t('mealPlan.servingsShort')}`}
+        value={calories}
+        onPress={() => setExpanded((prev) => !prev)}
+      />
       {expanded ? (
         <Animated.View
           style={styles.entryActions}
@@ -182,7 +174,9 @@ export default function MealPlanScreen() {
   const calorieTarget = profileQuery.data?.daily_calorie_target ?? null;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('mealPlan.title') }} />
       <CenteredColumn>
       <View style={styles.header}>
@@ -238,7 +232,7 @@ export default function MealPlanScreen() {
         </ThemedText>
       ) : (
         <ScrollView contentContainerStyle={styles.content}>
-          {dates.map((date) => {
+          {dates.map((date, dayIndex) => {
             const dayEntries = (planQuery.data ?? []).filter((entry) => entry.date === date);
             const totals = dayTotals(dayEntries, recipesById);
             const isToday = date === getLocalDateString();
@@ -246,6 +240,7 @@ export default function MealPlanScreen() {
             const hasTarget = calorieTarget !== null && calorieTarget > 0;
             const ratio = hasTarget ? computeProgressRatio(totals.calories, calorieTarget) : null;
             const trackColor = ratio ? theme[resolveFillColorKey('primary', ratio.isOver, true)] : theme.primary;
+            const dayDivider = dayIndex < dates.length - 1;
 
             if (collapsed) {
               return (
@@ -253,14 +248,12 @@ export default function MealPlanScreen() {
                   key={date}
                   entering={ready ? FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System) : undefined}
                   exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                  <Pressable onPress={() => expandDay(date)} style={({ pressed }) => pressed && styles.pressed}>
-                    <Card style={styles.collapsedDayCard}>
-                      <ThemedText type="smallBold">{dayCardHeader(date, t)}</ThemedText>
-                      <ThemedText type="caption" themeColor="textSecondary">
-                        {t('mealPlan.emptyDay')} · {t('mealPlan.addEntryButton')}
-                      </ThemedText>
-                    </Card>
-                  </Pressable>
+                  <ListRow
+                    title={dayCardHeader(date, t)}
+                    subtitle={`${t('mealPlan.emptyDay')} · ${t('mealPlan.addEntryButton')}`}
+                    onPress={() => expandDay(date)}
+                    divider={dayDivider}
+                  />
                 </Animated.View>
               );
             }
@@ -270,7 +263,11 @@ export default function MealPlanScreen() {
                 key={date}
                 entering={ready ? FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System) : undefined}
                 exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-                <Card selected={isToday} style={styles.dayCard}>
+                <View
+                  style={[
+                    styles.dayCard,
+                    dayDivider && { borderBottomWidth: 1, borderBottomColor: theme.border, paddingBottom: Spacing.three },
+                  ]}>
                 <View style={styles.dayCardHeaderRow}>
                   <View style={styles.dayCardTitleRow}>
                     <ThemedText type="headline">{dayCardHeader(date, t)}</ThemedText>
@@ -332,14 +329,15 @@ export default function MealPlanScreen() {
                     </View>
                   );
                 })}
-                </Card>
+                </View>
               </Animated.View>
             );
           })}
         </ScrollView>
       )}
       </CenteredColumn>
-    </SafeAreaView>
+      </SafeAreaView>
+    </>
   );
 }
 
@@ -376,11 +374,6 @@ const styles = StyleSheet.create({
   content: {
     padding: Layout.screenPadding,
     gap: Layout.cardGap,
-  },
-  collapsedDayCard: {
-    minHeight: 52,
-    gap: Spacing.half,
-    justifyContent: 'center',
   },
   dayCard: {
     gap: Spacing.two,
@@ -434,19 +427,6 @@ const styles = StyleSheet.create({
   },
   entryWrapper: {
     gap: Spacing.one,
-  },
-  entryRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    borderRadius: Radius.md,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
-    gap: Spacing.two,
-  },
-  entryInfo: {
-    flex: 1,
-    gap: Spacing.half,
   },
   entryActions: {
     flexDirection: 'row',

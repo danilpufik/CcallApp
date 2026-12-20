@@ -1,13 +1,12 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 
 import { AuthField } from '@/components/auth/auth-field';
 import { ThemedText } from '@/components/themed-text';
-import { Button } from '@/components/ui';
-import { Layout, MaxContentWidth, Spacing } from '@/constants/theme';
+import { BackButton, Button, FormScreen } from '@/components/ui';
+import { Spacing } from '@/constants/theme';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { supabase } from '@/lib/supabase';
 
@@ -45,59 +44,63 @@ export default function LoginScreen() {
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
-      <ScrollView contentContainerStyle={styles.content}>
-        <View style={styles.centerWrap}>
-          <AuthField
-            label={t('settings.emailLabel')}
-            value={email}
-            onChangeText={setEmail}
-            keyboardType="email-address"
-            autoComplete="email"
-            error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
-          />
+    <FormScreen
+      footer={
+        <Button variant="primary" fullWidth pill loading={submitting} disabled={!isValid} onPress={handleSubmit}>
+          {t('auth.signIn')}
+        </Button>
+      }>
+      <BackButton onPress={() => router.back()} />
 
-          <AuthField
-            label={t('settings.passwordLabel')}
-            value={password}
-            onChangeText={setPassword}
-            secureTextEntry
-            autoComplete="current-password"
-          />
+      <ThemedText type="title" style={styles.title}>
+        {t('auth.loginTitle')}
+      </ThemedText>
+      <ThemedText type="default" themeColor="textSecondary">
+        {t('auth.loginSubtitle')}
+      </ThemedText>
 
-          {error ? (
-            <ThemedText type="caption" themeColor="danger" accessibilityLiveRegion="polite">
-              {error}
-            </ThemedText>
-          ) : null}
+      <View style={styles.fields}>
+        <AuthField
+          label={t('settings.emailLabel')}
+          value={email}
+          onChangeText={setEmail}
+          keyboardType="email-address"
+          autoComplete="email"
+          error={email.length > 0 && !isEmailValid ? t('settings.invalidEmail') : undefined}
+        />
 
-          <Button variant="primary" fullWidth loading={submitting} disabled={!isValid} onPress={handleSubmit}>
-            {t('auth.signIn')}
-          </Button>
+        <AuthField
+          label={t('settings.passwordLabel')}
+          value={password}
+          onChangeText={setPassword}
+          secureTextEntry
+          autoComplete="current-password"
+        />
+      </View>
 
-          <Button variant="ghost" onPress={() => router.push('/(auth)/forgot-password')}>
-            {t('auth.forgotPassword')}
-          </Button>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+      {error ? (
+        <ThemedText type="caption" themeColor="danger" accessibilityLiveRegion="polite">
+          {error}
+        </ThemedText>
+      ) : null}
+
+      <View style={styles.linkRow}>
+        <Button variant="ghost" onPress={() => router.push('/(auth)/forgot-password')}>
+          {t('auth.forgotPassword')}
+        </Button>
+      </View>
+    </FormScreen>
   );
 }
 
 const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
+  title: {
+    marginTop: Spacing.four,
   },
-  content: {
-    flexGrow: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: Layout.screenPadding,
-  },
-  centerWrap: {
-    width: '100%',
-    maxWidth: MaxContentWidth,
-    alignSelf: 'center',
+  fields: {
     gap: Spacing.three,
+  },
+  linkRow: {
+    alignItems: 'flex-end',
   },
 });

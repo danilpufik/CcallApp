@@ -8,6 +8,7 @@ import { Duration, resolveDuration } from '@/constants/motion';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { computeRing, ringProgress } from '@/lib/ring-geometry';
+import { safeNumber } from '@/lib/safe-number';
 
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
@@ -43,7 +44,7 @@ export function MacroRing({ variant, label, consumed, target, valueText }: Macro
   }, [progress, reduceMotion, animatedProgress]);
 
   const animatedProps = useAnimatedProps(() => ({
-    strokeDashoffset: computeRing(animatedProgress.get(), SIZE, STROKE_WIDTH).dashOffset,
+    strokeDashoffset: safeNumber(computeRing(animatedProgress.get(), SIZE, STROKE_WIDTH).dashOffset),
   }));
 
   return (

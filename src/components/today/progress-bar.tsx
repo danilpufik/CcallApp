@@ -6,6 +6,7 @@ import { ThemedText } from '@/components/themed-text';
 import { Duration, resolveDuration } from '@/constants/motion';
 import { interFont, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
+import { safeNumber } from '@/lib/safe-number';
 
 import { computeProgressRatio, resolveFillColorKey, type ProgressBarVariant } from './progress-ratio';
 
@@ -41,7 +42,7 @@ export function ProgressTrack({ widthPercent, color, thickness = 'regular' }: Pr
   }, [widthPercent, reduceMotion, width]);
 
   const animatedStyle = useAnimatedStyle(() => ({
-    width: `${width.get()}%`,
+    width: `${safeNumber(width.get())}%`,
   }));
 
   return (

@@ -7,7 +7,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { SegmentedControl } from '@/components/form/segmented-control';
 import { TimeStepper } from '@/components/reminders/time-stepper';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Chip, SectionHeader, Toggle } from '@/components/ui';
+import { Button, CenteredColumn, Chip, ScreenFadeIn, ScreenGlow, SectionHeader, Toggle } from '@/components/ui';
 import { Layout, Spacing } from '@/constants/theme';
 import { ensureNotificationPermission } from '@/features/reminders/reminder-permissions';
 import { useReminderSettings, setReminderSettings } from '@/features/reminders/reminder-store';
@@ -67,33 +67,37 @@ export default function RemindersScreen() {
 
   if (isWebUnavailable) {
     return (
-      <SafeAreaView style={styles.safeArea}>
-        <Stack.Screen options={{ title: t('reminders.title') }} />
-        <CenteredColumn>
-          <View style={styles.content}>
-            <Card>
+      <>
+        <ScreenGlow />
+        <SafeAreaView style={styles.safeArea}>
+          <Stack.Screen options={{ title: t('reminders.title') }} />
+          <CenteredColumn>
+            <View style={styles.content}>
               <ThemedText type="small" themeColor="textSecondary">
                 {t('reminders.webUnavailable')}
               </ThemedText>
-            </Card>
-          </View>
-        </CenteredColumn>
-      </SafeAreaView>
+            </View>
+          </CenteredColumn>
+        </SafeAreaView>
+      </>
     );
   }
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
       <Stack.Screen options={{ title: t('reminders.title') }} />
+      <ScreenFadeIn>
       <CenteredColumn>
       <ScrollView contentContainerStyle={styles.content}>
         {permissionDenied ? (
-          <Card style={styles.cardGap}>
+          <View style={styles.cardGap}>
             <ThemedText type="small">{t('reminders.permissionDeniedMessage')}</ThemedText>
             <Button variant="secondary" size="sm" onPress={() => Linking.openSettings()}>
               {t('reminders.openSettingsButton')}
             </Button>
-          </Card>
+          </View>
         ) : null}
 
         {syncError ? (
@@ -104,7 +108,7 @@ export default function RemindersScreen() {
 
         <View style={styles.section}>
           <SectionHeader title={t('reminders.mealSectionTitle')} />
-          <Card padded={false}>
+          <View>
             {MEAL_KEYS.map((meal, index) => {
               const mealSetting = settings.meals[meal];
               const mealLabel = t(`foodLog.mealTypes.${meal}`);
@@ -135,12 +139,12 @@ export default function RemindersScreen() {
                 </View>
               );
             })}
-          </Card>
+          </View>
         </View>
 
         <View style={styles.section}>
           <SectionHeader title={t('water.title')} />
-          <Card style={styles.cardGap}>
+          <View style={styles.cardGap}>
             <View style={styles.row}>
               <ThemedText type="caption" themeColor="textSecondary">
                 {t('reminders.enabledLabel')}
@@ -190,12 +194,12 @@ export default function RemindersScreen() {
                 }}
               />
             </View>
-          </Card>
+          </View>
         </View>
 
         <View style={styles.section}>
           <SectionHeader title={t('reminders.weighInSectionTitle')} />
-          <Card style={styles.cardGap}>
+          <View style={styles.cardGap}>
             <View style={styles.row}>
               <ThemedText type="caption" themeColor="textSecondary">
                 {t('reminders.enabledLabel')}
@@ -241,12 +245,12 @@ export default function RemindersScreen() {
               disabled={!settings.weighIn.enabled}
               onChange={(time) => applyChange({ ...settings, weighIn: { ...settings.weighIn, time } })}
             />
-          </Card>
+          </View>
         </View>
 
         <View style={styles.section}>
           <SectionHeader title={t('reminders.weeklySummarySectionTitle')} />
-          <Card style={styles.cardGap}>
+          <View style={styles.cardGap}>
             <View style={styles.row}>
               <ThemedText type="caption" themeColor="textSecondary">
                 {t('reminders.enabledLabel')}
@@ -264,11 +268,13 @@ export default function RemindersScreen() {
               disabled={!settings.weeklySummary.enabled}
               onChange={(time) => applyChange({ ...settings, weeklySummary: { ...settings.weeklySummary, time } })}
             />
-          </Card>
+          </View>
         </View>
       </ScrollView>
       </CenteredColumn>
-    </SafeAreaView>
+      </ScreenFadeIn>
+      </SafeAreaView>
+    </>
   );
 }
 
@@ -296,7 +302,6 @@ const styles = StyleSheet.create({
     gap: Spacing.two,
   },
   mealRow: {
-    paddingHorizontal: Layout.cardPadding,
     paddingVertical: Spacing.three,
     gap: Spacing.two,
   },

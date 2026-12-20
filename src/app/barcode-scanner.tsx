@@ -6,8 +6,9 @@ import { StyleSheet, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card } from '@/components/ui';
-import { Layout, Spacing } from '@/constants/theme';
+import { Button, ScreenGlow } from '@/components/ui';
+import { Layout, Radius, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 import { AppError } from '@/lib/app-error';
 import { getLocalDateString } from '@/lib/date';
 import { useIsOnline } from '@/lib/network';
@@ -17,6 +18,7 @@ type ScanStatus = 'scanning' | 'looking-up' | 'not-found' | 'error';
 
 export default function BarcodeScannerScreen() {
   const { t } = useTranslation();
+  const theme = useTheme();
   const router = useRouter();
   const params = useLocalSearchParams<{ date?: string }>();
   const date = params.date ?? getLocalDateString();
@@ -74,27 +76,33 @@ export default function BarcodeScannerScreen() {
 
   if (!permission) {
     return (
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedText type="small">{t('barcodeScanner.checkingPermissions')}</ThemedText>
-      </SafeAreaView>
+      <>
+        <ScreenGlow />
+        <SafeAreaView style={styles.safeArea}>
+          <ThemedText type="small">{t('barcodeScanner.checkingPermissions')}</ThemedText>
+        </SafeAreaView>
+      </>
     );
   }
 
   if (!permission.granted) {
     return (
-      <SafeAreaView style={styles.safeArea}>
-        <View style={styles.centerContent}>
-          <ThemedText type="small" style={styles.centerText}>
-            {t('barcodeScanner.permissionRequired')}
-          </ThemedText>
-          <Button variant="primary" fullWidth onPress={requestPermission}>
-            {t('barcodeScanner.grantPermission')}
-          </Button>
-          <Button variant="ghost" onPress={goToManualEntry}>
-            {t('foodSearch.manualEntry')}
-          </Button>
-        </View>
-      </SafeAreaView>
+      <>
+        <ScreenGlow />
+        <SafeAreaView style={styles.safeArea}>
+          <View style={styles.centerContent}>
+            <ThemedText type="small" style={styles.centerText}>
+              {t('barcodeScanner.permissionRequired')}
+            </ThemedText>
+            <Button variant="primary" fullWidth onPress={requestPermission}>
+              {t('barcodeScanner.grantPermission')}
+            </Button>
+            <Button variant="ghost" onPress={goToManualEntry}>
+              {t('foodSearch.manualEntry')}
+            </Button>
+          </View>
+        </SafeAreaView>
+      </>
     );
   }
 
@@ -111,15 +119,15 @@ export default function BarcodeScannerScreen() {
 
       {status === 'looking-up' ? (
         <View style={styles.overlay}>
-          <Card padded="large" style={styles.overlayCard}>
+          <View style={[styles.overlayCard, { backgroundColor: theme.backgroundElement }]}>
             <ThemedText type="small">{t('barcodeScanner.lookingUp')}</ThemedText>
-          </Card>
+          </View>
         </View>
       ) : null}
 
       {status === 'not-found' || status === 'error' ? (
         <View style={styles.overlay}>
-          <Card padded="large" style={styles.overlayCard}>
+          <View style={[styles.overlayCard, { backgroundColor: theme.backgroundElement }]}>
             <ThemedText type="small" style={styles.centerText}>
               {status === 'not-found' ? t('barcodeScanner.notFound') : (errorMessage ?? t('barcodeScanner.genericError'))}
             </ThemedText>
@@ -129,7 +137,7 @@ export default function BarcodeScannerScreen() {
             <Button variant="ghost" onPress={goToManualEntry}>
               {t('foodSearch.manualEntry')}
             </Button>
-          </Card>
+          </View>
         </View>
       ) : null}
     </View>
@@ -162,6 +170,8 @@ const styles = StyleSheet.create({
     padding: Layout.screenPadding,
   },
   overlayCard: {
+    borderRadius: Radius.lg,
+    padding: Layout.cardPaddingLarge,
     gap: Spacing.three,
     alignItems: 'center',
     alignSelf: 'stretch',

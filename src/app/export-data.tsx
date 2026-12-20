@@ -4,9 +4,8 @@ import { Platform, ScrollView, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { OptionList } from '@/components/onboarding/option-list';
 import { ThemedText } from '@/components/themed-text';
-import { Button, Card, CenteredColumn, Chip, DashedNote, SectionHeader } from '@/components/ui';
+import { Button, CenteredColumn, Chip, DashedNote, ScreenFadeIn, ScreenGlow, SectionHeader, SelectRow } from '@/components/ui';
 import { Duration } from '@/constants/motion';
 import { Layout, Spacing } from '@/constants/theme';
 import type { DataExportDatasetId } from '@/features/data-export/export-datasets';
@@ -62,12 +61,26 @@ export default function ExportDataScreen() {
   const disabled = exporting !== null || !isOnline;
 
   return (
-    <SafeAreaView style={styles.safeArea}>
+    <>
+      <ScreenGlow />
+      <SafeAreaView style={styles.safeArea}>
+      <ScreenFadeIn>
       <CenteredColumn>
         <ScrollView contentContainerStyle={styles.content}>
           <View style={styles.section}>
             <SectionHeader title={t('dataExport.csvSectionTitle')} />
-            <OptionList options={datasetOptions} value={datasetId} onChange={setDatasetId} />
+            <View>
+              {datasetOptions.map((option, index) => (
+                <SelectRow
+                  key={option.value}
+                  title={option.label}
+                  subtitle={option.description}
+                  selected={option.value === datasetId}
+                  onPress={() => setDatasetId(option.value)}
+                  divider={index < datasetOptions.length - 1}
+                />
+              ))}
+            </View>
           </View>
 
           <View style={styles.section}>
@@ -93,14 +106,14 @@ export default function ExportDataScreen() {
 
           <View style={styles.section}>
             <SectionHeader title={t('dataExport.backupSectionTitle')} />
-            <Card padded="large" style={styles.backupCard}>
+            <View style={styles.backupCard}>
               <ThemedText type="small" themeColor="textSecondary">
                 {t('dataExport.backupExplanation')}
               </ThemedText>
               <Button variant="secondary" fullWidth disabled={disabled} loading={exporting === 'backup'} onPress={handleExportBackup}>
                 {t('dataExport.backupButton')}
               </Button>
-            </Card>
+            </View>
           </View>
 
           <DashedNote label={t('dataExport.photosNote')} />
@@ -136,7 +149,9 @@ export default function ExportDataScreen() {
           ) : null}
         </ScrollView>
       </CenteredColumn>
-    </SafeAreaView>
+      </ScreenFadeIn>
+      </SafeAreaView>
+    </>
   );
 }
 
