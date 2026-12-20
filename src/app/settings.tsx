@@ -7,34 +7,41 @@ import { Platform, StyleSheet, View } from 'react-native';
 import Animated, { FadeIn, FadeOut, ReduceMotion } from 'react-native-reanimated';
 
 import { LanguagePicker } from '@/components/form/language-picker';
+import { SettingsGroupCard } from '@/components/settings/settings-group-card';
+import { ChevronRight, SettingsRow, SettingsRowIcon } from '@/components/settings/settings-row';
 import { ThemedText } from '@/components/themed-text';
-import { DashedNote, EnterStagger, FormScreen, ListRow, PillTabs, PressableScale, ScreenHeader, SectionHeader, Toggle, useConfirmDialog } from '@/components/ui';
+import { DashedNote, EnterStagger, FormScreen, PillTabs, PressableScale, ScreenHeader, SectionHeader, Toggle, useConfirmDialog } from '@/components/ui';
 import { Duration } from '@/constants/motion';
-import { Spacing } from '@/constants/theme';
+import { interFont, Radius, Spacing } from '@/constants/theme';
 import { useAuth } from '@/features/auth/auth-context';
 import { getAuthErrorMessage } from '@/features/auth/auth-errors';
 import { deleteAccountConfirm, signOutConfirm } from '@/features/auth/confirm-messages';
 import { getActivityLevelOptions } from '@/features/onboarding/activity-levels';
 import { resolveMacroTargets } from '@/features/profile/macro-targets';
 import { useProfile } from '@/features/profile/use-profile';
+import { getProfileHeader } from '@/features/settings/profile-header';
 import { useTheme } from '@/hooks/use-theme';
 import { changeAppLanguage } from '@/i18n';
 import { SUPPORTED_LANGUAGES, type LanguageCode } from '@/i18n/languages';
 import { getEdgeFunctionErrorMessage } from '@/lib/edge-function-error';
-import { formatNumber } from '@/lib/format-number';
+import { formatCompactDecimal, formatNumber } from '@/lib/format-number';
 import { setHapticsEnabled, useHapticsEnabled } from '@/lib/haptics-store';
 import { goBackOr } from '@/lib/navigation';
 import { supabase } from '@/lib/supabase';
 import type { ThemePreference } from '@/lib/theme-preference';
 import { setThemePreference, useThemePreference } from '@/lib/theme-store';
-import { kgToLb } from '@/lib/units';
+import { kgToLb, mlToFlOz } from '@/lib/units';
+import { getWaterGoalMl } from '@/lib/water';
 
-/** The redesigned (D10) Settings screen: flat summary rows only, grouped
- * under three eyebrow sections — every field that used to be edited inline
- * here now lives on its own push screen (`settings-plan`, `settings-macros`,
- * `settings-water`, `settings-activity`, `settings-account`), reached by
- * tapping a row. This screen only ever reads `useProfile()` — it never
- * mutates it — so its rows simply reflect whatever the subpages last saved. */
+const WATER_LITERS_THRESHOLD_ML = 1000;
+
+/** The redesigned (D33) Settings screen: a tappable profile header + two
+ * "Норма"/"Ціль" chips, then four grouped cards of icon rows — every field
+ * that's edited inline still lives on its own push screen (`settings-plan`,
+ * `settings-macros`, `settings-water`, `settings-activity`,
+ * `settings-account`), reached by tapping a row. This screen only ever
+ * reads `useProfile()` — it never mutates it — so its rows simply reflect
+ * whatever the subpages last saved. */
 export default function SettingsScreen() {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -157,9 +164,76 @@ export default function SettingsScreen() {
   const unitsValueLabel = profile ? (profile.units_preference === 'imperial' ? t('settings.unitsImperial') : t('settings.unitsMetric')) : undefined;
   const macroTargets = profile ? resolveMacroTargets(profile) : null;
 
+  const waterGoalMl = profile ? getWaterGoalMl(profile) : null;
+  const isWaterImperial = profile?.units_preference === 'imperial';
+  const waterValueLabel =
+    waterGoalMl === null
+      ? undefined
+      : isWaterImperial
+        ? `${Math.round(mlToFlOz(waterGoalMl))} fl oz`
+        : waterGoalMl >= WATER_LITERS_THRESHOLD_ML
+          ? `${formatCompactDecimal(waterGoalMl / 1000, i18n.language, 2)} ${t('common.liters')}`
+          : `${waterGoalMl} ${t('common.ml')}`;
+
+  const guestName = t('settings.guestName');
+  const profileHeader = getProfileHeader({ isAnonymous, email: session.user.email, guestName });
+  const profileLinked = !isAnonymous && !!session.user.email?.trim();
+  const profileSubtitle = profileLinked ? t('settings.profileLinked') : t('settings.profileNotLinked');
+  const chipNormValue = profile ? `${formatNumber(profile.daily_calorie_target, i18n.language)} ${t('common.kcal')}` : '—';
+  const chipGoalValue = profile ? goalWeightValue : '—';
+
   return (
     <FormScreen header={<ScreenHeader title={t('modals.settings')} onBack={() => goBackOr(router)} />}>
       <EnterStagger index={0} style={styles.section}>
+        <PressableScale
+          onPress={() => router.push('/settings-account')}
+          accessibilityRole="button"
+          accessibilityLabel={`${profileHeader.displayName}, ${profileSubtitle}`}
+          style={({ pressed }) => [styles.headerRow, pressed && styles.pressed]}>
+          <View style={[styles.avatar, { backgroundColor: theme.primarySoft, borderColor: theme.primary }]}>
+            <ThemedText type="headline" themeColor="onPrimarySoft" style={styles.avatarLetter}>
+              {profileHeader.letter}
+            </ThemedText>
+          </View>
+          <View style={styles.headerTitles}>
+            <ThemedText type="subtitle" numberOfLines={1}>
+              {profileHeader.displayName}
+            </ThemedText>
+            <ThemedText type="caption" themeColor="textSecondary" numberOfLines={1}>
+              {profileSubtitle}
+            </ThemedText>
+          </View>
+        </PressableScale>
+
+        <View style={styles.chipsRow}>
+          <PressableScale
+            onPress={() => router.push('/settings-plan')}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('settings.chipNorm')}, ${chipNormValue}`}
+            style={({ pressed }) => [styles.chip, { backgroundColor: theme.backgroundElement, borderColor: theme.border }, pressed && styles.pressed]}>
+            <ThemedText type="caption" themeColor="textSecondary">
+              {t('settings.chipNorm')}
+            </ThemedText>
+            <ThemedText type="default" numberOfLines={1} style={styles.chipValue}>
+              {chipNormValue}
+            </ThemedText>
+          </PressableScale>
+          <PressableScale
+            onPress={() => router.push('/settings-plan')}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('settings.chipGoal')}, ${chipGoalValue}`}
+            style={({ pressed }) => [styles.chip, { backgroundColor: theme.backgroundElement, borderColor: theme.border }, pressed && styles.pressed]}>
+            <ThemedText type="caption" themeColor="textSecondary">
+              {t('settings.chipGoal')}
+            </ThemedText>
+            <ThemedText type="default" numberOfLines={1} style={styles.chipValue}>
+              {chipGoalValue}
+            </ThemedText>
+          </PressableScale>
+        </View>
+      </EnterStagger>
+
+      <EnterStagger index={1} style={styles.section}>
         <SectionHeader title={t('settings.planTitle')} variant="eyebrow" />
         {profileQuery.isLoading ? (
           <ThemedText type="small" themeColor="textSecondary">
@@ -168,67 +242,117 @@ export default function SettingsScreen() {
         ) : profileQuery.fetchStatus === 'paused' && profile === undefined ? (
           <DashedNote label={t('offline.noCachedData')} />
         ) : profile && macroTargets ? (
-          <View>
-            <ListRow
+          <SettingsGroupCard>
+            <SettingsRow
+              icon={{ ios: 'target', android: 'flag', web: 'flag' }}
+              iconBg="primarySoft"
+              iconTint="onPrimarySoft"
               title={t('settings.dailyCalorieTarget')}
               value={`${formatNumber(profile.daily_calorie_target, i18n.language)} ${t('common.kcal')}`}
               onPress={() => router.push('/settings-plan')}
               divider
             />
-            <ListRow title={t('settings.goalWeightLabel')} value={goalWeightValue} onPress={() => router.push('/settings-plan')} divider />
-            <ListRow
-              title={t('settings.activityLevelLabel')}
+            <SettingsRow
+              icon={{ ios: 'scalemass', android: 'monitor_weight', web: 'monitor_weight' }}
+              iconBg="carbsSoft"
+              iconTint="onCarbsSoft"
+              title={t('settings.goalWeightLabel')}
+              value={goalWeightValue}
               onPress={() => router.push('/settings-plan')}
+              divider
+            />
+            <SettingsRow
+              icon={{ ios: 'calendar', android: 'calendar_today', web: 'calendar_today' }}
+              iconBg="fatSoft"
+              iconTint="onFatSoft"
+              title={t('settings.timeframeLabel')}
+              value={`${profile.timeframe_weeks} ${t('settings.weeksSuffix')}`}
+              onPress={() => router.push('/settings-plan')}
+              divider
+            />
+            <SettingsRow
+              icon={{ ios: 'figure.run', android: 'directions_run', web: 'directions_run' }}
+              iconBg="proteinSoft"
+              iconTint="onProteinSoft"
+              title={t('settings.activityLevelLabel')}
+              value={activityLevelLabel}
+              onPress={() => router.push('/settings-plan')}
+              divider
+            />
+            <SettingsRow
+              icon={{ ios: 'chart.pie.fill', android: 'pie_chart', web: 'pie_chart' }}
+              iconBg="primarySoft"
+              iconTint="onPrimarySoft"
+              title={t('settings.macroTargetsTitle')}
+              onPress={() => router.push('/settings-macros')}
               right={
                 <View style={styles.valueChevronRow}>
-                  <ThemedText type="default" themeColor="textSecondary" numberOfLines={1}>
-                    {activityLevelLabel}
-                  </ThemedText>
+                  <MacroTargetsValue proteinG={macroTargets.proteinG} carbsG={macroTargets.carbsG} fatG={macroTargets.fatG} language={i18n.language} />
                   <ChevronRight />
                 </View>
               }
               divider
             />
-            <ListRow
-              title={t('settings.macroTargetsTitle')}
-              onPress={() => router.push('/settings-macros')}
-              right={
-                <View style={styles.valueChevronRow}>
-                  <MacroTargetsValue
-                    proteinG={macroTargets.proteinG}
-                    carbsG={macroTargets.carbsG}
-                    fatG={macroTargets.fatG}
-                    language={i18n.language}
-                  />
-                  <ChevronRight />
-                </View>
-              }
+            <SettingsRow
+              icon={{ ios: 'ruler', android: 'straighten', web: 'straighten' }}
+              iconBg="carbsSoft"
+              iconTint="onCarbsSoft"
+              title={t('settings.unitsLabel')}
+              value={unitsValueLabel}
+              onPress={() => router.push('/settings-plan')}
             />
-          </View>
+          </SettingsGroupCard>
         ) : null}
       </EnterStagger>
 
-      <EnterStagger index={1} style={styles.section}>
-        <SectionHeader title={t('settings.appTitle')} variant="eyebrow" />
-        <View>
-          <ListRow
-            title={t('settings.unitsLabel')}
-            onPress={() => router.push('/settings-plan')}
-            right={
-              <View style={styles.valueChevronRow}>
-                <ThemedText type="default" themeColor="textSecondary">
-                  {unitsValueLabel}
-                </ThemedText>
-                <ChevronRight />
-              </View>
-            }
+      <EnterStagger index={2} style={styles.section}>
+        <SectionHeader title={t('settings.habitsTitle')} variant="eyebrow" />
+        <SettingsGroupCard>
+          <SettingsRow
+            icon={{ ios: 'drop.fill', android: 'water_drop', web: 'water_drop' }}
+            iconBg="fatSoft"
+            iconTint="onFatSoft"
+            title={t('water.title')}
+            value={waterValueLabel}
+            onPress={() => router.push('/settings-water')}
             divider
           />
+          <SettingsRow
+            icon={{ ios: 'dumbbell.fill', android: 'fitness_center', web: 'fitness_center' }}
+            iconBg="proteinSoft"
+            iconTint="onProteinSoft"
+            title={t('workouts.title')}
+            onPress={() => router.push('/settings-activity')}
+            divider
+          />
+          <SettingsRow
+            icon={{ ios: 'bell.fill', android: 'notifications', web: 'notifications' }}
+            iconBg="primarySoft"
+            iconTint="onPrimarySoft"
+            title={t('reminders.title')}
+            onPress={() => router.push('/reminders')}
+            divider
+          />
+          <SettingsRow
+            icon={{ ios: 'square.and.arrow.up', android: 'ios_share', web: 'ios_share' }}
+            iconBg="carbsSoft"
+            iconTint="onCarbsSoft"
+            title={t('dataExport.settingsLink')}
+            onPress={() => router.push('/export-data')}
+          />
+        </SettingsGroupCard>
+      </EnterStagger>
 
-          <ListRow
+      <EnterStagger index={3} style={styles.section}>
+        <SectionHeader title={t('settings.appTitle')} variant="eyebrow" />
+        <SettingsGroupCard>
+          <SettingsRow
+            icon={{ ios: 'globe', android: 'language', web: 'language' }}
+            iconBg="fatSoft"
+            iconTint="onFatSoft"
             title={t('settings.language')}
             onPress={() => setLanguageOpen((prev) => !prev)}
-            divider={languageOpen || Platform.OS !== 'web'}
+            divider
             right={
               <View style={styles.valueChevronRow}>
                 <ThemedText type="default" themeColor="textSecondary" numeric>
@@ -249,7 +373,8 @@ export default function SettingsScreen() {
           {languageOpen ? (
             <Animated.View
               entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-              exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+              exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
+              style={styles.languagePickerWrap}>
               <LanguagePicker
                 value={i18n.language as LanguageCode}
                 onChange={(code) => {
@@ -260,63 +385,77 @@ export default function SettingsScreen() {
             </Animated.View>
           ) : null}
 
-          <View style={[styles.pillRow, styles.pillRowDivider, { borderBottomColor: theme.border }]}>
-            <ThemedText type="default">{t('theme.title')}</ThemedText>
+          <View style={[styles.themeBlock, { borderBottomWidth: 1, borderBottomColor: theme.border }]}>
+            <View style={styles.themeHeaderRow}>
+              <SettingsRowIcon icon={{ ios: 'paintpalette.fill', android: 'palette', web: 'palette' }} bg="proteinSoft" tint="onProteinSoft" />
+              <ThemedText type="default">{t('theme.title')}</ThemedText>
+            </View>
             <PillTabs options={THEME_OPTIONS} value={themePreference} onChange={setThemePreference} />
           </View>
 
           {Platform.OS !== 'web' ? (
-            <ListRow
+            <SettingsRow
+              icon={{ ios: 'iphone.radiowaves.left.and.right', android: 'vibration', web: 'vibration' }}
+              iconBg="primarySoft"
+              iconTint="onPrimarySoft"
               title={t('settings.hapticsLabel')}
               onPress={() => setHapticsEnabled(!hapticsEnabled)}
-              action={<Toggle value={hapticsEnabled} onValueChange={setHapticsEnabled} accessibilityLabel={t('settings.hapticsLabel')} />}
-              divider
+              right={<Toggle value={hapticsEnabled} onValueChange={setHapticsEnabled} accessibilityLabel={t('settings.hapticsLabel')} />}
             />
           ) : null}
-
-          <ListRow title={t('reminders.title')} onPress={() => router.push('/reminders')} right={<ChevronRight />} divider />
-          <ListRow title={t('dataExport.settingsLink')} onPress={() => router.push('/export-data')} right={<ChevronRight />} divider />
-          <ListRow title={t('water.title')} onPress={() => router.push('/settings-water')} right={<ChevronRight />} divider />
-          <ListRow title={t('workouts.title')} onPress={() => router.push('/settings-activity')} right={<ChevronRight />} />
-        </View>
+        </SettingsGroupCard>
       </EnterStagger>
 
-      <EnterStagger index={2} style={styles.section}>
+      <EnterStagger index={4} style={styles.section}>
         <SectionHeader title={t('settings.accountTitle')} variant="eyebrow" />
-        <View>
-          <ListRow
+        <SettingsGroupCard>
+          <SettingsRow
+            icon={{ ios: 'envelope.fill', android: 'mail', web: 'mail' }}
+            iconBg="carbsSoft"
+            iconTint="onCarbsSoft"
             title={t('settings.linkAccountRowLabel')}
+            value={isAnonymous ? t('settings.emailLabel') : (session.user.email ?? undefined)}
             onPress={() => router.push('/settings-account')}
-            right={
-              <View style={styles.valueChevronRow}>
-                <ThemedText type="default" themeColor="textSecondary">
-                  {isAnonymous ? t('settings.emailLabel') : session.user.email}
-                </ThemedText>
-                <ChevronRight />
-              </View>
-            }
+            divider
           />
-        </View>
-
-        <View style={styles.dangerSection}>
-          {signOutError ? (
-            <ThemedText type="small" themeColor="danger">
-              {signOutError}
-            </ThemedText>
-          ) : null}
-          <DangerRow label={t('settings.signOut')} loading={signingOut} onPress={handleSignOutPress} divider />
-
-          {deleteError ? (
-            <Animated.View
-              entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)}
-              exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
-              <ThemedText type="small" themeColor="danger">
-                {deleteError}
+          <View>
+            {signOutError ? (
+              <ThemedText type="small" themeColor="danger" style={styles.dangerNotice}>
+                {signOutError}
               </ThemedText>
-            </Animated.View>
-          ) : null}
-          <DangerRow label={t('settings.deleteAccountTitle')} loading={deleting} onPress={handleDeleteAccountPress} />
-        </View>
+            ) : null}
+            <SettingsRow
+              icon={{ ios: 'rectangle.portrait.and.arrow.right', android: 'logout', web: 'logout' }}
+              iconBg="muted"
+              iconTint="danger"
+              danger
+              title={signingOut ? '...' : t('settings.signOut')}
+              accessibilityLabel={t('settings.signOut')}
+              onPress={handleSignOutPress}
+              disabled={signingOut}
+              divider
+            />
+          </View>
+          <View>
+            {deleteError ? (
+              <Animated.View entering={FadeIn.duration(Duration.fast).reduceMotion(ReduceMotion.System)} exiting={FadeOut.duration(Duration.fast).reduceMotion(ReduceMotion.System)}>
+                <ThemedText type="small" themeColor="danger" style={styles.dangerNotice}>
+                  {deleteError}
+                </ThemedText>
+              </Animated.View>
+            ) : null}
+            <SettingsRow
+              icon={{ ios: 'trash.fill', android: 'delete', web: 'delete' }}
+              iconBg="muted"
+              iconTint="danger"
+              danger
+              title={deleting ? '...' : t('settings.deleteAccountTitle')}
+              accessibilityLabel={t('settings.deleteAccountTitle')}
+              onPress={handleDeleteAccountPress}
+              disabled={deleting}
+            />
+          </View>
+        </SettingsGroupCard>
       </EnterStagger>
     </FormScreen>
   );
@@ -340,31 +479,47 @@ function MacroTargetsValue({ proteinG, carbsG, fatG, language }: { proteinG: num
   );
 }
 
-function DangerRow({ label, loading, onPress, divider = false }: { label: string; loading: boolean; onPress: () => void; divider?: boolean }) {
-  const theme = useTheme();
-  return (
-    <PressableScale
-      onPress={onPress}
-      disabled={loading}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled: loading }}
-      style={[styles.dangerRow, divider && { borderBottomWidth: 1, borderBottomColor: theme.border }]}>
-      <ThemedText type="default" themeColor="danger">
-        {loading ? '...' : label}
-      </ThemedText>
-    </PressableScale>
-  );
-}
-
-function ChevronRight() {
-  const theme = useTheme();
-  return <SymbolView name={{ ios: 'chevron.right', android: 'chevron_right', web: 'chevron_right' }} size={18} tintColor={theme.textSecondary} />;
-}
-
 const styles = StyleSheet.create({
   section: {
     gap: Spacing.two,
+  },
+  headerRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.three,
+  },
+  avatar: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
+  },
+  avatarLetter: {
+    fontSize: 24,
+    ...interFont(600),
+  },
+  headerTitles: {
+    flex: 1,
+    minWidth: 0,
+    gap: Spacing.half,
+  },
+  chipsRow: {
+    flexDirection: 'row',
+    gap: Spacing.two,
+  },
+  chip: {
+    flex: 1,
+    borderWidth: 1,
+    borderRadius: Radius.lg,
+    padding: Spacing.three,
+    gap: Spacing.half,
+  },
+  chipValue: {
+    fontSize: 17,
+    ...interFont(600),
   },
   valueChevronRow: {
     flexDirection: 'row',
@@ -375,23 +530,22 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: Spacing.two,
   },
-  pillRow: {
+  languagePickerWrap: {
+    paddingVertical: Spacing.two,
+  },
+  themeBlock: {
+    gap: Spacing.two,
+    paddingVertical: Spacing.two,
+  },
+  themeHeaderRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'space-between',
     gap: Spacing.three,
-    minHeight: 48,
-    paddingVertical: Spacing.two,
   },
-  pillRowDivider: {
-    borderBottomWidth: 1,
+  dangerNotice: {
+    paddingTop: Spacing.one,
   },
-  dangerRow: {
-    minHeight: 48,
-    justifyContent: 'center',
-    paddingVertical: Spacing.two,
-  },
-  dangerSection: {
-    gap: Spacing.two,
+  pressed: {
+    opacity: 0.7,
   },
 });
